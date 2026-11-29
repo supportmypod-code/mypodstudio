@@ -2425,6 +2425,132 @@ html[data-theme="light"] .booking .pane .nav2{background:#fffbe6}
 .booking[data-step="2"] .pane[data-pane="2"]{margin-top:22px;padding-top:20px;border-top:1px dashed rgba(255,213,27,.18)}
 .booking .pane[data-pane="4"] .nav2{grid-template-columns:auto 1fr!important}
 .booking .pane[data-pane="4"] .nav2 [data-next]{grid-column:2}
+/* add-ons with descriptions and recommendations */
+#addonList{display:grid;grid-template-columns:1fr!important;gap:8px}
+.v3ad-h{margin:10px 2px 2px}.v3ad-h:first-child{margin-top:2px}
+.v3ad-h b{display:block;font-size:15px;font-weight:800;color:var(--text)}.v3ad-h small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.booking .addon-option.v3ad{align-items:flex-start;padding:13px 13px 13px 12px;gap:11px;border-radius:14px}
+.booking .addon-option.v3ad input{margin-top:3px;width:18px;height:18px}
+.booking .addon-option.v3ad .addon-name{font-size:14px;color:var(--text)}
+.booking .addon-option.v3ad .addon-name>b{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;font-weight:700}
+.v3ad-tag{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#ffd51b;color:#07080a}
+.booking .addon-option.v3ad .v3ad-d{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.booking .addon-option.v3ad .v3ad-why{display:block;margin-top:6px;padding:6px 9px;border-radius:9px;background:rgba(255,213,27,.1);color:var(--text);font-size:12.5px;line-height:1.4}
+.booking .addon-option.v3ad .v3ad-why::before{content:"Why: ";font-weight:800;color:var(--y)}
+.booking .addon-option.v3ad .addon-price{font-size:14px;padding-top:1px}
+.booking .addon-option.v3ad-rec{border-color:rgba(255,213,27,.5)}
+.booking .addon-option.v3ad:has(input:checked) .v3ad-tag{background:#07080a;color:#ffd51b}
+.booking .addon-option.v3ad:has(input:checked) .v3ad-why{background:rgba(7,8,10,.12);color:#07080a}
+.booking .addon-option.v3ad:has(input:checked) .v3ad-why::before{color:#07080a}
+.booking .addon-option.v3ad:has(input:checked) .v3ad-d{color:rgba(7,8,10,.75)!important}
+.booking .addon-option.v3ad:has(input:checked) small{opacity:1!important}.booking .addon-option.v3ad:has(input:checked) .v3ad-d{color:#2a2400!important}
+/* v3.29 wash-it-yourself mini-game */
+.v3g-cta{position:absolute;left:50%;bottom:clamp(12px,3vw,26px);transform:translateX(-50%);z-index:3}
+.v3g-play{display:flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:10px 22px 10px 10px;background:#ffd51b;color:#07080a;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(255,213,27,.28)}
+.v3g-play svg{width:38px;height:38px;border-radius:50%;background:#07080a;color:#ffd51b;padding:9px}
+.v3g-play span{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.v3g-play b{font-size:16px;font-weight:800}.v3g-play small{font-size:12px;opacity:.72}
+.v3g-play:focus-visible,.v3g-ui button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ws-stage.v3g-on>svg,.ws-stage.v3g-on>.v3g-cta{display:none}
+.ws-stage.v3g-on::after{display:none}
+.v3g-ui{position:relative;z-index:2}
+.v3g-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.v3g-veh{display:flex;gap:6px;flex-wrap:wrap}
+.v3g-veh button,.v3g-x{border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.v3g-veh button[aria-pressed="true"]{background:#ffd51b;color:#07080a;border-color:#ffd51b;font-weight:700}
+.v3g-x{opacity:.8}
+.v3g-cv{position:relative;border-radius:18px;overflow:hidden}
+.v3g-cv canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.v3g-tip{position:absolute;left:14px;top:12px;max-width:min(70%,420px);background:rgba(7,8,10,.82);color:#fff;border-radius:14px;padding:9px 13px;font-size:14px;line-height:1.35;pointer-events:none;backdrop-filter:blur(6px)}
+.v3g-tip b{display:block;color:#ffd51b;font-size:15px}
+.v3g-meter{position:absolute;left:14px;right:14px;bottom:12px;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;pointer-events:none}
+.v3g-meter i{display:block;height:100%;background:#ffd51b;transform-origin:left;transform:scaleX(0);transition:transform .2s}
+.v3g-done{position:absolute;inset:auto 14px 26px 14px;margin:0 auto;max-width:440px;background:#ffd51b;color:#07080a;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:v3gUp .35s ease-out}
+.v3g-done b{font-size:20px;font-weight:800}.v3g-done p{margin:4px 0 12px;font-size:14px;line-height:1.4}
+.v3g-acts{display:flex;gap:8px;flex-wrap:wrap}
+.v3g-acts button{border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.v3g-book{background:#07080a;color:#ffd51b;flex:1 1 auto}.v3g-again{background:transparent;color:#07080a;box-shadow:inset 0 0 0 2px #07080a}
+.v3g-learn{margin-top:12px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
+.v3g-learn b{color:#ffd51b}
+@keyframes v3gUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section.v3g-on .ws-steps *{animation:none!important}
+section.v3g-on .ws-steps li{opacity:.45;transition:opacity .2s}
+section.v3g-on .ws-steps li.v3g-now,section.v3g-on .ws-steps li.v3g-past{opacity:1}
+section.v3g-on .ws-steps li.v3g-past i{transform:scaleX(1)!important}
+section.v3g-on .ws-steps li.v3g-now b{color:#ffd51b}
+@media (max-width:560px){.v3g-tip{font-size:12.5px;padding:7px 10px;max-width:84%}.v3g-tip b{font-size:13.5px}.v3g-play b{font-size:15px}.v3g-done{inset:auto 8px 18px 8px;padding:13px 14px}.v3g-done b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.v3g-done{animation:none}}
+section.v3g-on .ws-steps{margin-top:14px}
+@media (max-width:560px){
+ .v3g-cta{position:static;transform:none;display:flex;justify-content:center;margin:12px 0 4px}
+ .v3g-play{padding:8px 18px 8px 8px}
+ .v3g-cv{display:flex;flex-direction:column;overflow:visible}
+ .v3g-cv canvas{order:2;border-radius:14px}
+ .v3g-tip{order:1;position:static;max-width:none;margin-bottom:8px;background:rgba(255,255,255,.06);backdrop-filter:none}
+ .v3g-meter{order:3;position:static;margin-top:8px}
+ .v3g-done{order:4;position:static;margin:12px 0 0;max-width:none}
+ .v3g-top{margin-bottom:10px}
+}
+.v3g-cta{position:static!important;transform:none!important;display:flex;justify-content:center;margin:14px 0 4px}
+.v3g-done{position:static!important;margin:12px auto 0!important;max-width:560px!important}
+/* v3.30 booking form opens from the price cards */
+.hero #booking{display:none}
+.v3-bkmoved .hero .grid{grid-template-columns:minmax(0,1fr)}
+.v3-bkmoved .hero-copy{max-width:760px}
+.v3bk{padding-top:8px}
+.v3bk-in{max-width:620px;margin:0 auto;position:relative}
+.v3bk-x{display:block;margin:0 0 10px auto;border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.v3bk-x:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.v3bk #booking{animation:v3gUp .35s ease-out}
+@media (prefers-reduced-motion:reduce){.v3bk #booking{animation:none}}
+.v3bk{scroll-margin-top:72px}
+/* v3.31 booking popup */
+.v3bm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px}
+.v3bm[hidden]{display:none}
+.v3bm-bg{position:absolute;inset:0;background:rgba(4,5,7,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.v3bm-p{position:relative;width:min(640px,100%);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;border-radius:24px;outline:none;
+  transform:translateY(18px) scale(.98);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s;scrollbar-width:thin}
+.v3bm.in .v3bm-bg{opacity:1}.v3bm.in .v3bm-p{transform:none;opacity:1}
+.v3bm-p #booking{margin:0;border-radius:24px;box-shadow:none;animation:none!important}
+.v3bm-x{position:absolute;top:12px;right:12px;z-index:8;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:#07080a;color:#ffd51b;cursor:pointer}
+.v3bm-x svg{width:18px;height:18px}
+.v3bm-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.v3bm-p .bhead{padding-right:60px!important}
+.v3bm-p .bhead span{display:none}
+html.v3bm-open{overflow:hidden}
+html.v3bm-open body{overflow:hidden}
+html.v3bm-open .nbar,html.v3bm-open .appbar,html.v3bm-open .fabs,html.v3bm-open .lpill,html.v3bm-open .v3-appban{visibility:hidden}
+html.v3bm-open .imodal{z-index:120}
+html.v3bm-open .toast{z-index:200}
+@media (max-width:640px){
+ .v3bm{align-items:flex-end;padding:0}
+ .v3bm-p{width:100%;max-height:calc(100dvh - 18px);height:calc(100dvh - 18px);border-radius:24px 24px 0 0;transform:translateY(100%);opacity:1;padding-bottom:env(safe-area-inset-bottom,0px);background:#0b0c0f}
+ .v3bm-p #booking{border-radius:24px 24px 0 0;min-height:100%;border-bottom:0}
+ .v3bm-x{top:10px;right:10px}
+}
+html[data-theme="light"] .v3bm-p{background:#fff}
+html[data-theme="light"] .v3bm-bg{background:rgba(20,20,20,.5)}
+/* steps slide in */
+@keyframes v3stF{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes v3stB{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.booking.v3st-f .pane:not([hidden]){animation:v3stF .32s cubic-bezier(.2,.8,.2,1) both}
+.booking.v3st-b .pane:not([hidden]){animation:v3stB .32s cubic-bezier(.2,.8,.2,1) both}
+/* step 1: no Continue button until a size is chosen (choosing one moves on by itself) */
+.booking:not(.v3-hassize) .pane[data-pane="2"] .nav2{display:none!important}
+/* step 2: extras on their own screen */
+.v3xv-top{display:none;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.v3xv-back{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:7px 13px;font:600 13px var(--body);cursor:pointer}
+.v3xv-pkg{font-weight:800;color:var(--y);font-size:14px;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.booking.v3-xv .pane[data-pane="3"]{display:none!important}
+.booking.v3-xv .v3xv-top{display:flex}
+.booking.v3-xv .pane[data-pane="4"]{margin-top:0!important;padding-top:0!important;border-top:0!important}
+.booking.v3-xv .pane[data-pane="4"] [data-back]{display:none!important}
+.booking:not(.v3-xv)[data-step="4"] .pane[data-pane="4"]{display:none!important}
+@media (prefers-reduced-motion:reduce){.v3bm-p,.v3bm-bg{transition:none}}
+.booking:not(.v3-xv)[data-step="4"] .pane[data-pane="3"] .nav2{display:flex!important}
+.booking:not(.v3-xv)[data-step="4"] .pane[data-pane="3"] .nav2 [data-next]{display:none!important}
+.booking:not(.v3-xv)[data-step="4"] .pane[data-pane="3"] .nav2 [data-back]{display:inline-flex!important}
+html.v3bm-open .toast{pointer-events:none}
 
 </style>
 </head><body>
@@ -3297,7 +3423,6 @@ async function nextStep(){
     setMsg($('msgS'),"","");
   }
   if(state.step===5){ const e=check2(); if(e){ haptic("error"); setMsg($('msg2'),e[0],"bad"); if(e[1]&&e[1].focus) e[1].focus(); return; } setMsg($('msg2'),"",""); }
-  haptic("tick");
   if(state.step===5 && typeof v3DetailsKnown==='function' && v3DetailsKnown()){ state.skipDetails=true; go(7); return; }   // returning customer: details already filled in
   if(state.step===5) state.skipDetails=false;
   go(state.step+1);
@@ -5401,6 +5526,10 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     else if (a === 'install') { var f = document.getElementById('fabInstall'); if (f) f.click(); else if (typeof toast === 'function') toast('Open this page in Chrome or Safari and choose "Add to Home screen".'); }
     else if (a === 'book' || a === 'again') {
       d = data(); var v = a === 'again' ? (b.dataset.v != null ? d.vehicles[+b.dataset.v].last : d.last) : null;
+      var vt = v && (/bike/i.test(v.vehicleType) ? 'Bike' : 'Car');
+      if (v && vt && typeof CATALOG !== 'undefined' && CATALOG[vt].some(function(x){ return x.name === v.serviceName; })) {
+        close(); setTimeout(function(){ pick(v.serviceName, vt, v.vehicleSize || ''); }, 60); return;
+      }
       scrollToId('booking');
       if (v) setTimeout(function(){
         var r = document.querySelector('#booking input[name="vehicle"][value="' + v.vehicleType + '"]'); if (r && !r.checked) r.click();
@@ -5977,6 +6106,443 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   form.addEventListener('click', function(){ setTimeout(bars, 0); });
   form.addEventListener('input', function(e){ if (/^(couponCode|customer)/.test(e.target.id)) bars(); });
   setTimeout(function(){ window.v3Wiz(state.step || 2); }, 0);
+})();
+
+/* ---------- Add-ons: what each one does, and which ones suit the package the customer picked ---------- */
+(function(){
+  if (typeof ADD_ON_CATALOG === 'undefined' || typeof renderAddOns !== 'function') return;
+  var DESC = {
+    "Wheel degreasing": "Lifts brake dust and greasy road film off wheels and alloys with a dedicated degreaser.",
+    "Wiper shampoo": "Concentrate added to your washer tank, so the windscreen wipes clean without streaks.",
+    "Orthopedic knee rest": "A cushioned knee rest that eases strain on long drives. A product you keep.",
+    "Orthopedic back cushion": "A supportive cushion for the driver's seat that eases lower-back strain in traffic. A product you keep.",
+    "Tissue box": "A car tissue box placed in your car, ready when you need it. A product you keep.",
+    "Air freshener": "A long-lasting car freshener fitted after the service, so the cabin keeps smelling fresh.",
+    "Engine steam wash": "Steam lifts grease and dust from the engine bay without soaking the electrics. Drive-through only.",
+    "Full-body degreasing": "Removes tar, oil and road film from the paint before the wash, for a cleaner, smoother finish.",
+    "Double foam wash": "A second snow-foam pass that loosens stubborn dirt before rinsing, so less grit touches the paint.",
+    "Full-body and wheel degreasing": "Cuts through chain spray, oil and grime on the body and wheels.",
+    "9H Ceramic Coating": "A hard ceramic layer that repels water and dirt and keeps the shine for longer.",
+    "Chrome Polishing": "Brings back the shine on the exhaust, mirrors and chrome trim, and removes light dullness."
+  };
+  /* why an add-on suits a package. Skipped when the package already includes that work. */
+  var PAIR = {
+    "Car|Basic Wash": [["Double foam wash", "Basic Wash has one foam pass. A second one shifts stubborn road grime."], ["Wheel degreasing", "Basic Wash cleans the tyres. This also gets brake dust off the alloys."], ["Air freshener", "Finishes the vacuumed cabin with a fresh smell."]],
+    "Car|Express Plus": [["Wheel degreasing", "Makes the wheels match your freshly dressed tyres."], ["Wiper shampoo", "Clear, streak-free glass to go with the cleaned dashboard."], ["Air freshener", "Keeps the freshly cleaned cabin smelling good."]],
+    "Car|Detail Boost": [["Full-body degreasing", "Clean, oil-free paint helps the wax or sealant bond and last longer."], ["Engine steam wash", "Makes the engine bay as clean as the outside."], ["Wiper shampoo", "Streak-free glass completes the detailed look."]],
+    "Car|Interior Gold (Deep Cleaning)": [["Air freshener", "Keeps the deep-cleaned cabin smelling fresh for weeks."], ["Orthopedic back cushion", "A comfortable seat to enjoy your clean interior."], ["Tissue box", "Helps keep the clean cabin tidy."]],
+    "Car|Exterior Gold (Polish)": [["Wiper shampoo", "Clear glass to match your polished paint."], ["Air freshener", "Freshens the inside to match the outside."]],
+    "Car|Ultimate Revival Detail": [["Orthopedic back cushion", "Adds comfort to a car that now looks brand new."], ["Orthopedic knee rest", "Makes long drives in your revived car easier."], ["Air freshener", "A finishing touch for the complete detail."]],
+    "Bike|Go Premium": [["Full-body and wheel degreasing", "Go Premium is a foam wash. This cuts the oily grime it can leave behind."], ["Chrome Polishing", "Brings back the shine on your exhaust and mirrors."]],
+    "Bike|Detail Boost": [["9H Ceramic Coating", "Locks in the fresh polish and wax so the shine lasts longer."], ["Chrome Polishing", "Makes the chrome match the polished paint."]],
+    "Bike|Ultimate Pods": [["9H Ceramic Coating", "Protects the freshly corrected paint from water, dirt and sun."], ["Chrome Polishing", "Completes the full restoration."]]
+  };
+  var COVERED = { "Wheel degreasing": /wheel.*(degreas|deep clean)/i, "Full-body degreasing": /full-body degreas/i, "Engine steam wash": /engine/i,
+    "Double foam wash": /double foam/i, "Chrome Polishing": /chrome/i, "9H Ceramic Coating": /ceramic/i, "Full-body and wheel degreasing": /degreas/i, "Air freshener": /freshener/i };
+  var inr_ = function(n){ return typeof inr === 'function' ? inr(n) : '₹' + n; };
+  function picked(){ try { return state.svcPicked ? service() : null; } catch(e){ return null; } }
+  function covered(pkg, name){ var re = COVERED[name]; return !!(re && pkg && (pkg.inc || []).some(function(x){ return re.test(x); })); }
+
+  window.renderAddOns = function(){
+    var box = document.getElementById('addonList'); if (!box) return;
+    var keep = new Set([].slice.call(box.querySelectorAll('input:checked')).map(function(x){ return x.value; }));
+    var door = mode() === 'Doorstep', veh = vehicle(), pkg = picked();
+    var recs = pkg ? (PAIR[veh + '|' + pkg.name] || []).filter(function(r){ return !covered(pkg, r[0]) && !(door && DRIVE_ONLY.indexOf(r[0]) >= 0); }) : [];
+    var why = {}; recs.forEach(function(r){ why[r[0]] = r[1]; });
+    var list = addOnsFor().slice().sort(function(a, b){ return (why[b.name] ? 1 : 0) - (why[a.name] ? 1 : 0); });
+    box.innerHTML = '';
+    var head = function(t, sub){ var h = document.createElement('div'); h.className = 'v3ad-h'; h.innerHTML = '<b></b>' + (sub ? '<small></small>' : ''); h.firstChild.textContent = t; if (sub) h.lastChild.textContent = sub; box.appendChild(h); };
+    if (recs.length) head('Recommended with ' + pkg.name, 'Picked to go with this package');
+    var other = false;
+    list.forEach(function(item){
+      var rec = !!why[item.name];
+      if (!rec && !other) { other = true; if (recs.length) head('More extras'); }
+      var blocked = door && DRIVE_ONLY.indexOf(item.name) >= 0, inPkg = covered(pkg, item.name);
+      var label = document.createElement('label'); label.className = 'addon-option v3ad' + (blocked || inPkg ? ' off' : '') + (rec ? ' v3ad-rec' : '');
+      var input = document.createElement('input'); input.type = 'checkbox'; input.name = 'addOns'; input.value = item.name;
+      input.checked = keep.has(item.name) && !blocked && !inPkg; input.disabled = blocked || inPkg;
+      input.addEventListener('change', renderSummary);
+      var body = document.createElement('span'); body.className = 'addon-name';
+      var nm = document.createElement('b'); nm.textContent = item.name; body.appendChild(nm);
+      if (rec) { var tag = document.createElement('em'); tag.className = 'v3ad-tag'; tag.textContent = 'Recommended'; nm.appendChild(tag); }
+      var d = document.createElement('small'); d.className = 'v3ad-d';
+      d.textContent = inPkg ? 'Already included in ' + pkg.name + '.' : blocked ? 'Available for Drive-through bookings only.' : (DESC[item.name] || item.note || '');
+      body.appendChild(d);
+      if (rec && !blocked && !inPkg) { var w = document.createElement('small'); w.className = 'v3ad-why'; w.textContent = why[item.name]; body.appendChild(w); }
+      var price = document.createElement('span'); price.className = 'addon-price'; price.textContent = inr_(item.price);
+      label.append(input, body, price); box.appendChild(label);
+    });
+  };
+  /* refresh the list when the package changes */
+  if (typeof onServiceChange === 'function') {
+    var osc = onServiceChange;
+    window.onServiceChange = function(){ var r = osc.apply(this, arguments); try { window.renderAddOns(); } catch(e){} return r; };
+  }
+  var sl = document.getElementById('svcList');   // tapping a package (even the one already set) refreshes the extras
+  if (sl) sl.addEventListener('click', function(e){ if (e.target.closest('input,.svcbook,.sph')) setTimeout(function(){ try { window.renderAddOns(); } catch(_){} }, 0); });
+  try { window.renderAddOns(); } catch(e){}
+})();
+
+/* ---------- "Wash it yourself": the Foam / Rinse / Shine scene becomes a short mini-game ----------
+   Swipe to foam a dirty car, rinse it clean, buff a shine. Each step explains what our team does,
+   and the finish card books that wash at the real price for the chosen vehicle. */
+(function(){
+  var stage = document.getElementById('wsStage'); if (!stage) return;
+  var sec = stage.closest('section'), steps = sec && sec.querySelector('.ws-steps');
+  var role = stage.getAttribute('role'), lead = sec && sec.querySelector('.lead');
+  if (lead) lead.textContent = 'Watch how we do it, or swipe to foam, rinse and shine a car yourself.';
+  var W = 960, H = 410, GROUND = 336;
+  var SHAPES = {
+    Hatchback: { body:'M150 318L150 262Q154 240 192 233L306 218Q352 160 424 150L636 150Q688 160 722 236L792 246Q824 252 826 280L826 318Z',
+                 glass:'M332 220Q370 172 430 166L622 166Q664 172 694 228Z', wheels:[[258,318,46],[700,318,46]], tl:[156,262], hd:[818,262], dz:[470,520], top:176 },
+    Sedan:     { body:'M112 318L112 268Q116 244 158 236L304 218Q362 166 434 156L606 154Q664 158 724 208L830 222Q872 230 878 262L880 318Z',
+                 glass:'M330 220Q384 178 442 172L598 170Q644 174 694 214Z', wheels:[[250,318,46],[734,318,46]], tl:[118,262], hd:[872,252], dz:[480,560], top:178 },
+    SUV:       { body:'M110 318L110 250Q114 226 156 218L276 206Q312 136 378 124L702 122Q746 126 768 198L852 210Q882 216 886 250L886 318Z',
+                 glass:'M300 206Q334 146 388 140L692 138Q724 142 740 202Z', wheels:[[252,318,52],[742,318,52]], tl:[116,240], hd:[880,236], dz:[470,580], top:146 },
+    Bike:      { body:'M330 262L410 206Q440 192 480 194L560 196Q600 198 626 222L668 258L600 272L420 276Z',
+                 glass:'M440 200Q470 186 520 188L548 190L540 206L452 210Z', wheels:[[318,312,62],[668,312,62]] }
+  };
+  var PKG = { Car:'Basic Wash', Bike:'Go Premium' };
+  var TIP = [
+    ['Foam', 'Swipe over the car to cover it in snow foam.', 'Our team uses pH-neutral snow foam. It sits for a couple of minutes to loosen dirt, so nothing gets scrubbed into the paint.'],
+    ['Rinse', 'Now swipe to pressure-rinse the foam and dirt away.', 'We rinse top to bottom with a pressure washer, then do the underbody, wheels and tyres.'],
+    ['Shine', 'Swipe across the paint to buff it to a shine.', 'Microfibre drying and tyre dressing give the finish. Bigger packages add polish and wax.']
+  ];
+  var ui, cv, cx, dirt, dx, glo, gx, lock = 0, foam, fx, veh = 'Sedan', phase = -1, shape, path, mask = [], last = null, down = false, buff = 0, t0 = 0, raf = 0, parts = [], auto = 0, done = false;
+  var mk = function(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  function price(){
+    try {
+      var v = veh === 'Bike' ? 'Bike' : 'Car', size = veh === 'Bike' ? 'Naked Bike' : veh;
+      var it = CATALOG[v].find(function(x){ return x.name === PKG[v]; }); return it && it.prices ? it.prices[size] : null;
+    } catch(e){ return null; }
+  }
+  function build(){
+    ui = document.createElement('div'); ui.className = 'v3g-ui'; ui.hidden = true;
+    ui.innerHTML = '<div class="v3g-top"><div class="v3g-veh" role="group" aria-label="Pick a vehicle">' +
+        ['Hatchback','Sedan','SUV','Bike'].map(function(v){ return '<button type="button" data-v="' + v + '"' + (v === veh ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + v + '</button>'; }).join('') +
+      '</div><button type="button" class="v3g-x" aria-label="Stop the game and watch the animation">Watch instead</button></div>' +
+      '<div class="v3g-cv"><canvas width="' + W + '" height="' + H + '" aria-label="Mini-game: swipe to foam, rinse and shine the car"></canvas>' +
+      '<div class="v3g-tip" aria-live="polite"><b></b><span></span></div><div class="v3g-meter"><i></i></div>' +
+      '<div class="v3g-done" hidden></div></div>' +
+      '<div class="v3g-learn" aria-live="polite"></div>';
+    var st = stage.querySelector('.ws-steps'); if (st) stage.insertBefore(ui, st); else stage.appendChild(ui);
+    cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
+    dirt = mk(W, H); dx = dirt.getContext('2d'); glo = mk(W, H); gx = glo.getContext('2d'); foam = mk(W, H); fx = foam.getContext('2d');
+    ui.addEventListener('click', function(e){
+      var v = e.target.closest('[data-v]'); if (v) { veh = v.dataset.v; ui.querySelectorAll('[data-v]').forEach(function(b){ b.setAttribute('aria-pressed', String(b === v)); }); start(); return; }
+      if (e.target.closest('.v3g-x')) return stop();
+      var a = e.target.closest('[data-g]'); if (!a) return;
+      if (a.dataset.g === 'again') start();
+      if (a.dataset.g === 'auto') { auto = 1; start(); }
+      if (a.dataset.g === 'book') {
+        stop();
+        try { var v2 = veh === 'Bike' ? 'Bike' : 'Car'; pick(PKG[v2], v2, veh === 'Bike' ? 'Naked Bike' : veh); state.svcPicked = true; } catch(_){ var f = document.getElementById('booking'); if (f) f.scrollIntoView({behavior:'smooth'}); }
+      }
+    });
+    cv.addEventListener('pointerdown', function(e){ if (done) return; down = true; auto = 0; cv.setPointerCapture(e.pointerId); last = pt(e); act(last, last); });
+    cv.addEventListener('pointermove', function(e){ if (!down || done) return; var p = pt(e); if (last) act(last, p); last = p; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(n){ cv.addEventListener(n, function(){ down = false; last = null; }); });
+  }
+  function pt(e){ var r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height }; }
+  function carPath(){
+    var p = new Path2D(shape.body);
+    shape.wheels.forEach(function(w){ p.moveTo(w[0] + w[2], w[1]); p.arc(w[0], w[1], w[2], 0, Math.PI * 2); });
+    return p;
+  }
+  function start(){
+    done = false; phase = 0; buff = 0; parts = []; t0 = Date.now();
+    shape = SHAPES[veh]; path = carPath();
+    mask = []; for (var y = 100; y < 372; y += 9) for (var x = 90; x < 900; x += 9) if (cx.isPointInPath(path, x, y)) mask.push([x, y]);
+    /* mud and dust on the car */
+    dx.clearRect(0, 0, W, H); dx.save(); dx.clip(path);
+    dx.fillStyle = 'rgba(92,70,44,.55)'; dx.fillRect(0, 0, W, H);
+    for (var i = 0; i < 260; i++) {
+      var r = 6 + Math.random() * 26, X = 90 + Math.random() * 810, Y = 120 + Math.random() * 250 + (Math.random() < .5 ? 40 : 0);
+      dx.fillStyle = 'rgba(' + (70 + Math.random() * 40 | 0) + ',' + (52 + Math.random() * 30 | 0) + ',' + (30 + Math.random() * 20 | 0) + ',' + (.25 + Math.random() * .45) + ')';
+      dx.beginPath(); dx.ellipse(X, Y, r, r * (.5 + Math.random() * .6), Math.random() * 3, 0, Math.PI * 2); dx.fill();
+    }
+    dx.restore();
+    fx.clearRect(0, 0, W, H); gx.clearRect(0, 0, W, H); lock = 0;
+    ui.querySelector('.v3g-done').hidden = true;
+    tip(); meter(0);
+    stage.classList.add('v3g-on'); if (sec) sec.classList.add('v3g-on');
+    ui.hidden = false; stage.removeAttribute('role');
+    cancelAnimationFrame(raf); loop();
+  }
+  function stop(){ done = true; auto = 0; cancelAnimationFrame(raf); ui.hidden = true; stage.classList.remove('v3g-on'); if (sec) sec.classList.remove('v3g-on'); setSteps(-1); if (role) stage.setAttribute('role', role); }
+  function tip(){
+    var t = TIP[phase]; if (!t) return;
+    ui.querySelector('.v3g-tip b').textContent = (phase + 1) + '. ' + t[0];
+    ui.querySelector('.v3g-tip span').textContent = t[1];
+    ui.querySelector('.v3g-learn').innerHTML = '<b>What we do:</b> ' + esc(t[2]);
+    setSteps(phase);
+  }
+  function setSteps(n){ if (!steps) return; steps.querySelectorAll('li').forEach(function(li, i){ li.classList.toggle('v3g-now', i === n); li.classList.toggle('v3g-past', n >= 0 && i < n); }); }
+  function meter(v){ ui.querySelector('.v3g-meter i').style.transform = 'scaleX(' + Math.max(0, Math.min(1, v)) + ')'; }
+  function inCar(p){ return cx.isPointInPath(path, p.x, p.y); }
+  function act(a, b){
+    if (Date.now() < lock) return;
+    var n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 10));
+    for (var i = 0; i <= n; i++) {
+      var p = { x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n };
+      if (phase === 0) {
+        fx.save(); fx.clip(path);
+        for (var k = 0; k < 3; k++) { var r = 10 + Math.random() * 16, X = p.x + (Math.random() - .5) * 46, Y = p.y + (Math.random() - .5) * 40;
+          var g = fx.createRadialGradient(X - r * .3, Y - r * .3, r * .1, X, Y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.7, '#eef3f7'); g.addColorStop(1, 'rgba(200,214,226,.9)');
+          fx.fillStyle = g; fx.beginPath(); fx.arc(X, Y, r, 0, Math.PI * 2); fx.fill(); }
+        fx.restore();
+      } else if (phase === 1) {
+        [dx, fx].forEach(function(c){ c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(p.x, p.y, 40, 0, Math.PI * 2); c.fill(); c.restore(); });
+        if (Math.random() < .5) parts.push({ k:'w', x:p.x, y:p.y, vx:(Math.random() - .5) * 6, vy:-Math.random() * 4, l:1 });
+      } else if (phase === 2 && inCar(p)) {
+        buff += 10; gx.save(); gx.clip(path); gx.fillStyle = '#fff'; gx.beginPath(); gx.arc(p.x, p.y, 38, 0, Math.PI * 2); gx.fill(); gx.restore();
+        if (Math.random() < .35) parts.push({ k:'s', x:p.x + (Math.random() - .5) * 40, y:p.y + (Math.random() - .5) * 30, l:1, r:6 + Math.random() * 8 });
+      }
+    }
+    if (phase === 1) parts.push({ k:'j', x:b.x, y:b.y, l:1 });
+  }
+  function coverage(c){ var d = c.getContext('2d').getImageData(0, 0, W, H).data, hit = 0; for (var i = 0; i < mask.length; i++) { if (d[(mask[i][1] * W + mask[i][0]) * 4 + 3] > 60) hit++; } return mask.length ? hit / mask.length : 0; }
+  var lastCheck = 0;
+  function check(){
+    var now = Date.now(); if (now - lastCheck < 180) return; lastCheck = now;
+    if (phase === 0) { var f = coverage(foam); meter(f / .8); if (f >= .8) next(); }
+    else if (phase === 1) { var left = Math.max(coverage(foam), coverage(dirt)); meter(1 - left / .9); if (left <= .16) { dx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); next(); } }
+    else if (phase === 2) { var g = coverage(glo); meter(g / .7); if (g >= .7) finish(); }
+  }
+  function next(){
+    phase++; meter(0); tip(); lock = Date.now() + 700; last = null;
+    try { if (typeof haptic === 'function') haptic('tick'); } catch(_){}
+    if (phase === 1) toast_('Foam on. Now rinse it off.');
+    if (phase === 2) toast_('Clean! Give it a shine.');
+  }
+  function toast_(t){ try { if (typeof toast === 'function') toast(t); } catch(_){} }
+  function finish(){
+    done = true; setSteps(3);
+    var s = Math.round((Date.now() - t0) / 1000), p = price(), v = veh === 'Bike' ? 'Bike' : 'Car';
+    var d = ui.querySelector('.v3g-done');
+    d.innerHTML = '<b>Sparkling clean!</b><p>You washed your ' + esc(veh === 'Bike' ? 'bike' : veh === 'SUV' ? 'SUV' : veh.toLowerCase()) + ' in ' + s + ' seconds. Our team does the real thing, by hand, with a pressure washer and snow foam.</p>' +
+      '<div class="v3g-acts"><button type="button" class="v3g-book" data-g="book">Book ' + esc(PKG[v]) + (p ? ' · ₹' + p.toLocaleString('en-IN') : '') + '</button><button type="button" class="v3g-again" data-g="again">Play again</button></div>';
+    d.hidden = false;
+    ui.querySelector('.v3g-tip b').textContent = 'Done'; ui.querySelector('.v3g-tip span').textContent = 'That is the MyPod finish.';
+    for (var i = 0; i < 40; i++) parts.push({ k:'s', x:120 + Math.random() * 720, y:130 + Math.random() * 180, l:1 + Math.random(), r:6 + Math.random() * 10 });
+    try { if (typeof haptic === 'function') haptic('success'); } catch(_){}
+  }
+  /* "Watch it" mode moves a pretend finger across the car */
+  function autoStep(){
+    if (!auto || done) return;
+    auto++;
+    var span = shape.wheels[1][0] - shape.wheels[0][0] + 260, x0 = shape.wheels[0][0] - 130;
+    var row = Math.floor(auto / 46) % 6, t = (auto % 46) / 46, dir = row % 2 ? -1 : 1;
+    var p = { x: x0 + (dir > 0 ? t : 1 - t) * span, y: 150 + row * 34 };
+    act(last || p, p); last = p;
+  }
+  function draw(){
+    var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#181b22'); g.addColorStop(.75, '#0d0f13'); g.addColorStop(1, '#060608');
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = '#ffd51b'; cx.globalAlpha = .07; cx.beginPath(); cx.ellipse(480, GROUND + 6, 430, 34, 0, 0, Math.PI * 2); cx.fill(); cx.globalAlpha = 1;
+    cx.fillStyle = '#2d323a'; cx.fillRect(46, 26, 14, 312); cx.fillRect(900, 26, 14, 312); cx.fillRect(36, 14, 888, 14);
+    cx.fillStyle = '#ffd51b'; cx.fillRect(330, 34, 300, 34); cx.fillStyle = '#07080a'; cx.font = '900 20px "Google Sans Flex", system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillText('MYPOD WASH BAY', 480, 58); cx.textAlign = 'left';
+    cx.fillStyle = '#1b1e24'; cx.fillRect(0, GROUND + 30, W, H - GROUND - 30);
+    /* the car itself */
+    cx.save(); cx.fillStyle = veh === 'Bike' ? '#2b2f37' : '#c8ccd3'; cx.fill(new Path2D(shape.body));
+    var sh = cx.createLinearGradient(0, 120, 0, 320); sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); cx.fillStyle = sh; cx.fill(new Path2D(shape.body));
+    cx.fillStyle = '#1a2230'; cx.fill(new Path2D(shape.glass));
+    if (shape.dz) {
+      cx.save(); cx.clip(new Path2D(shape.body));
+      cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(0, 288, W, 40);
+      cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 2;
+      shape.dz.forEach(function(x){ cx.beginPath(); cx.moveTo(x, shape.top + 8); cx.lineTo(x, 300); cx.stroke(); });
+      cx.fillStyle = '#c8ccd3'; cx.fillRect(shape.dz[0] - 6, shape.top, 12, 60);
+      cx.fillStyle = 'rgba(0,0,0,.45)'; shape.dz.forEach(function(x){ cx.fillRect(x + 22, 252, 26, 5); });
+      cx.fillStyle = '#ffd51b'; cx.fillRect(110, 279, 780, 3);
+      cx.restore();
+      cx.fillStyle = '#ff3b3b'; cx.fillRect(shape.tl[0], shape.tl[1], 12, 14);
+      cx.fillStyle = '#fff6c8'; cx.beginPath(); cx.ellipse(shape.hd[0] - 10, shape.hd[1] + 6, 12, 7, 0, 0, Math.PI * 2); cx.fill();
+    }
+    shape.wheels.forEach(function(w){ cx.fillStyle = '#0b0c0f'; cx.beginPath(); cx.arc(w[0], w[1], w[2], 0, Math.PI * 2); cx.fill(); cx.fillStyle = '#9aa1a9'; cx.beginPath(); cx.arc(w[0], w[1], w[2] * .55, 0, Math.PI * 2); cx.fill(); cx.fillStyle = '#ffd51b'; cx.beginPath(); cx.arc(w[0], w[1], w[2] * .14, 0, Math.PI * 2); cx.fill(); });
+    if (phase === 2 || done) { var gl = Math.min(1, buff / 1500); var sg = cx.createLinearGradient(100, 0, 900, 0); var o = (Date.now() / 1400) % 1; sg.addColorStop(Math.max(0, o - .1), 'rgba(255,255,255,0)'); sg.addColorStop(o, 'rgba(255,255,255,' + (.55 * (done ? 1 : gl)) + ')'); sg.addColorStop(Math.min(1, o + .1), 'rgba(255,255,255,0)'); cx.save(); cx.clip(new Path2D(shape.body)); cx.fillStyle = sg; cx.fillRect(0, 0, W, H); cx.restore(); }
+    cx.restore();
+    cx.drawImage(dirt, 0, 0); cx.drawImage(foam, 0, 0);
+    /* water, spray and sparkles */
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var q = parts[i];
+      if (q.k === 'w') { q.x += q.vx; q.y += q.vy; q.vy += .35; q.l -= .03; cx.fillStyle = 'rgba(124,198,255,' + Math.max(0, q.l) + ')'; cx.beginPath(); cx.arc(q.x, q.y, 2.6, 0, Math.PI * 2); cx.fill(); }
+      else if (q.k === 'j') { q.l -= .12; cx.strokeStyle = 'rgba(207,234,255,' + Math.max(0, q.l) + ')'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(q.x + 70, q.y - 60); cx.lineTo(q.x, q.y); cx.stroke(); cx.fillStyle = 'rgba(124,198,255,' + Math.max(0, q.l * .3) + ')'; cx.beginPath(); cx.arc(q.x, q.y, 30, 0, Math.PI * 2); cx.fill(); }
+      else { q.l -= .025; var a = Math.max(0, Math.min(1, q.l)), r = q.r * (1 + (1 - a) * .6); cx.fillStyle = 'rgba(255,255,255,' + a + ')'; cx.beginPath(); cx.moveTo(q.x, q.y - r); cx.lineTo(q.x + r * .25, q.y - r * .25); cx.lineTo(q.x + r, q.y); cx.lineTo(q.x + r * .25, q.y + r * .25); cx.lineTo(q.x, q.y + r); cx.lineTo(q.x - r * .25, q.y + r * .25); cx.lineTo(q.x - r, q.y); cx.lineTo(q.x - r * .25, q.y - r * .25); cx.fill(); }
+      if (q.l <= 0) parts.splice(i, 1);
+    }
+  }
+  function loop(){ autoStep(); draw(); if (!done) check(); raf = requestAnimationFrame(loop); }
+  /* entry buttons on the animated scene */
+  var cta = document.createElement('div'); cta.className = 'v3g-cta';
+  cta.innerHTML = '<button type="button" class="v3g-play" data-g="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span><b>Wash it yourself</b><small>A 30-second mini-game</small></span></button>';
+  stage.appendChild(cta);
+  cta.addEventListener('click', function(){ if (!ui) build(); auto = 0; start(); try { stage.scrollIntoView({behavior:'smooth', block:'center'}); } catch(_){} });
+  window.v3WashGame = { start:function(v){ if (!ui) build(); if (v) veh = v; start(); }, stop:stop, watch:function(){ if (!ui) build(); auto = 1; start(); } };
+})();
+
+/* ---------- booking popup: opens only after a service is chosen ----------
+   The form lives in a popup (bottom sheet on phones, centred window on bigger screens).
+   pick() opens it (package Book buttons, nearby-services panel, wash game, Book again);
+   every other "Book" entry point sends people to the price cards. */
+(function(){
+  var form = document.getElementById('booking'), svc = document.getElementById('services');
+  if (!form || !svc || typeof pick !== 'function') return;
+  var root = document.documentElement, lastFocus = null, viaHistory = false;
+  var pop = document.createElement('div');
+  pop.className = 'v3bm'; pop.id = 'book'; pop.hidden = true;
+  pop.innerHTML = '<div class="v3bm-bg" data-bmclose></div>' +
+    '<div class="v3bm-p" role="dialog" aria-modal="true" aria-label="Book your service" tabindex="-1">' +
+    '<button type="button" class="v3bm-x" data-bmclose aria-label="Close booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>';
+  document.body.appendChild(pop);
+  var panel = pop.querySelector('.v3bm-p');
+  panel.appendChild(form);
+  root.classList.add('v3-bkmoved');
+
+  var isOpen = function(){ return !pop.hidden; };
+  var nativeScroll = form.scrollIntoView;
+  function toServices(msg){
+    nativeScroll.call(svc, {behavior:'smooth', block:'start'});
+    if (msg !== false) try { toast(msg || 'Choose a service to start your booking.'); } catch(_){}
+  }
+  var booked = false;
+  function open(){
+    if (isOpen()) return;
+    if (booked) { booked = false; try { setMsg($('msg'), '', ''); var r = $('bookingResult'); if (r) r.classList.remove('show'); } catch(_){} }
+    lastFocus = document.activeElement;
+    pop.hidden = false; root.classList.add('v3bm-open');
+    requestAnimationFrame(function(){ pop.classList.add('in'); });
+    panel.scrollTop = 0;
+    try { history.pushState({v3bm:1}, ''); viaHistory = true; } catch(_){ viaHistory = false; }
+    setTimeout(function(){ try { panel.focus({preventScroll:true}); } catch(_){} }, 60);
+  }
+  function close(fromPop){
+    if (!isOpen()) return;
+    pop.classList.remove('in'); root.classList.remove('v3bm-open'); document.body.classList.remove('v3-inform');
+    setTimeout(function(){ if (!pop.classList.contains('in')) pop.hidden = true; }, 260);
+    if (viaHistory && !fromPop) { viaHistory = false; try { history.back(); } catch(_){} }
+    viaHistory = false;
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); } catch(_){}
+  }
+  addEventListener('popstate', function(){ if (isOpen()) close(true); });
+  pop.addEventListener('click', function(e){ if (e.target.closest('[data-bmclose]')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape' || !isOpen()) return;
+    if (document.querySelector('.imodal:not([hidden]), .modal.open, .v3ps:not([hidden])')) return;
+    close();
+  });
+  /* scrolling to the form: inside the popup, the popup scrolls; while closed, go to the price cards */
+  form.scrollIntoView = function(o){
+    if (!isOpen()) return toServices();
+    try { panel.scrollTo({top:0, behavior:(o && o.behavior) || 'auto'}); } catch(_){ panel.scrollTop = 0; }
+  };
+  var basePick = window.pick;
+  window.pick = function(){ open(); return basePick.apply(this, arguments); };
+  /* after a confirmed booking the popup closes; the confirmation window takes over */
+  if (typeof showConfirmation === 'function') {
+    var baseConf = window.showConfirmation;
+    window.showConfirmation = function(){ var r = baseConf.apply(this, arguments); booked = true; setTimeout(function(){ close(); }, 300); return r; };
+  }
+  window.v3Booking = { open:open, close:close, isOpen:isOpen, panel:panel };
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href="#booking"]'); if (!a) return;
+    e.preventDefault(); if (!isOpen()) toServices();
+  }, true);
+  function fromHash(){
+    if (location.hash !== '#booking') return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(_){}
+    if (!isOpen()) setTimeout(function(){ toServices(); }, 250);
+  }
+  addEventListener('hashchange', fromHash); fromHash();
+  var cta = document.querySelector('.hero .cta-row');
+  if (cta) {
+    var b = cta.querySelector('a[href="#booking"]'), alt = cta.querySelector('a[href="#services"]');
+    if (b) { b.setAttribute('href', '#services'); b.textContent = 'Choose a service'; }
+    if (alt) alt.remove();
+  }
+})();
+
+/* ---------- steps move on by themselves, with a vibration on each step and at the end ----------
+   Step 1: choosing the vehicle size moves to packages.
+   Step 2: "Choose this" on a package moves to the extras (optional, so one button: skip or continue).
+   Step 3: picking a time slot moves on when the address is already complete.
+   Details and Pay keep their buttons: typing and paying need a deliberate tap. */
+(function(){
+  var form = document.getElementById('booking'); if (!form || typeof go !== 'function' || typeof state === 'undefined') return;
+  var $q = function(s){ return form.querySelector(s); };
+  var hap = function(k){ try { haptic(k); } catch(_){} };
+  var quietHap = false, timer = 0;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isOpenNow = function(){ return window.v3Booking && v3Booking.isOpen(); };
+
+  var baseGo = window.go;
+  window.go = function(n, quiet){
+    var from = state.step, r = baseGo.apply(this, arguments), to = state.step;
+    if (to === 4 && state.svcPicked && from !== 4) xv(true); else if (to !== 4) xv(false);
+    if (to !== from) {
+      if (to > from && !quietHap && !quiet) hap('medium');
+      animate(to > from ? 'f' : 'b');
+      var tt = document.getElementById('toast'); if (tt && isOpenNow()) tt.classList.remove('show');
+    }
+    sizeBtn();
+    return r;
+  };
+  function animate(dir){
+    if (reduce) return;
+    form.classList.remove('v3st-f', 'v3st-b'); void form.offsetWidth; form.classList.add('v3st-' + dir);
+  }
+  /* tap first (vibrate now, while the tap still counts on iPhone), then slide on */
+  function autoNext(fn){
+    clearTimeout(timer); hap('medium'); quietHap = true;
+    var at = state.step;
+    timer = setTimeout(function(){ try { if (state.step === at && window.v3Booking && v3Booking.isOpen()) (fn || nextStep)(); } finally { quietHap = false; } }, 340);
+  }
+
+  /* step 1: vehicle size */
+  function sizeBtn(){ form.classList.toggle('v3-hassize', !!document.querySelector('input[name="size"]:checked')); }
+  form.addEventListener('change', function(e){
+    var t = e.target; if (!t || !t.name) return;
+    if (t.name === 'size') { sizeBtn(); if (state.step === 2 && t.checked) autoNext(); }
+    if (t.name === 'vehicle') sizeBtn();
+  });
+
+  /* step 2: packages, then extras on their own screen */
+  var top = document.createElement('div'); top.className = 'v3xv-top';
+  top.innerHTML = '<button type="button" class="v3xv-back">← Change package</button><span class="v3xv-pkg"></span>';
+  var p4 = $q('.pane[data-pane="4"]'); if (p4) p4.insertBefore(top, p4.firstChild);
+  function xv(on){
+    form.classList.toggle('v3-xv', !!on);
+    if (on) { var n = top.querySelector('.v3xv-pkg'); try { n.textContent = service().name; } catch(_){ n.textContent = ''; } label(); }
+  }
+  function label(){
+    var b = $q('.pane[data-pane="4"] [data-next]'); if (!b) return;
+    var k = 0; try { k = selectedAddOns().length; } catch(_){}
+    b.textContent = k ? 'Continue with ' + k + ' extra' + (k > 1 ? 's' : '') + ' →' : 'Skip extras →';
+  }
+  form.addEventListener('click', function(e){
+    if (e.target.closest('.v3xv-back')) { xv(false); hap('select'); animate('b'); form.scrollIntoView(); return; }
+    if (e.target.closest('.svcbook') && state.step === 4) {
+      setTimeout(function(){ if (!state.svcPicked) return; hap('medium'); xv(true); animate('f'); form.scrollIntoView({behavior:'smooth'}); }, 0);
+    }
+  });
+  form.addEventListener('change', function(e){ if (e.target && e.target.closest && e.target.closest('#addonList')) setTimeout(label, 0); });
+  var baseWiz = window.v3Wiz;
+  if (baseWiz) window.v3Wiz = function(n){ var r = baseWiz.apply(this, arguments); if (form.classList.contains('v3-xv')) label(); return r; };
+  /* the Back button on the extras screen goes back to the packages first */
+  if (p4) p4.addEventListener('click', function(e){
+    if (!e.target.closest('[data-back]') || !form.classList.contains('v3-xv')) return;
+    e.stopImmediatePropagation(); e.preventDefault(); xv(false); hap('select'); animate('b'); form.scrollIntoView();
+  }, true);
+
+  /* step 3: a time slot moves on once everything else is filled in */
+  function whenReady(){ return state.step === 5 && state.slot && typeof check2 === 'function' && !check2(); }
+  form.addEventListener('change', function(e){
+    if (!e.target.closest || !e.target.closest('#slots')) return;
+    setTimeout(function(){ if (whenReady()) autoNext(); }, 0);
+  });
+  sizeBtn();
 })();
 
 </script></body></html>
