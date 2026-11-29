@@ -2412,6 +2412,19 @@ html[data-theme="light"] .booking .pane .nav2{background:rgba(255,255,255,.95)}
 .booking .v3-prog4{display:grid!important}
 body.v3-inform .nbar{display:none!important}
 .booking .pane .nav2 [data-back]{white-space:nowrap;padding-left:14px;padding-right:14px}
+/* the Continue row sits at the end of each step (no longer floats over the slots) */
+.booking .pane[data-pane="4"] .nav2,.booking .pane[data-pane="5"] .nav2,.booking .pane[data-pane="6"] .nav2{position:static!important;bottom:auto!important;margin:18px 0 0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,213,27,.05)}
+html[data-theme="light"] .booking .pane .nav2{background:#fffbe6}
+/* v3.28: five steps. Step 1 = type + vehicle + size, step 2 = package + extras */
+.booking .v3-prog5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.booking .pane[data-pane="2"] .nav2{display:flex}
+.booking .pane[data-pane="2"] .nav2 [data-back]{display:none}
+.booking .pane[data-pane="2"] .nav2 [data-next]{flex:1}
+.booking .pane[data-pane="4"] [data-back]{display:inline-flex}
+.booking[data-step="4"] .pane[data-pane="2"],.booking[data-step="4"] .pane[data-pane="3"]{margin-top:0;padding-top:0;border-top:0}
+.booking[data-step="2"] .pane[data-pane="2"]{margin-top:22px;padding-top:20px;border-top:1px dashed rgba(255,213,27,.18)}
+.booking .pane[data-pane="4"] .nav2{grid-template-columns:auto 1fr!important}
+.booking .pane[data-pane="4"] .nav2 [data-next]{grid-column:2}
 
 </style>
 </head><body>
@@ -2436,7 +2449,7 @@ body.v3-inform .nbar{display:none!important}
 <input class="hp" type="text" name="mp_trap_9x" id="mpTrap" tabindex="-1" autocomplete="off" readonly aria-hidden="true" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><form class="booking" id="booking" novalidate>
 <div class="bhead"><h2>Book your service</h2><span>Takes about a minute</span></div>
 <div class="banner" id="demoBanner" hidden>Preview only: the booking service is not connected yet, so bookings are saved in this browser only.</div>
-<ol class="prog v3-prog4" id="prog"><li data-s="4" class="on"><i>1</i>Your wash</li><li data-s="5"><i>2</i>Where and when</li><li data-s="6"><i>3</i>Details</li><li data-s="7"><i>4</i>Pay</li></ol><div class="v3-recap" id="v3Recap" hidden></div>
+<ol class="prog v3-prog4 v3-prog5" id="prog"><li data-s="2" class="on"><i>1</i>Vehicle</li><li data-s="4"><i>2</i>Package</li><li data-s="5"><i>3</i>Where and when</li><li data-s="6"><i>4</i>Details</li><li data-s="7"><i>5</i>Pay</li></ol><div class="v3-recap" id="v3Recap" hidden></div>
 
 <section class="pane" data-pane="1">
 <div class="lbl" style="margin-top:0">How should we take care of you?</div>
@@ -3110,7 +3123,7 @@ function pick(name, veh, sz){                    // used by the service cards
   document.querySelector('input[name="vehicle"][value="'+v+'"]').checked = true;
   renderSizes(sz || ""); fillServices();
   const hit = CATALOG[v].find(x => x.name === name);
-  if (hit) $('service').value = hit.name;
+  if (hit) { $('service').value = hit.name; state.svcPicked = true; }
   renderSvc(); renderAddOns(); onServiceChange(); go(1,true);
   $('booking').scrollIntoView({behavior:"smooth", block:"center"});
   toast(name + (sz ? " selected. Add your location and pick a time." : " selected. Choose your vehicle size to continue."));
@@ -3233,16 +3246,17 @@ function askLoc(){   // asked once, when the customer reaches step 2 for a doors
 
 /* ---------- Steps ---------- */
 function go(n,quiet){
-  // v3.26: panes 1-4 form step 1 ("Your wash"); 5, 6 and 7 are steps 2, 3 and 4. state.step is the last pane of the step on screen.
-  const g = n <= 4 ? 4 : n; state.step = g;
-  document.querySelectorAll('.pane').forEach(p=>{ const k=+p.dataset.pane; p.hidden = g===4 ? k>4 : k!==g; });
+  // v3.28: step 1 = panes 1-2 (type, vehicle, size); step 2 = panes 3-4 (package with the price for that size, extras); then 5, 6, 7.
+  // state.step is the last pane of the step on screen.
+  const g = n <= 2 ? 2 : n <= 4 ? 4 : n; state.step = g;
+  document.querySelectorAll('.pane').forEach(p=>{ const k=+p.dataset.pane; p.hidden = g===2 ? k>2 : g===4 ? (k<3||k>4) : k!==g; });
   document.querySelectorAll('#prog li').forEach(li=>{ const s=+li.dataset.s; li.classList.toggle('on',s===g); li.classList.toggle('done',s<g); });
   renderSummary();
   if(g===7) renderPay();
   $('bookBtn').textContent = bookLabel();
   if(g===5){ loadSlots(); askLoc(); }
   if(window.v3Wiz) window.v3Wiz(n);
-  if(!quiet){ const t = (n>1 && n<4) ? document.querySelector('.pane[data-pane="'+n+'"]') : $('booking'); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }
+  if(!quiet) $('booking').scrollIntoView({behavior:"smooth",block:"start"});
 }
 function check2(){
   if(mode()==="Doorstep"){
@@ -3274,10 +3288,12 @@ async function nextStep(){
     } else { state.coupon = null; setMsg($('couponMsg'), "", ""); }
     setMsg($('msg3'), "", "");
   }
-  if(state.step===4){
-    if(!vsize()){ haptic("error"); setMsg($('msg1'),"Choose your vehicle size so we can show the right price.","bad"); const f=document.querySelector('#sizeOpts input'); document.querySelector('.pane[data-pane="2"]').scrollIntoView({behavior:"smooth",block:"start"}); if(f) f.focus({preventScroll:true}); return; }
+  if(state.step===2){
+    if(!vsize()){ haptic("error"); setMsg($('msg1'),"Choose your vehicle size so we can show the right price.","bad"); const f=document.querySelector('#sizeOpts input'); if(f) f.focus(); return; }
     setMsg($('msg1'),"","");
-    if(!service()){ haptic("error"); setMsg($('msgS'),"Choose a package to continue.","bad"); document.querySelector('.pane[data-pane="3"]').scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  }
+  if(state.step===4){
+    if(!service() || !state.svcPicked){ haptic("error"); setMsg($('msgS'),"Choose a package to continue.","bad"); document.querySelector('.pane[data-pane="3"]').scrollIntoView({behavior:"smooth",block:"start"}); return; }
     setMsg($('msgS'),"","");
   }
   if(state.step===5){ const e=check2(); if(e){ haptic("error"); setMsg($('msg2'),e[0],"bad"); if(e[1]&&e[1].focus) e[1].focus(); return; } setMsg($('msg2'),"",""); }
@@ -3291,7 +3307,7 @@ function renderSvc(){
   CATALOG[vehicle()].forEach(it => {
     const row = document.createElement('div'); row.className = "svcrow";
     const l = document.createElement('label'); l.className = "svc";
-    const i = document.createElement('input'); i.type = "radio"; i.name = "svc"; i.value = it.name; i.checked = it.name === $('service').value;
+    const i = document.createElement('input'); i.type = "radio"; i.name = "svc"; i.value = it.name; i.checked = !!state.svcPicked && it.name === $('service').value;
     // Same photo as the service card; if the file is missing the row simply shows no photo
     const photoSrc = SERVICE_PHOTOS[vehicle() + "|" + it.name]; let ph = null;
     if (photoSrc) {
@@ -3318,14 +3334,14 @@ function renderSvc(){
     tg.addEventListener('click', () => openThis(tg.getAttribute('aria-expanded') !== "true"));
     i.addEventListener('click', () => {         // tap a package: select it and open its details; tap again to close
       const was = $('service').value === it.name;
-      $('service').value = it.name; if (!was) onServiceChange();
+      $('service').value = it.name; state.svcPicked = true; if (!was) onServiceChange();
       openThis(was ? tg.getAttribute('aria-expanded') !== "true" : true);
     });
     const bkb = document.createElement('button'); bkb.type = "button"; bkb.className = "svcbook";
     bkb.setAttribute('aria-label', "Choose " + it.name); bkb.innerHTML = "<span>Choose this</span><i>\u2192</i>";
     bkb.addEventListener('click', () => {        // select this package and move straight on to the next step
       const was = $('service').value === it.name;
-      $('service').value = it.name; if (!was) onServiceChange();
+      $('service').value = it.name; state.svcPicked = true; if (!was) onServiceChange();
       box.querySelectorAll('.svcrow input').forEach(r => { r.checked = r.value === it.name; });
       const ex = document.querySelector('.pane[data-pane="4"]'); if (ex) ex.scrollIntoView({behavior:"smooth",block:"start"});   // v3.26: on to the extras, same step
     });
@@ -3334,7 +3350,7 @@ function renderSvc(){
 }
 function initWizard(){
   document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',nextStep));
-  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{ haptic("select"); go(state.step===7 && state.skipDetails ? 5 : state.step-1); }));
+  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{ haptic("select"); go(state.step===7 && state.skipDetails ? 5 : ({4:2, 5:4, 6:5, 7:6})[state.step] || 2); }));
   document.querySelectorAll('input[name="payMethod"]').forEach(r=>r.addEventListener('change',()=>{ state.pay=r.value; haptic("select"); renderPay(); }));
   $('locOpen').addEventListener('click',openLoc);
   $('locEnable').addEventListener('click',useGPS); $('locUseTyped').addEventListener('click',useTyped); $('locClose').addEventListener('click',closeLoc);
@@ -5905,12 +5921,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   /* recap chips under the progress bar on steps 2 to 4: tap one to go back and change it */
   function recap(g){
     var r = document.getElementById('v3Recap'); if (!r) return;
-    if (g <= 4) { r.hidden = true; r.innerHTML = ''; return; }
+    if (g <= 2) { r.hidden = true; r.innerHTML = ''; return; }
     var chips = [
       ['1', safe(function(){ return mode(); }, '')],
       ['2', [safe(function(){ return vehicle(); }, ''), safe(function(){ return vsize(); }, '')].filter(Boolean).join(' · ')],
-      ['3', svcName() + (extras() ? ' + ' + extras() + (extras() === 1 ? ' extra' : ' extras') : '')]
+      ['3', (state.svcPicked ? svcName() : '') + (extras() ? ' + ' + extras() + (extras() === 1 ? ' extra' : ' extras') : '')]
     ];
+    if (g === 4) chips = chips.slice(0, 2);
     if (g >= 6 && when()) chips.push(['5', when()]);
     if (g === 7 && val('customerName')) chips.push(['6', val('customerName')]);
     r.innerHTML = chips.filter(function(c){ return c[1]; }).map(function(c){ return '<button type="button" data-goto="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '<span class="v3-recap-edit">Tap to change</span>';
@@ -5934,13 +5951,15 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     form.querySelectorAll('.pane[data-pane="4"] .nav2, .pane[data-pane="5"] .nav2, .pane[data-pane="6"] .nav2').forEach(function(nav){
       var b = nav.querySelector('.v3-pbar');
       if (!b) { b = document.createElement('div'); b.className = 'v3-pbar'; b.setAttribute('aria-live', 'polite'); nav.insertBefore(b, nav.firstChild); }
+      if (!state.svcPicked) { b.innerHTML = '<small>Choose a package to see your price</small>'; return; }
       b.innerHTML = '<small>' + esc([name, size].filter(Boolean).join(' · ') || 'Your booking') + (extras() ? ' + ' + extras() + ' extra' + (extras() > 1 ? 's' : '') : '') + '</small><b>' + (t == null ? 'Price on quote' : rs(t)) + '</b>';
     });
   }
   window.v3Wiz = function(n){
-    var g = n <= 4 ? 4 : n;
+    var g = n <= 2 ? 2 : n <= 4 ? 4 : n;
     form.dataset.step = String(g);
     recap(g); who(g); bars();
+    var c2 = $q('.pane[data-pane="2"] [data-next]'); if (c2) c2.textContent = 'See packages and prices →';
     var c = $q('.pane[data-pane="4"] [data-next]'); if (c) c.textContent = 'Continue to time →';
     var c5 = $q('.pane[data-pane="5"] [data-next]'); if (c5) c5.textContent = window.v3DetailsKnown() ? 'Continue to payment →' : 'Continue →';
   };
@@ -5954,16 +5973,10 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   form.addEventListener('change', function(e){
     var t = e.target;
     bars();
-    if (state.step !== 4) return;
-    var next = t.name === 'serviceMode' ? 2 : t.name === 'size' ? 3 : 0;   // a simple choice moves you on to the next question
-    if (next) setTimeout(function(){
-      var p = $q('.pane[data-pane="' + next + '"]'); if (!p) return;
-      var r = p.getBoundingClientRect(); if (r.top > window.innerHeight * 0.55 || r.top < 0) p.scrollIntoView({behavior:'smooth', block:'start'});
-    }, 260);
   });
   form.addEventListener('click', function(){ setTimeout(bars, 0); });
   form.addEventListener('input', function(e){ if (/^(couponCode|customer)/.test(e.target.id)) bars(); });
-  setTimeout(function(){ window.v3Wiz(state.step || 4); }, 0);
+  setTimeout(function(){ window.v3Wiz(state.step || 2); }, 0);
 })();
 
 </script></body></html>
