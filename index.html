@@ -5118,12 +5118,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       if (save > 0) h += '<div class="v3-save-bar">You save ' + inr(save) + ' on this booking</div>';
       h += '</div>';
       /* Promo code card: applied code, the app offer, or a box for another code */
-      var APPC = 'WELCOME50', isApp = window.v3IsApp && window.v3IsApp();
+      var APPC = 'WELCOME50', isApp = window.v3IsApp && window.v3IsApp(), appOk = !(s && s.isNew);   // the app offer is for washes and detailing packages
       h += '<div class="v3-promo">';
       if (state.coupon && p != null){
         h += '<div class="v3-pc-on"><i>%</i><div><b>' + esc(state.coupon.code) + ' applied</b><small>You save ' + inr(state.coupon.discount) + ' with this code</small></div><button type="button" data-pc="remove">Remove</button></div>';
       } else {
-        if (isApp) h += '<div class="v3-pc-offer"><i>%</i><div><b>' + APPC + '</b><small>50% off your first app booking. Thanks for installing MyPod.</small></div><button type="button" data-pc="' + APPC + '">Apply</button></div>';
+        if (!appOk) h += '<div class="v3-pc-offer locked"><i>%</i><div><b>' + APPC + '</b><small>Works on washes and detailing packages, not on ' + esc(s.name) + '.</small></div></div>';
+        else if (isApp) h += '<div class="v3-pc-offer"><i>%</i><div><b>' + APPC + '</b><small>50% off your first app booking. Thanks for installing MyPod.</small></div><button type="button" data-pc="' + APPC + '">Apply</button></div>';
         else h += '<div class="v3-pc-offer locked"><i>%</i><div><b>' + APPC + '</b><small>Get 50% off when you book from the MyPod app.</small></div><button type="button" data-pc="install">Install app</button></div>';
         h += '<div class="v3-pc-in"><input class="field" id="v3Promo" placeholder="Have a promo or flyer code?" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-label="Promo code" value="' + esc(state.v3PromoDraft || '') + '"><button type="button" data-pc="typed">Apply</button></div>';
         var cm = document.getElementById('couponMsg');
@@ -5134,7 +5135,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       box.querySelectorAll('[data-pc]').forEach(function(btn){ btn.addEventListener('click', function(){ promoAction(btn.dataset.pc); }); });
       var pin = document.getElementById('v3Promo');
       if (pin){ pin.addEventListener('input', function(){ state.v3PromoDraft = pin.value; }); pin.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); promoAction('typed'); } }); }
-      if (state.step === 7 && isApp && !state.coupon && !state.v3AutoTried && p != null && !(document.getElementById('couponCode') || {}).value){
+      if (state.step === 7 && isApp && appOk && !state.coupon && !state.v3AutoTried && p != null && !(document.getElementById('couponCode') || {}).value){
         state.v3AutoTried = true; setTimeout(function(){ promoAction(APPC, true); }, 400);   // the app offer applies itself once
       }
       var as = document.getElementById('addonSum');
