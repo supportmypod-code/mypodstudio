@@ -2572,24 +2572,83 @@ html.v3bm-open .toast{pointer-events:none}
 .v3sg-b:hover .v3sg-go{transform:translateX(3px)}
 .v3sg-b:active{transform:scale(.98)}
 .v3sg-b:focus-visible{outline:3px solid #ffd51b;outline-offset:3px}
-/* small motion on the art, only while hovered (and never with reduced motion) */
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
- .v3sg-b:hover .sg-drops{animation:sgDrop .9s ease-in infinite}
- .v3sg-b:hover .sg-buff{animation:sgBuff 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
- .v3sg-b:hover .sg-spark,.v3sg-b:hover .sg-glow{animation:sgTw .8s ease-in-out infinite alternate}
- .v3sg-b:hover .sg-mist{animation:sgTw .5s ease-in-out infinite alternate}
- .v3sg-b:hover .sg-spin{animation:sgSpin 2.4s linear infinite}
- .v3sg-b:hover .sg-steam{animation:sgSteam 1.6s ease-in-out infinite}
- .v3sg-b:hover .sg-float{animation:sgFloat 1.8s ease-in-out infinite alternate}
- .v3sg-b:hover .sg-float.b{animation-delay:-.9s}
- .v3sg-b:hover .sg-foam circle{animation:sgTw 1s ease-in-out infinite alternate}
-}
-@keyframes sgDrop{from{transform:translateY(-4px);opacity:0}40%{opacity:1}to{transform:translateY(10px);opacity:0}}
-@keyframes sgBuff{50%{transform:translateX(-6px) rotate(-3deg)}}
-@keyframes sgTw{from{opacity:.35}to{opacity:1}}
-@keyframes sgSpin{to{transform:rotate(360deg)}}
-@keyframes sgSteam{0%{transform:translateY(4px);opacity:.2}50%{opacity:.9}100%{transform:translateY(-6px);opacity:0}}
-@keyframes sgFloat{to{transform:translateY(-5px)}}
+/* looping scenes (v3.33): paused until on screen, still with reduced motion */
+.v3sg-art svg *{transform-box:fill-box;transform-origin:center}
+.v3sg .v3sg-art *{animation-play-state:paused!important}
+.v3sg.play .v3sg-art *{animation-play-state:running!important}
+.v3sq-art *{animation:none!important}
+/* wash: car rolls in, foam on, water rinses, it shines, rolls on */
+.sg-car{animation:sgCar 6s cubic-bezier(.45,0,.3,1) infinite}
+.sg-wheel{animation:sgRoll 6s cubic-bezier(.45,0,.3,1) infinite}
+.sg-lane{animation:sgLane 6s linear infinite}
+.sg-foam circle{animation:sgFoam 6s ease-out infinite}
+.sg-foam circle:nth-child(2n){animation-delay:.12s}.sg-foam circle:nth-child(3n){animation-delay:.24s}
+.sg-drops path{animation:sgDrops 6s ease-in infinite}
+.sg-drops path:nth-child(2){animation-delay:.15s}.sg-drops path:nth-child(3){animation-delay:.3s}.sg-drops path:nth-child(4){animation-delay:.45s}
+.sg-gleam{animation:sgGleam 6s ease-in-out infinite}
+.v3sg-wash .sg-spark{animation:sgSparkWash 6s ease-out infinite}
+@keyframes sgCar{0%{transform:translateX(-120%)}16%,84%{transform:translateX(0)}100%{transform:translateX(130%)}}
+@keyframes sgRoll{0%{transform:rotate(-540deg)}16%,84%{transform:rotate(0)}100%{transform:rotate(540deg)}}
+@keyframes sgLane{0%,16%{transform:translateX(0)}84%{transform:translateX(0)}100%{transform:translateX(-30px)}}
+@keyframes sgFoam{0%,20%{transform:scale(0);opacity:0}30%{transform:scale(1.15);opacity:1}36%,50%{transform:scale(1);opacity:1}64%,100%{transform:scale(.3) translateY(14px);opacity:0}}
+@keyframes sgDrops{0%,46%{transform:translateY(-10px);opacity:0}50%{opacity:1}62%{transform:translateY(60px);opacity:0}63%,100%{opacity:0}}
+@keyframes sgGleam{0%,64%{transform:translateX(-40px);opacity:0}70%{opacity:.8}78%{transform:translateX(60px);opacity:0}100%{opacity:0}}
+@keyframes sgSparkWash{0%,68%{transform:scale(0) rotate(0);opacity:0}74%{transform:scale(1.3) rotate(45deg);opacity:1}82%{transform:scale(1) rotate(90deg);opacity:1}88%,100%{transform:scale(0);opacity:0}}
+/* detailing: the buffer polishes back and forth, a gloss streak follows */
+.sg-buff{animation:sgBuffMove 3s ease-in-out infinite}
+.sg-pad{animation:sgPadSpin .35s linear infinite}
+.sg-streak{animation:sgStreak 3s ease-in-out infinite}
+.v3sg-detail .sg-spark{animation:sgTwinkle 1.5s ease-in-out infinite}
+.v3sg-detail .sg-spark.b{animation-delay:-.75s}
+@keyframes sgBuffMove{0%,100%{transform:translateX(-22px)}50%{transform:translateX(24px)}}
+@keyframes sgPadSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.94)}}
+@keyframes sgStreak{0%{transform:translateX(0);opacity:0}20%{opacity:.5}80%{opacity:.5}100%{transform:translateX(110px);opacity:0}}
+@keyframes sgTwinkle{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+/* denting and painting: the dent pops out, then fresh paint sprays across the panel */
+.sg-gun{animation:sgGun 5s ease-in-out infinite}
+.sg-mist circle{animation:sgMist 5s linear infinite}
+.sg-mist circle:nth-child(2){animation-delay:.1s}.sg-mist circle:nth-child(3){animation-delay:.2s}.sg-mist circle:nth-child(4){animation-delay:.3s}.sg-mist circle:nth-child(5){animation-delay:.4s}
+.sg-paint{transform-origin:left center!important;animation:sgPaint 5s cubic-bezier(.4,0,.2,1) infinite}
+.sg-dent{animation:sgDent 5s ease-out infinite}
+@keyframes sgGun{0%,24%{transform:translate(0,0) rotate(0)}30%,74%{transform:translate(2px,-1px) rotate(-2deg)}27%,33%,39%,45%,51%,57%,63%,69%{transform:translate(3px,0) rotate(-3deg)}80%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes sgMist{0%,26%{transform:translate(0,0);opacity:0}30%{opacity:1}36%{transform:translate(26px,var(--my,0));opacity:0}38%{transform:translate(0,0);opacity:0}42%{opacity:1}48%{transform:translate(40px,4px);opacity:0}50%{transform:translate(0,0);opacity:0}54%{opacity:1}60%{transform:translate(48px,-4px);opacity:0}62%,100%{opacity:0}}
+@keyframes sgPaint{0%,28%{transform:scaleX(0);opacity:1}72%{transform:scaleX(1);opacity:1}92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes sgDent{0%,8%{transform:scale(1);opacity:1}14%{transform:scale(1.4);opacity:.6}20%,100%{transform:scale(.2);opacity:0}}
+/* modifications: the alloy spins, the headlight flashes, upgrades pop in */
+.sg-spin{animation:sgSpinW 2.2s linear infinite}
+.sg-beam{transform-origin:left center!important;animation:sgBeam 2.2s ease-in-out infinite}
+.sg-plus{animation:sgPlus 2.2s cubic-bezier(.3,1.6,.5,1) infinite}
+.sg-plus.b{animation-delay:-1.1s}
+@keyframes sgSpinW{to{transform:rotate(360deg)}}
+@keyframes sgBeam{0%,40%{transform:scaleX(.3);opacity:.15}50%,70%{transform:scaleX(1.15);opacity:1}100%{transform:scaleX(.3);opacity:.15}}
+@keyframes sgPlus{0%,20%{transform:scale(0) rotate(-90deg);opacity:0}40%,70%{transform:scale(1) rotate(0);opacity:1}90%,100%{transform:scale(0);opacity:0}}
+/* cafe: steam rises, latte art appears, the table gets confirmed */
+.sg-steam path{animation:sgSteamUp 2.4s ease-in-out infinite}
+.sg-steam path.b{animation-delay:-.8s}.sg-steam path.c{animation-delay:-1.6s}
+.sg-cup{animation:sgCup 4.8s ease-in-out infinite}
+.sg-art{animation:sgArt 4.8s ease-out infinite}
+.sg-ticket{animation:sgTicket 4.8s cubic-bezier(.3,1.5,.5,1) infinite}
+@keyframes sgSteamUp{0%{transform:translateY(6px) scaleY(.7);opacity:0}40%{opacity:.9}100%{transform:translateY(-8px) scaleY(1.05);opacity:0}}
+@keyframes sgCup{0%,100%{transform:rotate(0)}48%{transform:rotate(0)}52%{transform:rotate(-2deg)}56%{transform:rotate(1.5deg)}60%{transform:rotate(0)}}
+@keyframes sgArt{0%,10%{transform:scale(0);opacity:0}30%,85%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
+@keyframes sgTicket{0%,40%{transform:translateY(-14px) scale(.6);opacity:0}52%,88%{transform:none;opacity:1}100%{transform:translateY(-6px);opacity:0}}
+/* events: balloons drift, confetti falls */
+.sg-float{animation:sgFloatUp 3.2s ease-in-out infinite alternate}
+.sg-float.b{animation-delay:-1.6s}
+.sg-conf>*{animation:sgConf 3.6s linear infinite}
+.sg-conf .b{animation-delay:-.6s}.sg-conf .c{animation-delay:-1.2s}.sg-conf .d{animation-delay:-1.8s}.sg-conf .e{animation-delay:-2.4s}.sg-conf .f{animation-delay:-3s}
+@keyframes sgFloatUp{0%{transform:translate(0,2px) rotate(-3deg)}100%{transform:translate(2px,-7px) rotate(3deg)}}
+@keyframes sgConf{0%{transform:translate(0,-6px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(8px,96px) rotate(540deg);opacity:.2}}
+/* modular spaces: the roof lowers into place, the lights come on */
+.sg-roof{animation:sgRoof 5s cubic-bezier(.3,1.25,.5,1) infinite}
+.sg-walls{transform-origin:center bottom!important;animation:sgWalls 5s cubic-bezier(.3,1.3,.5,1) infinite}
+.sg-light{animation:sgLight 5s ease-in-out infinite}
+.v3sg-pod .sg-spark{animation:sgSparkPod 5s ease-out infinite}
+@keyframes sgWalls{0%,4%{transform:scaleY(0);opacity:0}18%,92%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes sgRoof{0%,18%{transform:translateY(-40px);opacity:0}24%{opacity:1}34%,92%{transform:translateY(0);opacity:1}100%{opacity:0}}
+@keyframes sgLight{0%,40%{opacity:0}46%{opacity:.9}50%{opacity:.3}56%,90%{opacity:.9}100%{opacity:0}}
+@keyframes sgSparkPod{0%,52%{transform:scale(0);opacity:0}58%{transform:scale(1.3) rotate(45deg);opacity:1}68%{transform:scale(1) rotate(90deg);opacity:1}76%,100%{transform:scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .v3sg-art *{animation:none!important} }
 /* highlight the matching price cards */
 .scard.v3sg-hl{animation:sgHl 2.4s ease-out}
 @keyframes sgHl{0%,60%{box-shadow:0 0 0 3px #ffd51b,0 0 40px rgba(255,213,27,.35)}100%{box-shadow:0 0 0 0 rgba(255,213,27,0)}}
@@ -2649,6 +2708,19 @@ html.v3sq-open{overflow:hidden}
 .v3sq-lead{color:#4b5563!important}
 @media (max-width:1023px){ .hero-copy .v3sg{margin:22px 0 6px} }
 html.v3sq-open .nbar,html.v3sq-open .lpill,html.v3sq-open .fabs{display:none!important}
+/* v3.34 services: coming soon */
+.v3-soonb{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0;vertical-align:3px;background:#14161b;color:#ffd51b;-webkit-text-fill-color:#ffd51b;white-space:nowrap}
+html[data-theme="light"] .v3-soonb{background:#14161b;color:#ffd51b}
+.scard.v3-soon .sphoto img,.svcrow.v3-soon .sph img{filter:grayscale(.85);opacity:.7}
+.scard.v3-soon .cardbook{opacity:.55;cursor:not-allowed}
+.svcrow.v3-soon{opacity:.6}
+.svcrow.v3-soon label{cursor:not-allowed}
+.v3sg-c.soon .v3sg-b{background:#f2f3f5}
+.v3sg-c.soon .v3sg-art{filter:grayscale(.9);opacity:.55}
+.v3sg-c.soon .v3sg-tag{background:#14161b;color:#ffd51b}
+.v3sg-c.soon .v3sg-go{background:#d9dce1;color:#6b7280}
+.v3sg-c.soon .v3sg-art *{animation-play-state:paused!important}
+.v3sg-c[hidden]{display:none}
 
 </style>
 </head><body>
@@ -6671,13 +6743,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       q:{ h:'MYPOD Modular Spaces', p:'Tell us what the space is for and where. We will share sizes, designs and prices.', f:[['Use','e.g. office cabin, kiosk, studio'],['Location','e.g. Action Area II, Newtown']] } }
   ];
   var ART = {
-    wash:'<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="86" cy="92" rx="66" ry="6" fill="#000" opacity=".12"/><path d="M28 78V64q2-8 14-10l20-4q14-14 34-15h22q14 1 24 16l8 2q8 2 8 10v15z" fill="#ffd51b"/><path d="M68 50q11-10 26-11h20q9 1 16 11z" fill="#1d2530"/><path d="M98 39v11" stroke="#ffd51b" stroke-width="3"/><circle cx="54" cy="80" r="11" fill="#14161b"/><circle cx="54" cy="80" r="4.5" fill="#9aa1a9"/><circle cx="126" cy="80" r="11" fill="#14161b"/><circle cx="126" cy="80" r="4.5" fill="#9aa1a9"/><g class="sg-foam" fill="#fff" stroke="#d9e2ea" stroke-width="1.2"><circle cx="40" cy="58" r="8"/><circle cx="52" cy="50" r="10"/><circle cx="66" cy="44" r="7"/><circle cx="30" cy="66" r="6"/><circle cx="62" cy="58" r="6"/></g><g class="sg-drops" fill="#53b3ff"><path d="M118 14q4 6 0 9q-4-3 0-9z"/><path d="M132 6q4 6 0 9q-4-3 0-9z"/><path d="M146 18q4 6 0 9q-4-3 0-9z"/></g></svg>',
-    detail:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="48" ry="5" fill="#000" opacity=".12"/><rect x="14" y="58" width="92" height="30" rx="8" fill="#1d2530"/><path d="M14 66h92" stroke="#ffd51b" stroke-width="3"/><g class="sg-buff"><rect x="44" y="30" width="44" height="14" rx="7" fill="#14161b"/><rect x="58" y="16" width="12" height="18" rx="4" fill="#ffd51b"/><ellipse cx="66" cy="50" rx="26" ry="8" fill="#ffd51b"/><ellipse cx="66" cy="48" rx="26" ry="5" fill="#ffe680"/></g><g class="sg-spark" fill="#fff"><path d="M22 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M100 24l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/></g></svg>',
-    dent:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><path d="M50 34h52q6 0 6 6v46H50z" fill="#c8ccd3"/><path d="M50 60h58" stroke="#9aa1a9" stroke-width="2"/><rect x="92" y="46" width="10" height="4" rx="2" fill="#6b7280"/><path class="sg-paint" d="M50 34h26v52H50z" fill="#ffd51b"/><g transform="translate(6 18)"><path d="M10 24h26l6 8H10z" fill="#14161b"/><rect x="18" y="32" width="8" height="22" rx="3" fill="#14161b"/><rect x="4" y="18" width="16" height="10" rx="3" fill="#ffd51b"/><path d="M42 28h4" stroke="#14161b" stroke-width="3" stroke-linecap="round"/></g><g class="sg-mist" fill="#ffd51b" opacity=".7"><circle cx="58" cy="44" r="2"/><circle cx="62" cy="52" r="1.6"/><circle cx="56" cy="58" r="2.2"/><circle cx="64" cy="40" r="1.4"/></g></svg>',
-    mod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><g class="sg-spin" style="transform-origin:58px 58px"><circle cx="58" cy="58" r="32" fill="#14161b"/><circle cx="58" cy="58" r="22" fill="#9aa1a9"/><g fill="#14161b"><path d="M58 40l4 14h-8z"/><path d="M76 58l-14 4v-8z"/><path d="M58 76l-4-14h8z"/><path d="M40 58l14-4v8z"/></g><circle cx="58" cy="58" r="6" fill="#ffd51b"/></g><g transform="translate(84 16)"><rect x="0" y="10" width="26" height="14" rx="4" fill="#ffd51b"/><path d="M26 13l8-3v18l-8-3z" fill="#fff3b0"/><path class="sg-beam" d="M34 10l22-8M34 17h24M34 24l22 8" stroke="#ffd51b" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></svg>',
-    cafe:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><ellipse cx="54" cy="86" rx="40" ry="6" fill="#e5e7eb"/><path d="M24 46h56v18q0 20-28 20T24 64z" fill="#ffd51b"/><path d="M80 52h6q10 0 10 9t-10 9h-6" fill="none" stroke="#ffd51b" stroke-width="6"/><ellipse cx="52" cy="46" rx="28" ry="6" fill="#6b3b1f"/><path d="M42 50q6-3 10 0q6 3 10 0" stroke="#e8c39e" stroke-width="2" fill="none"/><g class="sg-steam" stroke="#9aa1a9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 34q-5-6 0-12t0-12"/><path d="M54 34q-5-6 0-12t0-12"/><path d="M68 34q-5-6 0-12t0-12"/></g></svg>',
-    event:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><g class="sg-float"><path d="M44 62q-18-4-18-24t18-22q18 2 18 22t-18 24z" fill="#ffd51b"/><path d="M44 62l-3 5h6z" fill="#e0b400"/><path d="M44 67q4 10-2 26" stroke="#6b7280" stroke-width="1.5" fill="none"/></g><g class="sg-float b"><path d="M80 54q-15-3-15-20t15-19q15 2 15 19t-15 20z" fill="#14161b"/><path d="M80 54l-3 5h6z" fill="#14161b"/><path d="M80 59q-4 10 2 34" stroke="#6b7280" stroke-width="1.5" fill="none"/><path d="M74 26q2-5 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g><g class="sg-conf"><rect x="100" y="20" width="6" height="3" rx="1" fill="#ffd51b" transform="rotate(30 103 21)"/><rect x="16" y="76" width="6" height="3" rx="1" fill="#14161b" transform="rotate(-20 19 77)"/><circle cx="104" cy="60" r="2.5" fill="#ffd51b"/><circle cx="20" cy="20" r="2.5" fill="#53b3ff"/><rect x="96" y="80" width="6" height="3" rx="1" fill="#53b3ff" transform="rotate(50 99 81)"/></g></svg>',
-    pod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="50" ry="5" fill="#000" opacity=".12"/><path d="M12 38l48-20 48 20z" fill="#14161b"/><rect x="16" y="38" width="88" height="50" rx="4" fill="#ffd51b"/><path d="M16 50h88" stroke="#e0b400" stroke-width="2"/><rect x="26" y="56" width="34" height="22" rx="3" fill="#1d2530"/><path d="M43 56v22M26 67h34" stroke="#ffd51b" stroke-width="2"/><rect x="72" y="56" width="20" height="32" rx="2" fill="#14161b"/><circle cx="88" cy="73" r="1.8" fill="#ffd51b"/><text x="60" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8" fill="#14161b">MYPOD</text><path class="sg-glow" d="M30 59l8 0M30 63l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>'
+    wash:'<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="0" y="86" width="160" height="14" fill="#e9ebef"/><g class="sg-lane"><rect x="0" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/><rect x="30" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/><rect x="60" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/><rect x="90" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/><rect x="120" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/><rect x="150" y="92" width="14" height="2.5" rx="1" fill="#c3c8cf"/></g><g class="sg-car"><ellipse cx="86" cy="88" rx="62" ry="4" fill="#000" opacity=".12"/><path d="M28 80V66q2-8 14-10l20-4q14-14 34-15h22q14 1 24 16l8 2q8 2 8 10v15z" fill="#ffd51b"/><path d="M68 52q11-10 26-11h20q9 1 16 11z" fill="#1d2530"/><path d="M98 41v11" stroke="#ffd51b" stroke-width="3"/><g class="sg-wheel"><circle cx="54" cy="81" r="11" fill="#14161b"/><circle cx="54" cy="81" r="4.5" fill="#9aa1a9"/><path d="M54 74v14M47 81h14" stroke="#14161b" stroke-width="2"/></g><g class="sg-wheel"><circle cx="126" cy="81" r="11" fill="#14161b"/><circle cx="126" cy="81" r="4.5" fill="#9aa1a9"/><path d="M126 74v14M119 81h14" stroke="#14161b" stroke-width="2"/></g><g class="sg-foam" fill="#fff" stroke="#d9e2ea" stroke-width="1.2"><circle cx="44" cy="62" r="8"/><circle cx="58" cy="54" r="10"/><circle cx="74" cy="48" r="7"/><circle cx="92" cy="44" r="8"/><circle cx="112" cy="46" r="7"/><circle cx="36" cy="70" r="6"/><circle cx="70" cy="62" r="6"/><circle cx="132" cy="60" r="7"/></g><path class="sg-gleam" d="M60 58l30-18h10l-30 18z" fill="#fff" opacity=".7"/></g><g class="sg-drops" fill="#53b3ff"><path d="M60 6q4 6 0 9q-4-3 0-9z"/><path d="M84 2q4 6 0 9q-4-3 0-9z"/><path d="M108 8q4 6 0 9q-4-3 0-9z"/><path d="M128 3q4 6 0 9q-4-3 0-9z"/></g><g class="sg-spark" fill="#ffd51b"><path d="M146 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>',
+    detail:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="48" ry="5" fill="#000" opacity=".12"/><rect x="10" y="58" width="100" height="30" rx="8" fill="#1d2530"/><path d="M10 66h100" stroke="#ffd51b" stroke-width="3"/><g class="sg-shine-clip"><path class="sg-streak" d="M10 58h14l-12 30H0z" fill="#fff" opacity=".35"/></g><g class="sg-buff"><rect x="44" y="30" width="44" height="14" rx="7" fill="#14161b"/><rect x="58" y="16" width="12" height="18" rx="4" fill="#ffd51b"/><g class="sg-pad"><ellipse cx="66" cy="50" rx="26" ry="8" fill="#ffd51b"/><ellipse cx="66" cy="48" rx="26" ry="5" fill="#ffe680"/><path d="M48 49h10M74 47h10" stroke="#e0b400" stroke-width="2" stroke-linecap="round"/></g></g><g class="sg-spark" fill="#fff"><path d="M22 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g><g class="sg-spark b" fill="#ffd51b"><path d="M104 26l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/></g></svg>',
+    dent:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="66" cy="93" rx="44" ry="5" fill="#000" opacity=".12"/><path d="M52 34h50q6 0 6 6v46H52z" fill="#c8ccd3"/><path class="sg-dent" d="M84 50q6 4 0 9" stroke="#9aa1a9" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M52 62h56" stroke="#9aa1a9" stroke-width="2"/><rect x="92" y="46" width="10" height="4" rx="2" fill="#6b7280"/><rect class="sg-paint" x="52" y="34" width="56" height="52" fill="#ffd51b"/><path d="M52 62h56" stroke="#e0b400" stroke-width="2" class="sg-paint"/><g transform="translate(4 18)"><g class="sg-gun"><path d="M10 24h26l6 8H10z" fill="#14161b"/><rect x="18" y="32" width="8" height="22" rx="3" fill="#14161b"/><rect x="4" y="18" width="16" height="10" rx="3" fill="#ffd51b"/><path d="M42 28h4" stroke="#14161b" stroke-width="3" stroke-linecap="round"/></g></g><g class="sg-mist" fill="#ffd51b"><circle cx="54" cy="46" r="2.2"/><circle cx="56" cy="52" r="1.8"/><circle cx="54" cy="56" r="2.4"/><circle cx="58" cy="42" r="1.5"/><circle cx="57" cy="49" r="1.4"/></g></svg>',
+    mod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="58" cy="93" rx="42" ry="5" fill="#000" opacity=".12"/><g class="sg-spin"><circle cx="54" cy="58" r="32" fill="#14161b"/><circle cx="54" cy="58" r="22" fill="#9aa1a9"/><g fill="#14161b"><path d="M54 40l4 14h-8z"/><path d="M72 58l-14 4v-8z"/><path d="M54 76l-4-14h8z"/><path d="M36 58l14-4v8z"/></g><circle cx="54" cy="58" r="6" fill="#ffd51b"/></g><g transform="translate(80 14)"><rect x="0" y="10" width="22" height="14" rx="4" fill="#ffd51b"/><path d="M22 13l6-3v18l-6-3z" fill="#fff3b0"/><g class="sg-beam"><path d="M28 10l12-6M28 17h13M28 24l12 6" stroke="#ffd51b" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="sg-plus" fill="#ffd51b"><path d="M98 62h4v-4h3v4h4v3h-4v4h-3v-4h-4z"/></g><g class="sg-plus b" fill="#14161b"><path d="M92 80h3v-3h2v3h3v2h-3v3h-2v-3h-3z"/></g></svg>',
+    cafe:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="54" cy="93" rx="44" ry="4" fill="#000" opacity=".1"/><ellipse cx="52" cy="86" rx="40" ry="6" fill="#e5e7eb"/><g class="sg-cup"><path d="M22 46h56v18q0 20-28 20T22 64z" fill="#ffd51b"/><path d="M78 52h6q10 0 10 9t-10 9h-6" fill="none" stroke="#ffd51b" stroke-width="6"/><ellipse cx="50" cy="46" rx="28" ry="6" fill="#6b3b1f"/><path class="sg-art" d="M41 47q4-4 9 0q5-4 9 0q-4 5-9 6q-5-1-9-6z" fill="#e8c39e"/></g><g class="sg-steam" stroke="#9aa1a9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M38 34q-5-6 0-12t0-12"/><path class="b" d="M52 34q-5-6 0-12t0-12"/><path class="c" d="M66 34q-5-6 0-12t0-12"/></g><g class="sg-ticket"><rect x="84" y="10" width="32" height="22" rx="5" fill="#14161b"/><text x="100" y="19.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="6.5" fill="#ffd51b">TABLE</text><text x="100" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8" fill="#fff">4</text><circle cx="114" cy="12" r="5" fill="#22c55e"/><path d="M111.8 12l1.6 1.6 3-3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg>',
+    event:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><g class="sg-float"><path d="M44 62q-18-4-18-24t18-22q18 2 18 22t-18 24z" fill="#ffd51b"/><path d="M44 62l-3 5h6z" fill="#e0b400"/><path d="M44 67q4 10-2 26" stroke="#6b7280" stroke-width="1.5" fill="none"/><path d="M36 28q2-6 7-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></g><g class="sg-float b"><path d="M80 54q-15-3-15-20t15-19q15 2 15 19t-15 20z" fill="#14161b"/><path d="M80 54l-3 5h6z" fill="#14161b"/><path d="M80 59q-4 10 2 34" stroke="#6b7280" stroke-width="1.5" fill="none"/><path d="M74 26q2-5 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g><g class="sg-conf"><rect x="20" y="0" width="5" height="3" rx="1" fill="#ffd51b"/><rect class="b" x="58" y="0" width="5" height="3" rx="1" fill="#53b3ff"/><rect class="c" x="98" y="0" width="5" height="3" rx="1" fill="#ffd51b"/><rect class="d" x="104" y="0" width="5" height="3" rx="1" fill="#14161b"/><circle class="e" cx="10" cy="0" r="2.2" fill="#53b3ff"/><circle class="f" cx="70" cy="0" r="2.2" fill="#ef4444"/></g></svg>',
+    pod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="50" ry="5" fill="#000" opacity=".12"/><g class="sg-walls"><rect x="16" y="38" width="88" height="50" rx="4" fill="#ffd51b"/><path d="M16 50h88" stroke="#e0b400" stroke-width="2"/><rect x="26" y="56" width="34" height="22" rx="3" fill="#1d2530"/><rect class="sg-light" x="27" y="57" width="32" height="20" rx="2" fill="#fff3b0"/><path d="M43 56v22M26 67h34" stroke="#ffd51b" stroke-width="2"/><rect x="72" y="56" width="20" height="32" rx="2" fill="#14161b"/><circle cx="88" cy="73" r="1.8" fill="#ffd51b"/><text x="60" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8" fill="#14161b">MYPOD</text></g><g class="sg-roof"><path d="M12 38l48-20 48 20z" fill="#14161b"/><path d="M60 4v14" stroke="#9aa1a9" stroke-width="1.5"/><path d="M52 4h16" stroke="#9aa1a9" stroke-width="2.5" stroke-linecap="round"/></g><g class="sg-spark" fill="#ffd51b"><path d="M108 10l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/></g></svg>'
   };
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var box = document.createElement('div');
@@ -6698,6 +6770,10 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   }
   place(); if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
   document.documentElement.classList.add('v3-sg');
+  /* the little scenes loop like a video, but only while the cards are on screen */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ box.classList.toggle('play', e.isIntersecting); }); }, { threshold:0.15 }).observe(box);
+  } else box.classList.add('play');
 
   /* packages: show the matching price cards */
   function showPackages(names){
@@ -6767,6 +6843,119 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (c.pk) showPackages(c.pk); else openQ(c);
   });
   window.v3ServiceGrid = { cards:CARDS, open:function(k){ var c = CARDS.filter(function(x){ return x.k === k; })[0]; if (c) (c.pk ? showPackages(c.pk) : openQ(c)); } };
+})();
+
+/* ---------- services On / Coming soon / Off, set in the admin app (More > Services) ----------
+   Off: hidden everywhere. Coming soon: shown with a "Coming soon" label, cannot be booked.
+   The last settings are kept on the phone so the page looks right before the server answers. */
+(function(){
+  if (typeof CATALOG === 'undefined') return;
+  var KEY = 'mypod_services';
+  var ORIG = { Car: CATALOG.Car.slice(), Bike: CATALOG.Bike.slice() };
+  var cfg = { cards:{}, packages:{}, tags:{} };
+  var get = function(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  var put = function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  var pst = function(v, n){ var s = cfg.packages[v + '|' + n]; return s === 'off' || s === 'soon' ? s : 'on'; };
+  var cst = function(k){ var s = cfg.cards[k]; return s === 'off' || s === 'soon' ? s : 'on'; };
+  window.v3ServiceStatus = function(v, n){ return pst(v, n); };
+  var toastMsg = function(t){ try { if (typeof toast === 'function') toast(t); } catch(_){} };
+  var WASH = ['Basic Wash', 'Express Plus'], DETAIL = ['Detail Boost', 'Interior Gold (Deep Cleaning)', 'Exterior Gold (Polish)', 'Ultimate Revival Detail'];
+
+  /* the booking form only offers packages that are on or coming soon */
+  function rebuildCatalog(){
+    ['Car', 'Bike'].forEach(function(v){
+      var keep = ORIG[v].filter(function(it){ return pst(v, it.name) !== 'off'; });
+      ORIG[v].forEach(function(it){ it.soon = pst(v, it.name) === 'soon'; });
+      CATALOG[v].length = 0; Array.prototype.push.apply(CATALOG[v], keep);
+    });
+    try {   // the chosen package was switched off or is coming soon: pick again
+      var cur = $('service') && $('service').value, v = vehicle();
+      if (cur && pst(v, cur) !== 'on') {
+        var first = CATALOG[v].filter(function(it){ return !it.soon; })[0];
+        if (first) $('service').value = first.name;
+        if (typeof state !== 'undefined') state.svcPicked = false;
+      }
+    } catch(_){}
+  }
+  function markRows(){
+    var box = document.getElementById('svcList'); if (!box) return;
+    box.querySelectorAll('input[name="svc"]').forEach(function(i){
+      var row = i.closest('.svcrow') || i.closest('label'); var soon = false;
+      try { soon = pst(vehicle(), i.value) === 'soon'; } catch(_){}
+      if (!row) return;
+      row.classList.toggle('v3-soon', soon); i.disabled = soon;
+      if (soon) { i.checked = false; }
+      var b = row.querySelector('.svcbook'); if (b) { b.disabled = soon; if (soon) b.textContent = 'Coming soon'; }
+      var t = row.querySelector('.t b');
+      if (t && soon && !t.querySelector('.v3-soonb')) { var s = document.createElement('span'); s.className = 'v3-soonb'; s.textContent = 'Coming soon'; t.appendChild(s); }
+      if (t && !soon) { var o = t.querySelector('.v3-soonb'); if (o) o.remove(); }
+    });
+  }
+  function markPriceCards(){
+    var box = document.getElementById('svcCards'); if (!box) return;
+    box.querySelectorAll('.scard').forEach(function(c){
+      var h = c.querySelector('h3'), vt = c.querySelector('.vt'); if (!h) return;
+      var v = vt && /bike/i.test(vt.textContent) ? 'Bike' : 'Car', n = h.textContent.replace(/Coming soon$/, '').trim(), s = pst(v, n);
+      c.hidden = s === 'off'; c.classList.toggle('v3-soon', s === 'soon');
+      var bk = c.querySelector('.cardbook');
+      if (bk) { if (!bk.dataset.label) bk.dataset.label = bk.innerHTML; bk.disabled = s === 'soon'; bk.innerHTML = s === 'soon' ? '<span>Coming soon</span>' : bk.dataset.label; }
+      var badge = c.querySelector('.v3-soonb');
+      if (s === 'soon' && !badge) { badge = document.createElement('span'); badge.className = 'v3-soonb'; badge.textContent = 'Coming soon'; h.appendChild(badge); }
+      if (s !== 'soon' && badge) badge.remove();
+    });
+  }
+  function fromPrice(names){
+    var m = Infinity;
+    ORIG.Car.forEach(function(it){ if (names.indexOf(it.name) >= 0 && pst('Car', it.name) === 'on') Object.keys(it.prices).forEach(function(k){ if (it.prices[k] < m) m = it.prices[k]; }); });
+    return isFinite(m) ? 'From ₹' + m.toLocaleString('en-IN') : '';
+  }
+  function markHeroCards(){
+    var box = document.querySelector('.v3sg'); if (!box) return;
+    var grid = window.v3ServiceGrid && window.v3ServiceGrid.cards || [];
+    grid.forEach(function(c){
+      var li = box.querySelector('.v3sg-' + c.k); if (!li) return;
+      var s = cst(c.k), tag = li.querySelector('.v3sg-tag'), btn = li.querySelector('.v3sg-b');
+      if (!li.dataset.tag && tag) li.dataset.tag = tag.textContent;
+      li.hidden = s === 'off'; li.classList.toggle('soon', s === 'soon');
+      var t = s === 'soon' ? 'Coming soon' : (cfg.tags[c.k] || (c.k === 'wash' ? fromPrice(WASH) : c.k === 'detail' ? fromPrice(DETAIL) : '') || li.dataset.tag || '');
+      if (tag) tag.textContent = t;
+      if (btn) btn.setAttribute('aria-label', c.t + (s === 'soon' ? ', coming soon' : ''));
+    });
+    /* keep the wide card first: if Car Wash is off, the first visible card goes wide */
+    var vis = Array.prototype.filter.call(box.querySelectorAll('.v3sg-c'), function(li){ return !li.hidden; });
+    box.querySelectorAll('.v3sg-c').forEach(function(li){ li.classList.remove('big'); });
+    if (vis.length % 2 === 1 && vis[0]) vis[0].classList.add('big');
+    box.hidden = !vis.length;
+  }
+  function apply(){
+    rebuildCatalog(); markPriceCards(); markHeroCards();
+    try { if ($('svcList') && typeof renderSvc === 'function') window.renderSvc(); } catch(_){}
+  }
+
+  /* wrap the booking entry points so nothing off or coming soon can be booked */
+  var baseRender = window.renderSvc;
+  if (typeof baseRender === 'function') window.renderSvc = function(){ var r = baseRender.apply(this, arguments); markRows(); return r; };
+  var basePick = window.pick;
+  if (typeof basePick === 'function') window.pick = function(name, veh){
+    var v = veh || (function(){ try { return vehicle(); } catch(_){ return 'Car'; } })(), s = pst(v, name);
+    if (s !== 'on') { toastMsg(name + (s === 'soon' ? ' is coming soon. Please choose another package.' : ' is not available right now.')); return; }
+    return basePick.apply(this, arguments);
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.v3sg-c.soon .v3sg-b'); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var k = b.dataset.sg, c = (window.v3ServiceGrid && v3ServiceGrid.cards || []).filter(function(x){ return x.k === k; })[0];
+    try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+    toastMsg((c ? c.t : 'This service') + ' is coming soon. Follow us or message us on WhatsApp to hear when it opens.');
+  }, true);
+
+  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {} }; apply(); }
+  var cached = get(); if (cached && cached.s) take(cached.s); else markHeroCards();
+  try {
+    if (typeof LIVE !== 'undefined' && LIVE && typeof api === 'function')
+      api('getServices', {}).then(function(r){ if (r && r.services) { put({ s:r.services, at:Date.now() }); take(r.services); } }, function(){});
+  } catch(_){}
+  window.v3Services = { apply:take, status:pst, card:cst };
 })();
 
 </script></body></html>
