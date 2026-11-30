@@ -6892,7 +6892,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   if (typeof CATALOG === 'undefined') return;
   var KEY = 'mypod_services';
   var ORIG = { Car: CATALOG.Car.slice(), Bike: CATALOG.Bike.slice() };
-  var cfg = { cards:{}, packages:{}, tags:{} };
+  var cfg = { cards:{}, packages:{}, tags:{}, links:{} };
   var get = function(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   var put = function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   var pst = function(v, n){ var s = cfg.packages[v + '|' + n]; return s === 'off' || s === 'soon' ? s : 'on'; };
@@ -6957,6 +6957,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       var s = cst(c.k), tag = li.querySelector('.v3sg-tag'), btn = li.querySelector('.v3sg-b');
       if (!li.dataset.tag && tag) li.dataset.tag = tag.textContent;
       li.hidden = s === 'off'; li.classList.toggle('soon', s === 'soon');
+      var L = cfg.links[c.k]; li.classList.toggle('v3sg-link', !!(L && L.url) && s === 'on');
       var t = s === 'soon' ? 'Coming soon' : (cfg.tags[c.k] || (c.k === 'wash' ? fromPrice(WASH) : c.k === 'detail' ? fromPrice(DETAIL) : '') || li.dataset.tag || '');
       if (tag) tag.textContent = t;
       if (btn) btn.setAttribute('aria-label', c.t + (s === 'soon' ? ', coming soon' : ''));
@@ -6981,6 +6982,14 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (s !== 'on') { toastMsg(name + (s === 'soon' ? ' is coming soon. Please choose another package.' : ' is not available right now.')); return; }
     return basePick.apply(this, arguments);
   };
+  /* a card with a link (set in the admin app) opens that page instead */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.v3sg-c.v3sg-link:not(.soon) .v3sg-b'); if (!b) return;
+    var L = cfg.links[b.dataset.sg]; if (!L || !L.url) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+    if (L.newTab && !/^(tel|mailto):/i.test(L.url)) window.open(L.url, '_blank', 'noopener'); else location.href = L.url;
+  }, true);
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.v3sg-c.soon .v3sg-b'); if (!b) return;
     e.stopImmediatePropagation(); e.preventDefault();
@@ -6989,7 +6998,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     toastMsg((c ? c.t : 'This service') + ' is coming soon. Message us on WhatsApp and we will tell you when it opens.');
   }, true);
 
-  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {} }; apply(); }
+  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {} }; apply(); }
   var cached = get(); if (cached && cached.s) take(cached.s); else markHeroCards();
   try {
     if (typeof LIVE !== 'undefined' && LIVE && typeof api === 'function')
