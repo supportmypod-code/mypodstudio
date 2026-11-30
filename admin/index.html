@@ -452,6 +452,18 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .tm-p.lock b{color:var(--muted)}
 .rs-slots>p{grid-column:1/-1}
 .rs-sum{margin:14px 0 0;font-size:14px}.rs-sum b{color:var(--text)}
+/* v2.30 password box near the top of the person sheet */
+.tm-pw{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.tm-pw .lb{margin:0}
+.tm-pw small{font-size:12px;line-height:1.4}
+.tm-pwrow{display:flex;gap:8px}
+.tm-pwrow .field{flex:1;min-width:0;font-family:var(--mono);letter-spacing:.02em}
+.tm-pwrow .btn{flex:none}
+.tm-cred{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.tm-cred>div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline}
+.tm-cred span{font-size:12.5px;color:var(--muted)}
+.tm-cred b{font-size:15px;word-break:break-all}
+#tm_pwv{font-family:var(--mono);font-size:17px;letter-spacing:.03em;user-select:all}
 
 /* v2.25 services */
 .sv-intro p{margin:0;font-size:14px;line-height:1.5}
@@ -1978,7 +1990,8 @@ function vTeam(){
   const on = list.filter(u => !u.disabled).length;
   let h = '<div class="gap">'+(S.teamErr?'<div class="banner">'+esc(S.teamErr)+'</div>':'')+
     '<div class="card tm-head"><div><b>'+list.length+' '+(list.length===1?"person":"people")+'</b><span class="muted">'+on+' can sign in · '+list.filter(u => u.role==="owner"&&!u.disabled).length+' owner'+(list.filter(u => u.role==="owner"&&!u.disabled).length===1?"":"s")+'</span></div>'+
-    '<button class="btn pri sm" data-act="tmnew">Add person</button></div>';
+    '<button class="btn pri sm" data-act="tmnew">Add person</button></div>'+
+    '<p class="muted" style="font-size:12.5px;margin:0 2px">Tap a person to change their role, switch their account off, or set a new password.</p>';
   h += list.map(u => {
     const n = u.role==="owner" ? PERM_KEYS.length : u.perms.length;
     return '<button class="card tm-u'+(u.disabled?' off':'')+'" data-act="tmedit" data-v="'+esc(u.email)+'">'+
@@ -2007,17 +2020,36 @@ function openTeamUser(email){
     (self?'<p class="muted" style="margin-top:-6px">This is your account. You can change your name and password here, but not your own role.</p>':'')+
     '<div class="grid2"><div class="full"><label class="lb" for="tm_n">Name</label><input class="field" id="tm_n" required maxlength="80" value="'+esc(u.name)+'"></div>'+
     '<div class="full"><label class="lb" for="tm_e">Email (they sign in with it)</label><input class="field" id="tm_e" type="email" required value="'+esc(u.email)+'"'+(isNew?'':' readonly')+' autocapitalize="off"></div></div>'+
+    '<div class="tm-pw"><label class="lb" for="tm_p">'+(isNew?"First password":self?"Change your password":"Set a new password")+'</label>'+
+      '<div class="tm-pwrow"><input class="field" id="tm_p" type="text" minlength="8" autocomplete="new-password" autocapitalize="off" spellcheck="false"'+(isNew?' required':'')+' placeholder="'+(isNew?"At least 8 characters":"Leave empty to keep the current one")+'">'+
+      '<button type="button" class="btn sm" data-act="tmgen">Make one</button></div>'+
+      '<small class="muted">'+(isNew?"At least 8 characters. They can change it after signing in.":"At least 8 characters. Saving a new one signs them out on every phone.")+'</small></div>'+
     '<div class="lb" style="margin-top:14px">Role</div><div class="tm-roles" role="radiogroup" aria-label="Role">'+roles.map(r => '<button type="button" class="fchip" role="radio" data-act="tmrole" data-v="'+r+'" aria-checked="'+(u.role===r)+'" aria-pressed="'+(u.role===r)+'"'+(lockRole?' disabled':'')+'>'+ROLE_LABEL[r]+'</button>').join("")+'</div>'+
     '<p class="muted tm-hint" id="tm_hint">'+esc(ROLE_HINT[u.role]||"")+'</p>'+
     '<div id="tm_perms">'+tmPermBoxes(u.role, S.tm.perms, lockRole)+'</div>'+
-    '<label class="lb" for="tm_p" style="margin-top:14px">'+(isNew?"First password (at least 8 characters)":"Reset password (optional)")+'</label>'+
-    '<input class="field" id="tm_p" type="text" minlength="8" autocomplete="new-password"'+(isNew?' required':'')+' placeholder="'+(isNew?"They can change it after signing in":"Leave empty to keep it. A new one signs them out everywhere.")+'">'+
     (isNew||self ? '' : '<label class="rs-chk"><input type="checkbox" id="tm_on"'+(u.disabled?'':' checked')+(lockRole?' disabled':'')+'> Account switched on (they can sign in)</label>')+
     '<div class="row" style="margin-top:16px">'+(isNew||self||lockRole?'':'<button type="button" class="btn sp bad" data-act="tmremove" data-v="'+esc(u.email)+'">Remove</button>')+
     '<button type="button" class="btn sp" data-act="close">Cancel</button><button class="btn pri sp" type="submit" id="tm_go">'+(isNew?"Add person":"Save changes")+'</button></div></form></div>';
   (isNew ? $("#tm_n") : $("#tm_n")).focus();
 }
+function tmGenPw(){
+  const L = "abcdefghjkmnpqrstuvwxyz", D = "23456789", r = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  let w = ""; for(let i=0;i<5;i++) w += L[r(L.length)];
+  let d = ""; for(let i=0;i<4;i++) d += D[r(D.length)];
+  return "Mypod-"+w+"-"+d;   // easy to read out on the phone, no 0/O or 1/l mix-ups
+}
+function tmShowPw(name, email, pw, isNew){
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet tm-done"><h2>'+(isNew?esc(name)+' added':'New password saved')+'</h2>'+
+    '<p class="muted" style="margin-top:-6px">Send these to '+esc(name.split(/\s+/)[0]||name)+'. This is the only time the password is shown.</p>'+
+    '<div class="tm-cred"><div><span>Email</span><b>'+esc(email)+'</b></div><div><span>Password</span><b id="tm_pwv">'+esc(pw)+'</b></div></div>'+
+    '<div class="row" style="margin-top:14px"><button type="button" class="btn sp" data-act="tmcopy">Copy</button>'+
+    '<a class="btn sp" href="https://wa.me/?text='+encodeURIComponent("MyPod Admin sign-in\nEmail: "+email+"\nPassword: "+pw+"\n"+location.href.split("?")[0])+'" target="_blank" rel="noopener">Send on WhatsApp</a>'+
+    '<button type="button" class="btn pri sp" data-act="close">Done</button></div></div></div>';
+  S.tmLast = "MyPod Admin sign-in\nEmail: "+email+"\nPassword: "+pw;
+}
 function tmAct(t, a){
+  if(a==="tmgen"){ const f = $("#tm_p"); if(f){ f.value = tmGenPw(); f.focus(); f.select(); } return true; }
+  if(a==="tmcopy"){ const txt = S.tmLast || ""; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied"), () => toast("Copy did not work. Write the password down.", true)); return true; }
   if(a==="tmnew"){ openTeamUser(""); return true; }
   if(a==="tmedit"){ openTeamUser(t.dataset.v); return true; }
   if(a==="tmopen"){ S.tab = "team"; S.team = null; render(); window.scrollTo(0,0); return true; }
@@ -2051,7 +2083,8 @@ async function submitTeam(e){
     if(i>=0) list[i] = d.user; else list.push(d.user);
     if(d.self && S.sess){ S.sess.name = d.user.name; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); }
     S.tm = null; $("#modal").innerHTML = ""; render();
-    toast(m.isNew ? d.user.name+" added. Share the email and first password with them." : "Saved"+(pw?". Their old sessions are signed out.":""));
+    if(pw && !d.self){ tmShowPw(d.user.name||d.user.email, d.user.email, pw.trim(), m.isNew); toast(m.isNew ? d.user.name+" added" : "Password changed. Their old sessions are signed out."); }
+    else toast(m.isNew ? d.user.name+" added. Share the email and first password with them." : "Saved"+(pw?". Your password is changed.":""));
   }catch(err){ go.disabled = false; go.textContent = m.isNew?"Add person":"Save changes"; toast(err.message, true); }
 }
 async function tmRemove(email){
