@@ -2890,6 +2890,56 @@ html[data-theme="light"] .v3pf-done p{color:#4b5563}
 .v3pf label{min-width:0}
 .v3pf input:not([type=checkbox]):not([type=file]),.v3pf textarea{width:100%;min-width:0;box-sizing:border-box}
 
+/* ---------- v3.38 liquid glass: floating header and bottom menu ---------- */
+:root{--lg-bg:rgba(12,13,16,.58);--lg-tint:linear-gradient(135deg,rgba(255,213,27,.12),rgba(255,255,255,.04) 55%,rgba(255,213,27,.05));
+  --lg-edge:rgba(255,213,27,.32);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px -14px rgba(0,0,0,.7);
+  --lg-blur:blur(24px) saturate(180%)}
+html[data-theme="light"]{--lg-bg:rgba(255,255,255,.62);--lg-tint:linear-gradient(135deg,rgba(255,213,27,.16),rgba(255,255,255,.5) 55%,rgba(255,213,27,.08));
+  --lg-edge:rgba(214,170,0,.42);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 34px -16px rgba(20,22,26,.35)}
+html header,html[data-theme="light"] header{position:sticky;top:10px;margin:10px auto 0;width:calc(100% - 20px);max-width:1240px;height:64px;padding:0 10px 0 14px;
+  border-radius:999px;background:var(--lg-tint),var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+  border:1.5px solid var(--lg-edge);box-shadow:var(--lg-shadow);box-sizing:border-box}
+html header.v3-scrolled{height:58px;border-color:var(--lg-edge);top:8px}
+/* the curved shine along the top edge, like light on glass */
+html header::before,html .appbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+html[data-theme="light"] header::before,html[data-theme="light"] .appbar::before{background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.75),rgba(255,255,255,0) 60%)}
+html header .brand img{border-radius:12px;box-shadow:0 6px 16px -8px rgba(255,213,27,.7)}
+@media(max-width:560px){ html header,html[data-theme="light"] header{width:calc(100% - 16px);margin-top:8px;height:60px;padding:0 8px 0 10px} html header .brand img{height:32px} }
+@media(max-width:760px){
+  html .appbar,html[data-theme="light"] .appbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:28px;
+    background:var(--lg-tint),var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);border:1.5px solid var(--lg-edge);box-shadow:var(--lg-shadow)}
+  html .appbar button{border-radius:22px;transition:background .25s,color .25s,transform .15s}
+  html .appbar button.on{color:var(--text);background:radial-gradient(90% 120% at 50% 0%,rgba(255,213,27,.34),rgba(255,213,27,.08) 70%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,213,27,.38)}
+  html[data-theme="light"] .appbar button.on{color:#14161b;background:radial-gradient(90% 120% at 50% 0%,rgba(255,213,27,.55),rgba(255,213,27,.18) 70%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(214,170,0,.45)}
+  html .appbar button.on svg{color:var(--y)}
+  html[data-theme="light"] .appbar button.on svg{color:#14161b}
+  body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .nbar{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .fabs{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-transparency:reduce){ html header,html .appbar{background:var(--panel)!important;-webkit-backdrop-filter:none;backdrop-filter:none} }
+
+/* ---------- v3.38 offers: Blinkit-style discount badges and crossed-out regular prices ---------- */
+.v3sg-off{display:inline-flex;align-items:baseline;gap:5px;padding:4px 9px 4px;margin:0 0 7px;border-radius:7px;background:#0c831f;color:#fff;
+  font-size:11.5px;line-height:1.15;letter-spacing:.02em;box-shadow:0 4px 10px -6px rgba(12,131,31,.9)}
+.v3sg-off b{font-weight:900}
+.v3sg-off small{font-size:10px;font-weight:700;opacity:.9;letter-spacing:0}
+.v3sg-was{display:block;margin:8px 0 -6px 2px;font-size:12.5px;font-weight:700;color:#8b909a;text-decoration-thickness:1.5px;text-decoration-color:#8b909a}
+.v3sg-was+.v3sg-tag{margin-top:8px}
+@media(max-width:560px){ .v3sg-was{font-size:11px;margin:6px 0 -4px 2px} .v3sg-was+.v3sg-tag{margin-top:6px} }
+.v3sg-tag b{font-weight:900}
+@media(max-width:560px){ .v3sg-off{font-size:10.5px;padding:3px 7px;margin-bottom:5px} .v3sg-off small{display:none} }
+.v3-offr{position:absolute;top:-11px;left:22px;z-index:2;padding:5px 11px;border-radius:8px;background:#0c831f;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 8px 16px -10px rgba(12,131,31,1)}
+.v3dc-ph{position:relative}
+.v3dc-offr{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:7px;background:#0c831f;color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.v3dc-tag s{font-size:11.5px;font-weight:600;color:#8b909a;text-decoration-thickness:1.5px;margin-right:2px}
+.v3dc-save{display:block;font-style:normal;font-size:11px;font-weight:800;color:#0c831f;margin-top:1px}
+.v3dc.soon .v3dc-offr{display:none}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -7126,16 +7176,17 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   function card(it){
     var s = st(it.name); if (s === 'off') return '';
     var price = it.prices && it.prices[size], ph = photo(it), soon = s === 'soon';
+    var deal = !soon && price && window.v3Deal ? v3Deal.of(it, size) : null, hasDeal = deal && deal.mrp && deal.pct >= 5;
     var meta = [where(it), hrs(it.dur)].filter(Boolean);
     return '<article class="v3dc' + (soon ? ' soon' : '') + '">' +
-      (ph ? '<div class="v3dc-ph"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' at MyPod" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')"></div>' : '') +
+      (ph ? '<div class="v3dc-ph"><img src="' + esc(ph) + '" alt="' + esc(it.name) + ' at MyPod" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')">' + (hasDeal ? '<span class="v3dc-offr">' + deal.pct + '% OFF</span>' : '') + '</div>' : '') +
       '<div class="v3dc-b"><h3>' + esc(it.name) + '</h3><p class="v3dc-d">' + esc(it.detail || '') + '</p>' +
       (it.product ? '<p class="v3dc-pr"><b>Product:</b> ' + esc(it.product) + '</p>' : '') +
       (it.warranty ? '<p class="v3dc-w"><b>Warranty:</b> ' + esc(it.warranty) + '</p>' : '') +
       '<p class="v3dc-m">' + meta.map(esc).join(' · ') + '</p>' +
       (it.inc && it.inc.length ? '<details class="v3dc-inc"><summary>What is included</summary><ul>' + it.inc.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '') +
       (it.group === 'ceramic' ? '<div class="v3dc-grid">' + SIZES.map(function(z){ return '<span' + (z === size ? ' class="on"' : '') + '><small>' + z + '</small>' + money(it.prices[z]) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="v3dc-f"><span class="v3dc-tag">' + (soon ? 'Coming soon' : price ? money(price) + ' <small>for ' + esc(size.toLowerCase() === 'suv' ? 'an SUV' : 'a ' + size.toLowerCase()) + '</small>' : '') + '</span>' +
+      '<div class="v3dc-f"><span class="v3dc-tag">' + (soon ? 'Coming soon' : price ? (hasDeal ? '<s>' + money(deal.mrp) + '</s> ' : '') + money(price) + ' <small>for ' + esc(size.toLowerCase() === 'suv' ? 'an SUV' : 'a ' + size.toLowerCase()) + '</small>' + (hasDeal ? '<em class="v3dc-save">You save ' + money(deal.off) + '</em>' : '') : '') + '</span>' +
       '<button type="button" class="v3dc-go" data-book="' + esc(it.name) + '"' + (soon ? ' disabled' : '') + '>' + (soon ? 'Coming soon' : 'Book now') +
       '<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div></div></article>';
   }
@@ -7291,24 +7342,40 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   if (typeof CATALOG === 'undefined') return;
   var KEY = 'mypod_services';
   var ORIG = { Car: CATALOG.Car.slice(), Bike: CATALOG.Bike.slice() };
-  var cfg = { cards:{}, packages:{}, tags:{}, links:{}, catalog:{} };
+  var cfg = { cards:{}, packages:{}, tags:{}, links:{}, offers:{}, catalog:{} };
   var get = function(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
   var put = function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
   var isNewSvc = function(v, n){ return (ORIG[v] || []).some(function(it){ return it.name === n && it.isNew; }); };
   var pst = function(v, n){ var s = cfg.packages[v + '|' + n]; if (s === 'off' || s === 'soon' || s === 'on') return s; return isNewSvc(v, n) ? 'soon' : 'on'; };   // new services wait for the owner
   var cst = function(k){ var s = cfg.cards[k]; return s === 'off' || s === 'soon' ? s : 'on'; };
   window.v3ServiceStatus = function(v, n){ return pst(v, n); };
+  /* v2.30 deals: price against the regular price (crossed out). APP_PCT is the WELCOME50 app offer on the first booking
+     (washes and detailing only, the same rule as the server). */
+  var APP_PCT = 50;
+  window.v3Deal = {
+    of:function(it, sz){ var p = it.prices[sz]; if (p == null) return null; var m = typeof listPrice === 'function' ? listPrice(it, sz) : null;
+      return { price:p, mrp:m, off:m ? m - p : 0, pct:m ? Math.floor((m - p) / m * 100) : 0 }; },
+    best:function(items, app){
+      var out = { pct:0, pctApp:0, from:null, many:false }, seen = 0;
+      items.forEach(function(it){ Object.keys(it.prices).forEach(function(z){ var d = v3Deal.of(it, z); if (!d) return; seen++;
+        if (d.pct > out.pct) out.pct = d.pct;
+        if (app && !it.isNew && d.mrp) { var pa = Math.floor((d.mrp - d.price * (1 - APP_PCT / 100)) / d.mrp * 100); if (pa > out.pctApp) out.pctApp = pa; }
+        if (!out.from || d.price < out.from.price) out.from = d; }); });
+      out.many = seen > 1; if (!out.pctApp) out.pctApp = out.pct; return out;
+    }
+  };
   var toastMsg = function(t){ try { if (typeof toast === 'function') toast(t); } catch(_){} };
   var WASH = ['Basic Wash', 'Express Plus'], DETAIL = ['Detail Boost', 'Interior Gold (Deep Cleaning)', 'Exterior Gold (Polish)', 'Ultimate Revival Detail'];
 
   /* the booking form only offers packages that are on or coming soon */
   /* prices, descriptions, photos, durations and places set in the admin app */
   var BASE = {};
-  ['Car', 'Bike'].forEach(function(v){ ORIG[v].forEach(function(it){ BASE[v + '|' + it.name] = { prices:Object.assign({}, it.prices), detail:it.detail, inc:(it.inc || []).slice(), img:it.img, dur:it.dur, modes:it.modes }; }); });
+  ['Car', 'Bike'].forEach(function(v){ ORIG[v].forEach(function(it){ BASE[v + '|' + it.name] = { prices:Object.assign({}, it.prices), mrp:it.mrp ? Object.assign({}, it.mrp) : null, detail:it.detail, inc:(it.inc || []).slice(), img:it.img, dur:it.dur, modes:it.modes }; }); });
   function applyOverrides(){
     ['Car', 'Bike'].forEach(function(v){ ORIG[v].forEach(function(it){
       var k = v + '|' + it.name, b = BASE[k], o = cfg.catalog[k] || {};
       it.prices = Object.assign({}, b.prices, o.prices || {});
+      it.mrp = o.mrp ? Object.assign({}, b.mrp || {}, o.mrp) : (b.mrp ? Object.assign({}, b.mrp) : undefined);   // v2.30 regular price set in admin
       it.detail = o.desc || b.detail; it.inc = o.inc && o.inc.length ? o.inc.slice() : b.inc.slice();
       it.img = o.photo || b.img; it.dur = +o.dur || b.dur; it.modes = o.modes && o.modes.length ? o.modes.slice() : b.modes;
       it.priceChanged = Object.keys(b.prices).some(function(z){ return it.prices[z] !== b.prices[z]; });
@@ -7355,11 +7422,23 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       var v = vt && /bike/i.test(vt.textContent) ? 'Bike' : 'Car', n = h.textContent.replace(/Coming soon$/, '').trim(), s = pst(v, n);
       c.hidden = s === 'off'; c.classList.toggle('v3-soon', s === 'soon');
       var it1 = (ORIG[v] || []).filter(function(x){ return x.name === n; })[0], pb = c.querySelector('.pxbadge');
-      if (it1 && pb && it1.priceChanged) {   // a price changed in the admin app: show it, without the old crossed-out price
-        var mn = Math.min.apply(null, Object.keys(it1.prices).map(function(z){ return it1.prices[z]; }));
-        pb.textContent = '\u20b9' + mn.toLocaleString('en-IN');
-        c.querySelectorAll('.pxmrp,.pxoff,.v3-save').forEach(function(x){ x.remove(); });
+      var pw = c.querySelector('.pxw');
+      if (it1 && pw && window.v3Deal) {   // v2.30: price, regular price and saving from the admin settings
+        var d0 = v3Deal.best([it1]).from, pb = pw.querySelector('.pxbadge'), pm = pw.querySelector('.pxmrp'), sv = pw.querySelector('.v3-save'), row = pw.querySelector('.pxrow');
+        if (d0 && pb) {
+          pb.textContent = '\u20b9' + d0.price.toLocaleString('en-IN');
+          if (d0.mrp) {
+            if (!pm && row) { pm = document.createElement('s'); pm.className = 'pxmrp'; row.appendChild(pm); }
+            if (pm) pm.textContent = '\u20b9' + d0.mrp.toLocaleString('en-IN');
+            if (!sv) { sv = document.createElement('span'); sv.className = 'v3-save'; pw.appendChild(sv); }
+            sv.innerHTML = 'Save ' + d0.pct + '%<small>(\u20b9' + d0.off.toLocaleString('en-IN') + ' off)</small>';
+          } else { if (pm) pm.remove(); if (sv) sv.remove(); }
+          pw.querySelectorAll('.pxoff').forEach(function(x){ x.remove(); });
+        }
       }
+      var best = it1 && window.v3Deal ? v3Deal.best([it1]) : null, rb = c.querySelector('.v3-offr');
+      if (best && best.pct >= 5 && s === 'on') { if (!rb) { rb = document.createElement('span'); rb.className = 'v3-offr'; c.insertBefore(rb, c.firstChild); } rb.textContent = (best.many ? 'Up to ' : '') + best.pct + '% OFF'; }
+      else if (rb) rb.remove();
       var bk = c.querySelector('.cardbook');
       if (bk) { if (!bk.dataset.label) bk.dataset.label = bk.innerHTML; bk.disabled = s === 'soon'; bk.innerHTML = s === 'soon' ? '<span>Coming soon</span>' : bk.dataset.label; }
       var badge = c.querySelector('.v3-soonb');
@@ -7383,6 +7462,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       var L = cfg.links[c.k]; li.classList.toggle('v3sg-link', !!(L && L.url) && s === 'on');
       var t = s === 'soon' ? 'Coming soon' : (cfg.tags[c.k] || (c.k === 'wash' ? fromPrice(WASH) : c.k === 'detail' ? fromPrice(DETAIL) : '') || li.dataset.tag || '');
       if (tag) tag.textContent = t;
+      heroOffer(li, c, s, tag);
       if (btn) btn.setAttribute('aria-label', c.t + (s === 'soon' ? ', coming soon' : ''));
     });
     /* keep the wide card first: if Car Wash is off, the first visible card goes wide */
@@ -7390,6 +7470,26 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     box.querySelectorAll('.v3sg-c').forEach(function(li){ li.classList.remove('big'); });
     if (vis.length % 2 === 1 && vis[0]) vis[0].classList.add('big');
     box.hidden = !vis.length;
+  }
+  /* v2.30 Blinkit-style offer on the homepage cards: "UP TO 60% OFF" and the regular price crossed out */
+  function heroOffer(li, c, s, tag){
+    var b = li.querySelector('.v3sg-b'), ob = li.querySelector('.v3sg-off'), names = c.k === 'wash' ? WASH : c.k === 'detail' ? DETAIL : null;
+    var items = names ? ORIG.Car.filter(function(it){ return names.indexOf(it.name) >= 0 && pst('Car', it.name) === 'on'; }) : [];
+    var d = items.length && window.v3Deal ? v3Deal.best(items, true) : null, txt = cfg.offers[c.k] || '', sub = '';
+    if (!txt && d && d.pctApp >= 5) { txt = 'UP TO ' + d.pctApp + '% OFF'; if (d.pctApp > d.pct) sub = 'with app offer'; }
+    else if (!txt && d && d.pct >= 5) txt = 'UP TO ' + d.pct + '% OFF';
+    if (s !== 'on') txt = '';
+    if (txt) {
+      if (!ob) { ob = document.createElement('span'); ob.className = 'v3sg-off'; b.insertBefore(ob, b.firstChild); }
+      ob.innerHTML = '<b></b>' + (sub ? '<small></small>' : ''); ob.firstChild.textContent = txt; if (sub) ob.lastChild.textContent = sub;
+    } else if (ob) ob.remove();
+    var was = li.querySelector('.v3sg-was');
+    if (tag && s === 'on' && !cfg.tags[c.k] && d && d.from && d.from.mrp) {
+      if (!was) { was = document.createElement('s'); was.className = 'v3sg-was'; tag.parentNode.insertBefore(was, tag); }
+      was.textContent = '₹' + d.from.mrp.toLocaleString('en-IN');
+      tag.innerHTML = 'From <b></b>'; tag.querySelector('b').textContent = '₹' + d.from.price.toLocaleString('en-IN');
+      tag.setAttribute('aria-label', 'From ₹' + d.from.price + ', regular price ₹' + d.from.mrp);
+    } else { if (was) was.remove(); if (tag) tag.removeAttribute('aria-label'); }
   }
   function apply(){
     rebuildCatalog(); markPriceCards(); markHeroCards();
@@ -7421,8 +7521,8 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     toastMsg((c ? c.t : 'This service') + ' is coming soon. Message us on WhatsApp and we will tell you when it opens.');
   }, true);
 
-  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {}, catalog:s.catalog || {} }; apply(); }
-  var cached = get(); if (cached && cached.s) take(cached.s); else { rebuildCatalog(); markHeroCards(); }
+  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {}, offers:s.offers || {}, catalog:s.catalog || {} }; apply(); }
+  var cached = get(); if (cached && cached.s) take(cached.s); else { rebuildCatalog(); markPriceCards(); markHeroCards(); }
   try {
     if (typeof LIVE !== 'undefined' && LIVE && typeof api === 'function')
       api('getServices', {}).then(function(r){ if (r && r.services) { put({ s:r.services, at:Date.now() }); take(r.services); } }, function(){});
