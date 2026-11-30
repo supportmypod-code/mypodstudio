@@ -474,6 +474,30 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .sv-bar.on{border-color:var(--y);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
 @media(min-width:900px){.sv-bar{bottom:16px}}
 @media(max-width:520px){.sv-row{flex-direction:column;align-items:stretch}.sv-seg{display:flex}.sv-o{flex:1;padding:9px 6px}.sv-tag{max-width:none}}
+/* v2.29 prices and details */
+.sv-pk .sv-name{gap:3px}
+.sv-sum{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sv-new{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--y);color:#07080a;margin-left:4px;vertical-align:2px}
+.sv-pctl{display:flex;align-items:center;gap:8px;flex:none}
+.sv-ed[aria-expanded="true"]{background:var(--y);color:#07080a;border-color:var(--y)}
+.sv-gnote{margin:2px 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:70ch}
+.sv-edit{display:flex;flex-direction:column;gap:12px;margin:0 0 12px;padding:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.sv-edit .field{width:100%;box-sizing:border-box;min-width:0}
+.sv-edit textarea.field{resize:vertical;font:inherit;font-size:14px;line-height:1.45}
+.sv-l{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted);min-width:0}
+.sv-l small{font-weight:500}
+.sv-fs{border:0;padding:0;margin:0;min-width:0}
+.sv-fs legend{padding:0;margin-bottom:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sv-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.sv-inr{position:relative;display:block}
+.sv-inr i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--muted);pointer-events:none}
+.sv-inr .field{padding-left:26px!important;font-variant-numeric:tabular-nums}
+.sv-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.sv-where{display:flex;flex-direction:column;gap:4px}
+.sv-where legend{margin-bottom:2px}
+.sv-edf{align-items:center;gap:10px;flex-wrap:wrap}
+.sv-edf .muted{font-size:12px}
+@media(max-width:520px){ .sv-pctl{flex-direction:column;align-items:stretch} .sv-ed{width:100%} .sv-two{grid-template-columns:1fr} }
 
 
 /* =====================================================================
@@ -654,6 +678,50 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .asav.off{background:var(--line2);color:var(--muted)}
 .asw{display:flex;flex-direction:column;min-width:0}
 .asw b{font-size:14.5px}.asw small{font-size:12.5px;color:var(--muted)}
+
+/* v2.29 PPF quotes */
+.qt-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.qt-f::-webkit-scrollbar{display:none}
+.qt-fc{flex:none;border:1px solid var(--line);background:var(--panel);color:inherit;font:600 13px var(--body);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.qt-fc b{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:2px}
+.qt-fc[aria-selected="true"]{background:var(--y);border-color:var(--y);color:#07080a}
+.qt-fc[aria-selected="true"] b{color:#07080a}
+.qt-fc:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.qt-c{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line)}
+.qt-c:hover{border-color:var(--y)}
+.qt-c:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.qt-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qt-top b{font-size:15.5px}
+.qt-car{font-size:13.5px;color:var(--muted)}
+.qt-cov{display:flex;flex-wrap:wrap;gap:5px}
+.qt-cov i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.qt-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qt-meta b{color:inherit;font-size:14px}
+.qt-c .qt-meta b{color:var(--text);white-space:nowrap}
+.qt-empty b{font-size:15px}.qt-empty p{margin:4px 0 0;font-size:13px}
+.qt-sh{display:flex;flex-direction:column;gap:14px}
+.qt-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-4px;font-size:12.5px}
+.qt-kv{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.qt-kv>div{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline}
+.qt-kv span{font-size:12.5px;color:var(--muted)}
+.qt-kv a{color:inherit;text-decoration:underline;text-decoration-color:var(--y);text-underline-offset:3px}
+.qt-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qt-ph a,.qt-phs{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel2)}
+.qt-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.qt-phs{animation:qtpulse 1.2s ease-in-out infinite alternate}
+.qt-phs.bad{display:grid;place-items:center;font-size:11px;color:var(--muted);animation:none}
+@keyframes qtpulse{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.qt-phs{animation:none}}
+.qt-fs{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0;min-width:0}
+.qt-fs legend{padding:0 6px;font-size:13px;font-weight:800}
+.qt-fs .field{width:100%;box-sizing:border-box;min-width:0}
+.qt-fs .row{gap:8px;flex-wrap:wrap}
+.qt-3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+@media(max-width:420px){.qt-3{grid-template-columns:1fr 1fr}.qt-3 label:first-child{grid-column:1/-1}}
+.qt-st{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.qt-st .btn.on{background:var(--y);color:#07080a;border-color:var(--y);opacity:1}
+.qt-bk{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(31,170,89,.14);border:1px solid rgba(31,170,89,.5);font-size:14px}
+.qt-bk .muted{font-size:12.5px}
 
 </style>
 </head>
@@ -856,10 +924,10 @@ const ICON = {
   chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>', staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.3 3.7 5.2"/>', tag:'<path d="M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };
 const TABS = [["board","Board","board"],["bookings","Bookings","list"],["staff","Staff","staff"],["insights","Insights","chart"],["more","More","user"]];
 const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", team:"Team", services:"Services", more:"More" };
+const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", team:"Team", services:"Services", quotes:"PPF quotes", more:"More" };
 
 function renderNav(){
-  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce"||S.tab==="team"||S.tab==="services")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
+  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce"||S.tab==="team"||S.tab==="services"||S.tab==="quotes")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
   $("#tabs").innerHTML = TABS.map(btn).join("");
   $("#rail").innerHTML = '<div class="brand"><img src="data:image/png;base64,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" alt="" width="32" height="32"><span class=\"mplogo\" role=\"img\" aria-label=\"MyPod Detailing Studio\"></span>Admin</div>'+TABS.map(btn).join("");
 }
@@ -870,12 +938,12 @@ function renderSync(){
   el.innerHTML = '<span class="dot '+cls+'"></span><span>'+txt+'</span>';
 }
 function render(){
-  { const nd = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[S.tab]; if(nd && !can(nd)) S.tab = "board"; }
+  { const nd = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services", quotes:"bookings" }[S.tab]; if(nd && !can(nd)) S.tab = "board"; }
   renderNav(); renderSync();
   $("#ttl").textContent = TITLES[S.tab];
   $("#fab").hidden = !(S.tab==="board" || S.tab==="bookings") || !!S.open || !can("create");
   wantPh = [];
-  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, team:vTeam, services:vServices, more:vMore2 }[S.tab];
+  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, team:vTeam, services:vServices, quotes:vQuotes, more:vMore2 }[S.tab];
   $("#view").innerHTML = (S.offline && S.loaded ? '<div class="banner">You\'re offline. Showing the last saved bookings. Changes need a connection.</div>' : "") + v();
   if(S.tab==="coupons" && !S.coupons) loadCoupons();
   if(wantPh.length) fetchPh();
@@ -1745,7 +1813,7 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on, off or coming soon"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
@@ -1774,7 +1842,10 @@ function gateNeed(el){
   if(a==="asg") return "edit";
   if(a==="tmopen") return "users";
   if(a==="svopen") return "services";
-  if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[el.dataset.t] || ""; }
+  if(a==="qtopenTab" || a==="qtopen") return "bookings";
+  if(a==="qtst") return "edit";
+  if(a==="qtbook") return "create";
+  if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services", quotes:"bookings" }[el.dataset.t] || ""; }
   return "";
 }
 function gateUI(root){
@@ -1787,7 +1858,7 @@ let gateQ = false;
 const gateObs = new MutationObserver(() => { if(gateQ) return; gateQ = true; Promise.resolve().then(() => { gateQ = false; gateUI(); }); });
 function gateStart(){ ["#app","#modal"].forEach(s => { const el = $(s); if(el) gateObs.observe(el, { childList:true, subtree:true }); }); }
 function permCheckTab(){
-  const need = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[S.tab];
+  const need = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services", quotes:"bookings" }[S.tab];
   if(need && !can(need)){ S.tab = "board"; render(); }
 }
 
@@ -2047,7 +2118,7 @@ function svLoad(){
     if(S.tab==="services") render();
   }).catch(e => { S.sv = { err:e.message }; if(S.tab==="services") render(); });
 }
-function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), links:L }; }
+function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), links:L, catalog:JSON.parse(JSON.stringify(s.catalog||{})) }; }
 function svDirty(){ return S.sv && S.sv.cur && JSON.stringify(S.sv.cur)!==S.sv.saved; }
 function svSeg(kind, key, val, label){
   return '<div class="sv-seg" role="radiogroup" aria-label="'+esc(label)+'">'+SV_STATES.map(st =>
@@ -2085,11 +2156,16 @@ function vServices(){
   h += '<section class="card"><div class="sv-h"><h3>Homepage service cards</h3><span class="muted">'+cardsC.on+' on · '+cardsC.soon+' coming soon · '+cardsC.off+' off</span></div>'+
     '<div class="sv-cards">'+m.cards.map(cardRow).join("")+'</div>'+
     '<p class="muted" style="font-size:12px;margin:10px 0 0">Leave the tag empty to use the default shown in grey. A link can be another website (https://…), a page on your site (/cafe.html), a phone number (tel:+918167504253) or an email (mailto:…).</p></section>';
-  ["Car","Bike"].forEach(v => {
-    const list = (m.packages||{})[v] || [], cc = svCount(list, n => c.packages[v+"|"+n]);
-    h += '<section class="card"><div class="sv-h"><h3>'+v+' packages</h3><span class="muted">'+cc.on+' on · '+cc.soon+' coming soon · '+cc.off+' off</span></div>'+
-      list.map(n => row("pkg", v+"|"+n, n)).join("")+'</section>';
+  h += '<div class="card sv-intro"><p><b>Prices and details.</b> Tap <b>Edit</b> on any package to change its price for each size, how long it takes, where you do it, its description and photo. Empty boxes use the price shown in grey.</p></div>';
+  svGroups().forEach(g => {
+    if(!g.keys.length) return;
+    const cc = svCount(g.keys, k => svPst(k));
+    h += '<section class="card"><div class="sv-h"><h3>'+esc(g.title)+'</h3><span class="muted">'+cc.on+' on · '+cc.soon+' coming soon · '+cc.off+' off</span></div>'+
+      (g.note ? '<p class="sv-gnote">'+esc(g.note)+'</p>' : '')+g.keys.map(svPkgRow).join("")+'</section>';
   });
+  const ppf = svPst(SV_PPF);
+  h += '<section class="card"><div class="sv-h"><h3>Paint protection film (PPF)</h3><span class="muted">Quote on request</span></div>'+
+    '<div class="sv-row sv-is-'+ppf+'"><div class="sv-name"><b>PPF quote requests</b><span class="sv-sum">Customers send their car and the areas to cover. You reply with a price in <b>PPF quotes</b>.</span></div>'+svSeg("pkg", SV_PPF, ppf, "PPF quote requests")+'</div></section>';
   const dirty = svDirty();
   h += '<div class="sv-bar'+(dirty?' on':'')+'"><span>'+(dirty?'You have changes that are not on the website yet.':'Everything is saved. The website shows these settings.')+'</span>'+
     '<div class="row"><button class="btn sm" data-act="svundo"'+(dirty?'':' disabled')+'>Undo</button><button class="btn pri sm" data-act="svsave" id="sv_go"'+(dirty?'':' disabled')+'>Save changes</button></div></div></div>';
@@ -2100,16 +2176,20 @@ function svAct(t, a){
   if(a==="svreload"){ S.sv = null; render(); return true; }
   if(!S.sv || !S.sv.cur) return false;
   if(a==="svset"){
-    const map = t.dataset.k==="card" ? S.sv.cur.cards : S.sv.cur.packages, v = t.dataset.v;
-    if(v==="on") delete map[t.dataset.id]; else map[t.dataset.id] = v;
+    const map = t.dataset.k==="card" ? S.sv.cur.cards : S.sv.cur.packages, v = t.dataset.v, nw = t.dataset.k!=="card" && svIsNew(t.dataset.id);
+    if(v==="on" && !nw) delete map[t.dataset.id]; else map[t.dataset.id] = v;   // new services stay "Coming soon" unless switched on
     const y = window.scrollY; render(); window.scrollTo(0, y); return true;
   }
+  if(a==="svedit"){ const k = t.dataset.id; S.sv.open = S.sv.open || {}; S.sv.open[k] = !S.sv.open[k]; const y = window.scrollY; render(); window.scrollTo(0, y);
+    if(S.sv.open[k]){ const f = document.querySelector('.sv-edit[data-k="'+CSS.escape(k)+'"] input'); if(f) f.focus({ preventScroll:true }); } return true; }
+  if(a==="svreset"){ delete S.sv.cur.catalog[t.dataset.id]; const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
   if(a==="svundo"){ S.sv.cur = JSON.parse(S.sv.saved); const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
   if(a==="svsave"){ svSave(); return true; }
   return false;
 }
 function svInput(e){
   const d = e.target.dataset || {}; if(!S.sv || !S.sv.cur) return false;
+  if(d.svc) return svField(e.target);
   if(d.svlink){ const u = e.target.value.trim(), L = S.sv.cur.links;
     if(u) L[d.svlink] = { url:u, newTab:!!(L[d.svlink]&&L[d.svlink].newTab) }; else delete L[d.svlink];
     const nt = document.querySelector('[data-svnew="'+d.svlink+'"]'); if(nt){ nt.disabled = !u; if(!u) nt.checked = false; }
@@ -2144,6 +2224,112 @@ async function svSave(){
   }catch(err){ if(go){ go.disabled = false; go.textContent = "Save changes"; } toast(err.message, true); }
 }
 
+/* ---- v2.29 prices, durations and details for every package ---- */
+const SV_PPF = "Car|Paint Protection Film";
+const SV_DETAIL = ["Detail Boost","Interior Gold (Deep Cleaning)","Exterior Gold (Polish)","Ultimate Revival Detail"];
+const SV_SZ_SHORT = { "Hatchback":"Hatchback", "Sedan":"Sedan", "SUV":"SUV", "Naked Bike":"Naked", "Covered Bike":"Covered" };
+const svInr = n => "₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+function svDet(k){ return ((S.sv.meta||{}).detail||{})[k] || { defaults:{ prices:{}, dur:0, modes:["Doorstep","Drive-through"], addon:0 }, isNew:false, group:"" }; }
+function svIsNew(k){ return !!svDet(k).isNew; }
+function svPst(k){ const v = S.sv.cur.packages[k]; return v==="on"||v==="soon"||v==="off" ? v : (svIsNew(k) ? "soon" : "on"); }
+function svGroups(){
+  const m = S.sv.meta, car = (m.packages||{}).Car || [], bike = (m.packages||{}).Bike || [];
+  const gOf = n => { const g = svDet("Car|"+n).group; return g || (SV_DETAIL.indexOf(n)>=0 ? "detail" : "wash"); };
+  const pick = g => car.filter(n => gOf(n)===g).map(n => "Car|"+n);
+  return [
+    { title:"Car washes", keys:pick("wash") },
+    { title:"Car detailing packages", keys:pick("detail") },
+    { title:"Ceramic coating", keys:pick("ceramic"), note:"New. Done at the studio. Set your prices, then switch each one on." },
+    { title:"Headlight restoration", keys:pick("headlight"), note:"Booked on its own, or added to Detail Boost, Interior Gold or Exterior Gold for the add-on price. Ultimate Revival already includes it, so it is never charged twice." },
+    { title:"Glass treatment", keys:pick("glass"), note:"Booked on its own or added to a detailing package. Different from the glass polish in Exterior Gold." },
+    { title:"Bike packages", keys:bike.map(n => "Bike|"+n) }
+  ];
+}
+function svEff(k){
+  const d = svDet(k).defaults || {}, o = S.sv.cur.catalog[k] || {};
+  return { prices:Object.assign({}, d.prices||{}, o.prices||{}), dur:+o.dur || +d.dur || 0, modes:(o.modes && o.modes.length ? o.modes : (d.modes || ["Doorstep","Drive-through"])), addon:+o.addon || +d.addon || 0 };
+}
+function svSum(k){
+  const e = svEff(k), sz = Object.keys(e.prices), pr = sz.map(z => e.prices[z]), lo = Math.min.apply(null, pr), hi = Math.max.apply(null, pr);
+  const place = e.modes.length>1 ? "Doorstep or studio" : e.modes[0]==="Doorstep" ? "Doorstep only" : "Studio only";
+  return (pr.length ? (lo===hi ? svInr(lo) : svInr(lo)+" to "+svInr(hi)) : "") + (e.dur ? " · "+svMin(e.dur) : "") + " · "+place + (e.addon ? " · Add-on "+svInr(e.addon) : "") +
+    (S.sv.cur.catalog[k] && Object.keys(S.sv.cur.catalog[k]).length ? " · Edited" : "");
+}
+function svMin(m){ m = +m; return m<60 ? m+" min" : (m%60 ? Math.floor(m/60)+" h "+(m%60)+" min" : (m/60)+(m===60?" hour":" hours")); }
+function svPkgRow(k){
+  const n = k.split("|")[1], v = svPst(k), open = !!(S.sv.open||{})[k], det = svDet(k);
+  return '<div class="sv-row sv-pk sv-is-'+v+'"><div class="sv-name"><b>'+esc(n)+(det.isNew?' <em class="sv-new">New</em>':'')+'</b><span class="sv-sum" data-sum="'+esc(k)+'">'+esc(svSum(k))+'</span></div>'+
+    '<div class="sv-pctl">'+svSeg("pkg", k, v, n)+'<button type="button" class="btn sm sv-ed" data-act="svedit" data-id="'+esc(k)+'" aria-expanded="'+open+'">'+(open?'Done':'Edit')+'</button></div></div>'+
+    (open ? svEditor(k) : '');
+}
+function svEditor(k){
+  const det = svDet(k), d = det.defaults || {}, o = S.sv.cur.catalog[k] || {}, e = svEff(k), sizes = Object.keys(d.prices || {}), id = k.replace(/[^a-z0-9]/gi, "_");
+  const num = (f, val, ph, lab, extra) => '<label class="sv-l">'+lab+'<span class="sv-inr"><i>₹</i><input class="field" data-svc="'+esc(k)+'" data-f="'+f+'" type="number" inputmode="numeric" min="0" step="1" value="'+(val||val===0?esc(val):"")+'" placeholder="'+esc(ph)+'"'+(extra||"")+'></span></label>';
+  const isAdd = det.group==="headlight" || det.group==="glass";
+  return '<div class="sv-edit" data-k="'+esc(k)+'">'+
+    '<fieldset class="sv-fs"><legend>Price for each size</legend><div class="sv-prices">'+
+      sizes.map(z => num("p:"+z, (o.prices||{})[z], String(d.prices[z]), esc(z))).join("")+'</div></fieldset>'+
+    (isAdd ? '<div class="sv-two">'+num("addon", o.addon, String(d.addon||""), 'Add-on price <small>(with a detailing package)</small>')+'</div>' : '')+
+    '<div class="sv-two"><label class="sv-l">Time it takes <small>(minutes)</small><input class="field" data-svc="'+esc(k)+'" data-f="dur" type="number" inputmode="numeric" min="15" max="1440" step="5" value="'+esc(o.dur||"")+'" placeholder="'+esc(d.dur ? String(d.dur) : "Standard slot")+'"></label>'+
+      '<fieldset class="sv-fs sv-where"><legend>Where you do it</legend>'+
+        ["Doorstep","Drive-through"].map(md => '<label class="rs-chk"><input type="checkbox" data-svc="'+esc(k)+'" data-f="m:'+md+'"'+(e.modes.indexOf(md)>=0?' checked':'')+'> '+(md==="Doorstep"?"At the doorstep":"At the studio")+'</label>').join("")+'</fieldset></div>'+
+    '<label class="sv-l">Description <small>(one or two lines, up to 300 letters)</small><textarea class="field" rows="2" maxlength="300" data-svc="'+esc(k)+'" data-f="desc" placeholder="Empty: uses the text on the website now">'+esc(o.desc||"")+'</textarea></label>'+
+    '<label class="sv-l">What is included <small>(one item per line)</small><textarea class="field" rows="4" data-svc="'+esc(k)+'" data-f="inc" placeholder="Empty: uses the list on the website now">'+esc((o.inc||[]).join("\n"))+'</textarea></label>'+
+    '<label class="sv-l">Photo link <small>(https://… or images/… on your site)</small><input class="field" data-svc="'+esc(k)+'" data-f="photo" type="url" inputmode="url" maxlength="500" value="'+esc(o.photo||"")+'" placeholder="Empty: uses the current photo" autocapitalize="off" spellcheck="false"></label>'+
+    '<div class="row sv-edf"><button type="button" class="btn sm" data-act="svreset" data-id="'+esc(k)+'"'+(Object.keys(o).length?'':' disabled')+'>Use the defaults</button><span class="muted">Changes go live when you tap Save changes.</span></div>'+
+  '</div>';
+}
+function svField(el){
+  const k = el.dataset.svc, f = el.dataset.f, cat = S.sv.cur.catalog, o = cat[k] = cat[k] || {};
+  const val = el.value.trim();
+  if(f.indexOf("p:")===0){ const z = f.slice(2); o.prices = o.prices || {}; if(val==="") delete o.prices[z]; else o.prices[z] = Math.round(+val); if(!Object.keys(o.prices).length) delete o.prices; }
+  else if(f==="addon" || f==="dur"){ if(val==="") delete o[f]; else o[f] = Math.round(+val); }
+  else if(f==="desc" || f==="photo"){ if(val) o[f] = f==="desc" ? el.value.replace(/\s+/g, " ").trim() : val; else delete o[f]; }
+  else if(f==="inc"){ const L = el.value.split("\n").map(x => x.trim()).filter(Boolean); if(L.length) o.inc = L; else delete o.inc; }
+  else if(f.indexOf("m:")===0){
+    const box = el.closest(".sv-edit"), on = [...box.querySelectorAll('input[data-f^="m:"]')].filter(x => x.checked).map(x => x.dataset.f.slice(2));
+    if(!on.length){ el.checked = true; toast("Keep at least one place: the doorstep or the studio.", true); return true; }
+    const dm = (svDet(k).defaults||{}).modes || ["Doorstep","Drive-through"];
+    if(on.slice().sort().join()===dm.slice().sort().join()) delete o.modes; else o.modes = on;
+  }
+  if(!Object.keys(o).length) delete cat[k];
+  const sum = document.querySelector('[data-sum="'+CSS.escape(k)+'"]'); if(sum) sum.textContent = svSum(k);
+  const rs = el.closest(".sv-edit") && el.closest(".sv-edit").querySelector('[data-act="svreset"]'); if(rs) rs.disabled = !cat[k];
+  svBar(); return true;
+}
+/* demo data in the same shape as the server */
+const SV_DEMO_BASE = { Car:{ "Basic Wash":{Hatchback:550,Sedan:600,SUV:650}, "Express Plus":{Hatchback:750,Sedan:750,SUV:850}, "Detail Boost":{Hatchback:1400,Sedan:1500,SUV:1600},
+  "Interior Gold (Deep Cleaning)":{Hatchback:2800,Sedan:3000,SUV:3200}, "Exterior Gold (Polish)":{Hatchback:3500,Sedan:3800,SUV:4500}, "Ultimate Revival Detail":{Hatchback:5500,Sedan:5800,SUV:6500} },
+  Bike:{ "Go Premium":{"Naked Bike":250,"Covered Bike":300}, "Detail Boost":{"Naked Bike":800,"Covered Bike":900}, "Ultimate Pods":{"Naked Bike":1500,"Covered Bike":1900} } };
+const SV_DEMO_NEW = { "Ceramic Coating 1-Year":{group:"ceramic",prices:{Hatchback:9999,Sedan:11999,SUV:13999},dur:360,modes:["Drive-through"]},
+  "Ceramic Coating 3-Year":{group:"ceramic",prices:{Hatchback:17999,Sedan:19999,SUV:22999},dur:480,modes:["Drive-through"]},
+  "Premium Ceramic Coating":{group:"ceramic",prices:{Hatchback:27999,Sedan:31999,SUV:35999},dur:600,modes:["Drive-through"]},
+  "Headlight Restoration":{group:"headlight",prices:{Hatchback:999,Sedan:1099,SUV:1199},dur:60,addon:699},
+  "Glass Water-spot Removal":{group:"glass",prices:{Hatchback:1199,Sedan:1399,SUV:1599},dur:75,addon:899},
+  "Windscreen Rain Repellent":{group:"glass",prices:{Hatchback:599,Sedan:699,SUV:799},dur:30,addon:449},
+  "All-glass Protection":{group:"glass",prices:{Hatchback:1799,Sedan:1999,SUV:2399},dur:90,addon:1299} };
+function demoSvc(action, p){
+  if(action!=="adminServicesGet" && action!=="adminServicesSave") return null;
+  const sv = S.demoSvc = S.demoSvc || { cards:{}, packages:{}, tags:{}, links:{}, catalog:{} };
+  if(action==="adminServicesSave"){
+    const n = p.services || {}, pk = n.packages || {};
+    const st = (v, nm) => pk[v+"|"+nm] || (SV_DEMO_NEW[nm] && v==="Car" ? "soon" : "on");
+    if(Object.keys(SV_DEMO_BASE.Car).concat(Object.keys(SV_DEMO_NEW)).every(nm => st("Car", nm)!=="on")) return { ok:false, code:"bad", message:"Keep at least one car package on, or customers cannot book a car at all." };
+    if(Object.keys(SV_DEMO_BASE.Bike).every(nm => st("Bike", nm)!=="on")) return { ok:false, code:"bad", message:"Keep at least one bike package on, or customers cannot book a bike at all." };
+    for(const k in (n.catalog||{})){ const o = n.catalog[k], nm = k.split("|")[1];
+      for(const z in (o.prices||{})) if(!(o.prices[z]>=1 && o.prices[z]<=500000)) return { ok:false, code:"bad", message:"Check the "+z+" price for "+nm+" (₹1 to ₹5,00,000)." };
+      if(o.dur && !(o.dur>=15 && o.dur<=1440)) return { ok:false, code:"bad", message:"The duration for "+nm+" must be 15 to 1440 minutes." }; }
+    S.demoSvc = JSON.parse(JSON.stringify(Object.assign({}, n, { catalog:n.catalog || sv.catalog, updatedAt:new Date().toISOString(), updatedBy:(S.sess||{}).email })));
+    return { ok:true, services:JSON.parse(JSON.stringify(S.demoSvc)) };
+  }
+  const detail = {}, pkgs = { Car:Object.keys(SV_DEMO_BASE.Car).concat(Object.keys(SV_DEMO_NEW)), Bike:Object.keys(SV_DEMO_BASE.Bike) };
+  Object.keys(pkgs).forEach(v => pkgs[v].forEach(nm => { const nw = v==="Car" && SV_DEMO_NEW[nm];
+    detail[v+"|"+nm] = { vehicle:v, name:nm, isNew:!!nw, group:nw ? nw.group : "", defaults:{ prices:nw ? nw.prices : SV_DEMO_BASE[v][nm], dur:nw ? nw.dur : 0, modes:(nw && nw.modes) || ["Doorstep","Drive-through"], addon:nw && nw.addon || 0 }, override:(sv.catalog||{})[v+"|"+nm] || {} }; }));
+  return { ok:true, services:JSON.parse(JSON.stringify(sv)),
+    cards:[["wash","Car Wash"],["detail","Car Detailing"],["dent","Denting & Painting"],["mod","Modifications & Accessories"],["cafe","Cafe Bookings"],["event","Events & Parties"],["pod","MYPOD Modular Spaces"]].map(c => ({ key:c[0], title:c[1] })),
+    packages:pkgs, detail, sizes:{ Car:["Hatchback","Sedan","SUV"], Bike:["Naked Bike","Covered Bike"] } };
+}
+
 /* ============ v2.26 website look: More as service cards, sheet headers, toast card ============ */
 const MORE_ICON = {
   add:'<path d="M12 5v14M5 12h14"/>', coupons:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/>',
@@ -2152,6 +2338,7 @@ const MORE_ICON = {
   closeday:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
   alerts:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  quotes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2160,6 +2347,7 @@ function moreTile(k, act, title, sub, extra){
   return '<button class="mt mt-'+k+'" data-act="'+act+'"'+(extra||"")+'><span class="mt-t">'+esc(title)+'</span><span class="mt-s">'+esc(sub)+'</span>'+ARROW+moreIco(k)+'</button>';
 }
 function vMore2(){
+  if(!S.qt && can("bookings") && typeof qtLoad==="function") qtLoad();
   const u = S.sess || { name:"Demo", email:"demo@example.com" };
   const th = { auto:"Match device", light:"Light", dark:"Dark" }[S.theme];
   const ini = String(u.name||u.email||"?").trim().split(/\s+/).slice(0,2).map(x => x[0]||"").join("").toUpperCase();
@@ -2167,7 +2355,8 @@ function vMore2(){
     '<div class="card acct"><span class="acct-av">'+esc(ini)+'</span><div class="acct-w"><b>'+esc(u.name||"Admin")+'</b><small>'+esc(u.email||"")+'</small></div><span class="chip s-ok">'+esc(roleLabel())+'</span></div>'+
     '<div class="mgrid">'+
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
-      moreTile("services","svopen","Services","On, coming soon, off and links")+
+      moreTile("services","svopen","Services","Prices, details, on or off")+
+      moreTile("quotes","qtopenTab","PPF quotes", (S.qt && S.qt.list) ? (qtNewCount() ? qtNewCount()+" new to answer" : "Quote, then book") : "Quote, then book")+
       moreTile("announce","tab","Announcement","Sale banner or closed notice"," data-t=\"announce\"")+
       moreTile("coupons","tab","Coupons","Flyer codes and how they are used"," data-t=\"coupons\"")+
       moreTile("team","tmopen","Team","People and permissions")+
@@ -2394,6 +2583,157 @@ function demoAssign(action, p){
   return null;
 }
 
+/* ============ v2.29 PPF quotes: enquiries from the website, quote, then book ============ */
+const QT_ST = ["New","Quoted","Accepted","Booked","Declined","Closed"];
+const QT_CHIP = { New:"s-info", Quoted:"s-warn", Accepted:"s-ok", Booked:"s-ok", Declined:"s-bad", Closed:"" };
+const QT_TIMES = ["9:00 AM","10:40 AM","12:20 PM","2:00 PM","3:40 PM","5:20 PM","7:00 PM"];
+function qtLoad(){
+  S.qt = Object.assign(S.qt || {}, { loading:true, err:"" });
+  api("adminQuotes", {}).then(d => { S.qt = Object.assign(S.qt, { loading:false, list:d.quotes || [], at:Date.now() }); if(S.tab==="quotes" || (S.tab==="more" && !$("#modal").innerHTML)) render(); })
+    .catch(e => { S.qt = Object.assign(S.qt, { loading:false, err:e.message }); if(S.tab==="quotes") render(); });
+}
+function qtCar(q){ return [q.brand, q.model, q.year].filter(Boolean).join(" ") || "Car not given"; }
+function qtNewCount(){ return ((S.qt||{}).list || []).filter(q => q.status==="New").length; }
+function vQuotes(){
+  if(!can("bookings")) return '<div class="card"><p>Your account cannot see quotes.</p></div>';
+  if(!S.qt || (!S.qt.list && !S.qt.loading && !S.qt.err)) qtLoad();
+  if(S.qt.loading && !S.qt.list) return '<div class="gap"><div class="card tm-sk"></div><div class="card tm-sk"></div></div>';
+  if(S.qt.err && !S.qt.list) return '<div class="banner">'+esc(S.qt.err)+'</div><button class="btn" data-act="qtreload">Try again</button>';
+  const L = S.qt.list || [], f = S.qt.f || "open";
+  const groups = { open:q => q.status==="New" || q.status==="Quoted" || q.status==="Accepted", New:q => q.status==="New", Quoted:q => q.status==="Quoted", Accepted:q => q.status==="Accepted", Booked:q => q.status==="Booked", done:q => q.status==="Declined" || q.status==="Closed", all:() => true };
+  const lab = { open:"Open", New:"New", Quoted:"Quoted", Accepted:"Accepted", Booked:"Booked", done:"Closed", all:"All" };
+  const shown = L.filter(groups[f]);
+  let h = '<div class="gap qt">'+
+    '<div class="qt-f" role="tablist" aria-label="Filter quotes">'+Object.keys(lab).map(k => { const n = L.filter(groups[k]).length;
+      return '<button type="button" role="tab" class="qt-fc" data-act="qtf" data-v="'+k+'" aria-selected="'+(f===k)+'">'+lab[k]+' <b>'+n+'</b></button>'; }).join("")+'</div>';
+  if(!shown.length) h += '<div class="card qt-empty"><b>'+(L.length ? "Nothing here." : "No PPF requests yet.")+'</b><p class="muted">'+(L.length ? "Pick another filter above." : "When a customer taps Get a quote on the website, the request shows here and you get an email.")+'</p></div>';
+  h += shown.map(q => '<button type="button" class="card qt-c" data-act="qtopen" data-id="'+esc(q.id)+'">'+
+      '<span class="qt-top"><b>'+esc(q.name)+'</b><span class="chip '+(QT_CHIP[q.status]||"")+'">'+esc(q.status)+'</span></span>'+
+      '<span class="qt-car">'+esc(qtCar(q))+'</span>'+
+      '<span class="qt-cov">'+q.coverage.map(c => '<i>'+esc(c)+'</i>').join("")+'</span>'+
+      '<span class="qt-meta"><span>'+esc(q.id)+' · '+esc(qtWhen(q.created))+(q.photos ? ' · '+q.photos+(q.photos>1?' photos':' photo') : '')+'</span><b>'+(q.quote ? svInr(q.quote) : 'No quote yet')+'</b></span>'+
+    '</button>').join("");
+  h += '<p class="muted" style="font-size:12px;text-align:center;margin:4px 0 0">Requests are saved in the "PPF Enquiries" tab of your Google Sheet. Photos are in the "MyPod PPF Enquiries" Drive folder.</p></div>';
+  return h;
+}
+function qtWhen(s){
+  const t = Date.parse(String(s).replace(" ", "T")+":00+05:30"); if(isNaN(t)) return s;
+  const h = (Date.now()-t)/36e5; return h<24 ? ago(t) : h<48 ? "yesterday" : Math.round(h/24)+" days ago";
+}
+function qtOpen(id){
+  const q = (S.qt.list||[]).find(x => x.id===id); if(!q) return;
+  const ph = q.phone, msg = "Hi "+(q.name.split(/\s+/)[0]||"")+", this is MyPod Detailing Studio about your PPF request "+q.id+" for your "+qtCar(q)+" ("+q.coverage.join(", ")+").";
+  const can_e = can("edit"), can_q = can("payments"), can_c = can("create"), open = q.status!=="Booked" && q.status!=="Closed" && q.status!=="Declined";
+  let h = '<div class="scrim" data-act="closeScrim"><form class="sheet qt-sh" id="qtf" data-id="'+esc(q.id)+'" autocomplete="off"><h2>'+esc(q.name)+'</h2>'+
+    '<div class="qt-who"><span class="chip '+(QT_CHIP[q.status]||"")+'">'+esc(q.status)+'</span><span class="muted">'+esc(q.id)+' · '+esc(qtWhen(q.created))+'</span></div>'+
+    '<div class="qt-kv">'+
+      '<div><span>Mobile</span><b><a href="tel:+91'+esc(ph)+'">'+esc(ph.replace(/(\d{5})(\d{5})/, "$1 $2"))+'</a> · <a href="https://wa.me/91'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a></b></div>'+
+      (q.email ? '<div><span>Email</span><b>'+esc(q.email)+'</b></div>' : '')+
+      '<div><span>Car</span><b>'+esc(qtCar(q))+'</b></div>'+
+      '<div><span>Areas</span><b class="qt-cov">'+q.coverage.map(c => '<i>'+esc(c)+'</i>').join("")+'</b></div>'+
+      (q.notes ? '<div><span>Notes</span><b>'+esc(q.notes)+'</b></div>' : '')+
+    '</div>'+
+    (q.photos ? '<div class="qt-ph" id="qt_ph" aria-live="polite">'+Array.from({ length:q.photos }, () => '<span class="qt-phs"></span>').join("")+'</div>' : '<p class="muted" style="font-size:13px;margin:0">No photos sent.</p>');
+  if(q.bookingId) h += '<div class="qt-bk"><b>Booked: '+esc(q.bookingId)+'</b><span class="muted">It is in Bookings like any other job.</span></div>';
+  if(can_q && q.status!=="Booked") h += '<fieldset class="qt-fs"><legend>'+(q.quote ? 'Your quote' : 'Send a quote')+'</legend>'+
+      '<label class="sv-l">Price<span class="sv-inr"><i>₹</i><input class="field" name="quote" type="number" inputmode="numeric" min="100" step="1" required value="'+(q.quote||"")+'" placeholder="For example 45000"></span></label>'+
+      '<label class="sv-l">Note for the customer <small>(optional)</small><textarea class="field" name="note" rows="2" maxlength="600" placeholder="Film brand, warranty, how long the car stays at the studio">'+esc(q.quoteNote||"")+'</textarea></label>'+
+      (q.email ? '<label class="rs-chk"><input type="checkbox" name="email" checked> Email the quote to '+esc(q.email)+'</label>' : '')+
+      '<div class="row"><button class="btn pri" id="qt_go">'+(q.quote ? 'Update quote' : 'Save quote')+'</button><button type="button" class="btn" data-act="qtwa" data-id="'+esc(q.id)+'">Send on WhatsApp</button></div>'+
+      (q.quotedAt ? '<p class="muted" style="font-size:12px;margin:0">Quoted '+esc(qtWhen(q.quotedAt))+(q.quotedBy ? ' by '+esc(q.quotedBy) : '')+'</p>' : '')+
+    '</fieldset>';
+  if(can_e && q.status!=="Booked") h += '<div class="qt-st"><span class="muted">Mark as</span>'+["Accepted","Declined","Closed"].map(v => '<button type="button" class="btn sm'+(q.status===v?' on':'')+'" data-act="qtst" data-id="'+esc(q.id)+'" data-v="'+v+'"'+(q.status===v?' disabled':'')+'>'+v+'</button>').join("")+
+    (!open ? '<button type="button" class="btn sm" data-act="qtst" data-id="'+esc(q.id)+'" data-v="'+(q.quote?"Quoted":"New")+'">Reopen</button>' : '')+'</div>';
+  if(can_c && !q.bookingId && q.quote && open){
+    const d0 = new Date(Date.now() + 864e5), ymd = d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0")+"-"+String(d0.getDate()).padStart(2,"0");
+    h += '<fieldset class="qt-fs"><legend>Book the appointment</legend><p class="muted" style="font-size:12.5px;margin:-2px 0 0">Adds a studio booking for '+svInr(q.quote)+', pay after service. The customer gets the usual confirmation.</p>'+
+      '<div class="qt-3"><label class="sv-l">Date<input class="field" type="date" id="qt_d" value="'+ymd+'" min="'+today()+'"></label>'+
+      '<label class="sv-l">Time<select class="field" id="qt_t">'+QT_TIMES.map(t => '<option>'+t+'</option>').join("")+'</select></label>'+
+      '<label class="sv-l">Size<select class="field" id="qt_z"><option>Hatchback</option><option selected>Sedan</option><option>SUV</option></select></label></div>'+
+      '<button type="button" class="btn pri" style="width:100%" data-act="qtbook" data-id="'+esc(q.id)+'" id="qt_bk">Book appointment</button></fieldset>';
+  } else if(!can_q && !q.quote && open) h += '<p class="muted" style="font-size:12.5px;margin:0">The owner or front desk sets the price for this request.</p>';
+  else if(can_c && !q.bookingId && !q.quote && open) h += '<p class="muted" style="font-size:12.5px;margin:0">Save a quote first. Then you can book the appointment here.</p>';
+  h += '</form></div>';
+  $("#modal").innerHTML = h;
+  if(q.photos) api("adminQuotePhotos", { id:q.id }).then(d => {
+    const box = $("#qt_ph"); if(!box) return;
+    box.innerHTML = (d.photos||[]).map((u, i) => u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Photo '+(i+1)+', open full size"><img src="'+esc(u)+'" alt="Photo '+(i+1)+' from '+esc(q.name)+'"></a>' : '<span class="qt-phs bad">Could not load</span>').join("");
+  }).catch(() => { const box = $("#qt_ph"); if(box) box.innerHTML = '<span class="muted" style="font-size:13px">Photos could not load. Open the Drive folder "MyPod PPF Enquiries".</span>'; });
+}
+function qtPut(q){ const L = S.qt.list || [], i = L.findIndex(x => x.id===q.id); if(i>=0) L[i] = q; else L.unshift(q); }
+async function qtSubmit(e){
+  e.preventDefault(); const f = e.target, id = f.dataset.id, go = $("#qt_go");
+  const quote = Math.round(+f.quote.value); if(!(quote>=100)){ toast("Enter the price in rupees.", true); f.quote.focus(); return; }
+  go.disabled = true; go.textContent = "Saving…";
+  try{
+    const d = await api("adminQuoteUpdate", { id, quote, quoteNote:f.note.value.trim(), email:!!(f.email && f.email.checked) });
+    qtPut(d.quote); qtOpen(id); render(); toast(d.emailed ? "Quote saved and emailed" : "Quote saved");
+    logAct("st", "PPF quote "+svInr(quote), d.quote.name);
+  }catch(err){ go.disabled = false; go.textContent = "Save quote"; toast(err.message, true); }
+}
+function qtAct(t, a){
+  if(a==="qtopenTab"){ S.tab = "quotes"; render(); window.scrollTo(0,0); return true; }
+  if(a==="qtreload"){ S.qt = null; render(); return true; }
+  if(a==="qtf"){ S.qt.f = t.dataset.v; render(); return true; }
+  if(a==="qtopen"){ qtOpen(t.dataset.id); return true; }
+  const q = ((S.qt||{}).list||[]).find(x => x.id===t.dataset.id); if(!q) return false;
+  if(a==="qtwa"){
+    const f = $("#qtf"), amt = f && Math.round(+f.quote.value), note = f && f.note.value.trim();
+    if(!(amt>=100)){ toast("Enter the price first.", true); return true; }
+    const msg = "Hi "+(q.name.split(/\s+/)[0]||"")+", thank you for asking MyPod about Paint Protection Film for your "+qtCar(q)+".\n\nAreas: "+q.coverage.join(", ")+"\nPrice: "+svInr(amt)+(note ? "\n\n"+note : "")+"\n\nReply here to book a day at our studio.\nRef: "+q.id;
+    window.open("https://wa.me/91"+q.phone+"?text="+encodeURIComponent(msg), "_blank", "noopener"); return true;
+  }
+  if(a==="qtst"){
+    t.disabled = true;
+    api("adminQuoteUpdate", { id:q.id, status:t.dataset.v }).then(d => { qtPut(d.quote); qtOpen(q.id); render(); toast("Marked as "+d.quote.status); logAct("st", "PPF "+q.id+" "+d.quote.status, q.name); })
+      .catch(err => { t.disabled = false; toast(err.message, true); });
+    return true;
+  }
+  if(a==="qtbook"){
+    const date = $("#qt_d").value, time = $("#qt_t").value, size = $("#qt_z").value, b = $("#qt_bk");
+    if(!date){ toast("Pick a date.", true); return true; }
+    b.disabled = true; b.textContent = "Booking…";
+    api("adminQuoteBook", { id:q.id, date, time, size }).then(d => {
+      qtPut(d.quote); $("#modal").innerHTML = ""; render(); toast("Booked "+d.bookingId+" for "+dLabel(date)+", "+time);
+      logAct("st", "PPF booked "+d.bookingId, q.name); try{ loadData(); }catch(_){}
+    }).catch(err => { b.disabled = false; b.textContent = "Book appointment"; toast(err.message, true); });
+    return true;
+  }
+  return false;
+}
+/* demo data */
+function demoQuotes(action, p){
+  if(action.indexOf("adminQuote")!==0) return null;
+  if(!S.demoQt){ const d = n => { const x = new Date(Date.now() - n*36e5); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0"); };
+    S.demoQt = [
+      { id:"PPF-20261201-K7Q2M", created:d(1), status:"New", name:"Ravi Kumar", phone:"9876543210", email:"ravi@example.com", brand:"Hyundai", model:"Creta", year:"2024", coverage:["Full front","Side mirrors"], notes:"New car, delivered last week.", photos:2, quote:0, quoteNote:"", quotedAt:"", quotedBy:"", bookingId:"", updated:"" },
+      { id:"PPF-20261130-R2D8A", created:d(20), status:"Quoted", name:"Sneha Das", phone:"9830011122", email:"", brand:"Tata", model:"Nexon", year:"2023", coverage:["Bonnet","Front bumper"], notes:"", photos:0, quote:28000, quoteNote:"Matte-finish TPU film, 5-year warranty.", quotedAt:d(18), quotedBy:"demo@example.com", bookingId:"", updated:d(18) },
+      { id:"PPF-20261128-ZX41P", created:d(80), status:"Booked", name:"Arjun Sen", phone:"9903344556", email:"arjun@example.com", brand:"Mahindra", model:"XUV700", year:"2025", coverage:["Full body"], notes:"", photos:1, quote:145000, quoteNote:"", quotedAt:d(70), quotedBy:"demo@example.com", bookingId:"MPA-20261203-7HK", updated:d(60) }
+    ]; }
+  const L = S.demoQt, q = L.find(x => x.id===p.id);
+  if(action==="adminQuotes") return { ok:true, quotes:JSON.parse(JSON.stringify(L)) };
+  if(!q) return { ok:false, code:"bad", message:"Enquiry not found." };
+  if(action==="adminQuotePhotos"){
+    const svg = i => "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#1c1e23"/><path d="M40 170q30-60 120-60t120 60z" fill="#3a3d45"/><circle cx="95" cy="172" r="18" fill="#0b0c0f"/><circle cx="225" cy="172" r="18" fill="#0b0c0f"/><text x="16" y="30" fill="#ffd51b" font-family="sans-serif" font-size="16" font-weight="700">Customer photo '+(i+1)+'</text></svg>');
+    return { ok:true, photos:Array.from({ length:q.photos }, (_, i) => svg(i)) };
+  }
+  if(action==="adminQuoteUpdate"){
+    if(p.quote!==undefined){ if(!(p.quote>=100 && p.quote<=1000000)) return { ok:false, code:"bad", message:"Enter the quote in rupees (₹100 to ₹10,00,000)." };
+      q.quote = p.quote; q.quoteNote = p.quoteNote||""; q.quotedAt = new Date().toISOString().slice(0,16).replace("T"," "); q.quotedBy = (S.sess||{}).email||""; if(!p.status && (q.status==="New"||q.status==="Quoted")) q.status = "Quoted"; }
+    if(p.status) q.status = p.status;
+    return { ok:true, quote:JSON.parse(JSON.stringify(q)), emailed:!!(p.email && q.email && p.quote) };
+  }
+  if(action==="adminQuoteBook"){
+    if(q.bookingId) return { ok:false, code:"bad", message:"This enquiry already has booking "+q.bookingId+"." };
+    if(!q.quote) return { ok:false, code:"bad", message:"Send a quote first, then book it." };
+    const id = "MPA-"+p.date.replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+    S.demo.push({ bookingid:id, status:"Confirmed", source:"Admin", customername:q.name, customerphone:q.phone, customeremail:q.email, servicename:"Paint Protection Film (PPF)", vehicletype:"Car", vehiclesize:p.size, servicemode:"Drive-through", date:p.date, time:p.time, price:q.quote, totalinr:q.quote, adminnote:"PPF "+q.id+": "+q.coverage.join(", "), paymentstatus:"Pay after service" });
+    q.status = "Booked"; q.bookingId = id;
+    return { ok:true, bookingId:id, quote:JSON.parse(JSON.stringify(q)) };
+  }
+  return null;
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -2404,6 +2744,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("bill")===0 && billAct(t, a)) return;
   if(a==="rs"){ openResched(id); return; }
   if(a==="asg"){ openAssign(id); return; }
+  if(a.indexOf("qt")===0 && qtAct(t, a)) return;
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -2453,7 +2794,7 @@ document.addEventListener("focusout", e => {
   const t = e.target; if(t.dataset && t.dataset.act==="note"){ const b = S.bookings.find(x => x.id===t.dataset.id); if(b && b.note!==t.value) patch(b.id, { note:t.value }); }
 });
 document.addEventListener("change", e => { if(tmChange(e)) return; rsInput(e); });
-document.addEventListener("submit", e => { if(e.target.id==="asgf"){ submitAssign(e); return; } if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
+document.addEventListener("submit", e => { if(e.target.id==="qtf"){ qtSubmit(e); return; } if(e.target.id==="asgf"){ submitAssign(e); return; } if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("#modal").innerHTML = ""; S.lb = null; } });
 
 /* ============ theme / install / lifecycle ============ */
@@ -2517,7 +2858,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
