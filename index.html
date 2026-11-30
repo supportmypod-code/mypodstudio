@@ -7,7 +7,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-M59C9SG3');</script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121418"><meta name="color-scheme" content="dark">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#121418"><meta name="color-scheme" content="dark">
 <script>try{if(localStorage.getItem("mypodTheme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2721,6 +2721,31 @@ html[data-theme="light"] .v3-soonb{background:#14161b;color:#ffd51b}
 .v3sg-c.soon .v3sg-go{background:#d9dce1;color:#6b7280}
 .v3sg-c.soon .v3sg-art *{animation-play-state:paused!important}
 .v3sg-c[hidden]{display:none}
+/* v3.35 no double-tap zoom */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* v3.35 toast: light card with an icon, a short headline and a progress line */
+.toast{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;transform:translate(-50%,24px) scale(.96)!important;opacity:0!important;
+  display:flex!important;align-items:flex-start;gap:11px;width:max-content;max-width:min(420px,calc(100% - 28px))!important;padding:12px 16px 13px 12px!important;border:0!important;border-radius:18px!important;
+  background:#fff!important;color:#14161b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.6),0 0 0 1px rgba(20,22,27,.06)!important;overflow:hidden;text-align:left;
+  transition:transform .34s cubic-bezier(.2,.9,.25,1.15),opacity .22s ease!important;pointer-events:none;z-index:200!important}
+.toast.show{transform:translate(-50%,0) scale(1)!important;opacity:1!important;pointer-events:auto;cursor:pointer}
+@media (min-width:900px){ .toast{bottom:28px!important} }
+.toast .ti{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-top:1px;background:#ffd51b;color:#07080a}
+.toast .ti svg{width:17px;height:17px}
+.toast.t-ok .ti{background:#1faa59;color:#fff}
+.toast.t-bad .ti{background:#e5484d;color:#fff}
+.toast.t-soon .ti{background:#14161b;color:#ffd51b}
+.toast .tt{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:4px}
+.toast .tt b{font-size:14.5px;line-height:1.3;font-weight:800;letter-spacing:-.005em;color:#14161b}
+.toast .tt small{font-size:13px;line-height:1.4;font-weight:500;color:#5b616b}
+.toast .tbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffd51b;transform-origin:left;transform:scaleX(0)}
+.toast.t-ok .tbar{background:#1faa59}.toast.t-bad .tbar{background:#e5484d}
+.toast.show .tbar{animation:tBar var(--tms,4200ms) linear forwards}
+@keyframes tBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+html[data-theme="light"] .toast{box-shadow:0 18px 40px -16px rgba(0,0,0,.35),0 0 0 1px rgba(20,22,27,.1)!important}
+html.v3bm-open .toast{pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){ .toast{transition:opacity .2s!important} .toast.show .tbar{animation:none} }
 
 </style>
 </head><body>
@@ -3251,7 +3276,22 @@ const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const istNow = () => new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000);
 const todayStr = () => ymd(istNow());
 function setMsg(el, text, cls){ el.textContent = text; el.className = (el.className.split(" ")[0]) + (cls ? " "+cls : ""); }
-function toast(s){ const el=$('toast'); el.textContent=s; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),4200); }
+function toast(s, kind){
+  const el=$('toast'); if(!el) return; s=String(s==null?"":s);
+  kind = kind || (/coming soon/i.test(s) ? "soon" : /\b(sorry|cannot|can't|could not|couldn't|not available|not found|failed|wrong|invalid|check your|enter a|enter the|add your|too many|already)\b/i.test(s) ? "bad" : /\b(saved|confirmed|selected|added|applied|copied|done|cancelled|booked|thank|is on|are on|opening)\b/i.test(s) ? "ok" : "info");
+  const m=/^(.{3,80}?[.!?])\s+(.+)$/.exec(s), head=m?m[1]:s, rest=m?m[2]:"";
+  const ICON={ ok:'<path d="M5 12.5l4.2 4.2L19 7"/>', bad:'<path d="M12 7v6"/><path d="M12 17h.01"/>', soon:'<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.3l2.8 1.7"/>', info:'<path d="M12 11v6"/><path d="M12 7.5h.01"/>' };
+  el.className='toast t-'+kind; el.innerHTML='';
+  const ic=document.createElement('span'); ic.className='ti'; ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[kind]+'</svg>';
+  const tx=document.createElement('span'); tx.className='tt'; const b=document.createElement('b'); b.textContent=head; tx.appendChild(b);
+  if(rest){ const sm=document.createElement('small'); sm.textContent=rest; tx.appendChild(sm); }
+  const bar=document.createElement('i'); bar.className='tbar';
+  el.append(ic, tx, bar);
+  const ms = Math.min(7000, Math.max(3200, 2400 + s.length*40)); el.style.setProperty('--tms', ms+'ms');
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'), ms);
+  el.onclick=()=>{ clearTimeout(toast.t); el.classList.remove('show'); };
+}
 
 /* ---------- Haptics ---------- */
 /* Android (Chrome/Edge/Samsung Internet): Vibration API.
@@ -6946,7 +6986,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     e.stopImmediatePropagation(); e.preventDefault();
     var k = b.dataset.sg, c = (window.v3ServiceGrid && v3ServiceGrid.cards || []).filter(function(x){ return x.k === k; })[0];
     try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
-    toastMsg((c ? c.t : 'This service') + ' is coming soon. Follow us or message us on WhatsApp to hear when it opens.');
+    toastMsg((c ? c.t : 'This service') + ' is coming soon. Message us on WhatsApp and we will tell you when it opens.');
   }, true);
 
   function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {} }; apply(); }
@@ -6956,6 +6996,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       api('getServices', {}).then(function(r){ if (r && r.services) { put({ s:r.services, at:Date.now() }); take(r.services); } }, function(){});
   } catch(_){}
   window.v3Services = { apply:take, status:pst, card:cst };
+})();
+
+/* ---------- no pinch or double-tap zoom (the layout is built for phones) ---------- */
+(function(){
+  ['gesturestart', 'gesturechange'].forEach(function(n){ document.addEventListener(n, function(e){ e.preventDefault(); }, { passive:false }); });
+  document.addEventListener('touchmove', function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
+  document.addEventListener('wheel', function(e){ if (e.ctrlKey) e.preventDefault(); }, { passive:false });   // trackpad pinch on a laptop
 })();
 
 </script></body></html>
