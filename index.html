@@ -2551,6 +2551,104 @@ html[data-theme="light"] .v3bm-bg{background:rgba(20,20,20,.5)}
 .booking:not(.v3-xv)[data-step="4"] .pane[data-pane="3"] .nav2 [data-next]{display:none!important}
 .booking:not(.v3-xv)[data-step="4"] .pane[data-pane="3"] .nav2 [data-back]{display:inline-flex!important}
 html.v3bm-open .toast{pointer-events:none}
+/* v3.32 Swiggy-style service cards in the hero */
+.v3sg{min-width:0}
+.v3sg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v3sg-c.big{grid-column:1/-1}
+.v3sg-b{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-height:172px;padding:18px 18px 16px;border:0;border-radius:24px;background:#fff;color:#14161b;text-align:left;font:inherit;cursor:pointer;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 30px -18px rgba(0,0,0,.65);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.v3sg-c.big .v3sg-b{min-height:150px;padding-right:44%}
+.v3sg-t{font-weight:900;font-size:clamp(17px,1.5vw,21px);line-height:1.08;letter-spacing:-.01em;text-transform:uppercase;color:#2b2e35;max-width:100%}
+.v3sg-s{margin-top:5px;font-size:13px;line-height:1.3;color:#6b7280;font-weight:600;max-width:62%}
+.v3sg-c.big .v3sg-s{max-width:100%}
+.v3sg-tag{margin-top:10px;display:inline-block;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:#8a6a00;background:linear-gradient(90deg,#fff2b3,#fff7d6 70%,rgba(255,247,214,0))}
+.v3sg-go{margin-top:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffd51b;color:#07080a;flex:none;position:relative;z-index:2;transition:transform .2s}
+.v3sg-go svg{width:20px;height:20px}
+.v3sg-art{position:absolute;right:-4px;bottom:-4px;width:58%;max-width:150px;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.v3sg-c.big .v3sg-art{width:42%;max-width:220px;right:6px;bottom:0}
+.v3sg-art svg{display:block;width:100%;height:auto}
+.v3sg-b:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 22px 40px -18px rgba(0,0,0,.75)}
+.v3sg-b:hover .v3sg-art{transform:translateY(-3px) scale(1.04)}
+.v3sg-b:hover .v3sg-go{transform:translateX(3px)}
+.v3sg-b:active{transform:scale(.98)}
+.v3sg-b:focus-visible{outline:3px solid #ffd51b;outline-offset:3px}
+/* small motion on the art, only while hovered (and never with reduced motion) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .v3sg-b:hover .sg-drops{animation:sgDrop .9s ease-in infinite}
+ .v3sg-b:hover .sg-buff{animation:sgBuff 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ .v3sg-b:hover .sg-spark,.v3sg-b:hover .sg-glow{animation:sgTw .8s ease-in-out infinite alternate}
+ .v3sg-b:hover .sg-mist{animation:sgTw .5s ease-in-out infinite alternate}
+ .v3sg-b:hover .sg-spin{animation:sgSpin 2.4s linear infinite}
+ .v3sg-b:hover .sg-steam{animation:sgSteam 1.6s ease-in-out infinite}
+ .v3sg-b:hover .sg-float{animation:sgFloat 1.8s ease-in-out infinite alternate}
+ .v3sg-b:hover .sg-float.b{animation-delay:-.9s}
+ .v3sg-b:hover .sg-foam circle{animation:sgTw 1s ease-in-out infinite alternate}
+}
+@keyframes sgDrop{from{transform:translateY(-4px);opacity:0}40%{opacity:1}to{transform:translateY(10px);opacity:0}}
+@keyframes sgBuff{50%{transform:translateX(-6px) rotate(-3deg)}}
+@keyframes sgTw{from{opacity:.35}to{opacity:1}}
+@keyframes sgSpin{to{transform:rotate(360deg)}}
+@keyframes sgSteam{0%{transform:translateY(4px);opacity:.2}50%{opacity:.9}100%{transform:translateY(-6px);opacity:0}}
+@keyframes sgFloat{to{transform:translateY(-5px)}}
+/* highlight the matching price cards */
+.scard.v3sg-hl{animation:sgHl 2.4s ease-out}
+@keyframes sgHl{0%,60%{box-shadow:0 0 0 3px #ffd51b,0 0 40px rgba(255,213,27,.35)}100%{box-shadow:0 0 0 0 rgba(255,213,27,0)}}
+/* layout: next to the hero copy on wide screens, under it on phones */
+@media (min-width:1024px){
+ html.v3-sg .hero .grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;gap:clamp(28px,3vw,56px);align-items:center}
+ html.v3-sg .hero h1{font-size:clamp(46px,5vw,84px)}
+}
+@media (max-width:1023px){ .v3sg{margin-top:26px} }
+@media (max-width:560px){
+ .v3sg-grid{gap:10px}
+ .v3sg-b{min-height:150px;padding:14px 13px 12px;border-radius:20px}
+ .v3sg-c.big .v3sg-b{min-height:132px}
+ .v3sg-t{font-size:15px}
+ .v3sg-s{font-size:11.5px;max-width:70%}
+ .v3sg-tag{font-size:11px;padding:4px 10px;margin-top:8px}
+ .v3sg-go{width:34px;height:34px}.v3sg-go svg{width:17px;height:17px}
+ .v3sg-art{width:56%}
+}
+html[data-theme="light"] .v3sg-b{box-shadow:0 0 0 1px #e7e7ea,0 14px 30px -20px rgba(0,0,0,.35)}
+/* enquiry sheet */
+.v3sq{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:20px}
+.v3sq[hidden]{display:none}
+.v3sq-bg{position:absolute;inset:0;background:rgba(4,5,7,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}
+.v3sq-p{position:relative;width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;color:#14161b;border-radius:24px;padding:22px 20px 18px;transform:translateY(16px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.v3sq.in .v3sq-bg{opacity:1}.v3sq.in .v3sq-p{transform:none;opacity:1}
+html.v3sq-open{overflow:hidden}
+.v3sq-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f2f4;color:#14161b;display:grid;place-items:center;cursor:pointer}
+.v3sq-x svg{width:16px;height:16px}
+.v3sq-art{width:110px;margin:-4px 0 6px}
+.v3sq-art svg{width:100%;height:auto;display:block}
+.v3sq-p h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.v3sq-lead{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#4b5563}
+.v3sq-l{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;font-size:13px;font-weight:700;color:#374151}
+.v3sq-l input{font:inherit;font-weight:500;font-size:16px;padding:12px 13px;border-radius:12px;border:1px solid #d9dce1;background:#fafafa;color:#14161b}
+.v3sq-l input:focus{outline:2px solid #ffd51b;outline-offset:1px;border-color:#e0b400;background:#fff}
+.v3sq-err{min-height:1em;margin:0 0 8px;color:#c62828;font-size:13px;font-weight:600}
+.v3sq-err:empty{display:none}
+.v3sq-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:999px;padding:14px 18px;background:#ffd51b;color:#07080a;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.v3sq-wa svg{width:20px;height:20px}
+.v3sq-wa:focus-visible,.v3sq-call:focus-visible,.v3sq-x:focus-visible{outline:3px solid #14161b;outline-offset:2px}
+.v3sq-call{display:block;text-align:center;margin-top:12px;color:#14161b;font-weight:700;font-size:14px}
+@media (max-width:560px){ .v3sq{align-items:flex-end;padding:0} .v3sq-p{width:100%;border-radius:24px 24px 0 0;max-height:92dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))} }
+@media (prefers-reduced-motion:reduce){ .v3sq-p,.v3sq-bg,.v3sg-b,.v3sg-art,.v3sg-go{transition:none} }
+@media (min-width:1024px){
+ .v3sg-grid{gap:12px}
+ .v3sg-b{min-height:146px;padding:16px 16px 14px}
+ .v3sg-c.big .v3sg-b{min-height:124px}
+ .v3sg-c.big .v3sg-art{max-width:190px}
+ .v3sg-t{font-size:clamp(16px,1.3vw,19px)}
+ .v3sg-s{font-size:12.5px}
+ .v3sg-tag{margin-top:8px}
+ .v3sg-go{width:36px;height:36px}
+ .v3sg-art{width:50%;max-width:128px}
+}
+.v3sq-p h3{color:#14161b!important;-webkit-text-fill-color:#14161b}
+.v3sq-lead{color:#4b5563!important}
+@media (max-width:1023px){ .hero-copy .v3sg{margin:22px 0 6px} }
+html.v3sq-open .nbar,html.v3sq-open .lpill,html.v3sq-open .fabs{display:none!important}
 
 </style>
 </head><body>
@@ -6543,6 +6641,132 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     setTimeout(function(){ if (whenReady()) autoNext(); }, 0);
   });
   sizeBtn();
+})();
+
+/* ---------- Swiggy-style service cards beside the hero offer ----------
+   Car Wash and Car Detailing open the matching packages in Services & pricing.
+   The other services open a short enquiry that goes to MyPod on WhatsApp (or a call). */
+(function(){
+  var hero = document.querySelector('.hero .grid'), copy = hero && hero.querySelector('.hero-copy');
+  if (!hero || !copy) return;
+  var WA = '919886950617', TEL = '+918167504253';
+  var from = function(names){
+    try { var m = Infinity; CATALOG.Car.forEach(function(it){ if (names.indexOf(it.name) >= 0) Object.keys(it.prices).forEach(function(k){ if (it.prices[k] < m) m = it.prices[k]; }); });
+      return isFinite(m) ? 'From ₹' + m.toLocaleString('en-IN') : ''; } catch(e){ return ''; }
+  };
+  var WASH = ['Basic Wash', 'Express Plus'], DETAIL = ['Detail Boost', 'Interior Gold (Deep Cleaning)', 'Exterior Gold (Polish)', 'Ultimate Revival Detail'];
+  /* Edit titles, lines and tags here. */
+  var CARDS = [
+    { k:'wash', t:'Car Wash', s:'Foam wash at your door or our studio', tag:from(WASH) || 'Book a slot', pk:WASH, big:true },
+    { k:'detail', t:'Car Detailing', s:'Interior deep clean, polish and revival', tag:from(DETAIL) || 'Book a slot', pk:DETAIL },
+    { k:'dent', t:'Denting & Painting', s:'Scratches, dents and panel paint', tag:'Free estimate',
+      q:{ h:'Denting and painting', p:'Tell us what needs fixing. We will look at photos on WhatsApp and send you an estimate.', f:[['Car model','e.g. Hyundai i20'],['What needs fixing','e.g. dent on the rear door, scratch on the bumper']] } },
+    { k:'mod', t:'Modifications & Accessories', s:'Upgrades, lights and fittings', tag:'Get a quote',
+      q:{ h:'Modifications and accessories', p:'Tell us your car and what you have in mind. We will reply with options and prices.', f:[['Car model','e.g. Tata Nexon'],['What you are looking for','e.g. seat covers, ambient lights, alloys']] } },
+    { k:'cafe', t:'Cafe Bookings', s:'Coffee while your car gets its shine', tag:'Reserve a table',
+      q:{ h:'Reserve a cafe table', p:'Pick a day and time. We will confirm your table on WhatsApp.', f:[['Date','', 'date'],['Time','', 'time'],['Guests','e.g. 2', 'num']] } },
+    { k:'event', t:'Events & Parties', s:'Birthdays, meetups and launches', tag:'Plan with us',
+      q:{ h:'Events and parties', p:'Tell us about your event. Our team will call you to plan it.', f:[['Kind of event','e.g. birthday, car club meetup'],['Date','', 'date'],['Guests','e.g. 30', 'num']] } },
+    { k:'pod', t:'MYPOD Modular Spaces', s:'Ready-built pods and cabins', tag:'Enquire now',
+      q:{ h:'MYPOD Modular Spaces', p:'Tell us what the space is for and where. We will share sizes, designs and prices.', f:[['Use','e.g. office cabin, kiosk, studio'],['Location','e.g. Action Area II, Newtown']] } }
+  ];
+  var ART = {
+    wash:'<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="86" cy="92" rx="66" ry="6" fill="#000" opacity=".12"/><path d="M28 78V64q2-8 14-10l20-4q14-14 34-15h22q14 1 24 16l8 2q8 2 8 10v15z" fill="#ffd51b"/><path d="M68 50q11-10 26-11h20q9 1 16 11z" fill="#1d2530"/><path d="M98 39v11" stroke="#ffd51b" stroke-width="3"/><circle cx="54" cy="80" r="11" fill="#14161b"/><circle cx="54" cy="80" r="4.5" fill="#9aa1a9"/><circle cx="126" cy="80" r="11" fill="#14161b"/><circle cx="126" cy="80" r="4.5" fill="#9aa1a9"/><g class="sg-foam" fill="#fff" stroke="#d9e2ea" stroke-width="1.2"><circle cx="40" cy="58" r="8"/><circle cx="52" cy="50" r="10"/><circle cx="66" cy="44" r="7"/><circle cx="30" cy="66" r="6"/><circle cx="62" cy="58" r="6"/></g><g class="sg-drops" fill="#53b3ff"><path d="M118 14q4 6 0 9q-4-3 0-9z"/><path d="M132 6q4 6 0 9q-4-3 0-9z"/><path d="M146 18q4 6 0 9q-4-3 0-9z"/></g></svg>',
+    detail:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="48" ry="5" fill="#000" opacity=".12"/><rect x="14" y="58" width="92" height="30" rx="8" fill="#1d2530"/><path d="M14 66h92" stroke="#ffd51b" stroke-width="3"/><g class="sg-buff"><rect x="44" y="30" width="44" height="14" rx="7" fill="#14161b"/><rect x="58" y="16" width="12" height="18" rx="4" fill="#ffd51b"/><ellipse cx="66" cy="50" rx="26" ry="8" fill="#ffd51b"/><ellipse cx="66" cy="48" rx="26" ry="5" fill="#ffe680"/></g><g class="sg-spark" fill="#fff"><path d="M22 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M100 24l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/></g></svg>',
+    dent:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><path d="M50 34h52q6 0 6 6v46H50z" fill="#c8ccd3"/><path d="M50 60h58" stroke="#9aa1a9" stroke-width="2"/><rect x="92" y="46" width="10" height="4" rx="2" fill="#6b7280"/><path class="sg-paint" d="M50 34h26v52H50z" fill="#ffd51b"/><g transform="translate(6 18)"><path d="M10 24h26l6 8H10z" fill="#14161b"/><rect x="18" y="32" width="8" height="22" rx="3" fill="#14161b"/><rect x="4" y="18" width="16" height="10" rx="3" fill="#ffd51b"/><path d="M42 28h4" stroke="#14161b" stroke-width="3" stroke-linecap="round"/></g><g class="sg-mist" fill="#ffd51b" opacity=".7"><circle cx="58" cy="44" r="2"/><circle cx="62" cy="52" r="1.6"/><circle cx="56" cy="58" r="2.2"/><circle cx="64" cy="40" r="1.4"/></g></svg>',
+    mod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><g class="sg-spin" style="transform-origin:58px 58px"><circle cx="58" cy="58" r="32" fill="#14161b"/><circle cx="58" cy="58" r="22" fill="#9aa1a9"/><g fill="#14161b"><path d="M58 40l4 14h-8z"/><path d="M76 58l-14 4v-8z"/><path d="M58 76l-4-14h8z"/><path d="M40 58l14-4v8z"/></g><circle cx="58" cy="58" r="6" fill="#ffd51b"/></g><g transform="translate(84 16)"><rect x="0" y="10" width="26" height="14" rx="4" fill="#ffd51b"/><path d="M26 13l8-3v18l-8-3z" fill="#fff3b0"/><path class="sg-beam" d="M34 10l22-8M34 17h24M34 24l22 8" stroke="#ffd51b" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></svg>',
+    cafe:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><ellipse cx="54" cy="86" rx="40" ry="6" fill="#e5e7eb"/><path d="M24 46h56v18q0 20-28 20T24 64z" fill="#ffd51b"/><path d="M80 52h6q10 0 10 9t-10 9h-6" fill="none" stroke="#ffd51b" stroke-width="6"/><ellipse cx="52" cy="46" rx="28" ry="6" fill="#6b3b1f"/><path d="M42 50q6-3 10 0q6 3 10 0" stroke="#e8c39e" stroke-width="2" fill="none"/><g class="sg-steam" stroke="#9aa1a9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 34q-5-6 0-12t0-12"/><path d="M54 34q-5-6 0-12t0-12"/><path d="M68 34q-5-6 0-12t0-12"/></g></svg>',
+    event:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="62" cy="93" rx="46" ry="5" fill="#000" opacity=".12"/><g class="sg-float"><path d="M44 62q-18-4-18-24t18-22q18 2 18 22t-18 24z" fill="#ffd51b"/><path d="M44 62l-3 5h6z" fill="#e0b400"/><path d="M44 67q4 10-2 26" stroke="#6b7280" stroke-width="1.5" fill="none"/></g><g class="sg-float b"><path d="M80 54q-15-3-15-20t15-19q15 2 15 19t-15 20z" fill="#14161b"/><path d="M80 54l-3 5h6z" fill="#14161b"/><path d="M80 59q-4 10 2 34" stroke="#6b7280" stroke-width="1.5" fill="none"/><path d="M74 26q2-5 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g><g class="sg-conf"><rect x="100" y="20" width="6" height="3" rx="1" fill="#ffd51b" transform="rotate(30 103 21)"/><rect x="16" y="76" width="6" height="3" rx="1" fill="#14161b" transform="rotate(-20 19 77)"/><circle cx="104" cy="60" r="2.5" fill="#ffd51b"/><circle cx="20" cy="20" r="2.5" fill="#53b3ff"/><rect x="96" y="80" width="6" height="3" rx="1" fill="#53b3ff" transform="rotate(50 99 81)"/></g></svg>',
+    pod:'<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="93" rx="50" ry="5" fill="#000" opacity=".12"/><path d="M12 38l48-20 48 20z" fill="#14161b"/><rect x="16" y="38" width="88" height="50" rx="4" fill="#ffd51b"/><path d="M16 50h88" stroke="#e0b400" stroke-width="2"/><rect x="26" y="56" width="34" height="22" rx="3" fill="#1d2530"/><path d="M43 56v22M26 67h34" stroke="#ffd51b" stroke-width="2"/><rect x="72" y="56" width="20" height="32" rx="2" fill="#14161b"/><circle cx="88" cy="73" r="1.8" fill="#ffd51b"/><text x="60" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8" fill="#14161b">MYPOD</text><path class="sg-glow" d="M30 59l8 0M30 63l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>'
+  };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var box = document.createElement('div');
+  box.className = 'v3sg'; box.setAttribute('aria-label', 'Our services');
+  box.innerHTML = '<ul class="v3sg-grid">' + CARDS.map(function(c){
+    return '<li class="v3sg-c v3sg-' + c.k + (c.big ? ' big' : '') + '"><button type="button" class="v3sg-b" data-sg="' + c.k + '">' +
+      '<span class="v3sg-t">' + esc(c.t) + '</span><span class="v3sg-s">' + esc(c.s) + '</span>' +
+      (c.tag ? '<span class="v3sg-tag">' + esc(c.tag) + '</span>' : '') +
+      '<span class="v3sg-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span class="v3sg-art">' + ART[c.k] + '</span></button></li>';
+  }).join('') + '</ul>';
+  /* wide screens: beside the hero copy. Phones: right under the main button, before the small print */
+  var mq = matchMedia('(max-width: 1023px)');
+  function place(){
+    var cta = copy.querySelector('.cta-row');
+    if (mq.matches && cta) { if (box.previousElementSibling !== cta) cta.parentNode.insertBefore(box, cta.nextSibling); }
+    else if (box.parentNode !== hero || box.previousElementSibling !== copy) hero.insertBefore(box, copy.nextSibling);
+  }
+  place(); if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  document.documentElement.classList.add('v3-sg');
+
+  /* packages: show the matching price cards */
+  function showPackages(names){
+    var sec = document.getElementById('services'); if (!sec) return;
+    var carBtn = Array.prototype.find.call(sec.querySelectorAll('button'), function(b){ return /^\s*car\s*$/i.test(b.textContent) && b.getAttribute('aria-pressed') !== 'true'; });
+    if (carBtn) carBtn.click();
+    var cards = Array.prototype.filter.call(sec.querySelectorAll('.scard'), function(c){ var h = c.querySelector('h3'); return h && names.indexOf(h.textContent.trim()) >= 0 && !/bike/i.test((c.querySelector('.vt') || {}).textContent || ''); });
+    var first = cards[0] || sec;
+    first.scrollIntoView({ behavior:'smooth', block:'center' });
+    cards.forEach(function(c){ c.classList.remove('v3sg-hl'); void c.offsetWidth; c.classList.add('v3sg-hl'); setTimeout(function(){ c.classList.remove('v3sg-hl'); }, 2600); });
+  }
+
+  /* enquiry sheet */
+  var sheet = null, lastBtn = null;
+  function saved(){ try { return JSON.parse(localStorage.getItem('mypod_customer') || '{}') || {}; } catch(e){ return {}; } }
+  function openQ(c){
+    var q = c.q, me = saved(); lastBtn = document.activeElement;
+    if (!sheet) {
+      sheet = document.createElement('div'); sheet.className = 'v3sq'; sheet.hidden = true;
+      sheet.innerHTML = '<div class="v3sq-bg" data-sqx></div><form class="v3sq-p" role="dialog" aria-modal="true" aria-labelledby="v3sqH" novalidate></form>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function(e){ if (e.target.closest('[data-sqx]')) closeQ(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheet && !sheet.hidden) closeQ(); });
+      sheet.querySelector('form').addEventListener('submit', sendQ);
+    }
+    var f = sheet.querySelector('form'); f.dataset.k = c.k;
+    f.innerHTML = '<button type="button" class="v3sq-x" data-sqx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<div class="v3sq-art">' + ART[c.k] + '</div><h3 id="v3sqH">' + esc(q.h) + '</h3><p class="v3sq-lead">' + esc(q.p) + '</p>' +
+      '<label class="v3sq-l">Your name<input name="name" autocomplete="name" required maxlength="80" value="' + esc(me.name || '') + '"></label>' +
+      '<label class="v3sq-l">Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="14" value="' + esc(me.phone || '') + '"></label>' +
+      q.f.map(function(x, i){
+        var type = x[2] === 'date' ? 'date' : x[2] === 'time' ? 'time' : x[2] === 'num' ? 'number' : 'text';
+        return '<label class="v3sq-l">' + esc(x[0]) + '<input name="f' + i + '" type="' + type + '"' + (type === 'number' ? ' min="1" max="500" inputmode="numeric"' : '') + (type === 'date' ? ' min="' + new Date().toISOString().slice(0, 10) + '"' : '') + ' placeholder="' + esc(x[1]) + '" maxlength="200"></label>';
+      }).join('') +
+      '<p class="v3sq-err" role="alert" aria-live="polite"></p>' +
+      '<button type="submit" class="v3sq-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5c.3 2.6 2.4 5 5 5.6l1.3-1.2 2 1-.4 1.6c-4 .6-8.6-4-8-8l1.6-.4 1 2z" fill="currentColor"/></svg>Send on WhatsApp</button>' +
+      '<a class="v3sq-call" href="tel:' + TEL + '">Or call us on 81675 04253</a>';
+    sheet.hidden = false; document.documentElement.classList.add('v3sq-open');
+    requestAnimationFrame(function(){ sheet.classList.add('in'); });
+    setTimeout(function(){ var i = f.querySelector(me.name ? (me.phone ? 'input[name="f0"]' : 'input[name="phone"]') : 'input[name="name"]'); if (i) i.focus({ preventScroll:true }); }, 80);
+  }
+  function closeQ(){
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('in'); document.documentElement.classList.remove('v3sq-open');
+    setTimeout(function(){ if (!sheet.classList.contains('in')) sheet.hidden = true; }, 240);
+    try { if (lastBtn && lastBtn.focus) lastBtn.focus({ preventScroll:true }); } catch(e){}
+  }
+  function sendQ(e){
+    e.preventDefault();
+    var f = e.target, c = CARDS.filter(function(x){ return x.k === f.dataset.k; })[0]; if (!c) return;
+    var name = f.name.value.trim(), ph = f.phone.value.replace(/\D/g, '').slice(-10), err = f.querySelector('.v3sq-err');
+    if (!name) { err.textContent = 'Add your name.'; f.name.focus(); return; }
+    if (!/^[6-9]\d{9}$/.test(ph)) { err.textContent = 'Enter a 10-digit mobile number.'; f.phone.focus(); return; }
+    err.textContent = '';
+    var lines = ['Hi MyPod, I would like to enquire about ' + c.t + '.', 'Name: ' + name, 'Mobile: ' + ph];
+    c.q.f.forEach(function(x, i){ var v = (f['f' + i] || {}).value; if (v && String(v).trim()) lines.push(x[0] + ': ' + String(v).trim()); });
+    try { if (typeof haptic === 'function') haptic('success'); } catch(_){}
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    closeQ();
+    try { if (typeof toast === 'function') toast('Opening WhatsApp. Send the message and we will reply soon.'); } catch(_){}
+  }
+
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-sg]'); if (!b) return;
+    var c = CARDS.filter(function(x){ return x.k === b.dataset.sg; })[0]; if (!c) return;
+    try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+    if (c.pk) showPackages(c.pk); else openQ(c);
+  });
+  window.v3ServiceGrid = { cards:CARDS, open:function(k){ var c = CARDS.filter(function(x){ return x.k === k; })[0]; if (c) (c.pk ? showPackages(c.pk) : openQ(c)); } };
 })();
 
 </script></body></html>
