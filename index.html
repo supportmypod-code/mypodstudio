@@ -2746,6 +2746,46 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 html[data-theme="light"] .toast{box-shadow:0 18px 40px -16px rgba(0,0,0,.35),0 0 0 1px rgba(20,22,27,.1)!important}
 html.v3bm-open .toast{pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){ .toast{transition:opacity .2s!important} .toast.show .tbar{animation:none} }
+/* v3.36 My bookings: tags, assigned staff, review */
+.bk h4{align-items:flex-start}
+.bk-tags{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:none}
+.bk .chip.done{background:rgba(48,209,88,.16)!important;color:#30d158!important}
+.bk .chip.live{background:rgba(255,213,27,.18)!important;color:#ffd51b!important}
+.bk .chip.resch{background:rgba(108,180,255,.16)!important;color:#6cb4ff!important}
+.bk p.was{color:#6cb4ff;font-size:12.5px;font-weight:600;margin-top:-1px}
+.bk p.asg{display:flex;align-items:center;gap:8px;margin:8px 0 2px;color:inherit;font-weight:600}
+.bk p.asg i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffd51b;color:#07080a;font:800 12px/1 inherit;font-style:normal;flex:none}
+.rv{margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,213,27,.07);border:1px solid rgba(255,213,27,.22)}
+.rv-q{display:block;font-size:14px;margin-bottom:6px}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv-h b{font-size:13.5px}
+.rv-stars{display:inline-flex;gap:2px}
+.rv-stars .rv-s svg{width:16px;height:16px}
+.rv-s svg{display:block;fill:#4a4d55;transition:fill .15s,transform .15s}
+.rv-s.on svg{fill:#ffd51b}
+.rv-pick{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.rv-pick .rv-s{border:0;background:none;padding:4px;cursor:pointer;border-radius:8px}
+.rv-pick .rv-s svg{width:32px;height:32px}
+.rv-pick .rv-s:active svg{transform:scale(.88)}
+.rv-pick .rv-s:focus-visible{outline:2px solid #ffd51b}
+.rv-lab{margin-left:8px;font-size:13px;font-weight:700;color:#9aa1a9}
+.rv-more{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rv-more[hidden]{display:none}
+.rv-more textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;resize:vertical;min-height:72px}
+.rv-more textarea:focus{outline:2px solid #ffd51b;outline-offset:1px}
+.rv-go{align-self:flex-start;border:0;border-radius:999px;padding:10px 18px;background:#ffd51b;color:#07080a;font:inherit;font-weight:800;cursor:pointer}
+.rv-go[disabled]{opacity:.5;cursor:default}
+.rv-err{margin:0;color:#ff6b6b;font-size:13px}.rv-err:empty{display:none}
+.rv-t{margin:6px 0 0!important;font-size:13.5px!important;color:inherit!important;font-style:italic}
+.rv-row{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.rv-g{border-radius:999px;padding:8px 14px;background:#ffd51b;color:#07080a!important;font-weight:800;font-size:13px;text-decoration:none}
+.rv-edit{border:0;background:none;color:#9aa1a9;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0}
+html[data-theme="light"] .rv{background:#fff8d6;border-color:#f0d36b}
+html[data-theme="light"] .rv-s svg{fill:#d4d7dc}
+html[data-theme="light"] .rv-s.on svg{fill:#e0a800}
+html[data-theme="light"] .rv-more textarea{background:#fff;border-color:#d9dce1}
+html[data-theme="light"] .bk p.was,html[data-theme="light"] .bk .chip.resch{color:#1a63c2!important}
+html[data-theme="light"] .bk .chip.live{color:#8a5d00!important}
 
 </style>
 </head><body>
@@ -3386,6 +3426,15 @@ function demoBackend(action, p){
   const em = x => String(x||"").trim().toLowerCase();
   if (action === "requestOtp") return {ok:true, message:"Demo mode: no email is sent. Use code 123456."};
   if (action === "verifyOtp") return String(p.code).trim()==="123456" ? {ok:true, token:"demo."+em(p.email), email:em(p.email)} : {ok:false, message:"That code is not correct. (Demo code: 123456)"};
+  if (action === "submitReview") {   /* v3.36 demo */
+    const email = String(p.token||"").indexOf("demo.")===0 ? p.token.slice(5) : "";
+    const mine = db.find(b => b.bookingId===p.bookingId && em(b.email)===email);
+    if (!mine) return {ok:false, message:"Booking not found on your account."};
+    if (mine.status!=="Completed") return {ok:false, message:"You can review a booking once the service is completed."};
+    const r = Math.round(+p.rating); if (!(r>=1&&r<=5)) return {ok:false, message:"Choose 1 to 5 stars."};
+    mine.review = {rating:r, text:String(p.text||"").trim().slice(0,600), at:new Date().toISOString().slice(0,19).replace("T"," ")};
+    store.set('mypod_demo', JSON.stringify(db)); return {ok:true, review:mine.review, reviewUrl:r>=4?"https://g.page/r/CSLwtgvBkiIUEAE/review":""};
+  }
   if (action === "myBookings" || action === "cancelMy") {
     const email = String(p.token||"").indexOf("demo.")===0 ? p.token.slice(5) : "";
     if (!email) return {ok:false, message:"Please sign in again."};
@@ -4196,8 +4245,14 @@ const acct = (() => {
   function card(b,upcoming){
     const c=document.createElement('div'); c.className="bk";
     const h=document.createElement('h4'), n=document.createElement('span'); n.textContent=b.serviceName+" ("+b.vehicleType+(b.vehicleSize?" · "+b.vehicleSize:"")+")";
-    const chip=document.createElement('span'); chip.className="chip"+(b.status==="Cancelled"?" off":upcoming?"":" done"); chip.textContent=b.status==="Cancelled"?"Cancelled":upcoming?"Confirmed":"Completed"; h.append(n,chip); c.appendChild(h);
+    const st=String(b.status||""), stTxt=st==="Cancelled"?"Cancelled":st==="No-show"?"Missed":st==="Completed"?"Completed":st==="In Progress"?"In progress":upcoming?"Confirmed":"Awaiting update";
+    const chip=document.createElement('span'); chip.className="chip"+(st==="Cancelled"||st==="No-show"?" off":st==="Completed"?" done":st==="In Progress"?" live":""); chip.textContent=stTxt;
+    const tags=document.createElement('span'); tags.className="bk-tags"; tags.appendChild(chip);
+    if(b.rescheduledFrom&&st!=="Cancelled"){ const rt=document.createElement('span'); rt.className="chip resch"; rt.textContent="Rescheduled"; tags.appendChild(rt); }
+    h.append(n,tags); c.appendChild(h);
     const w=document.createElement('p'); w.className="when"; w.textContent=dayLabel(b)+" · "+b.time; c.appendChild(w);
+    if(b.rescheduledFrom&&st!=="Cancelled"){ const m=/^(\d{4}-\d{2}-\d{2})\s+(.+)$/.exec(b.rescheduledFrom); const was=document.createElement('p'); was.className="was"; was.textContent="Moved from "+(m?dayLabel({date:m[1]})+" · "+m[2]:b.rescheduledFrom); c.appendChild(was); }
+    if(b.assignedTo&&st!=="Cancelled"&&st!=="No-show"){ const as=document.createElement('p'); as.className="asg"; as.innerHTML='<i aria-hidden="true">'+b.assignedTo.slice(0,1).toUpperCase()+'</i>'; as.appendChild(document.createTextNode((st==="Completed"?"Served by ":"Your MyPod expert: ")+b.assignedTo)); c.appendChild(as); }
     const line=(k,v)=>{ if(v==null||v==="") return; const p=document.createElement('p'), s=document.createElement('b'); s.textContent=k+": "; p.append(s,document.createTextNode(v)); c.appendChild(p); };
     line(b.serviceMode==="Doorstep"?"Doorstep":"Drive-through",b.address);
     line("Amount",b.price==null?"Final quote by MyPod":inr(b.price)+(b.discount?" (coupon "+b.couponCode+")":""));
@@ -4211,7 +4266,9 @@ const acct = (() => {
     } else {
       row.appendChild(btn("Book again",()=>{ close(); location.hash="#booking"; }));
     }
-    c.appendChild(row); return c;
+    c.appendChild(row);
+    if(b.status==="Completed" && window.v3Review) c.appendChild(v3Review(b, sess, load));
+    return c;
   }
   function render(){
     document.querySelectorAll('.actabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
@@ -7012,6 +7069,103 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   ['gesturestart', 'gesturechange'].forEach(function(n){ document.addEventListener(n, function(e){ e.preventDefault(); }, { passive:false }); });
   document.addEventListener('touchmove', function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
   document.addEventListener('wheel', function(e){ if (e.ctrlKey) e.preventDefault(); }, { passive:false });   // trackpad pinch on a laptop
+})();
+
+/* ---------- anonymous visit counts for the admin Insights tab ----------
+   Sends daily totals only: a visit, whether this is the first visit today (and ever), where it came from and the
+   kind of device. No names, numbers or IDs leave the phone. */
+(function(){
+  if (typeof LIVE === 'undefined' || !LIVE || typeof APPS_SCRIPT_URL === 'undefined') return;
+  if (navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
+  var ls = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } };
+  var ss = function(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch(e){ return null; } };
+  function send(p){
+    try { fetch(APPS_SCRIPT_URL, { method:'POST', body:JSON.stringify(Object.assign({ action:'track' }, p)), keepalive:true, mode:'no-cors' }).catch(function(){}); } catch(e){}
+  }
+  var day = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000).toISOString().slice(0, 10);
+  if (!ss('mypod_vs')) {
+    ss('mypod_vs', '1');
+    var nv = ls('mypod_vday') !== day, first = !ls('mypod_vseen');
+    ls('mypod_vday', day); ls('mypod_vseen', '1');
+    var q = new URLSearchParams(location.search), utm = String(q.get('utm_source') || '').toLowerCase(), ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch(e){}
+    if (ref === location.hostname) ref = '';
+    var src = /flyer|qr|poster|print/.test(utm) ? 'flyer'
+      : /google/.test(utm + ref) ? 'google' : /instagram/.test(utm + ref) ? 'instagram' : /facebook|fb\./.test(utm + ref) ? 'facebook'
+      : /whatsapp|wa\.me/.test(utm + ref) ? 'whatsapp' : /youtube|youtu\.be/.test(utm + ref) ? 'youtube' : (utm || ref) ? 'other' : 'direct';
+    var ua = navigator.userAgent, dev = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop';
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    send({ ev:'view', nv:nv, first:first, src:src, dev:dev, app:!!app });
+  }
+  /* the booking form was opened (once per visit) */
+  if (window.v3Booking && v3Booking.open) {
+    var bo = v3Booking.open;
+    v3Booking.open = function(){ if (!ss('mypod_vb')) { ss('mypod_vb', '1'); send({ ev:'book' }); } return bo.apply(this, arguments); };
+  }
+  var bp = window.pick;
+  if (typeof bp === 'function') window.pick = function(){ if (!ss('mypod_vb')) { ss('mypod_vb', '1'); send({ ev:'book' }); } return bp.apply(this, arguments); };
+  /* homepage service card taps */
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-sg]'); if (b) send({ ev:'card', k:b.dataset.sg }); }, true);
+})();
+
+/* ---------- review a completed booking from My bookings ---------- */
+(function(){
+  var LABEL = ['', 'Poor', 'Not great', 'Okay', 'Good', 'Excellent'];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>';
+  function stars(n, cls){ var s = ''; for (var i = 1; i <= 5; i++) s += '<span class="rv-s' + (i <= n ? ' on' : '') + '">' + STAR + '</span>'; return '<span class="' + (cls || 'rv-stars') + '" aria-label="' + n + ' out of 5 stars">' + s + '</span>'; }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var canEdit = function(r){ if (!r || !r.at) return true; var t = Date.parse(String(r.at).replace(' ', 'T') + '+05:30'); return !t || Date.now() - t < 7 * 864e5; };
+
+  window.v3Review = function(b, sess, reload){
+    var box = el('div', 'rv');
+    function showDone(r, url){
+      box.innerHTML = '';
+      var head = el('div', 'rv-h'); head.innerHTML = '<b>Your review</b>' + stars(r.rating);
+      box.appendChild(head);
+      if (r.text) { var t = el('p', 'rv-t'); t.textContent = '“' + r.text + '”'; box.appendChild(t); }
+      var row = el('div', 'rv-row');
+      if (url) { var g = el('a', 'rv-g'); g.href = url; g.target = '_blank'; g.rel = 'noopener'; g.textContent = 'Post it on Google too'; row.appendChild(g); }
+      if (canEdit(r)) { var e = el('button', 'rv-edit'); e.type = 'button'; e.textContent = 'Change'; e.addEventListener('click', function(){ showForm(r); }); row.appendChild(e); }
+      if (row.childNodes.length) box.appendChild(row);
+    }
+    function showForm(prev){
+      var pick = prev ? prev.rating : 0;
+      box.innerHTML = '';
+      var q = el('b', 'rv-q'); q.textContent = prev ? 'Change your review' : 'How was your ' + (b.serviceName || 'service') + '?'; box.appendChild(q);
+      var row = el('div', 'rv-pick'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Your rating');
+      var lab = el('span', 'rv-lab');
+      for (var i = 1; i <= 5; i++) (function(n){
+        var s = el('button', 'rv-s' + (n <= pick ? ' on' : ''), STAR); s.type = 'button'; s.setAttribute('role', 'radio'); s.setAttribute('aria-label', n + ' star' + (n > 1 ? 's' : '') + ', ' + LABEL[n]); s.setAttribute('aria-checked', String(n === pick));
+        s.addEventListener('click', function(){
+          pick = n; row.querySelectorAll('.rv-s').forEach(function(x, k){ x.classList.toggle('on', k < n); x.setAttribute('aria-checked', String(k + 1 === n)); });
+          lab.textContent = LABEL[n]; more.hidden = false; go.disabled = false;
+          try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+        });
+        row.appendChild(s);
+      })(i);
+      row.appendChild(lab); lab.textContent = pick ? LABEL[pick] : 'Tap a star';
+      box.appendChild(row);
+      var more = el('div', 'rv-more'); more.hidden = !pick;
+      var ta = document.createElement('textarea'); ta.maxLength = 600; ta.rows = 3; ta.placeholder = 'Tell us what you liked or what we can do better (optional)'; ta.value = prev ? prev.text || '' : '';
+      ta.setAttribute('aria-label', 'Your review');
+      var err = el('p', 'rv-err'); err.setAttribute('role', 'alert');
+      var go = el('button', 'rv-go'); go.type = 'button'; go.textContent = prev ? 'Save review' : 'Send review'; go.disabled = !pick;
+      go.addEventListener('click', function(){
+        if (!pick) return; go.disabled = true; go.textContent = 'Sending…'; err.textContent = '';
+        api('submitReview', { token:sess && sess.token, bookingId:b.bookingId, rating:pick, text:ta.value }).then(function(r){
+          b.review = r.review;
+          try { if (typeof haptic === 'function') haptic('success'); } catch(_){}
+          try { toast('Thank you for your review. It helps us a lot.'); } catch(_){}
+          showDone(r.review, r.reviewUrl);
+        }, function(e){ err.textContent = e.message; go.disabled = false; go.textContent = prev ? 'Save review' : 'Send review'; });
+      });
+      more.append(ta, err, go);
+      if (prev) { var c = el('button', 'rv-edit'); c.type = 'button'; c.textContent = 'Keep my review'; c.addEventListener('click', function(){ showDone(prev); }); more.appendChild(c); }
+      box.appendChild(more);
+    }
+    if (b.review && b.review.rating) showDone(b.review); else showForm(null);
+    return box;
+  };
 })();
 
 </script></body></html>
