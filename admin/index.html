@@ -453,6 +453,28 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .rs-slots>p{grid-column:1/-1}
 .rs-sum{margin:14px 0 0;font-size:14px}.rs-sum b{color:var(--text)}
 
+/* v2.25 services */
+.sv-intro p{margin:0;font-size:14px;line-height:1.5}
+.sv-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.sv-h h3{margin:0;font-size:16px}
+.sv-h .muted{font-size:12.5px}
+.sv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sv-row:first-of-type{border-top:0}
+.sv-name{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
+.sv-name b{font-size:14.5px}
+.sv-is-off .sv-name b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.sv-tag{padding:8px 11px!important;font-size:13px!important;max-width:320px}
+.sv-seg{display:inline-flex;flex:none;padding:3px;border-radius:12px;background:var(--panel2);gap:2px}
+.sv-o{border:0;background:transparent;color:var(--muted);font:600 13px var(--body);padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.sv-o[aria-checked="true"].sv-on{background:var(--ok);color:#07080a}
+.sv-o[aria-checked="true"].sv-soon{background:var(--y);color:#07080a}
+.sv-o[aria-checked="true"].sv-off{background:var(--bad);color:#fff}
+.sv-o:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+.sv-bar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);font-size:13px;z-index:5}
+.sv-bar.on{border-color:var(--y);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+@media(min-width:900px){.sv-bar{bottom:16px}}
+@media(max-width:520px){.sv-row{flex-direction:column;align-items:stretch}.sv-seg{display:flex}.sv-o{flex:1;padding:9px 6px}.sv-tag{max-width:none}}
+
 </style>
 </head>
 <body>
@@ -645,10 +667,10 @@ const ICON = {
   chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>', staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.3 3.7 5.2"/>', tag:'<path d="M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };
 const TABS = [["board","Board","board"],["bookings","Bookings","list"],["staff","Staff","staff"],["insights","Insights","chart"],["more","More","user"]];
 const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", team:"Team", more:"More" };
+const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", team:"Team", services:"Services", more:"More" };
 
 function renderNav(){
-  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce"||S.tab==="team")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
+  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce"||S.tab==="team"||S.tab==="services")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
   $("#tabs").innerHTML = TABS.map(btn).join("");
   $("#rail").innerHTML = '<div class="brand"><img src="data:image/png;base64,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" alt="" width="32" height="32">MyPod Admin</div>'+TABS.map(btn).join("");
 }
@@ -659,12 +681,12 @@ function renderSync(){
   el.innerHTML = '<span class="dot '+cls+'"></span><span>'+txt+'</span>';
 }
 function render(){
-  { const nd = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[S.tab]; if(nd && !can(nd)) S.tab = "board"; }
+  { const nd = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[S.tab]; if(nd && !can(nd)) S.tab = "board"; }
   renderNav(); renderSync();
   $("#ttl").textContent = TITLES[S.tab];
   $("#fab").hidden = !(S.tab==="board" || S.tab==="bookings") || !!S.open || !can("create");
   wantPh = [];
-  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, team:vTeam, more:vMore }[S.tab];
+  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, team:vTeam, services:vServices, more:vMore }[S.tab];
   $("#view").innerHTML = (S.offline && S.loaded ? '<div class="banner">You\'re offline. Showing the last saved bookings. Changes need a connection.</div>' : "") + v();
   if(S.tab==="coupons" && !S.coupons) loadCoupons();
   if(wantPh.length) fetchPh();
@@ -1028,7 +1050,7 @@ function vMore(){
   return '<div class="gap"><div class="card row">'+(u.picture?'<img class="avatar" src="'+esc(u.picture)+'" alt="" referrerpolicy="no-referrer">':'<div class="avatar"></div>')+
     '<div><b>'+esc(u.name||"Admin")+'</b><div class="muted" style="font-size:13px">'+esc(u.email)+' · '+esc(roleLabel())+'</div></div></div>'+
     '<div class="card gap"><button class="btn pri" style="width:100%" data-act="add">Add a booking</button>'+
-    '<button class="btn" style="width:100%" data-act="tab" data-t="coupons">Coupons</button>'+'<button class="btn" style="width:100%" data-act="tab" data-t="announce">Website announcement</button>'+'<button class="btn" style="width:100%" data-act="tmopen">Team and permissions</button>'+'<button class="btn" style="width:100%" data-act="closeday">Close day (count cash)</button>'+
+    '<button class="btn" style="width:100%" data-act="tab" data-t="coupons">Coupons</button>'+'<button class="btn" style="width:100%" data-act="tab" data-t="announce">Website announcement</button>'+'<button class="btn" style="width:100%" data-act="svopen">Services on the website</button>'+'<button class="btn" style="width:100%" data-act="tmopen">Team and permissions</button>'+'<button class="btn" style="width:100%" data-act="closeday">Close day (count cash)</button>'+
     '<button class="btn" style="width:100%" data-act="alertset">Alerts &amp; notifications</button>'+'<button class="btn" style="width:100%" data-act="refresh">Refresh data</button>'+
     '<button class="btn" style="width:100%" data-act="theme">Theme: '+th+'</button>'+
     '<button class="btn" style="width:100%" id="inst" data-act="install" hidden>Install app</button>'+
@@ -1534,13 +1556,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on, off or coming soon"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -1561,7 +1583,8 @@ function gateNeed(el){
   if(a==="payedit") return "pay";
   if(a==="rs") return "reschedule";
   if(a==="tmopen") return "users";
-  if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[el.dataset.t] || ""; }
+  if(a==="svopen") return "services";
+  if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[el.dataset.t] || ""; }
   return "";
 }
 function gateUI(root){
@@ -1574,7 +1597,7 @@ let gateQ = false;
 const gateObs = new MutationObserver(() => { if(gateQ) return; gateQ = true; Promise.resolve().then(() => { gateQ = false; gateUI(); }); });
 function gateStart(){ ["#app","#modal"].forEach(s => { const el = $(s); if(el) gateObs.observe(el, { childList:true, subtree:true }); }); }
 function permCheckTab(){
-  const need = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[S.tab];
+  const need = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[S.tab];
   if(need && !can(need)){ S.tab = "board"; render(); }
 }
 
@@ -1795,6 +1818,15 @@ function demoTeam(action, p){
     if(i<0) L.push(u); return { ok:true, user:u };
   }
   if(action==="adminUserRemove"){ S.demoUsers = L.filter(u => u.email!==p.email); return { ok:true }; }
+  if(action==="adminServicesGet") return { ok:true, services:JSON.parse(JSON.stringify(S.demoSvc||{ cards:{}, packages:{}, tags:{} })),
+    cards:[["wash","Car Wash"],["detail","Car Detailing"],["dent","Denting & Painting"],["mod","Modifications & Accessories"],["cafe","Cafe Bookings"],["event","Events & Parties"],["pod","MYPOD Modular Spaces"]].map(c => ({ key:c[0], title:c[1] })),
+    packages:{ Car:["Basic Wash","Express Plus","Detail Boost","Interior Gold (Deep Cleaning)","Exterior Gold (Polish)","Ultimate Revival Detail"], Bike:["Go Premium","Detail Boost","Ultimate Pods"] } };
+  if(action==="adminServicesSave"){
+    const sv = p.services || {}, cars = ["Basic Wash","Express Plus","Detail Boost","Interior Gold (Deep Cleaning)","Exterior Gold (Polish)","Ultimate Revival Detail"], bikes = ["Go Premium","Detail Boost","Ultimate Pods"];
+    if(cars.every(n => (sv.packages||{})["Car|"+n]) ) return { ok:false, code:"bad", message:"Keep at least one car package on, or customers cannot book a car at all." };
+    if(bikes.every(n => (sv.packages||{})["Bike|"+n]) ) return { ok:false, code:"bad", message:"Keep at least one bike package on, or customers cannot book a bike at all." };
+    S.demoSvc = Object.assign({}, sv, { updatedAt:new Date().toISOString(), updatedBy:(S.sess||{}).email }); return { ok:true, services:S.demoSvc };
+  }
   if(action==="adminSlots"){
     const b = S.bookings.find(x => x.id===p.bookingId) || {}, dl = String(p.mode)==="Doorstep";
     const list = dl ? ["9:00 AM","10:00 AM","10:30 AM","11:00 AM","12:00 PM","12:30 PM","1:00 PM","2:00 PM","2:30 PM","3:30 PM","5:00 PM","6:00 PM","7:00 PM","8:00 PM","9:00 PM"]
@@ -1815,6 +1847,84 @@ function demoTeam(action, p){
 }
 if(DEMO){ window.__mp = { S:S, render:render, today:today }; window.S = S; window.render = render; window.today = today; }   /* demo only: lets the automated checks look inside */
 
+/* ============ v2.25 services on the website: On / Coming soon / Off ============ */
+const SV_STATES = [["on","On"],["soon","Coming soon"],["off","Off"]];
+function svLoad(){
+  S.sv = { loading:true };
+  api("adminServicesGet", {}).then(d => {
+    const s = d.services || {};
+    S.sv = { meta:d, saved:JSON.stringify(svNorm(s)), cur:svNorm(s), updatedAt:s.updatedAt||"", updatedBy:s.updatedBy||"" };
+    if(S.tab==="services") render();
+  }).catch(e => { S.sv = { err:e.message }; if(S.tab==="services") render(); });
+}
+function svNorm(s){ return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}) }; }
+function svDirty(){ return S.sv && S.sv.cur && JSON.stringify(S.sv.cur)!==S.sv.saved; }
+function svSeg(kind, key, val, label){
+  return '<div class="sv-seg" role="radiogroup" aria-label="'+esc(label)+'">'+SV_STATES.map(st =>
+    '<button type="button" role="radio" class="sv-o sv-'+st[0]+'" data-act="svset" data-k="'+kind+'" data-id="'+esc(key)+'" data-v="'+st[0]+'" aria-checked="'+(val===st[0])+'">'+st[1]+'</button>').join("")+'</div>';
+}
+function svCount(list, get){ const c = { on:0, soon:0, off:0 }; list.forEach(x => { c[get(x)||"on"]++; }); return c; }
+function vServices(){
+  if(!can("services")) return '<div class="card"><p>Your account cannot change services. Ask the owner.</p></div>';
+  if(!S.sv) svLoad();
+  if(!S.sv || S.sv.loading) return '<div class="gap"><div class="card tm-sk"></div><div class="card tm-sk"></div><div class="card tm-sk"></div></div>';
+  if(S.sv.err) return '<div class="banner">'+esc(S.sv.err)+'</div><button class="btn" data-act="svreload">Try again</button>';
+  const m = S.sv.meta, c = S.sv.cur;
+  const row = (kind, key, title, extra) => {
+    const v = (kind==="card" ? c.cards[key] : c.packages[key]) || "on";
+    return '<div class="sv-row sv-is-'+v+'"><div class="sv-name"><b>'+esc(title)+'</b>'+(extra||"")+'</div>'+svSeg(kind, key, v, title)+'</div>';
+  };
+  const cardsC = svCount(m.cards, x => c.cards[x.key]);
+  let h = '<div class="gap sv">'+
+    '<div class="card sv-intro"><p><b>On</b> shows it and takes bookings. <b>Coming soon</b> shows it with a label, but nobody can book it. <b>Off</b> hides it from the website.</p>'+
+    (S.sv.updatedAt ? '<p class="muted" style="margin:6px 0 0;font-size:12.5px">Last saved '+esc(ago(Date.parse(S.sv.updatedAt)))+(S.sv.updatedBy?' by '+esc(S.sv.updatedBy):'')+'</p>' : '')+'</div>';
+  h += '<section class="card"><div class="sv-h"><h3>Homepage service cards</h3><span class="muted">'+cardsC.on+' on · '+cardsC.soon+' coming soon · '+cardsC.off+' off</span></div>'+
+    m.cards.map(x => row("card", x.key, x.title,
+      '<input class="field sv-tag" data-svtag="'+esc(x.key)+'" maxlength="24" value="'+esc(c.tags[x.key]||"")+'" placeholder="Tag on the card (optional), e.g. Flat 10% off" aria-label="Tag for '+esc(x.title)+'">')).join("")+
+    '<p class="muted" style="font-size:12px;margin:8px 0 0">Leave the tag empty to use the default ("From ₹550" for washes, "Free estimate" and so on).</p></section>';
+  ["Car","Bike"].forEach(v => {
+    const list = (m.packages||{})[v] || [], cc = svCount(list, n => c.packages[v+"|"+n]);
+    h += '<section class="card"><div class="sv-h"><h3>'+v+' packages</h3><span class="muted">'+cc.on+' on · '+cc.soon+' coming soon · '+cc.off+' off</span></div>'+
+      list.map(n => row("pkg", v+"|"+n, n)).join("")+'</section>';
+  });
+  const dirty = svDirty();
+  h += '<div class="sv-bar'+(dirty?' on':'')+'"><span>'+(dirty?'You have changes that are not on the website yet.':'Everything is saved. The website shows these settings.')+'</span>'+
+    '<div class="row"><button class="btn sm" data-act="svundo"'+(dirty?'':' disabled')+'>Undo</button><button class="btn pri sm" data-act="svsave" id="sv_go"'+(dirty?'':' disabled')+'>Save changes</button></div></div></div>';
+  return h;
+}
+function svAct(t, a){
+  if(a==="svopen"){ S.tab = "services"; S.sv = null; render(); window.scrollTo(0,0); return true; }
+  if(a==="svreload"){ S.sv = null; render(); return true; }
+  if(!S.sv || !S.sv.cur) return false;
+  if(a==="svset"){
+    const map = t.dataset.k==="card" ? S.sv.cur.cards : S.sv.cur.packages, v = t.dataset.v;
+    if(v==="on") delete map[t.dataset.id]; else map[t.dataset.id] = v;
+    const y = window.scrollY; render(); window.scrollTo(0, y); return true;
+  }
+  if(a==="svundo"){ S.sv.cur = JSON.parse(S.sv.saved); const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
+  if(a==="svsave"){ svSave(); return true; }
+  return false;
+}
+function svInput(e){
+  const k = e.target.dataset && e.target.dataset.svtag; if(!k || !S.sv || !S.sv.cur) return false;
+  const v = e.target.value.replace(/\s+/g, " ").trimStart();
+  if(v.trim()) S.sv.cur.tags[k] = v.trim(); else delete S.sv.cur.tags[k];
+  const bar = document.querySelector(".sv-bar"), dirty = svDirty();
+  if(bar){ bar.classList.toggle("on", dirty); bar.querySelector("span").textContent = dirty ? "You have changes that are not on the website yet." : "Everything is saved. The website shows these settings.";
+    bar.querySelectorAll("button").forEach(b => { b.disabled = !dirty; }); }
+  return true;
+}
+async function svSave(){
+  const go = $("#sv_go"); if(go){ go.disabled = true; go.textContent = "Saving…"; }
+  try{
+    const d = await api("adminServicesSave", { services:S.sv.cur });
+    const s = d.services || {};
+    S.sv.saved = JSON.stringify(svNorm(s)); S.sv.cur = svNorm(s); S.sv.updatedAt = s.updatedAt||new Date().toISOString(); S.sv.updatedBy = s.updatedBy||"";
+    const y = window.scrollY; render(); window.scrollTo(0, y); toast("Saved. The website shows the change now.");
+    logAct("st", "Services updated", "Website");
+  }catch(err){ if(go){ go.disabled = false; go.textContent = "Save changes"; } toast(err.message, true); }
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -1824,6 +1934,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("an")===0 && anAct(t, a)) return;
   if(a.indexOf("bill")===0 && billAct(t, a)) return;
   if(a==="rs"){ openResched(id); return; }
+  if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
   else if(a==="refresh"){ loadData(); if(S.tab==="coupons") loadCoupons(); }
@@ -1861,6 +1972,7 @@ document.addEventListener("click", e => {
   else if(a==="install"){ if(deferred){ deferred.prompt(); deferred = null; } }
 });
 document.addEventListener("input", e => {
+  if(S.tab==="services" && svInput(e)) return;
   if(S.tab==="announce" && S.an && /^an_/.test(e.target.id)){ anRead(); anPaint(); return; }
   if(e.target.id==="q"){ S.q = e.target.value; S.limit = 60; $("#list").innerHTML = listHtml(); }
   else if(e.target.id==="cq"){ $("#ctab").innerHTML = couponTable(e.target.value); }
