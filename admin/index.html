@@ -396,6 +396,63 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
   body.inv-print .inv-h,body.inv-print .inv-qr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* v2.24 reschedule */
+.rs-now{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--panel2);margin:-4px 0 14px}
+.rs-now span{font-size:13px;color:var(--muted)}
+.rs-now .rs-was{color:var(--text);font-weight:600;margin-top:4px}
+.rs-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rs-days::-webkit-scrollbar{display:none}
+.rs-days .fchip{flex:none;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--y);color:#07080a;border-color:var(--y)}
+.rs-other{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rs-other label{font-size:13px;flex:none}
+.rs-other .field{max-width:200px;padding-top:8px;padding-bottom:8px}
+.rs-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.rs-slot{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 11px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;cursor:pointer;text-align:left}
+.rs-slot b{font-size:14px}
+.rs-slot small{font-size:11.5px;color:var(--ok);font-weight:600}
+.rs-slot.busy small{color:var(--bad)}
+.rs-slot.busy b{opacity:.75}
+.rs-slot.cur{border-style:dashed}
+.rs-slot.cur small{color:var(--muted)}
+.rs-slot[disabled]{opacity:.45;cursor:not-allowed}
+.rs-slot[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#07080a}
+.rs-slot[aria-pressed="true"] small{color:#07080a}
+.rs-slot:focus-visible,.tm-u:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.rs-sk{height:50px;border-radius:12px;background:var(--panel2);animation:rsPulse 1.2s ease-in-out infinite}
+@keyframes rsPulse{50%{opacity:.45}}
+.rs-warn{margin-top:12px;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.45;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--text)}
+.rs-warn b{color:var(--bad)}
+.rs-chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.4;cursor:pointer}
+.rs-chk input{width:18px;height:18px;margin-top:1px;accent-color:var(--y);flex:none}
+/* v2.24 team */
+.tm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tm-head>div{display:flex;flex-direction:column;gap:2px}
+.tm-head .muted{font-size:13px}
+.tm-u{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tm-u.off{opacity:.6}
+.tm-who{display:flex;flex-direction:column;min-width:0;flex:1}
+.tm-who b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-who small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-you{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--y);color:#07080a;margin-left:4px;vertical-align:2px}
+.tm-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.tm-side small{font-size:11.5px}
+.tm-sk{height:74px;background:var(--panel2);animation:rsPulse 1.2s ease-in-out infinite}
+.tm-roles{display:flex;flex-wrap:wrap;gap:8px}
+.tm-hint{font-size:13px;margin:8px 0 4px}
+.tm-g{border:0;padding:0;margin:14px 0 0}
+.tm-g legend{font-size:12px;font-weight:700;color:var(--muted);padding:0;margin-bottom:6px;text-transform:none}
+.tm-p{display:flex;gap:11px;align-items:flex-start;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}
+.tm-p:first-of-type{border-top:0}
+.tm-p input{width:19px;height:19px;margin-top:1px;accent-color:var(--y);flex:none}
+.tm-p span{display:flex;flex-direction:column;gap:1px}
+.tm-p b{font-size:14px;font-weight:600}
+.tm-p small{font-size:12.5px;color:var(--muted)}
+.tm-p.lock{cursor:default}
+.tm-p.lock b{color:var(--muted)}
+.rs-slots>p{grid-column:1/-1}
+.rs-sum{margin:14px 0 0;font-size:14px}.rs-sum b{color:var(--text)}
+
 </style>
 </head>
 <body>
@@ -464,7 +521,7 @@ function toast(msg, bad){ const t=$("#toast"); t.textContent=msg; t.className="s
 /* ============ data model ============ */
 const A = { id:["bookingid","id"], name:["customername","name","customer"], phone:["customerphone","phone","mobile"], email:["customeremail","email"], mode:["servicemode","mode"],
   address:["address"], landmark:["landmark"], map:["maplink"], veh:["vehicletype"], size:["vehiclesize"], plate:["vehiclenumber","plate"], svc:["servicename","service"], addons:["addons"],
-  coupon:["couponcode","coupon"], disc:["discount","discountinr"], lp:["listpriceinr","listprice"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
+  coupon:["couponcode","coupon"], disc:["discount","discountinr"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
   created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"] };
 function normB(r){
   const o = { _row:r._row };
@@ -482,7 +539,7 @@ function parseTs(v){
   return Date.parse(s) || 0;
 }
 const SKEL = '<div class="skel" aria-busy="true" aria-label="Loading bookings"><div class="sk-row">'+'<div class="sk sk-tile"></div>'.repeat(4)+'</div>'+'<div class="sk sk-tk"></div>'.repeat(4)+'</div>';
-const isMgr = () => !!(S.sess && S.sess.role==="manager");
+const isMgr = () => !can("pay");   /* v2.24: salaries follow the pay permission */
 const live = b => b.status!=="Cancelled" && b.status!=="No-show";
 const needsVerify = b => !isPaid(b) && /says paid|verify/i.test(String(b.ps||""));
 const isPaid = b => /^(paid|success|captured|received|done|completed)/i.test(String(b.ps||"").trim());
@@ -497,14 +554,14 @@ const SK = "mp_admin_sess", CK = "mp_admin_cache";
 
 /* ============ API ============ */
 async function api(action, payload){
-  if(DEMO) return demoApi(action, payload||{});
+  if(DEMO) return demoApi(action, payload||{}).then(d => { if(d && d.ok===false){ const e = new Error(d.message||"Request failed"); e.code = d.code; throw e; } return d; });
   const body = JSON.stringify(Object.assign({action, token:S.sess&&S.sess.token}, payload));
   let res;
   try{ res = await fetch(CFG.API, {method:"POST", body, redirect:"follow"}); }
   catch(e){ throw new Error(navigator.onLine===false ? "You are offline." : "Could not reach the server."); }
   let d; try{ d = await res.json(); }catch(e){ throw new Error("Unexpected reply from the server. Is the admin script deployed?"); }
   if(!d.ok){
-    if(d.code==="auth" && action!=="adminLogin"){ signOut("Session expired. Please sign in again."); }
+    if(d.code==="auth" && action!=="adminLogin"){ signOut(/switched off/i.test(d.message||"") ? d.message : "Session expired. Please sign in again."); }
     const err = new Error(d.message||"Request failed"); err.code = d.code; throw err;
   }
   return d;
@@ -524,7 +581,7 @@ async function submitLogin(e){
   btn.disabled = true; btn.textContent = "Signing in…"; setLoginMsg("");
   try{
     const d = await api("adminLogin", { email, password });
-    S.sess = { token:d.token, email:d.email, name:d.name, exp:d.exp, role:d.role||"owner" };
+    S.sess = { token:d.token, email:d.email, name:d.name, exp:d.exp, role:d.role||"owner", roleName:d.roleName||"", perms:Array.isArray(d.perms)?d.perms:undefined };
     store.set(SK, JSON.stringify(S.sess)); store.set("mp_admin_email", d.email); $("#l_pass").value = ""; enter();
   }catch(err){ setLoginMsg(err.message, true); $("#l_pass").value = ""; $("#l_pass").focus(); }
   finally{ btn.disabled = false; btn.textContent = "Sign in"; }
@@ -558,7 +615,7 @@ async function loadData(o){
   try{
     const t = today();
     const d = await api("adminBookings", S.all ? {} : { from:addDays(t,-CFG.HISTORY_DAYS), to:addDays(t,CFG.FUTURE_DAYS) });
-    S.bookings = d.bookings.map(normB); if(d.role && S.sess && S.sess.role!==d.role){ S.sess.role = d.role; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); } S.fetchedAt = Date.now(); S.offline = false; S.loaded = true;
+    S.bookings = d.bookings.map(normB); if(d.role && S.sess && (S.sess.role!==d.role || (Array.isArray(d.perms) && JSON.stringify(S.sess.perms)!==JSON.stringify(d.perms)))){ S.sess.role = d.role; if(d.roleName) S.sess.roleName = d.roleName; if(Array.isArray(d.perms)) S.sess.perms = d.perms; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); } S.fetchedAt = Date.now(); S.offline = false; S.loaded = true;
     if(!DEMO) store.set(CK, JSON.stringify({ at:S.fetchedAt, rows:d.bookings }));
     if(!o.quiet || !S.att.loaded || Date.now() - (S.att.at||0) > 5*60000) loadAtt();
     try{ detectNew(S.bookings); }catch(e2){}
@@ -588,10 +645,10 @@ const ICON = {
   chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>', staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.3 3.7 5.2"/>', tag:'<path d="M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };
 const TABS = [["board","Board","board"],["bookings","Bookings","list"],["staff","Staff","staff"],["insights","Insights","chart"],["more","More","user"]];
 const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", more:"More" };
+const TITLES = { board:"Board", bookings:"Bookings", staff:"Staff", insights:"Insights", coupons:"Coupons", announce:"Announcement", team:"Team", more:"More" };
 
 function renderNav(){
-  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
+  const btn = ([k,l,i]) => '<button data-act="tab" data-t="'+k+'"'+((S.tab===k||(k==="more"&&(S.tab==="coupons"||S.tab==="announce"||S.tab==="team")))?' aria-current="page"':'')+'>'+svg(ICON[i])+l+'</button>';
   $("#tabs").innerHTML = TABS.map(btn).join("");
   $("#rail").innerHTML = '<div class="brand"><img src="data:image/png;base64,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" alt="" width="32" height="32">MyPod Admin</div>'+TABS.map(btn).join("");
 }
@@ -602,11 +659,12 @@ function renderSync(){
   el.innerHTML = '<span class="dot '+cls+'"></span><span>'+txt+'</span>';
 }
 function render(){
+  { const nd = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[S.tab]; if(nd && !can(nd)) S.tab = "board"; }
   renderNav(); renderSync();
   $("#ttl").textContent = TITLES[S.tab];
-  $("#fab").hidden = !(S.tab==="board" || S.tab==="bookings") || !!S.open;
+  $("#fab").hidden = !(S.tab==="board" || S.tab==="bookings") || !!S.open || !can("create");
   wantPh = [];
-  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, more:vMore }[S.tab];
+  const v = { board:vBoard, bookings:vBookings, staff:vStaff, insights:vInsights, coupons:vCoupons, announce:vAnnounce, team:vTeam, more:vMore }[S.tab];
   $("#view").innerHTML = (S.offline && S.loaded ? '<div class="banner">You\'re offline. Showing the last saved bookings. Changes need a connection.</div>' : "") + v();
   if(S.tab==="coupons" && !S.coupons) loadCoupons();
   if(wantPh.length) fetchPh();
@@ -630,6 +688,7 @@ function ticket(b, showDate){
     kv("Email", esc(b.email));
     kv("Where", esc([b.address,b.landmark].filter(Boolean).join(" · ")) + (/^https?:\/\//i.test(String(b.map||"").trim()) ? ' · <a href="'+esc(String(b.map).trim())+'" target="_blank" rel="noopener noreferrer" style="color:var(--atext)">Map</a>' : ""));
     kv("Vehicle", esc([b.veh,b.size,b.plate].filter(Boolean).join(" · ")));
+    kv("Moved from", b.rsfrom ? esc(rsWas(b))+(num(b.rscount)>1?" ("+num(b.rscount)+" times)":"") : "");
     kv("Add-ons", esc(b.addons)); kv("Coupon", esc(b.coupon), true);
     kv("Discount", num(b.disc) ? inr(b.disc) : "");
     if(b.status==="Cancelled") kv("Cancel reason", b.creason ? esc(b.creason) : '<span class="flag">No reason saved</span>');
@@ -645,7 +704,7 @@ function ticket(b, showDate){
       (ns ? '<div class="grp"><button class="btn pri" data-act="status" data-id="'+esc(b.id)+'" data-v="'+ns[0]+'">'+ns[1]+'</button>'+
               (live(b)&&!isPaid(b) ? '<button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button>' : "")+'</div>' :
          (live(b)&&!isPaid(b) ? '<div class="grp"><button class="btn pri" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button></div>' : ""))+
-      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
+      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
         (live(b) ? '<button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="No-show" data-confirm="Mark as no-show?">No-show</button><button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="Cancelled" data-confirm="Cancel this booking?">Cancel</button>'
                  : '<button class="btn sm" data-act="status" data-id="'+esc(b.id)+'" data-v="Confirmed">Reopen</button>')+'</div>'+
       '</div></div>';
@@ -825,6 +884,7 @@ function calcMonth(){
   });
 }
 async function loadAtt(month){
+  if(!can("attendance")) return;
   month = month || S.attMonth; S.att.loading = true;
   try{
     const d = await api("adminAttendance", { month });
@@ -966,9 +1026,9 @@ function vMore(){
   const u = S.sess || { name:"Demo", email:"demo@example.com" };
   const th = { auto:"Match device", light:"Light", dark:"Dark" }[S.theme];
   return '<div class="gap"><div class="card row">'+(u.picture?'<img class="avatar" src="'+esc(u.picture)+'" alt="" referrerpolicy="no-referrer">':'<div class="avatar"></div>')+
-    '<div><b>'+esc(u.name||"Admin")+'</b><div class="muted" style="font-size:13px">'+esc(u.email)+' · '+(isMgr()?"Manager":"Owner")+'</div></div></div>'+
+    '<div><b>'+esc(u.name||"Admin")+'</b><div class="muted" style="font-size:13px">'+esc(u.email)+' · '+esc(roleLabel())+'</div></div></div>'+
     '<div class="card gap"><button class="btn pri" style="width:100%" data-act="add">Add a booking</button>'+
-    '<button class="btn" style="width:100%" data-act="tab" data-t="coupons">Coupons</button>'+'<button class="btn" style="width:100%" data-act="tab" data-t="announce">Website announcement</button>'+'<button class="btn" style="width:100%" data-act="closeday">Close day (count cash)</button>'+
+    '<button class="btn" style="width:100%" data-act="tab" data-t="coupons">Coupons</button>'+'<button class="btn" style="width:100%" data-act="tab" data-t="announce">Website announcement</button>'+'<button class="btn" style="width:100%" data-act="tmopen">Team and permissions</button>'+'<button class="btn" style="width:100%" data-act="closeday">Close day (count cash)</button>'+
     '<button class="btn" style="width:100%" data-act="alertset">Alerts &amp; notifications</button>'+'<button class="btn" style="width:100%" data-act="refresh">Refresh data</button>'+
     '<button class="btn" style="width:100%" data-act="theme">Theme: '+th+'</button>'+
     '<button class="btn" style="width:100%" id="inst" data-act="install" hidden>Install app</button>'+
@@ -1469,6 +1529,292 @@ function billAct(t, a){
   return false;
 }
 
+/* ============ v2.24 team, permissions and reschedule ============ */
+const PERM_LIST = [
+  ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
+  ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
+  ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
+  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["users","Manage team and permissions","Add people and change what they can do"]]]
+];
+const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
+const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
+const ROLE_DEF = {
+  owner: PERM_KEYS.slice(),
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce"],
+  frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
+  crew: ["bookings","edit"]
+};
+const ROLE_LABEL = { owner:"Owner", manager:"Manager", frontdesk:"Front desk", crew:"Crew", custom:"Custom" };
+const ROLE_HINT = { owner:"Everything, including salaries and the team.", manager:"Runs the studio day to day. No salaries, no team changes.",
+  frontdesk:"Bookings, payments and rescheduling.", crew:"Sees the jobs and updates their status.", custom:"Pick exactly what they can do." };
+function myPerms(){ const s = S.sess || {}; return Array.isArray(s.perms) ? s.perms : (ROLE_DEF[s.role] || ROLE_DEF.owner); }
+function can(p){ return myPerms().indexOf(p) >= 0; }
+function roleLabel(){ const s = S.sess || {}; return s.roleName || ROLE_LABEL[s.role] || "Owner"; }
+
+/* ---- hide what this account cannot do (the server checks every action too) ---- */
+function gateNeed(el){
+  const a = el.dataset.act;
+  if(a==="status") return (el.dataset.v==="Cancelled" || el.dataset.v==="No-show") ? "cancel" : "edit";
+  if(a==="pay" || a==="vpaid" || a==="vnot" || a==="bill" || (a && a.indexOf("bill")===0 && a!=="billprint" && a!=="billshare")) return "payments";
+  if(a==="add") return "create";
+  if(a==="closeday" || a==="fix") return "attfix";
+  if(a==="payedit") return "pay";
+  if(a==="rs") return "reschedule";
+  if(a==="tmopen") return "users";
+  if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[el.dataset.t] || ""; }
+  return "";
+}
+function gateUI(root){
+  (root || document).querySelectorAll("[data-act]").forEach(el => {
+    if(el.tagName==="TEXTAREA" && el.dataset.act==="note"){ if(!can("edit")){ el.readOnly = true; el.placeholder = "Your account cannot edit notes"; } return; }
+    const n = gateNeed(el); if(n && !can(n)){ if(el.id==='fab' || el.id==='inst') el.hidden = true; else el.remove(); }
+  });
+}
+let gateQ = false;
+const gateObs = new MutationObserver(() => { if(gateQ) return; gateQ = true; Promise.resolve().then(() => { gateQ = false; gateUI(); }); });
+function gateStart(){ ["#app","#modal"].forEach(s => { const el = $(s); if(el) gateObs.observe(el, { childList:true, subtree:true }); }); }
+function permCheckTab(){
+  const need = { staff:"attendance", coupons:"coupons", announce:"announce", team:"users" }[S.tab];
+  if(need && !can(need)){ S.tab = "board"; render(); }
+}
+
+/* ---- reschedule ---- */
+const RS_REASONS = ["Customer asked to move it","Crew running late","Weather","Studio closed","Vehicle not ready"];
+const canMove = b => b && (b.status==="Confirmed" || b.status==="Pending" || b.status==="Needs review");
+function rsBtn(b){ return canMove(b) ? '<button class="btn sm" data-act="rs" data-id="'+esc(b.id)+'">Reschedule</button>' : ""; }
+function rsWas(b){ const m = /^(\d{4}-\d{2}-\d{2})\s+(.+)$/.exec(String(b.rsfrom||"")); return m ? dLabel(m[1])+", "+m[2] : String(b.rsfrom||""); }
+function rsDays(){ const t = today(), out = []; for(let i=0;i<14;i++) out.push(addDays(t,i)); return out; }
+function rsDayLabel(d){ const t = today(); return d===t ? "Today" : d===addDays(t,1) ? "Tomorrow" : dLabel(d); }
+function openResched(id){
+  const b = S.bookings.find(x => x.id===id); if(!b) return;
+  if(!canMove(b)){ toast("Only bookings that have not started can be moved.", true); return; }
+  S.rs = { id:id, date: b.date >= today() ? b.date : today(), time:"", force:false, slots:null, loading:false, err:"" };
+  const hasEmail = /\S+@\S+/.test(String(b.email||""));
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><form class="sheet rs" id="rsf" autocomplete="off"><h2>Reschedule booking</h2>'+
+    '<div class="rs-now"><b>'+esc(b.name)+'</b><span>'+esc(b.svc)+' · '+esc(modeOf(b))+'</span><span class="rs-was">Now: '+esc(dLabel(b.date))+', '+esc(b.time||"no time")+'</span></div>'+
+    '<div class="lb">New date</div><div class="rs-days" id="rs_days" role="group" aria-label="New date"></div>'+
+    '<div class="rs-other"><label for="rs_d" class="muted">Another date</label><input class="field" type="date" id="rs_d" min="'+today()+'"></div>'+
+    '<div class="lb" style="margin-top:14px">New time</div><div class="rs-slots" id="rs_slots" aria-live="polite"></div>'+
+    '<div class="rs-other"><label for="rs_t" class="muted">Another time</label><input class="field" type="time" id="rs_t"></div>'+
+    '<div class="rs-warn" id="rs_warn" hidden></div>'+
+    '<label class="lb" for="rs_r" style="margin-top:14px">Reason'+(hasEmail?' (the customer sees it in the email)':'')+'</label>'+
+    '<div class="rchips">'+RS_REASONS.map(r => '<button type="button" class="fchip" data-act="rsreason" data-v="'+esc(r)+'">'+esc(r)+'</button>').join("")+'</div>'+
+    '<textarea class="field" id="rs_r" maxlength="300" placeholder="Optional" style="margin-top:8px;min-height:64px"></textarea>'+
+    '<label class="rs-chk"><input type="checkbox" id="rs_n"'+(hasEmail?' checked':' disabled')+'> '+(hasEmail?'Email the customer the new date and time':'No email on this booking. Call or WhatsApp the customer.')+'</label>'+
+    '<p class="rs-sum" id="rs_sum" hidden></p>'+
+    '<div class="row" style="margin-top:12px"><button type="button" class="btn sp" data-act="close">Keep current time</button><button class="btn pri sp" type="submit" id="rs_go" disabled>Move booking</button></div></form></div>';
+  rsPaintDays(); rsLoad();
+}
+function rsPaintDays(){
+  const r = S.rs, box = $("#rs_days"); if(!r || !box) return;
+  const days = rsDays(); if(days.indexOf(r.date) < 0) days.push(r.date);
+  box.innerHTML = days.map(d => '<button type="button" class="fchip" data-act="rsday" data-v="'+d+'" aria-pressed="'+(d===r.date)+'">'+esc(rsDayLabel(d))+'</button>').join("");
+  const on = box.querySelector('[aria-pressed="true"]'); if(on && on.scrollIntoView) on.scrollIntoView({ block:"nearest", inline:"center" });
+}
+async function rsLoad(){
+  const r = S.rs; if(!r) return; const b = S.bookings.find(x => x.id===r.id), box = $("#rs_slots"); if(!b || !box) return;
+  r.loading = true; r.slots = null; box.innerHTML = '<div class="rs-sk"></div><div class="rs-sk"></div><div class="rs-sk"></div><div class="rs-sk"></div>';
+  const want = r.date;
+  try{
+    const d = await api("adminSlots", { bookingId:b.id, mode:b.mode||"", date:want });
+    if(!S.rs || S.rs.date!==want) return;
+    r.slots = d.slots || [];
+  }catch(e){ if(S.rs && S.rs.date===want){ r.slots = []; r.err = e.message; } }
+  r.loading = false; rsPaintSlots();
+}
+function rsPaintSlots(){
+  const r = S.rs, box = $("#rs_slots"); if(!r || !box) return;
+  const b = S.bookings.find(x => x.id===r.id) || {}, over = can("override");
+  if(!r.slots || !r.slots.length){ box.innerHTML = '<p class="muted" style="margin:0;font-size:13px">'+esc(r.err || "No fixed slots for this kind of booking. Pick a time below.")+'</p>'; rsCheck(); return; }
+  box.innerHTML = r.slots.map(s => {
+    const cur = r.date===b.date && s.time===b.time, past = /passed/i.test(s.why), dis = cur || past || (!s.free && !over);
+    return '<button type="button" class="rs-slot'+(s.free?'':' busy')+(cur?' cur':'')+'" data-act="rsslot" data-v="'+esc(s.time)+'" data-why="'+esc(s.why)+'" aria-pressed="'+(r.time===s.time)+'"'+(dis?' disabled':'')+' title="'+esc(cur?"Current time":s.why||"Free")+'">'+
+      '<b>'+esc(s.time)+'</b><small>'+(cur?"Current":s.free?"Free":past?"Passed":"Busy")+'</small></button>';
+  }).join("");
+  rsCheck();
+}
+function rsCheck(){
+  const r = S.rs; if(!r) return;
+  const warn = $("#rs_warn"), go = $("#rs_go"); if(!warn || !go) return;
+  const s = r.slots && r.slots.find(x => x.time===r.time);
+  if(s && !s.free){ r.force = true; warn.hidden = false; warn.innerHTML = '<b>This time is busy.</b> '+esc(s.why)+' Moving it here will overbook.'; }
+  else if(r.clash){ warn.hidden = false; warn.innerHTML = '<b>This time is busy.</b> '+esc(r.clash)+(can("override") ? '' : ''); }
+  else { warn.hidden = true; r.force = false; }
+  go.disabled = !r.time || !r.date;
+  go.textContent = r.force ? "Book anyway" : "Move booking";
+  const sum = $("#rs_sum"); if(sum){ sum.hidden = !r.time; sum.innerHTML = r.time ? 'New time: <b>'+esc(rsDayLabel(r.date))+', '+esc(r.time)+'</b>' : ""; }
+}
+function rsAct(t, a){
+  const r = S.rs; if(!r) return false;
+  if(a==="rsday"){ r.date = t.dataset.v; r.time = ""; r.clash = ""; const d = $("#rs_d"); if(d) d.value = ""; rsPaintDays(); rsLoad(); return true; }
+  if(a==="rsslot"){ r.time = t.dataset.v; r.clash = ""; const x = $("#rs_t"); if(x) x.value = ""; document.querySelectorAll(".rs-slot").forEach(e => e.setAttribute("aria-pressed", String(e===t))); rsCheck(); return true; }
+  if(a==="rsreason"){ const f = $("#rs_r"); if(f){ f.value = t.dataset.v; f.focus(); } document.querySelectorAll('[data-act="rsreason"]').forEach(x => x.setAttribute("aria-pressed", String(x===t))); return true; }
+  return false;
+}
+function rsInput(e){
+  const r = S.rs; if(!r) return false;
+  if(e.target.id==="rs_d" && e.target.value){ r.date = e.target.value; r.time = ""; r.clash = ""; rsPaintDays(); rsLoad(); return true; }
+  if(e.target.id==="rs_t" && e.target.value){ const [h,m] = e.target.value.split(":").map(Number); r.time = fmtMin(h*60+m); r.clash = ""; r.force = false;
+    document.querySelectorAll(".rs-slot").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v===r.time))); rsCheck(); return true; }
+  return false;
+}
+async function submitResched(e){
+  e.preventDefault(); const r = S.rs; if(!r || !r.time) return;
+  const b = S.bookings.find(x => x.id===r.id); if(!b) return;
+  const go = $("#rs_go"), reason = ($("#rs_r")||{}).value || "", notify = !!(($("#rs_n")||{}).checked);
+  go.disabled = true; go.textContent = "Moving…";
+  try{
+    const d = await api("adminReschedule", { bookingId:b.id, date:r.date, time:r.time, reason:reason.trim(), notify, force:!!r.force });
+    b.rsfrom = d.was || (b.date+" "+b.time); b.date = d.date; b.time = d.time; b.rscount = (num(b.rscount)||0)+1;
+    S.rs = null; $("#modal").innerHTML = ""; S.day = d.date; S.open = b.id; render();
+    toast("Moved to "+rsDayLabel(d.date)+", "+d.time+(d.emailed ? ". Customer emailed." : "."));
+    logAct("st", b.name+" moved to "+dLabel(d.date)+" "+d.time, b.svc);
+    loadData({ quiet:true });
+  }catch(err){
+    if(err.code==="clash"){ r.clash = err.message.replace(/\s*(Turn on "Book anyway".*|Pick another time\.)$/, ""); if(can("override")) r.force = true; rsCheck();
+      if(can("override")){ go.disabled = false; go.textContent = "Book anyway"; } else { go.disabled = true; } toast(err.message, true); }
+    else { go.disabled = false; rsCheck(); toast(err.message, true); }
+  }
+}
+
+/* ---- team and permissions ---- */
+function initials2(n){ return String(n||"?").trim().split(/\s+/).slice(0,2).map(x => x[0]||"").join("").toUpperCase() || "?"; }
+function seenLabel(ts){ if(!ts) return "Never signed in"; const m = Math.round((Date.now()-ts)/60000); return "Signed in "+(m<2?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"); }
+async function loadTeam(){
+  S.teamLoading = true;
+  try{ const d = await api("adminUsers", {}); S.team = d.users || []; S.teamErr = ""; }
+  catch(e){ S.teamErr = e.message; S.team = S.team || []; }
+  S.teamLoading = false; if(S.tab==="team") render();
+}
+function vTeam(){
+  if(!can("users")) return '<div class="card"><p>Your account cannot manage the team. Ask the owner.</p></div>';
+  if(!S.team && !S.teamLoading){ loadTeam(); }
+  if(!S.team) return '<div class="gap"><div class="card tm-sk"></div><div class="card tm-sk"></div><div class="card tm-sk"></div></div>';
+  const me = (S.sess||{}).email, list = S.team.slice().sort((a,b) => (a.disabled-b.disabled) || (a.role==="owner"?0:1)-(b.role==="owner"?0:1) || String(a.name).localeCompare(String(b.name)));
+  const on = list.filter(u => !u.disabled).length;
+  let h = '<div class="gap">'+(S.teamErr?'<div class="banner">'+esc(S.teamErr)+'</div>':'')+
+    '<div class="card tm-head"><div><b>'+list.length+' '+(list.length===1?"person":"people")+'</b><span class="muted">'+on+' can sign in · '+list.filter(u => u.role==="owner"&&!u.disabled).length+' owner'+(list.filter(u => u.role==="owner"&&!u.disabled).length===1?"":"s")+'</span></div>'+
+    '<button class="btn pri sm" data-act="tmnew">Add person</button></div>';
+  h += list.map(u => {
+    const n = u.role==="owner" ? PERM_KEYS.length : u.perms.length;
+    return '<button class="card tm-u'+(u.disabled?' off':'')+'" data-act="tmedit" data-v="'+esc(u.email)+'">'+
+      '<span class="av2">'+esc(initials2(u.name||u.email))+'</span>'+
+      '<span class="tm-who"><b>'+esc(u.name||u.email)+(u.email===me?' <em class="tm-you">You</em>':'')+'</b><small>'+esc(u.email)+'</small><small>'+esc(seenLabel(u.lastLogin))+'</small></span>'+
+      '<span class="tm-side"><span class="chip '+(u.disabled?'s-bad':u.role==="owner"?'s-ok':'s-info')+'">'+esc(u.disabled?"Switched off":u.roleName||ROLE_LABEL[u.role]||"Custom")+'</span><small class="muted">'+n+' of '+PERM_KEYS.length+' permissions</small></span></button>';
+  }).join("");
+  h += '<p class="muted" style="font-size:12px;margin:4px 2px 0">Changes apply at once. A switched-off account is signed out on every device. Every change is saved in the AdminLog tab.</p></div>';
+  return h;
+}
+function tmPermBoxes(role, perms, self){
+  const owner = role==="owner", mine = myPerms(), meOwner = (S.sess||{}).role==="owner";
+  return PERM_LIST.map(g => '<fieldset class="tm-g"><legend>'+esc(g[0])+'</legend>'+g[1].map(p => {
+    const on = owner || perms.indexOf(p[0])>=0, lock = owner || self || p[0]==="bookings" || (!meOwner && mine.indexOf(p[0])<0 && !on);
+    return '<label class="tm-p'+(lock?' lock':'')+'"><input type="checkbox" data-perm="'+p[0]+'"'+(on?' checked':'')+(lock?' disabled':'')+'><span><b>'+esc(p[1])+'</b>'+(p[2]?'<small>'+esc(p[2])+'</small>':'')+'</span></label>';
+  }).join("")+'</fieldset>').join("");
+}
+function openTeamUser(email){
+  const isNew = !email, u = isNew ? { email:"", name:"", role:"crew", perms:ROLE_DEF.crew.slice(), disabled:false } : (S.team||[]).find(x => x.email===email);
+  if(!u) return;
+  const me = (S.sess||{}).email, self = !isNew && u.email===me, meOwner = (S.sess||{}).role==="owner";
+  S.tm = { isNew:isNew, email:u.email, role:u.role, perms:(u.role==="owner"?PERM_KEYS:u.perms).slice(), self:self };
+  const roles = ["owner","manager","frontdesk","crew","custom"].filter(r => r!=="owner" || meOwner || u.role==="owner");
+  const lockRole = self || (!meOwner && u.role==="owner");
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><form class="sheet tm" id="tmf" autocomplete="off"><h2>'+(isNew?"Add a person":esc(u.name||u.email))+'</h2>'+
+    (self?'<p class="muted" style="margin-top:-6px">This is your account. You can change your name and password here, but not your own role.</p>':'')+
+    '<div class="grid2"><div class="full"><label class="lb" for="tm_n">Name</label><input class="field" id="tm_n" required maxlength="80" value="'+esc(u.name)+'"></div>'+
+    '<div class="full"><label class="lb" for="tm_e">Email (they sign in with it)</label><input class="field" id="tm_e" type="email" required value="'+esc(u.email)+'"'+(isNew?'':' readonly')+' autocapitalize="off"></div></div>'+
+    '<div class="lb" style="margin-top:14px">Role</div><div class="tm-roles" role="radiogroup" aria-label="Role">'+roles.map(r => '<button type="button" class="fchip" role="radio" data-act="tmrole" data-v="'+r+'" aria-checked="'+(u.role===r)+'" aria-pressed="'+(u.role===r)+'"'+(lockRole?' disabled':'')+'>'+ROLE_LABEL[r]+'</button>').join("")+'</div>'+
+    '<p class="muted tm-hint" id="tm_hint">'+esc(ROLE_HINT[u.role]||"")+'</p>'+
+    '<div id="tm_perms">'+tmPermBoxes(u.role, S.tm.perms, lockRole)+'</div>'+
+    '<label class="lb" for="tm_p" style="margin-top:14px">'+(isNew?"First password (at least 8 characters)":"Reset password (optional)")+'</label>'+
+    '<input class="field" id="tm_p" type="text" minlength="8" autocomplete="new-password"'+(isNew?' required':'')+' placeholder="'+(isNew?"They can change it after signing in":"Leave empty to keep it. A new one signs them out everywhere.")+'">'+
+    (isNew||self ? '' : '<label class="rs-chk"><input type="checkbox" id="tm_on"'+(u.disabled?'':' checked')+(lockRole?' disabled':'')+'> Account switched on (they can sign in)</label>')+
+    '<div class="row" style="margin-top:16px">'+(isNew||self||lockRole?'':'<button type="button" class="btn sp bad" data-act="tmremove" data-v="'+esc(u.email)+'">Remove</button>')+
+    '<button type="button" class="btn sp" data-act="close">Cancel</button><button class="btn pri sp" type="submit" id="tm_go">'+(isNew?"Add person":"Save changes")+'</button></div></form></div>';
+  (isNew ? $("#tm_n") : $("#tm_n")).focus();
+}
+function tmAct(t, a){
+  if(a==="tmnew"){ openTeamUser(""); return true; }
+  if(a==="tmedit"){ openTeamUser(t.dataset.v); return true; }
+  if(a==="tmopen"){ S.tab = "team"; S.team = null; render(); window.scrollTo(0,0); return true; }
+  if(a==="tmrole" && S.tm){
+    const r = t.dataset.v; S.tm.role = r; if(ROLE_DEF[r]) S.tm.perms = ROLE_DEF[r].slice();
+    document.querySelectorAll('[data-act="tmrole"]').forEach(x => { x.setAttribute("aria-pressed", String(x===t)); x.setAttribute("aria-checked", String(x===t)); });
+    $("#tm_hint").textContent = ROLE_HINT[r] || ""; $("#tm_perms").innerHTML = tmPermBoxes(r, S.tm.perms, false); return true;
+  }
+  if(a==="tmremove"){ tmRemove(t.dataset.v); return true; }
+  return false;
+}
+function tmChange(e){
+  const p = e.target.dataset && e.target.dataset.perm; if(!p || !S.tm) return false;
+  const set = new Set(S.tm.perms); if(e.target.checked) set.add(p); else set.delete(p);
+  S.tm.perms = PERM_KEYS.filter(k => set.has(k));
+  const match = ["manager","frontdesk","crew"].find(r => ROLE_DEF[r].length===S.tm.perms.length && ROLE_DEF[r].every(k => set.has(k)));
+  const nr = match || "custom";
+  if(nr!==S.tm.role){ S.tm.role = nr; document.querySelectorAll('[data-act="tmrole"]').forEach(x => { const on = x.dataset.v===nr; x.setAttribute("aria-pressed", String(on)); x.setAttribute("aria-checked", String(on)); }); $("#tm_hint").textContent = ROLE_HINT[nr]||""; }
+  return true;
+}
+async function submitTeam(e){
+  e.preventDefault(); const m = S.tm; if(!m) return;
+  const go = $("#tm_go"), pw = $("#tm_p").value;
+  if(pw && pw.length < 8){ toast("The password needs at least 8 characters.", true); $("#tm_p").focus(); return; }
+  const on = $("#tm_on");
+  const body = { isNew:m.isNew, email:$("#tm_e").value.trim().toLowerCase(), name:$("#tm_n").value.trim(), role:m.role, perms:m.role==="owner"?[]:m.perms, password:pw, disabled: on ? !on.checked : false };
+  go.disabled = true; go.textContent = "Saving…";
+  try{
+    const d = await api("adminUserSave", body);
+    const list = S.team || (S.team = []), i = list.findIndex(x => x.email===d.user.email);
+    if(i>=0) list[i] = d.user; else list.push(d.user);
+    if(d.self && S.sess){ S.sess.name = d.user.name; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); }
+    S.tm = null; $("#modal").innerHTML = ""; render();
+    toast(m.isNew ? d.user.name+" added. Share the email and first password with them." : "Saved"+(pw?". Their old sessions are signed out.":""));
+  }catch(err){ go.disabled = false; go.textContent = m.isNew?"Add person":"Save changes"; toast(err.message, true); }
+}
+async function tmRemove(email){
+  const u = (S.team||[]).find(x => x.email===email); if(!u) return;
+  if(!confirm("Remove "+(u.name||email)+"? They are signed out at once and cannot sign in again. Their past changes stay in the AdminLog.")) return;
+  try{ await api("adminUserRemove", { email }); S.team = S.team.filter(x => x.email!==email); S.tm = null; $("#modal").innerHTML = ""; render(); toast("Removed "+(u.name||email)); }
+  catch(err){ toast(err.message, true); }
+}
+
+/* ---- demo mode ---- */
+function demoTeam(action, p){
+  const me = (S.sess||{}).email || "demo@mypod.example";
+  if(!S.demoUsers) S.demoUsers = [
+    { email:me, name:(S.sess||{}).name||"Demo admin", role:"owner", roleName:"Owner", perms:PERM_KEYS.slice(), disabled:false, lastLogin:Date.now()-6e4 },
+    { email:"chanchal@mypod.in", name:"Chanchal Hazra", role:"manager", roleName:"Manager", perms:ROLE_DEF.manager.slice(), disabled:false, lastLogin:Date.now()-3*36e5 },
+    { email:"priya@mypod.in", name:"Priya Roy", role:"frontdesk", roleName:"Front desk", perms:ROLE_DEF.frontdesk.slice(), disabled:false, lastLogin:Date.now()-2*864e5 },
+    { email:"rahul@mypod.in", name:"Rahul Sen", role:"crew", roleName:"Crew", perms:ROLE_DEF.crew.slice(), disabled:true, lastLogin:0 }];
+  const L = S.demoUsers;
+  if(action==="adminUsers") return { ok:true, users:JSON.parse(JSON.stringify(L)) };
+  if(action==="adminUserSave"){
+    const i = L.findIndex(u => u.email===p.email);
+    if(p.isNew && i>=0) throw Object.assign(new Error("That email already has an account. Edit it instead."), { code:"bad" });
+    if(p.email===me){ L[i].name = p.name; return { ok:true, user:L[i], self:true }; }
+    const u = Object.assign(i>=0 ? L[i] : { lastLogin:0 }, { email:p.email, name:p.name, role:p.role, roleName:ROLE_LABEL[p.role], perms:p.role==="owner"?PERM_KEYS.slice():(p.perms.indexOf("bookings")<0?["bookings"].concat(p.perms):p.perms), disabled:!!p.disabled });
+    if(i<0) L.push(u); return { ok:true, user:u };
+  }
+  if(action==="adminUserRemove"){ S.demoUsers = L.filter(u => u.email!==p.email); return { ok:true }; }
+  if(action==="adminSlots"){
+    const b = S.bookings.find(x => x.id===p.bookingId) || {}, dl = String(p.mode)==="Doorstep";
+    const list = dl ? ["9:00 AM","10:00 AM","10:30 AM","11:00 AM","12:00 PM","12:30 PM","1:00 PM","2:00 PM","2:30 PM","3:30 PM","5:00 PM","6:00 PM","7:00 PM","8:00 PM","9:00 PM"]
+      : /drive/i.test(p.mode) ? ["9:00 AM","10:40 AM","12:20 PM","2:00 PM","3:40 PM","5:20 PM","7:00 PM","8:40 PM"] : [];
+    const nowM = istNow().getHours()*60+istNow().getMinutes(), cap = dl ? 1 : 2;
+    return { ok:true, slots:list.map(t => {
+      const used = S.bookings.filter(x => x.id!==b.id && live(x) && x.status!=="Completed" && x.date===p.date && x.mode===p.mode && x.time===t).length;
+      const why = (p.date===today() && toMin(t)<=nowM) ? "Already passed" : used>=cap ? (dl?"The doorstep crew already has a booking at that time.":"Both bays are booked at that time.") : "";
+      return { time:t, free:!why, why:why };
+    }) };
+  }
+  if(action==="adminReschedule"){
+    const b = S.demo.find(x => (x.bookingid||x.id)===p.bookingId) || {};
+    const was = (b.date||"")+" "+(b.time||""); b.date = p.date; b.time = p.time; b.rescheduledfrom = was;
+    return { ok:true, date:p.date, time:p.time, was:was, emailed:!!p.notify && !!b.customeremail };
+  }
+  return null;
+}
+if(DEMO){ window.__mp = { S:S, render:render, today:today }; window.S = S; window.render = render; window.today = today; }   /* demo only: lets the automated checks look inside */
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -1477,6 +1823,8 @@ document.addEventListener("click", e => {
   if(t.tagName==="TEXTAREA" || t.tagName==="INPUT" || t.tagName==="SELECT") return;
   if(a.indexOf("an")===0 && anAct(t, a)) return;
   if(a.indexOf("bill")===0 && billAct(t, a)) return;
+  if(a==="rs"){ openResched(id); return; }
+  if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
   else if(a==="refresh"){ loadData(); if(S.tab==="coupons") loadCoupons(); }
   else if(a==="day"){ const n = +t.dataset.n; S.day = n===0 ? today() : addDays(S.day,n); S.open = null; render(); }
@@ -1522,7 +1870,8 @@ document.addEventListener("change", e => { if(e.target.id==="fmode"){ S.fMode = 
 document.addEventListener("focusout", e => {
   const t = e.target; if(t.dataset && t.dataset.act==="note"){ const b = S.bookings.find(x => x.id===t.dataset.id); if(b && b.note!==t.value) patch(b.id, { note:t.value }); }
 });
-document.addEventListener("submit", e => { if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
+document.addEventListener("change", e => { if(tmChange(e)) return; rsInput(e); });
+document.addEventListener("submit", e => { if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("#modal").innerHTML = ""; S.lb = null; } });
 
 /* ============ theme / install / lifecycle ============ */
@@ -1535,13 +1884,13 @@ window.addEventListener("online", () => loadData());
 document.addEventListener("visibilitychange", () => { if(!document.hidden && S.sess){ pollNew(); unlockAudio(); if(pref.wake) setWake(true); regPeriodic(); } });
 setInterval(renderSync, 60000);   /* bookings already refresh every 30 s (pollNew) */
 
-function enter(){
+function enter(){ gateStart();
   $("#login").hidden = true; $("#app").hidden = false;
   if(!DEMO) loadCache(); loadSeen(); render(); loadData(); alertBoot();
 }
 function boot(){
   applyTheme();
-  if(DEMO){ S.sess = { name:"Demo admin", email:"demo@mypod.example", role:/[?&]manager\b/.test(location.search)?"manager":"owner" }; enter(); return; }
+  if(DEMO){ S.sess = { name:"Demo admin", email:"demo@mypod.example", role:(/[?&]role=(\w+)/.exec(location.search)||[])[1] || (/[?&]manager\b/.test(location.search)?"manager":"owner") }; enter(); return; }
   try{ S.sess = JSON.parse(store.get(SK)||"null"); }catch(e){ S.sess = null; }
   if(S.sess && S.sess.token && S.sess.exp > Date.now()) enter(); else { S.sess = null; showLogin(); }
 }
@@ -1586,6 +1935,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
+    { let tdm = null; try{ tdm = demoTeam(action, p); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
