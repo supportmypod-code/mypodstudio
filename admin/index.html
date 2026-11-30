@@ -844,12 +844,29 @@ const S = { tab:"board", day:today(), bookings:[], loaded:false, loading:false, 
 const SK = "mp_admin_sess", CK = "mp_admin_cache";
 
 /* ============ API ============ */
+/* A blocked POST hides Google's real answer. A script-tag GET (no CORS) tells us if the deployment itself is up. */
+let probeAt = 0, probeMsg = "";
+function serverProbe(){
+  if(Date.now()-probeAt < 20000 && probeMsg) return Promise.resolve(probeMsg);
+  return new Promise(res => {
+    const cb = "mpProbe"+Date.now(), sc = document.createElement("script"); let done = false;
+    const fin = m => { if(done) return; done = true; probeAt = Date.now(); probeMsg = m; try{ delete window[cb]; }catch(_){} sc.remove(); res(m); };
+    window[cb] = d => fin(d && d.ok ? "The server is up, but it refused this request. In Apps Script open Deploy > Manage deployments and check: Execute as Me, Who has access Anyone. Then tap refresh."
+                                     : "The server answered with an error: "+((d && d.message) || "unknown")+".");
+    sc.onload = () => setTimeout(() => fin("The MyPod server sent back a web page instead of an answer. That is Google's error or sign-in page: the Apps Script has an error, or the deployment is not open to Anyone. Open "+CFG.API+" in your browser to see the reason."), 60);
+    sc.onerror = () => fin("The MyPod server is not answering. Usually the Apps Script has an error after a paste, or the deployment was changed. Open "+CFG.API+" in your browser to see the reason.");
+    setTimeout(() => fin("The MyPod server did not answer in time. Check your connection, then open "+CFG.API+" in your browser to see the reason."), 12000);
+    sc.src = CFG.API+"?payload="+encodeURIComponent(JSON.stringify({ website:true }))+"&callback="+cb;
+    document.head.appendChild(sc);
+  });
+}
+
 async function api(action, payload){
   if(DEMO) return demoApi(action, payload||{}).then(d => { if(d && d.ok===false){ const e = new Error(d.message||"Request failed"); e.code = d.code; throw e; } return d; });
   const body = JSON.stringify(Object.assign({action, token:S.sess&&S.sess.token}, payload));
   let res;
   try{ res = await fetch(CFG.API, {method:"POST", body, redirect:"follow"}); }
-  catch(e){ throw new Error(navigator.onLine===false ? "You are offline." : "Could not reach the server."); }
+  catch(e){ if(navigator.onLine===false) throw new Error("You are offline."); const why = await serverProbe(); throw new Error(why); }
   let d; try{ d = await res.json(); }catch(e){ throw new Error("Unexpected reply from the server. Is the admin script deployed?"); }
   if(!d.ok){
     if(d.code==="auth" && action!=="adminLogin"){ signOut(/switched off/i.test(d.message||"") ? d.message : "Session expired. Please sign in again."); }
@@ -946,7 +963,7 @@ function renderNav(){
 function renderSync(){
   const el = $("#sync"); if(!el) return;
   const cls = S.loading ? "spin" : S.offline ? "off" : "";
-  const txt = S.loading ? "Updating…" : S.offline ? "Offline · saved "+ago(S.fetchedAt) : S.fetchedAt ? "Updated "+ago(S.fetchedAt) : "";
+  const txt = S.loading ? "Updating…" : S.offline ? (S.fetchedAt ? "Offline · saved "+ago(S.fetchedAt) : "Not connected") : S.fetchedAt ? "Updated "+ago(S.fetchedAt) : "";
   el.innerHTML = '<span class="dot '+cls+'"></span><span>'+txt+'</span>';
 }
 function render(){
