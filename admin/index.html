@@ -510,6 +510,8 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .sv-edf{align-items:center;gap:10px;flex-wrap:wrap}
 .sv-edf .muted{font-size:12px}
 @media(max-width:520px){ .sv-pctl{flex-direction:column;align-items:stretch} .sv-ed{width:100%} .sv-two{grid-template-columns:1fr} }
+.sv-fs legend small{font-weight:500}
+.sv-off{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--ok);font-variant-numeric:tabular-nums}
 
 
 /* =====================================================================
@@ -2168,7 +2170,7 @@ function svLoad(){
     if(S.tab==="services") render();
   }).catch(e => { S.sv = { err:e.message }; if(S.tab==="services") render(); });
 }
-function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), links:L, catalog:JSON.parse(JSON.stringify(s.catalog||{})) }; }
+function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), offers:Object.assign({}, s.offers||{}), links:L, catalog:JSON.parse(JSON.stringify(s.catalog||{})) }; }
 function svDirty(){ return S.sv && S.sv.cur && JSON.stringify(S.sv.cur)!==S.sv.saved; }
 function svSeg(kind, key, val, label){
   return '<div class="sv-seg" role="radiogroup" aria-label="'+esc(label)+'">'+SV_STATES.map(st =>
@@ -2194,6 +2196,7 @@ function vServices(){
         (v==="off"?'<span class="sv-poff">Hidden on the website</span>':'')+'</div>'+
       '<div class="sv-ctl">'+svSeg("card", x.key, v, x.title)+
         '<label class="sv-l">Tag<input class="field sv-tag" data-svtag="'+esc(x.key)+'" maxlength="24" value="'+esc(c.tags[x.key]||"")+'" placeholder="'+esc(DEF_TAG[x.key]||"Optional")+'"></label>'+
+        '<label class="sv-l">Offer badge (optional)<input class="field sv-tag" data-svoffer="'+esc(x.key)+'" maxlength="22" value="'+esc(c.offers[x.key]||"")+'" placeholder="'+(x.key==="wash"||x.key==="detail" ? "Empty: worked out from your prices" : "e.g. FLAT 20% OFF")+'"></label>'+
         '<label class="sv-l">Link (optional)<input class="field sv-link" data-svlink="'+esc(x.key)+'" type="url" inputmode="url" maxlength="300" value="'+esc(L.url||"")+'" placeholder="https://… or /page.html" autocapitalize="off" spellcheck="false"></label>'+
         '<label class="rs-chk sv-nt"><input type="checkbox" data-svnew="'+esc(x.key)+'"'+(L.newTab?' checked':'')+(L.url?'':' disabled')+'> Open the link in a new tab</label>'+
         '<p class="sv-hint">'+(L.url ? 'Tapping this card opens the link.' : x.key==="wash"||x.key==="detail" ? 'No link: tapping shows the matching packages.' : 'No link: tapping opens the WhatsApp enquiry.')+'</p>'+
@@ -2245,6 +2248,7 @@ function svInput(e){
     const nt = document.querySelector('[data-svnew="'+d.svlink+'"]'); if(nt){ nt.disabled = !u; if(!u) nt.checked = false; }
     svPaintPrev(d.svlink); svBar(); return true; }
   if(d.svnew){ const L = S.sv.cur.links[d.svnew]; if(L) L.newTab = e.target.checked; svBar(); return true; }
+  if(d.svoffer){ const v = e.target.value.replace(/\s+/g, " ").trim(); if(v) S.sv.cur.offers[d.svoffer] = v; else delete S.sv.cur.offers[d.svoffer]; svBar(); return true; }
   const k = d.svtag; if(!k) return false;
   const v = e.target.value.replace(/\s+/g, " ").trimStart();
   if(v.trim()) S.sv.cur.tags[k] = v.trim(); else delete S.sv.cur.tags[k];
@@ -2305,6 +2309,13 @@ function svSum(k){
   return (pr.length ? (lo===hi ? svInr(lo) : svInr(lo)+" to "+svInr(hi)) : "") + (e.dur ? " · "+svMin(e.dur) : "") + " · "+place + (e.addon ? " · Add-on "+svInr(e.addon) : "") +
     (S.sv.cur.catalog[k] && Object.keys(S.sv.cur.catalog[k]).length ? " · Edited" : "");
 }
+function svMrpDef(p){ const m = Math.round((+p||0) * 1.25 / 10) * 10; return m > p ? m : ""; }   // same rule as the website
+function svOffTxt(k){
+  const e = svEff(k), o = S.sv.cur.catalog[k] || {}, L = [];
+  Object.keys(e.prices).forEach(z => { const p = e.prices[z], m = (o.mrp||{})[z] || svMrpDef(p);
+    if(m && m > p) L.push(z+": "+Math.floor((m-p)/m*100)+"% off ("+svInr(m)+" → "+svInr(p)+")"); else L.push(z+": regular price must be more than "+svInr(p)); });
+  return "Customers see " + L.join(" · ");
+}
 function svMin(m){ m = +m; return m<60 ? m+" min" : (m%60 ? Math.floor(m/60)+" h "+(m%60)+" min" : (m/60)+(m===60?" hour":" hours")); }
 function svPkgRow(k){
   const n = k.split("|")[1], v = svPst(k), open = !!(S.sv.open||{})[k], det = svDet(k);
@@ -2319,6 +2330,9 @@ function svEditor(k){
   return '<div class="sv-edit" data-k="'+esc(k)+'">'+
     '<fieldset class="sv-fs"><legend>Price for each size</legend><div class="sv-prices">'+
       sizes.map(z => num("p:"+z, (o.prices||{})[z], String(d.prices[z]), esc(z))).join("")+'</div></fieldset>'+
+    '<fieldset class="sv-fs"><legend>Regular price, shown crossed out <small>(empty: price + 25%)</small></legend><div class="sv-prices">'+
+      sizes.map(z => num("m:"+z, (o.mrp||{})[z], String(svMrpDef(e.prices[z])), esc(z))).join("")+'</div>'+
+      '<p class="sv-off" data-off="'+esc(k)+'">'+esc(svOffTxt(k))+'</p></fieldset>'+
     (isAdd ? '<div class="sv-two">'+num("addon", o.addon, String(d.addon||""), 'Add-on price <small>(with a detailing package)</small>')+'</div>' : '')+
     '<div class="sv-two"><label class="sv-l">Time it takes <small>(minutes)</small><input class="field" data-svc="'+esc(k)+'" data-f="dur" type="number" inputmode="numeric" min="15" max="1440" step="5" value="'+esc(o.dur||"")+'" placeholder="'+esc(d.dur ? String(d.dur) : "Standard slot")+'"></label>'+
       '<fieldset class="sv-fs sv-where"><legend>Where you do it</legend>'+
@@ -2332,7 +2346,8 @@ function svEditor(k){
 function svField(el){
   const k = el.dataset.svc, f = el.dataset.f, cat = S.sv.cur.catalog, o = cat[k] = cat[k] || {};
   const val = el.value.trim();
-  if(f.indexOf("p:")===0){ const z = f.slice(2); o.prices = o.prices || {}; if(val==="") delete o.prices[z]; else o.prices[z] = Math.round(+val); if(!Object.keys(o.prices).length) delete o.prices; }
+  if(f.indexOf("m:")===0 && f.indexOf("m:Doorstep")!==0 && f.indexOf("m:Drive-through")!==0){ const z = f.slice(2); o.mrp = o.mrp || {}; if(val==="") delete o.mrp[z]; else o.mrp[z] = Math.round(+val); if(!Object.keys(o.mrp).length) delete o.mrp; }
+  else if(f.indexOf("p:")===0){ const z = f.slice(2); o.prices = o.prices || {}; if(val==="") delete o.prices[z]; else o.prices[z] = Math.round(+val); if(!Object.keys(o.prices).length) delete o.prices; }
   else if(f==="addon" || f==="dur"){ if(val==="") delete o[f]; else o[f] = Math.round(+val); }
   else if(f==="desc" || f==="photo"){ if(val) o[f] = f==="desc" ? el.value.replace(/\s+/g, " ").trim() : val; else delete o[f]; }
   else if(f==="inc"){ const L = el.value.split("\n").map(x => x.trim()).filter(Boolean); if(L.length) o.inc = L; else delete o.inc; }
@@ -2344,6 +2359,7 @@ function svField(el){
   }
   if(!Object.keys(o).length) delete cat[k];
   const sum = document.querySelector('[data-sum="'+CSS.escape(k)+'"]'); if(sum) sum.textContent = svSum(k);
+  const off = document.querySelector('[data-off="'+CSS.escape(k)+'"]'); if(off) off.textContent = svOffTxt(k);
   const rs = el.closest(".sv-edit") && el.closest(".sv-edit").querySelector('[data-act="svreset"]'); if(rs) rs.disabled = !cat[k];
   svBar(); return true;
 }
