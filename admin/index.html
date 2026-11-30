@@ -862,7 +862,7 @@ async function submitLogin(e){
     const d = await api("adminLogin", { email, password });
     S.sess = { token:d.token, email:d.email, name:d.name, exp:d.exp, role:d.role||"owner", roleName:d.roleName||"", perms:Array.isArray(d.perms)?d.perms:undefined };
     store.set(SK, JSON.stringify(S.sess)); store.set("mp_admin_email", d.email); $("#l_pass").value = ""; enter();
-  }catch(err){ setLoginMsg(err.message, true); $("#l_pass").value = ""; $("#l_pass").focus(); }
+  }catch(err){ setLoginMsg(/wrong email or password/i.test(err.message) ? "Wrong email or password. Team members: ask the owner to check your email in More > Team, or to set a new password for you." : err.message, true); $("#l_pass").value = ""; $("#l_pass").focus(); }
   finally{ btn.disabled = false; btn.textContent = "Sign in"; }
 }
 function signOut(msg){
