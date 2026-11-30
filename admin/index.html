@@ -572,6 +572,89 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .sv-prev{align-self:start}
 @media(max-width:480px){ .top .mplogo{width:76px;height:24px} .top h1{font-size:17px;min-width:0;overflow:visible;white-space:nowrap} .sync span:last-child{display:none} }
 
+/* v2.27 insights charts. Series colours were checked for colour-blind separation and contrast. */
+:root{--vz1:#d28e05;--vz2:#338ced;--vz3:#00a888;--vz-grid:#262a31;--vz-axis:#474747;--vz-surface:var(--panel)}
+:root[data-theme="light"]{--vz1:#d28e05;--vz2:#257de0;--vz3:#00b894;--vz-grid:#e7e7e7;--vz-axis:#c2c2c2}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--vz1:#d28e05;--vz2:#257de0;--vz3:#00b894;--vz-grid:#e7e7e7;--vz-axis:#c2c2c2}}
+.vz1{--c:var(--vz1)}.vz2{--c:var(--vz2)}.vz3{--c:var(--vz3)}
+.vz-wrap{position:relative}
+.vz{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.vz-grid{stroke:var(--vz-grid);stroke-width:1}
+.vz-tick{fill:var(--muted);font:500 11px var(--body);font-variant-numeric:tabular-nums}
+.vz-line{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vz-dot{fill:var(--c);stroke:var(--vz-surface);stroke-width:2}
+.vz-end{fill:var(--text);font:700 11.5px var(--body)}
+.vz-cross{stroke:var(--vz-axis);stroke-width:1;stroke-dasharray:3 3}
+.vz-hit{fill:transparent;cursor:crosshair}
+.vz-tip{position:absolute;top:6px;z-index:3;min-width:170px;padding:9px 11px;border-radius:12px;background:#fff;color:#14161b;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);font-size:12.5px;pointer-events:none;display:flex;flex-direction:column;gap:4px}
+.vz-tip b{font-size:12.5px}
+.vz-tip span{display:flex;align-items:center;gap:7px}
+.vz-tip em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.vz-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.vz-legend span{display:inline-flex;align-items:center;gap:6px}
+.vz-sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.vz-note{font-size:12px;margin:8px 0 0}
+.vz-tbl{margin-top:10px;font-size:13px}
+.vz-tbl summary{cursor:pointer;color:var(--muted);font-weight:600}
+.vz-tbl table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.vz-tbl th,.vz-tbl td{text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+.vz-tbl th:first-child,.vz-tbl td:first-child{text-align:left}
+.vz-tbl th{font-weight:700;color:var(--muted);font-size:12px}
+/* horizontal bars */
+.vz-hb,.vz-fn{display:flex;flex-direction:column;gap:10px}
+.vz-hr,.vz-fr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;align-items:center;gap:10px}
+.vz-hk{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vz-ht{height:12px;border-radius:0 4px 4px 0;background:transparent;display:block}
+.vz-ht i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c)}
+.vz-hv{font-size:13px;font-variant-numeric:tabular-nums;text-align:right;min-width:2.5em}
+.vz-hv small{font-weight:600;color:var(--muted);font-size:11.5px}
+.vz-dev{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.vz-dev b{color:var(--text)}
+.vz-two{margin-top:0}
+.vz-two .sec{margin-top:18px}
+/* stacked service bars */
+.vz-sb{display:flex;flex-direction:column;gap:12px}
+.vz-sr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;align-items:center;gap:12px}
+.vz-sk{display:flex;flex-direction:column;min-width:0}
+.vz-sk b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vz-sk small{font-size:11.5px;color:var(--muted)}
+.vz-st{display:flex;gap:2px;height:14px;min-width:4px}
+.vz-st i{display:block;height:100%;background:var(--c);min-width:3px}
+.vz-st i:last-child{border-radius:0 4px 4px 0}
+.vz-st i:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.vz-sv{font-size:13.5px;font-variant-numeric:tabular-nums;min-width:2em;text-align:right}
+@media(max-width:560px){ .vz-sr{grid-template-columns:1fr auto} .vz-sr .vz-st{grid-column:1/-1;grid-row:2} .vz-hr,.vz-fr{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto} }
+@media (forced-colors:active){ .vz-st i,.vz-ht i,.vz-sw{forced-color-adjust:none;border:1px solid CanvasText} }
+.vz-two>div{min-width:0}
+.vz-stack>div{min-width:0}
+.vz-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:900px){ .vz-two{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.vz-two>div{min-width:0}
+
+/* v2.28 tags, review, assign */
+.tgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tg{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.tg-rs{background:color-mix(in srgb,var(--info) 18%,transparent);color:var(--info)}
+.tg-as{background:var(--panel2);color:var(--text);padding-left:3px}
+.tg-as i{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--y);color:#07080a;font:800 10px/1 var(--disp);font-style:normal}
+.tg-un{background:transparent;color:var(--muted);border:1px dashed var(--line2)}
+.tg-rv{background:color-mix(in srgb,var(--y) 18%,transparent);color:var(--atext)}
+.rvbox{margin:12px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--y) 8%,var(--panel2));border:1px solid color-mix(in srgb,var(--y) 30%,transparent)}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rvbox p{margin:6px 0 2px;font-size:14px;font-style:italic}
+.rvst{display:inline-flex;gap:1px}
+.rvst i svg{display:block;width:16px;height:16px;fill:var(--line2)}
+.rvst i.on svg{fill:var(--y)}
+.asl{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.asi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);cursor:pointer}
+.asi input{position:absolute;opacity:0;pointer-events:none}
+.asi:has(input:checked){border-color:var(--y);background:color-mix(in srgb,var(--y) 10%,var(--panel2))}
+.asi:has(input:focus-visible){outline:2px solid var(--y);outline-offset:2px}
+.asav{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--y);color:#07080a;font:800 14px var(--disp);flex:none}
+.asav.off{background:var(--line2);color:var(--muted)}
+.asw{display:flex;flex-direction:column;min-width:0}
+.asw b{font-size:14.5px}.asw small{font-size:12.5px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -637,7 +720,7 @@ const fmtDur = m => !m ? "" : m>=60 ? Math.floor(m/60)+"h"+(m%60?" "+(m%60)+"m":
 const ago = ts => { const m = Math.round((Date.now()-ts)/60000); return m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago"; };
 function toast(msg, bad){
   const t=$("#toast"); if(!t) return; msg=String(msg==null?"":msg);
-  const kind = bad ? "bad" : /^(saved|moved|removed|booking added|updated|copied|done|paid)|\b(saved|added|copied|on)\b/i.test(msg) ? "ok" : "info";
+  const kind = bad ? "bad" : /^(saved|moved|removed|assigned|booking added|updated|copied|done|paid)|\b(saved|added|copied|on)\b/i.test(msg) ? "ok" : "info";
   const ICON = { ok:'<path d="M5 12.5l4.2 4.2L19 7"/>', bad:'<path d="M12 7v6"/><path d="M12 17h.01"/>', info:'<path d="M12 11v6"/><path d="M12 7.5h.01"/>' };
   t.innerHTML = '<span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[kind]+'</svg></span><span class="tt"></span><i class="tbar"></i>';
   t.querySelector(".tt").textContent = msg;
@@ -649,7 +732,7 @@ function toast(msg, bad){
 /* ============ data model ============ */
 const A = { id:["bookingid","id"], name:["customername","name","customer"], phone:["customerphone","phone","mobile"], email:["customeremail","email"], mode:["servicemode","mode"],
   address:["address"], landmark:["landmark"], map:["maplink"], veh:["vehicletype"], size:["vehiclesize"], plate:["vehiclenumber","plate"], svc:["servicename","service"], addons:["addons"],
-  coupon:["couponcode","coupon"], disc:["discount","discountinr"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
+  coupon:["couponcode","coupon"], disc:["discount","discountinr"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], asg:["assignedto"], rr:["reviewrating"], rt:["reviewtext"], rat:["reviewedat"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
   created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"] };
 function normB(r){
   const o = { _row:r._row };
@@ -806,7 +889,7 @@ function ticket(b, showDate){
   let h = '<article class="tk '+sc+(live(b)?"":" dim")+'">'+
     '<button class="tk-main" data-act="toggle" data-id="'+esc(b.id)+'" aria-expanded="'+open+'">'+
       '<div class="tk-time'+(showDate?" d":"")+'"><b>'+(showDate?esc(dLabel(b.date)):esc(tl[0]))+'</b><span>'+(showDate?esc(tl.join(" ")):esc(tl[1]))+'</span>'+(b.dur&&!showDate?'<span>'+fmtDur(b.dur)+'</span>':'')+'</div>'+
-      '<div class="tk-body"><strong>'+esc(b.name)+'</strong><span>'+esc(b.svc)+(b.plate?" · "+esc(b.plate):"")+'</span><span>'+esc(modeOf(b))+" · "+esc(srcOf(b))+'</span></div>'+
+      '<div class="tk-body"><strong>'+esc(b.name)+'</strong><span>'+esc(b.svc)+(b.plate?" · "+esc(b.plate):"")+'</span><span>'+esc(modeOf(b))+" · "+esc(srcOf(b))+'</span>'+tkTags(b)+'</div>'+
       '<div class="tk-side"><span class="chip '+sc+'">'+esc(b.status)+'</span><b>'+(b.price?inr(b.price):"Quote")+'</b>'+(live(b)?'<em class="'+(isPaid(b)?"paid":"due")+'">'+(isPaid(b)?"Paid":needsVerify(b)?"Verify UPI"+(b.ref?" · "+esc(String(b.ref).slice(-4)):""):/not received|not found/i.test(b.ps)?"Not received":"Due")+'</em>':"")+'</div>'+
     '</button>';
   if(open){
@@ -816,6 +899,7 @@ function ticket(b, showDate){
     kv("Email", esc(b.email));
     kv("Where", esc([b.address,b.landmark].filter(Boolean).join(" · ")) + (/^https?:\/\//i.test(String(b.map||"").trim()) ? ' · <a href="'+esc(String(b.map).trim())+'" target="_blank" rel="noopener noreferrer" style="color:var(--atext)">Map</a>' : ""));
     kv("Vehicle", esc([b.veh,b.size,b.plate].filter(Boolean).join(" · ")));
+    kv("Assigned to", esc(b.asg||""));
     kv("Moved from", b.rsfrom ? esc(rsWas(b))+(num(b.rscount)>1?" ("+num(b.rscount)+" times)":"") : "");
     kv("Add-ons", esc(b.addons)); kv("Coupon", esc(b.coupon), true);
     kv("Discount", num(b.disc) ? inr(b.disc) : "");
@@ -823,7 +907,7 @@ function ticket(b, showDate){
     kv("Payment", esc([b.ps||"Unpaid", b.pm].filter(Boolean).join(" · ")));
     kv("UTR / ref", b.ref ? esc(b.ref)+' <button class="cpy" data-act="copy" data-v="'+esc(b.ref)+'">Copy</button>' : "", true); kv("Booking ID", esc(b.id), true);
     h += '<div class="tk-more"><dl class="kv">'+rows.join("")+'</dl>'+
-      '<label class="lb" for="n-'+esc(b.id)+'">Staff note</label><textarea class="field" id="n-'+esc(b.id)+'" data-act="note" data-id="'+esc(b.id)+'" placeholder="Visible to admins only">'+esc(b.note)+'</textarea>'+
+      tkMore(b)+'<label class="lb" for="n-'+esc(b.id)+'">Staff note</label><textarea class="field" id="n-'+esc(b.id)+'" data-act="note" data-id="'+esc(b.id)+'" placeholder="Visible to admins only">'+esc(b.note)+'</textarea>'+
       (live(b) && needsVerify(b) ? '<div class="vbox"><div class="vh"><b>Check this UPI payment</b><span class="chip s-warn">To verify</span></div>'+
         '<p>Open the PNB app and look for <b>'+(b.price?inr(b.price):"the amount")+'</b>'+(b.ref ? ' with UTR <code class="mono">'+esc(b.ref)+'</code>.' : '. The customer did not give a UTR, so match by amount and time.')+'</p>'+
         '<div class="grp"><button class="btn pri" data-act="vpaid" data-id="'+esc(b.id)+'">Found it, mark paid</button><button class="btn bad" data-act="vnot" data-id="'+esc(b.id)+'" data-confirm="Mark this UPI payment as not received? The customer will see it on their booking.">Not received</button>'+
@@ -832,7 +916,7 @@ function ticket(b, showDate){
       (ns ? '<div class="grp"><button class="btn pri" data-act="status" data-id="'+esc(b.id)+'" data-v="'+ns[0]+'">'+ns[1]+'</button>'+
               (live(b)&&!isPaid(b) ? '<button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button>' : "")+'</div>' :
          (live(b)&&!isPaid(b) ? '<div class="grp"><button class="btn pri" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button></div>' : ""))+
-      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
+      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+asgBtn(b)+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
         (live(b) ? '<button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="No-show" data-confirm="Mark as no-show?">No-show</button><button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="Cancelled" data-confirm="Cancel this booking?">Cancel</button>'
                  : '<button class="btn sm" data-act="status" data-id="'+esc(b.id)+'" data-v="Confirmed">Reopen</button>')+'</div>'+
       '</div></div>';
@@ -948,11 +1032,10 @@ function vInsights(){
   const svc = groupSum(lv, b => b.svc), mode = groupSum(lv, modeOf), src = groupSum(lv, srcOf);
   const byPh = {}; S.bookings.filter(live).forEach(b => { const p = phone10(b.phone); if(!p) return; (byPh[p] = byPh[p] || {k:b.name, n:0, rev:0}).n++; byPh[p].rev += b.price; });
   const cust = Object.values(byPh), rep = cust.filter(c => c.n>1).length;
-  return '<div class="chips" style="margin-bottom:14px">'+[7,30,90].map(n => '<button class="fchip" data-act="range" data-v="'+n+'" aria-pressed="'+(S.range===n)+'">Last '+n+' days</button>').join("")+'</div>'+
+  return '<div class="chips" style="margin-bottom:14px">'+[7,30,90].map(n => '<button class="fchip" data-act="range" data-v="'+n+'" aria-pressed="'+(S.range===n)+'">Last '+n+' days</button>').join("")+'</div>'+visitsHtml()+'<h3 class="sec">Bookings and revenue</h3>'+
     '<div class="kpis"><div class="stat"><b>'+inr(rev)+'</b><span>Revenue</span></div><div class="stat"><b>'+lv.length+'</b><span>Bookings</span></div>'+
     '<div class="stat"><b>'+inr(lv.length?rev/lv.length:0)+'</b><span>Average ticket</span></div><div class="stat"><b>'+(inR.length?Math.round(canc/inR.length*100):0)+'%</b><span>Cancelled or no-show</span></div></div>'+
     '<h3 class="sec">Revenue per '+(weekly?"week":"day")+'</h3><div class="card">'+bars(series,"Revenue")+'</div>'+
-    '<h3 class="sec">By service</h3><div class="card">'+(svc.length?blist(svc.slice(0,8),svc[0].rev):'<span class="muted">No data</span>')+'</div>'+
     '<div class="grid2" style="margin-top:12px"><div><h3 class="sec" style="margin-top:8px">By booking type</h3><div class="card">'+(mode.length?blist(mode,mode[0].rev):"—")+'</div></div>'+
     '<div><h3 class="sec" style="margin-top:8px">By channel</h3><div class="card">'+(src.length?blist(src,src[0].rev):"—")+'</div></div></div>'+
     '<h3 class="sec">Money collected</h3>'+collHtml(lv)+'<h3 class="sec">Customers</h3><div class="card"><div class="row" style="margin-bottom:6px"><b>'+cust.length+'</b><span class="muted">customers on record,</span><b>'+rep+'</b><span class="muted">came back</span></div>'+
@@ -1688,6 +1771,7 @@ function gateNeed(el){
   if(a==="closeday" || a==="fix") return "attfix";
   if(a==="payedit") return "pay";
   if(a==="rs") return "reschedule";
+  if(a==="asg") return "edit";
   if(a==="tmopen") return "users";
   if(a==="svopen") return "services";
   if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services" }[el.dataset.t] || ""; }
@@ -2110,6 +2194,206 @@ const sheetObs = new MutationObserver(() => {
 });
 function sheetStart(){ const m = $("#modal"); if(m) sheetObs.observe(m, { childList:true, subtree:true }); }
 
+/* ============ v2.27 Insights: website visitors, kiosk walk-ins and service analysis ============ */
+const VZ_SRC = { direct:"Typed or saved link", google:"Google", instagram:"Instagram", facebook:"Facebook", whatsapp:"WhatsApp", youtube:"YouTube", flyer:"Flyer or QR code", other:"Other websites" };
+const VZ_CARD = { wash:"Car Wash", detail:"Car Detailing", dent:"Denting & Painting", mod:"Modifications & Accessories", cafe:"Cafe Bookings", event:"Events & Parties", pod:"MYPOD Modular Spaces" };
+const VZ_CH = [["Website","vz1"],["Kiosk","vz2"],["Admin","vz3"]];
+const vzKiosk = b => srcOf(b)==="Kiosk" || /kiosk|walk-in/i.test(String(b.mode||""));
+const vzChan = b => vzKiosk(b) ? "Kiosk" : srcOf(b)==="Admin" ? "Admin" : "Website";
+const VZD = {};
+function loadVisits(){
+  const from = addDays(today(), -(S.range-1)), to = today(), key = from+"|"+to;
+  if(S.vis && S.vis.key===key && (S.vis.days || S.vis.loading)) return;
+  S.vis = { key, loading:true };
+  api("adminVisits", { from, to }).then(d => { if(S.vis && S.vis.key===key){ S.vis = { key, days:d.days||[] }; if(S.tab==="insights") render(); } })
+    .catch(e => { if(S.vis && S.vis.key===key){ S.vis = { key, days:[], err:e.message }; if(S.tab==="insights") render(); } });
+}
+const vzNum = n => Math.round(n).toLocaleString("en-IN");
+function vzBuckets(){
+  const from = addDays(today(), -(S.range-1)), weekly = S.range>30, out = [];
+  for(let i=0;i<S.range;i+= weekly?7:1){ const d0 = addDays(from,i), d1 = weekly ? addDays(from,Math.min(i+6,S.range-1)) : d0; out.push({ d0, d1, l: weekly ? "Week of "+dLabel(d0) : dLabel(d0) }); }
+  return { list:out, weekly };
+}
+/* line chart, one axis, up to 3 series, crosshair tooltip on hover */
+function vzLine(id, labels, series, aria){
+  const W = 640, H = 190, L = 36, R = 92, T = 14, B = 26, iw = W-L-R, ih = H-T-B;
+  const max = Math.max(1, ...series.flatMap(s => s.vals));
+  const nice = (m => { const p = Math.pow(10, Math.floor(Math.log10(m))), f = m/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; })(max);
+  const x = i => L + (labels.length<2 ? iw/2 : i*iw/(labels.length-1)), y = v => T + ih - v/nice*ih;
+  VZD[id] = { labels, series };
+  let g = '';
+  [0, .5, 1].forEach(f => { const yy = (T+ih-f*ih).toFixed(1); g += '<line class="vz-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'"/><text class="vz-tick" x="'+(L-8)+'" y="'+(+yy+4)+'" text-anchor="end">'+((nice*f)%1 ? (nice*f).toFixed(1) : vzNum(nice*f))+'</text>'; });
+  g += '<text class="vz-tick" x="'+L+'" y="'+(H-6)+'">'+esc(labels[0]||"")+'</text><text class="vz-tick" x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+esc(labels[labels.length-1]||"")+'</text>';
+  const lines = series.map(s => '<polyline class="vz-line '+s.cls+'" points="'+s.vals.map((v,i) => x(i).toFixed(1)+","+y(v).toFixed(1)).join(" ")+'"/>').join("");
+  /* direct labels at the line ends, nudged apart so they never collide */
+  const ends = series.map(s => ({ s, yy:y(s.vals[s.vals.length-1]||0) })).sort((a,b) => a.yy-b.yy);
+  for(let i=1;i<ends.length;i++) if(ends[i].yy - ends[i-1].yy < 15) ends[i].yy = ends[i-1].yy + 15;
+  const lab = ends.map(e => '<circle class="vz-dot '+e.s.cls+'" cx="'+x(labels.length-1).toFixed(1)+'" cy="'+y(e.s.vals[e.s.vals.length-1]||0).toFixed(1)+'" r="4"/>'+
+    '<text class="vz-end" x="'+(W-R+10)+'" y="'+(e.yy+4).toFixed(1)+'">'+esc(e.s.short||e.s.name)+' '+vzNum(e.s.vals[e.s.vals.length-1]||0)+'</text>').join("");
+  const step = labels.length<2 ? iw : iw/(labels.length-1);
+  const hits = labels.map((_,i) => '<rect class="vz-hit" data-vz="'+id+'" data-i="'+i+'" x="'+(x(i)-step/2).toFixed(1)+'" y="'+T+'" width="'+step.toFixed(1)+'" height="'+ih+'"/>').join("");
+  return '<div class="vz-wrap" id="'+id+'"><svg class="vz" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(aria)+'">'+g+lines+lab+
+    '<line class="vz-cross" x1="0" x2="0" y1="'+T+'" y2="'+(T+ih)+'" hidden/>'+hits+'</svg><div class="vz-tip" hidden></div></div>';
+}
+function vzLegend(items){ return '<div class="vz-legend">'+items.map(i => '<span><i class="vz-sw '+i[1]+'"></i>'+esc(i[0])+'</span>').join("")+'</div>'; }
+function vzHbars(rows, cls, fmt){
+  const max = Math.max(1, ...rows.map(r => r.v));
+  return '<div class="vz-hb">'+rows.map(r => '<div class="vz-hr" title="'+esc(r.k+": "+(fmt?fmt(r.v):vzNum(r.v)))+'"><span class="vz-hk">'+esc(r.k)+'</span><span class="vz-ht"><i class="'+cls+'" style="width:'+Math.max(r.v?1.5:0, r.v/max*100).toFixed(1)+'%"></i></span><b class="vz-hv">'+(fmt?fmt(r.v):vzNum(r.v))+'</b></div>').join("")+'</div>';
+}
+/* bookings per service, split by channel (stacked, 2px gaps) */
+function svcChannelHtml(lv){
+  const m = {};
+  lv.forEach(b => { const k = b.svc; const o = m[k] || (m[k] = { k, n:0, rev:0, ch:{ Website:0, Kiosk:0, Admin:0 } }); o.n++; o.rev += b.price; o.ch[vzChan(b)]++; });
+  const rows = Object.values(m).sort((a,b) => b.n-a.n || b.rev-a.rev).slice(0, 9);
+  if(!rows.length) return '<h3 class="sec">Service analysis</h3><div class="card"><span class="muted">No bookings in this period.</span></div>';
+  const max = Math.max(...rows.map(r => r.n)), tot = rows.reduce((s,r) => s+r.n, 0);
+  return '<h3 class="sec">Service analysis</h3><div class="card">'+vzLegend(VZ_CH)+
+    '<div class="vz-sb">'+rows.map(r => '<div class="vz-sr"><div class="vz-sk"><b>'+esc(r.k)+'</b><small>'+inr(r.rev)+' · '+Math.round(r.n/tot*100)+'% of bookings</small></div>'+
+      '<div class="vz-st" style="width:'+(r.n/max*100).toFixed(1)+'%">'+VZ_CH.filter(c => r.ch[c[0]]).map(c =>
+        '<i class="'+c[1]+'" style="flex:'+r.ch[c[0]]+'" tabindex="0" title="'+esc(r.k+" · "+c[0]+": "+r.ch[c[0]]+" booking"+(r.ch[c[0]]>1?"s":""))+'"></i>').join("")+'</div>'+
+      '<b class="vz-sv">'+r.n+'</b></div>').join("")+'</div>'+
+    '<details class="vz-tbl"><summary>Show the numbers</summary><table><thead><tr><th>Service</th><th>Website</th><th>Kiosk</th><th>Admin</th><th>Total</th><th>Revenue</th></tr></thead><tbody>'+
+      rows.map(r => '<tr><td>'+esc(r.k)+'</td><td>'+r.ch.Website+'</td><td>'+r.ch.Kiosk+'</td><td>'+r.ch.Admin+'</td><td><b>'+r.n+'</b></td><td>'+inr(r.rev)+'</td></tr>').join("")+'</tbody></table></details></div>';
+}
+function visitsHtml(){
+  loadVisits();
+  const v = S.vis || {}, days = v.days || [], from = addDays(today(), -(S.range-1));
+  const inR = S.bookings.filter(b => b.date>=from && b.date<=today() && live(b));
+  const kiosk = inR.filter(vzKiosk), web = inR.filter(b => vzChan(b)==="Website");
+  const sum = k => days.reduce((s,d) => s+(+d[k]||0), 0);
+  const U = sum("u"), V = sum("v"), Bo = sum("b"), N = sum("n"), A = sum("a");
+  const rate = U ? Math.round(web.length/U*1000)/10 : 0;
+  let h = '<h3 class="sec" style="margin-top:4px">Visitors</h3>'+
+    '<div class="kpis"><div class="stat"><b>'+(v.loading?"…":vzNum(U))+'</b><span>Website visitors</span><em class="sub">'+(v.loading?"":vzNum(V)+" visits · "+vzNum(N)+" new")+'</em></div>'+
+    '<div class="stat"><b>'+kiosk.length+'</b><span>Kiosk walk-ins</span><em class="sub">At the studio</em></div>'+
+    '<div class="stat"><b>'+web.length+'</b><span>Website bookings</span><em class="sub">'+(U?rate+"% of visitors booked":"From the website")+'</em></div>'+
+    '<div class="stat"><b>'+(v.loading?"…":vzNum(A))+'</b><span>Visits from the app</span><em class="sub">Installed MyPod app</em></div></div>';
+  if(v.err) h += '<div class="banner">Visitor counts could not load: '+esc(v.err)+'</div>';
+  const bk = vzBuckets(), byDay = {}; days.forEach(d => { byDay[d.date] = d; });
+  const inB = (bb, f) => { let s = 0; for(let d = bb.d0; d <= bb.d1; d = addDays(d,1)) s += f(d); return s; };
+  const sVis = bk.list.map(bb => inB(bb, d => +(byDay[d]||{}).u||0));
+  const sKi = bk.list.map(bb => kiosk.filter(b => b.date>=bb.d0 && b.date<=bb.d1).length);
+  const sWb = bk.list.map(bb => web.filter(b => b.date>=bb.d0 && b.date<=bb.d1).length);
+  const labels = bk.list.map(bb => bb.l);
+  const per = bk.weekly ? "week" : "day";
+  h += '<div class="vz-stack"><div><h3 class="sec">Website visitors per '+per+'</h3><div class="card">'+
+    vzLine("vzA", labels, [{ name:"Website visitors", short:"Visitors", cls:"vz1", vals:sVis }], "Website visitors per "+per)+
+    (!days.length && !v.loading ? '<p class="muted vz-note">Website visitor counts start once the new Code.gs is deployed.</p>' : '')+'</div></div>'+
+    '<div><h3 class="sec">Walk-ins and website bookings per '+per+'</h3><div class="card">'+
+    vzLegend([["Kiosk walk-ins","vz2"],["Website bookings","vz3"]])+
+    vzLine("vzB", labels, [{ name:"Kiosk walk-ins", short:"Kiosk", cls:"vz2", vals:sKi },{ name:"Website bookings", short:"Bookings", cls:"vz3", vals:sWb }], "Kiosk walk-ins and website bookings per "+per)+'</div></div></div>'+
+    '<details class="vz-tbl card" style="margin-top:12px"><summary>Show the numbers per '+per+'</summary><table><thead><tr><th>'+(bk.weekly?"Week":"Day")+'</th><th>Visitors</th><th>Kiosk</th><th>Bookings</th></tr></thead><tbody>'+
+      labels.map((l,i) => '<tr><td>'+esc(l)+'</td><td>'+sVis[i]+'</td><td>'+sKi[i]+'</td><td>'+sWb[i]+'</td></tr>').join("")+'</tbody></table></details>';
+  /* from visit to booking */
+  const steps = [["Visited the website", U],["Opened the booking form", Bo],["Booked", web.length]];
+  h += '<div class="vz-two"><div><h3 class="sec">From visit to booking</h3><div class="card">'+
+    '<div class="vz-fn">'+steps.map((s,i) => '<div class="vz-fr"><span class="vz-hk">'+esc(s[0])+'</span><span class="vz-ht"><i class="vz1" style="width:'+(U ? Math.max(s[1]?1.5:0, Math.min(100, s[1]/Math.max(U,1)*100)) : 0).toFixed(1)+'%"></i></span><b class="vz-hv">'+vzNum(s[1])+(i&&steps[i-1][1] ? '<small> '+Math.round(s[1]/steps[i-1][1]*100)+'%</small>' : '')+'</b></div>').join("")+'</div>'+
+    '<p class="muted vz-note">The % is the share of the step above.</p></div></div>';
+  /* where they came from + devices */
+  const src = {}, dev = { mobile:0, desktop:0, tablet:0 };
+  days.forEach(d => { Object.keys(d.s||{}).forEach(k => { src[k] = (src[k]||0) + d.s[k]; }); Object.keys(d.d||{}).forEach(k => { dev[k] = (dev[k]||0) + d.d[k]; }); });
+  const srcRows = Object.keys(src).map(k => ({ k:VZ_SRC[k]||k, v:src[k] })).sort((a,b) => b.v-a.v);
+  const dt = dev.mobile+dev.desktop+dev.tablet;
+  h += '<div><h3 class="sec">Where visitors came from</h3><div class="card">'+(srcRows.length ? vzHbars(srcRows, "vz1") : '<span class="muted">No visits yet in this period.</span>')+
+    (dt ? '<p class="vz-dev"><b>'+Math.round(dev.mobile/dt*100)+'%</b> phone · <b>'+Math.round(dev.desktop/dt*100)+'%</b> computer · <b>'+Math.round(dev.tablet/dt*100)+'%</b> tablet</p>' : '')+'</div></div></div>';
+  /* homepage card taps */
+  const taps = {}; days.forEach(d => { Object.keys(d.c||{}).forEach(k => { taps[k] = (taps[k]||0) + d.c[k]; }); });
+  const tapRows = Object.keys(VZ_CARD).map(k => ({ k:VZ_CARD[k], v:taps[k]||0 })).sort((a,b) => b.v-a.v);
+  h += '<h3 class="sec">Homepage service cards tapped</h3><div class="card">'+(tapRows.some(r => r.v) ? vzHbars(tapRows, "vz1") : '<span class="muted">No taps yet in this period.</span>')+'</div>';
+  return h + svcChannelHtml(inR);
+}
+/* hover: crosshair + tooltip for the line chart */
+function vzHover(e){
+  const r = e.target.closest && e.target.closest(".vz-hit"); const wrap = r && r.closest(".vz-wrap");
+  document.querySelectorAll(".vz-wrap").forEach(w => { if(w!==wrap){ const t = w.querySelector(".vz-tip"), c = w.querySelector(".vz-cross"); if(t) t.hidden = true; if(c) c.setAttribute("hidden",""); } });
+  if(!r || !wrap) return;
+  const d = VZD[r.dataset.vz]; if(!d) return; const i = +r.dataset.i;
+  const svg = wrap.querySelector("svg"), cr = wrap.querySelector(".vz-cross"), tip = wrap.querySelector(".vz-tip");
+  const cx = +r.getAttribute("x") + +r.getAttribute("width")/2;
+  cr.setAttribute("x1", cx); cr.setAttribute("x2", cx); cr.removeAttribute("hidden");
+  tip.innerHTML = '<b>'+esc(d.labels[i])+'</b>'+d.series.map(s => '<span><i class="vz-sw '+s.cls+'"></i>'+esc(s.name)+'<em>'+vzNum(s.vals[i]||0)+'</em></span>').join("");
+  tip.hidden = false;
+  const bw = svg.getBoundingClientRect(), px = cx/640*bw.width, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(0, px + 12), bw.width - tw) + "px";
+  if(px + 12 + tw > bw.width) tip.style.left = Math.max(0, px - tw - 12) + "px";
+}
+document.addEventListener("pointermove", vzHover);
+document.addEventListener("pointerdown", vzHover);
+function demoVisits(p){
+  const out = []; let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  for(let d = p.from; d <= p.to; d = addDays(d,1)){
+    const wk = [0,6].indexOf(new Date(d+"T00:00:00").getDay())>=0, u = Math.round((wk?95:60) + rnd()*40);
+    out.push({ date:d, u, v:Math.round(u*1.25), n:Math.round(u*.55), b:Math.round(u*.18), a:Math.round(u*.08),
+      s:{ direct:Math.round(u*.32), google:Math.round(u*.3), instagram:Math.round(u*.16), whatsapp:Math.round(u*.12), flyer:Math.round(u*.06), facebook:Math.round(u*.04) },
+      d:{ mobile:Math.round(u*.78), desktop:Math.round(u*.18), tablet:Math.round(u*.04) },
+      c:{ wash:Math.round(u*.2), detail:Math.round(u*.12), dent:Math.round(u*.05), mod:Math.round(u*.04), cafe:Math.round(u*.06), event:Math.round(u*.02), pod:Math.round(u*.01) } });
+  }
+  return { ok:true, days:out };
+}
+
+/* ============ v2.28 tags on tickets, customer reviews, assign to a staff member ============ */
+const RV_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>';
+function rvStars(n){ let s = ''; for(let i=1;i<=5;i++) s += '<i class="'+(i<=n?'on':'')+'">'+RV_STAR+'</i>'; return '<span class="rvst" aria-label="'+n+' out of 5 stars">'+s+'</span>'; }
+function tkTags(b){
+  const t = [];
+  if(b.rsfrom && live(b)) t.push('<em class="tg tg-rs">Rescheduled</em>');
+  if(b.asg) t.push('<em class="tg tg-as"><i>'+esc(String(b.asg).trim().slice(0,1).toUpperCase())+'</i>'+esc(String(b.asg).split(/\s+/)[0])+'</em>');
+  else if(live(b) && b.status!=="Completed") t.push('<em class="tg tg-un">Not assigned</em>');
+  if(num(b.rr)>0) t.push('<em class="tg tg-rv">★ '+num(b.rr)+'</em>');
+  return t.length ? '<span class="tgs">'+t.join("")+'</span>' : '';
+}
+function tkMore(b){
+  let h = '';
+  if(num(b.rr)>0) h += '<div class="rvbox"><div class="rvh"><b>Customer review</b>'+rvStars(num(b.rr))+'</div>'+(b.rt?'<p>“'+esc(b.rt)+'”</p>':'<p class="muted">No comment, stars only.</p>')+(b.rat?'<small class="muted">'+esc(String(b.rat).slice(0,16))+'</small>':'')+'</div>';
+  return h;
+}
+function asgBtn(b){ return live(b) ? '<button class="btn sm'+(b.asg?'':' pri')+'" data-act="asg" data-id="'+esc(b.id)+'">'+(b.asg?'Change staff':'Assign')+'</button>' : ''; }
+async function loadStaffList(){
+  if(S.staffList && Date.now()-S.staffList.at < 5*60e3) return S.staffList.list;
+  const d = await api("adminStaffList", {}); S.staffList = { at:Date.now(), list:d.staff||[] }; return S.staffList.list;
+}
+async function openAssign(id){
+  const b = S.bookings.find(x => x.id===id); if(!b) return;
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet"><h2>Assign staff</h2><p class="muted">Loading the staff list…</p></div></div>';
+  let list = [];
+  try{ list = await loadStaffList(); }catch(e){ $("#modal").innerHTML = ""; toast(e.message, true); return; }
+  if(!$("#modal").innerHTML) return;
+  const cur = String(b.asg||"");
+  const when = esc(dLabel(b.date))+(b.time?', '+esc(b.time):'');
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><form class="sheet" id="asgf" data-id="'+esc(id)+'" autocomplete="off"><h2>Assign staff</h2>'+
+    '<div class="rs-now"><b>'+esc(b.name)+'</b><span>'+esc(b.svc)+' · '+esc(modeOf(b))+'</span><span class="rs-was">'+when+'</span></div>'+
+    (list.length ? '<div class="asl" role="radiogroup" aria-label="Staff">'+list.map((s,i) =>
+      '<label class="asi"><input type="radio" name="asg" value="'+esc(s.name)+'" data-sid="'+esc(s.id)+'" data-ph="'+esc(s.phone||"")+'"'+(s.name===cur?' checked':'')+'>'+
+      '<span class="asav">'+esc(s.name.trim().split(/\s+/).slice(0,2).map(x => x[0]).join("").toUpperCase())+'</span><span class="asw"><b>'+esc(s.name)+'</b><small>'+esc(s.role||"Staff")+(asgCount(s.name, b.date)?' · '+asgCount(s.name, b.date)+' job'+(asgCount(s.name, b.date)>1?'s':'')+' that day':'')+'</small></span></label>').join("")+
+      (cur ? '<label class="asi"><input type="radio" name="asg" value=""><span class="asav off">–</span><span class="asw"><b>Nobody</b><small>Remove '+esc(cur)+'</small></span></label>' : '')+'</div>'
+      : '<p class="banner">No staff found. Add people in the Staff tab of your Google Sheet (or from the kiosk), then try again.</p>')+
+    '<label class="rs-chk"><input type="checkbox" id="asg_wa" checked> Send the job to them on WhatsApp after saving (if their number is in the Staff sheet)</label>'+
+    '<div class="row" style="margin-top:16px"><button type="button" class="btn sp" data-act="close">Cancel</button><button class="btn pri sp" type="submit" id="asg_go"'+(list.length?'':' disabled')+'>Save</button></div></form></div>';
+}
+function asgCount(name, date){ return S.bookings.filter(x => x.asg===name && x.date===date && live(x)).length; }
+async function submitAssign(e){
+  e.preventDefault(); const id = e.target.dataset.id, b = S.bookings.find(x => x.id===id); if(!b) return;
+  const r = e.target.querySelector('input[name="asg"]:checked'); if(!r){ toast("Choose a person.", true); return; }
+  const name = r.value, sid = r.dataset.sid || "", ph = r.dataset.ph || "", wa = $("#asg_wa") && $("#asg_wa").checked;
+  const go = $("#asg_go"); go.disabled = true; go.textContent = "Saving…";
+  try{
+    await api("adminAssign", { bookingId:id, name, staffId:sid });
+    b.asg = name; $("#modal").innerHTML = ""; render();
+    toast(name ? "Assigned to "+name : "Removed the assignment");
+    logAct("st", b.name+(name ? " assigned to "+name : " unassigned"), b.svc);
+    if(name && wa && /^\d{10}$/.test(ph)){
+      const msg = "New job for you, "+name.split(/\s+/)[0]+":\n"+b.svc+(b.size?" ("+b.veh+", "+b.size+")":"")+"\n"+dLabel(b.date)+(b.time?", "+b.time:"")+"\n"+modeOf(b)+(b.address?"\n"+b.address+(b.landmark?" · "+b.landmark:""):"")+
+        (b.map && /^https?:/.test(String(b.map)) ? "\nMap: "+b.map : "")+"\nCustomer: "+b.name+(phone10(b.phone)?" · "+phone10(b.phone):"")+"\nBooking "+b.id;
+      window.open("https://wa.me/91"+ph+"?text="+encodeURIComponent(msg), "_blank", "noopener");
+    } else if(name && wa){ toast("Assigned to "+name+". No WhatsApp number for them in the Staff sheet."); }
+  }catch(err){ go.disabled = false; go.textContent = "Save"; toast(err.message, true); }
+}
+function demoAssign(action, p){
+  if(action==="adminStaffList") return { ok:true, staff:(S.demoAtt && S.demoAtt.roster || []).map((r,i) => ({ id:r.id, name:r.name, role:r.role, phone:i%2?"":"98765"+String(10000+i*1111).slice(0,5) })) };
+  if(action==="adminAssign"){ const r = S.demo.find(x => x.bookingid===p.bookingId); if(r) r.assignedto = p.name; return { ok:true, name:p.name }; }
+  return null;
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -2119,6 +2403,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("an")===0 && anAct(t, a)) return;
   if(a.indexOf("bill")===0 && billAct(t, a)) return;
   if(a==="rs"){ openResched(id); return; }
+  if(a==="asg"){ openAssign(id); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -2168,7 +2453,7 @@ document.addEventListener("focusout", e => {
   const t = e.target; if(t.dataset && t.dataset.act==="note"){ const b = S.bookings.find(x => x.id===t.dataset.id); if(b && b.note!==t.value) patch(b.id, { note:t.value }); }
 });
 document.addEventListener("change", e => { if(tmChange(e)) return; rsInput(e); });
-document.addEventListener("submit", e => { if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
+document.addEventListener("submit", e => { if(e.target.id==="asgf"){ submitAssign(e); return; } if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("#modal").innerHTML = ""; S.lb = null; } });
 
 /* ============ theme / install / lifecycle ============ */
@@ -2232,7 +2517,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = demoTeam(action, p); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
