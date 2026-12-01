@@ -366,6 +366,23 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 @keyframes anpSw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .andates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.andates .field{width:100%;min-width:0;box-sizing:border-box}@media(max-width:520px){.andates{grid-template-columns:1fr}}
+/* v2.31 animated sale preview */
+.anx{--c:#ffd51b;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px 14px;border-radius:20px;color:#07080a;text-align:center;overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 28%,color-mix(in srgb,var(--c) 70%,#fff),transparent 70%),radial-gradient(120% 100% at 50% 0%,var(--c),color-mix(in srgb,var(--c) 78%,#ff6a00))}
+.anx[data-theme="yellow"]{background:radial-gradient(70% 60% at 50% 28%,#ffe27a,transparent 70%),radial-gradient(120% 100% at 50% 0%,#ffc21f,#ff9d1c)}
+.anx[data-theme="red"]{--c:#ef3b45;color:#fff}.anx[data-theme="orange"]{--c:#ff7a1a}.anx[data-theme="purple"]{--c:#8b4dff;color:#fff}.anx[data-theme="green"]{--c:#1fae5b;color:#fff}.anx[data-theme="blue"]{--c:#2f6bff;color:#fff}
+.anx-big{display:flex;justify-content:center;font-weight:900;font-stretch:72%;font-size:38px;line-height:.95;color:#fff;-webkit-text-stroke:2px #07080a;paint-order:stroke fill;
+  text-shadow:1px 1px 0 #07080a,2px 2px 0 #07080a,3px 3px 0 #07080a,4px 4px 0 #07080a,5px 6px 0 #07080a}
+.anx-big span{display:inline-block;opacity:0;animation:anxPop .55s cubic-bezier(.2,1.6,.4,1) calc(120ms + var(--i) * 75ms) forwards}
+.anx-big .sp{width:.28em;animation:none}
+@keyframes anxPop{0%{opacity:0;transform:translateY(-55%) scale(2.1) rotate(-10deg)}55%{opacity:1;transform:translateY(5%) scale(.9)}100%{opacity:1;transform:none}}
+.anx-pill{margin-top:-4px;padding:1px 12px 2px;border-radius:999px;background:#ffd51b;color:#07080a;border:2.5px solid #07080a;font-weight:900;font-size:18px;letter-spacing:.04em;box-shadow:3px 3px 0 #07080a;
+  opacity:0;animation:anxPill .5s cubic-bezier(.2,1.7,.4,1) calc(200ms + var(--n) * 75ms) forwards}
+@keyframes anxPill{0%{opacity:0;transform:scale(.2) rotate(-14deg)}100%{opacity:1;transform:rotate(-3deg)}}
+.anx-d{font-size:12px;font-weight:900;letter-spacing:.05em;margin-top:4px}
+.anx-t{font-size:12.5px;font-weight:700;opacity:.85}
+.anx-re{margin-top:6px;background:rgba(7,8,10,.8)!important;color:#fff!important;border:0!important}
+@media(prefers-reduced-motion:reduce){.anx-big span,.anx-pill{animation:none;opacity:1}}
 
 .sheet.bill{max-width:520px}
 .bill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bill-top h2{margin:0}
@@ -1647,6 +1664,7 @@ const AN_TPL = {
   bf:     { kind:"sale",   theme:"purple", title:"Black Friday sale is live", text:"Big savings on washes and detailing. This weekend only.", sign1:"Black Friday", sign2:"Sale", cta:"book", pause:false },
   pooja:  { kind:"sale",   theme:"orange", title:"Pooja special: shine for the festival", text:"Get your car festival-ready with a special price this Pooja.", sign1:"Pooja special", sign2:"Offer", cta:"book", pause:false },
   diwali: { kind:"sale",   theme:"yellow", title:"Diwali offer is here", text:"Make it sparkle for Diwali. Limited slots.", sign1:"Diwali", sign2:"Offer", cta:"book", pause:false },
+  mega:   { kind:"sale",   theme:"yellow", title:"Mega Wash Sale is live", text:"Big savings on washes and detailing this week.", sign1:"MEGA WASH", sign2:"SALE", cta:"book", pause:false, fx:"show" },
   info:   { kind:"info",   theme:"blue",   title:"Now open on Sundays", text:"Book a Sunday slot from the booking form.", sign1:"New", sign2:"Sundays", cta:"book", pause:false }
 };
 const AN_THEMES = [["red","#ef3b45"],["orange","#ff7a1a"],["yellow","#ffd51b"],["purple","#8b4dff"],["green","#1fae5b"],["blue","#2f6bff"]];
@@ -1657,7 +1675,7 @@ async function loadAnnounce(){
   catch(e){ S.anSaved = null; S.anErr = e.message; }
   const a = S.anSaved || {};
   S.an = { on:!!a.on, kind:a.kind||"sale", theme:a.theme||"yellow", title:a.title||"", text:a.text||"", sign1:a.sign1||"", sign2:a.sign2||"", code:a.code||"", cta:a.cta||"book",
-           start:anLocal(a.start), end:anLocal(a.end), pause:!!a.pause };
+           start:anLocal(a.start), end:anLocal(a.end), pause:!!a.pause, fx:a.fx==="show"?"show":"plain" };
   if(!S.coupons) loadCoupons();
   if(S.tab==="announce") render();
 }
@@ -1668,7 +1686,18 @@ function anStatus(){
   if(n >= e) return ['s-info','Ended. The end time has passed.'];
   return ['s-ok','Live on the website now'+(a.pause?', and bookings in that time are paused':'')+'.'];
 }
+function anShowPreview(a){
+  const big = (a.sign1 || a.title || "Your big word").toUpperCase(); let i = 0;
+  const L = big.split("").map(ch => ch===" " ? '<span class="sp"> </span>' : '<span style="--i:'+(i++)+'">'+esc(ch)+'</span>').join("");
+  const f = s => { if(!s) return ""; const d = new Date(s); return d.getDate()+" "+d.toLocaleString("en-IN",{month:"short"}).toUpperCase(); };
+  const dates = a.start && a.end ? f(a.start)+" – "+f(a.end) : a.end ? "ENDS "+f(a.end) : "";
+  return '<div class="anx" data-theme="'+esc(a.theme)+'" style="--n:'+i+'"><div class="anx-big">'+L+'</div><span class="anx-pill">'+esc((a.sign2||"SALE").toUpperCase())+'</span>'+
+    (dates ? '<span class="anx-d">'+esc(dates)+'</span>' : '')+'<span class="anx-t">'+esc(a.title||"Your headline")+(a.code ? ' · Use code '+esc(a.code.toUpperCase()) : '')+'</span>'+
+    '<button type="button" class="btn sm anx-re" data-act="anreplay">Play again</button></div>'+
+    '<p class="muted" style="font-size:12px;margin:8px 0 0">On the website the big word pops in letter by letter with lightning bolts and falling snow, then the headline and code take turns with it. A deal strip with your prices sits underneath.</p>';
+}
 function anPreview(a){
+  if(a.fx==="show") return anShowPreview(a);
   const sub = a.text || (a.kind==="closed" ? "You can still book a slot for after we reopen." : "");
   const when = a.end ? (a.kind==="closed" ? "Back at "+new Date(a.end).toLocaleString('en-IN',{weekday:'short',hour:'numeric',minute:'2-digit'}) : "Ends "+new Date(a.end).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})) : "";
   return '<div class="anp" data-theme="'+esc(a.theme)+'"><div class="anp-c"><b>'+esc(a.title||"Your headline")+'</b>'+(sub?'<p>'+esc(sub)+'</p>':'')+(when?'<span class="anp-w">'+esc(when)+'</span>':'')+
@@ -1683,14 +1712,15 @@ function vAnnounce(){
     '<div class="card"><div class="row" style="justify-content:space-between;gap:12px"><div><b>Show on the website</b><div class="muted" style="font-size:13px"><span class="chip '+st[0]+'" style="margin-right:6px">'+(st[0]==="s-ok"?"Live":st[0]==="s-warn"?"Scheduled":"Off")+'</span>'+esc(st[1])+'</div></div>'+
       '<label class="answ"><input type="checkbox" id="an_on"'+(a.on?' checked':'')+'><i></i><span class="sr-only">Show on the website</span></label></div></div>'+
     '<div class="card"><label class="lb">Start from a template</label><div class="chips anchips">'+
-      [["back","Back shortly"],["holiday","Holiday closed"],["bf","Black Friday"],["pooja","Pooja special"],["diwali","Diwali"],["info","News"]].map(x => '<button type="button" class="fchip" data-act="antpl" data-v="'+x[0]+'">'+x[1]+'</button>').join("")+'</div></div>'+
+      [["mega","Mega sale (animated)"],["back","Back shortly"],["holiday","Holiday closed"],["bf","Black Friday"],["pooja","Pooja special"],["diwali","Diwali"],["info","News"]].map(x => '<button type="button" class="fchip" data-act="antpl" data-v="'+x[0]+'">'+x[1]+'</button>').join("")+'</div></div>'+
     '<div class="card"><label class="lb">Preview</label><div id="anpv">'+anPreview(a)+'</div></div>'+
     '<div class="card gap">'+
+      '<div><label class="lb">Style</label><div class="seg">'+seg("fx","plain","Card with sign")+seg("fx","show","Animated sale")+'</div></div>'+
       '<div><label class="lb">Type</label><div class="seg">'+seg("kind","closed","Closed notice")+seg("kind","sale","Sale or offer")+seg("kind","info","News")+'</div></div>'+
       '<div><label class="lb" for="an_title">Headline</label><input class="field" id="an_title" maxlength="70" value="'+esc(a.title)+'" placeholder="Black Friday sale is live"></div>'+
       '<div><label class="lb" for="an_text">Message (optional)</label><textarea class="field" id="an_text" maxlength="180" rows="2" placeholder="20% off ceramic coating this weekend.">'+esc(a.text)+'</textarea></div>'+
-      '<div class="row" style="gap:10px"><div class="sp"><label class="lb" for="an_s1">Sign, small line</label><input class="field" id="an_s1" maxlength="22" value="'+esc(a.sign1)+'" placeholder="Black Friday"></div>'+
-        '<div class="sp"><label class="lb" for="an_s2">Sign, big word</label><input class="field" id="an_s2" maxlength="16" value="'+esc(a.sign2)+'" placeholder="20% off"></div></div>'+
+      '<div class="row" style="gap:10px"><div class="sp"><label class="lb" for="an_s1">'+(a.fx==="show"?"Big word (pops in)":"Sign, small line")+'</label><input class="field" id="an_s1" maxlength="22" value="'+esc(a.sign1)+'" placeholder="'+(a.fx==="show"?"MEGA WASH":"Black Friday")+'"></div>'+
+        '<div class="sp"><label class="lb" for="an_s2">'+(a.fx==="show"?"Pill under it":"Sign, big word")+'</label><input class="field" id="an_s2" maxlength="16" value="'+esc(a.sign2)+'" placeholder="'+(a.fx==="show"?"SALE":"20% off")+'"></div></div>'+
       '<div><label class="lb">Colour</label><div class="ancol">'+AN_THEMES.map(([k,c]) => '<button type="button" data-act="anset" data-k="theme" data-v="'+k+'" style="--c:'+c+'" aria-label="'+k+'" aria-pressed="'+(a.theme===k)+'"></button>').join("")+'</div></div>'+
     '</div>'+
     '<div class="card gap">'+
@@ -1718,8 +1748,9 @@ function anPaint(){ const p = $("#anpv"); if(p) p.innerHTML = anPreview(S.an); }
 function anAct(t, a){
   if(S.tab!=="announce" || !S.an) return false;
   anRead();
-  if(a==="antpl"){ Object.assign(S.an, AN_TPL[t.dataset.v]); if(!S.an.on) S.an.on = true; render(); return true; }
+  if(a==="antpl"){ Object.assign(S.an, { fx:"plain" }, AN_TPL[t.dataset.v]); if(!S.an.on) S.an.on = true; render(); return true; }
   if(a==="anset"){ S.an[t.dataset.k] = t.dataset.v; if(t.dataset.k==="kind" && t.dataset.v!=="closed") S.an.pause = false; render(); return true; }
+  if(a==="anreplay"){ const x = document.querySelector(".anx"); if(x){ x.classList.remove("anx"); void x.offsetWidth; x.classList.add("anx"); } return true; }
   if(a==="anoff"){ if(!confirm("Turn off the announcement on the website now?")) return true; S.an.on = false; anSave(); return true; }
   return false;
 }
