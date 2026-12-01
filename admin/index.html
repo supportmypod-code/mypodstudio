@@ -529,6 +529,20 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 @media(max-width:520px){ .sv-pctl{flex-direction:column;align-items:stretch} .sv-ed{width:100%} .sv-two{grid-template-columns:1fr} }
 .sv-fs legend small{font-weight:500}
 .sv-off{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--ok);font-variant-numeric:tabular-nums}
+/* v2.32 Rush hour deals */
+.sv-rush .sv-h .answ{flex:none}
+.sv-rush{display:flex;flex-direction:column;gap:12px}
+.sv-rdays{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.sv-rdays .fchip[aria-pressed="true"]{background:var(--y);color:#07080a;border-color:var(--y)}
+.sv-rlist{display:flex;flex-direction:column;margin-top:6px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sv-rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-top:1px solid var(--line);cursor:pointer}
+.sv-rrow:first-child{border-top:0}
+.sv-rrow>span:first-child{display:flex;flex-direction:column;min-width:0}
+.sv-rrow b{font-size:14px}
+.sv-rrow small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sv-pct{position:relative;flex:none;width:78px}
+.sv-pct .field{width:100%;box-sizing:border-box;padding-right:24px!important;text-align:right;font-variant-numeric:tabular-nums}
+.sv-pct i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--muted);pointer-events:none}
 
 
 /* =====================================================================
@@ -2201,7 +2215,7 @@ function svLoad(){
     if(S.tab==="services") render();
   }).catch(e => { S.sv = { err:e.message }; if(S.tab==="services") render(); });
 }
-function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), offers:Object.assign({}, s.offers||{}), links:L, catalog:JSON.parse(JSON.stringify(s.catalog||{})) }; }
+function svNorm(s){ const L = {}; Object.keys(s.links||{}).forEach(k => { const v = s.links[k]; if(v && v.url) L[k] = { url:String(v.url), newTab:!!v.newTab }; }); return { cards:Object.assign({}, s.cards||{}), packages:Object.assign({}, s.packages||{}), tags:Object.assign({}, s.tags||{}), offers:Object.assign({}, s.offers||{}), links:L, catalog:JSON.parse(JSON.stringify(s.catalog||{})), rush:svRushNorm(s.rush) }; }
 function svDirty(){ return S.sv && S.sv.cur && JSON.stringify(S.sv.cur)!==S.sv.saved; }
 function svSeg(kind, key, val, label){
   return '<div class="sv-seg" role="radiogroup" aria-label="'+esc(label)+'">'+SV_STATES.map(st =>
@@ -2240,6 +2254,7 @@ function vServices(){
   h += '<section class="card"><div class="sv-h"><h3>Homepage service cards</h3><span class="muted">'+cardsC.on+' on · '+cardsC.soon+' coming soon · '+cardsC.off+' off</span></div>'+
     '<div class="sv-cards">'+m.cards.map(cardRow).join("")+'</div>'+
     '<p class="muted" style="font-size:12px;margin:10px 0 0">Leave the tag empty to use the default shown in grey. A link can be another website (https://…), a page on your site (/cafe.html), a phone number (tel:+918167504253) or an email (mailto:…).</p></section>';
+  h += svRushCard();
   h += '<div class="card sv-intro"><p><b>Prices and details.</b> Tap <b>Edit</b> on any package to change its price for each size, how long it takes, where you do it, its description and photo. Empty boxes use the price shown in grey.</p></div>';
   svGroups().forEach(g => {
     if(!g.keys.length) return;
@@ -2264,6 +2279,8 @@ function svAct(t, a){
     if(v==="on" && !nw) delete map[t.dataset.id]; else map[t.dataset.id] = v;   // new services stay "Coming soon" unless switched on
     const y = window.scrollY; render(); window.scrollTo(0, y); return true;
   }
+  if(a==="svrday"){ const r = S.sv.cur.rush, v = +t.dataset.v, i = r.days.indexOf(v); if(i>=0) r.days.splice(i,1); else { r.days.push(v); r.days.sort(); }
+    t.setAttribute("aria-pressed", String(r.days.indexOf(v)>=0)); const dn = document.querySelector(".sv-rdays-n"); if(dn) dn.textContent = svRushDaysTxt(r); svBar(); return true; }
   if(a==="svedit"){ const k = t.dataset.id; S.sv.open = S.sv.open || {}; S.sv.open[k] = !S.sv.open[k]; const y = window.scrollY; render(); window.scrollTo(0, y);
     if(S.sv.open[k]){ const f = document.querySelector('.sv-edit[data-k="'+CSS.escape(k)+'"] input'); if(f) f.focus({ preventScroll:true }); } return true; }
   if(a==="svreset"){ delete S.sv.cur.catalog[t.dataset.id]; const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
@@ -2274,6 +2291,7 @@ function svAct(t, a){
 function svInput(e){
   const d = e.target.dataset || {}; if(!S.sv || !S.sv.cur) return false;
   if(d.svc) return svField(e.target);
+  if(d.svrush || d.svrp) return svRushField(e.target);
   if(d.svlink){ const u = e.target.value.trim(), L = S.sv.cur.links;
     if(u) L[d.svlink] = { url:u, newTab:!!(L[d.svlink]&&L[d.svlink].newTab) }; else delete L[d.svlink];
     const nt = document.querySelector('[data-svnew="'+d.svlink+'"]'); if(nt){ nt.disabled = !u; if(!u) nt.checked = false; }
@@ -2425,6 +2443,43 @@ function demoSvc(action, p){
   return { ok:true, services:JSON.parse(JSON.stringify(sv)),
     cards:[["wash","Car Wash"],["detail","Car Detailing"],["dent","Denting & Painting"],["mod","Modifications & Accessories"],["cafe","Cafe Bookings"],["event","Events & Parties"],["pod","MYPOD Modular Spaces"]].map(c => ({ key:c[0], title:c[1] })),
     packages:pkgs, detail, sizes:{ Car:["Hatchback","Sedan","SUV"], Bike:["Naked Bike","Covered Bike"] } };
+}
+
+/* ---- v2.32 Rush hour deals: lower prices on chosen packages between set hours ---- */
+const SV_DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function svRushNorm(r){ r = r || {}; return { on:!!r.on, title:r.title||"Rush hour deals", sub:r.sub||"", from:r.from||"12:00", to:r.to||"16:00", days:(r.days||[]).slice(), items:Object.assign({}, r.items||{}) }; }
+function svRushDaysTxt(r){ return !r.days.length || r.days.length===7 ? "Every day" : r.days.map(d => SV_DAYS[d]).join(", "); }
+function svRushPrev(k){
+  const p = +S.sv.cur.rush.items[k] || 0; if(!p) return "Not in the deal";
+  const e = svEff(k), z = Object.keys(e.prices), sz = z.indexOf("Sedan")>=0 ? "Sedan" : z[0], was = e.prices[sz], now = Math.max(1, Math.round(was * (100-p) / 100));
+  return svInr(was)+" → "+svInr(now)+" ("+sz.toLowerCase()+")";
+}
+function svRushCard(){
+  const r = S.sv.cur.rush, m = S.sv.meta, keys = [];
+  ["Car","Bike"].forEach(v => ((m.packages||{})[v]||[]).forEach(n => { if(svPst(v+"|"+n)!=="off") keys.push(v+"|"+n); }));
+  const n = Object.keys(r.items).filter(k => r.items[k]).length;
+  return '<section class="card sv-rush"><div class="sv-h"><h3>Rush hour deals</h3><label class="answ"><input type="checkbox" data-svrush="on"'+(r.on?' checked':'')+'><i></i><span class="sr-only">Show Rush hour deals</span></label></div>'+
+    '<p class="sv-gnote">Shown on the homepage where the "Choose a service" button was, with a timer. The lower price is charged only between these hours (India time), and coupons cannot be added on top. Outside the hours customers pay the normal price.</p>'+
+    '<div class="sv-two"><label class="sv-l">Title<input class="field" data-svrush="title" maxlength="40" value="'+esc(r.title)+'"></label>'+
+      '<label class="sv-l">Line under it<input class="field" data-svrush="sub" maxlength="60" value="'+esc(r.sub)+'" placeholder="Lunch-time prices on quick washes"></label></div>'+
+    '<div class="sv-two"><label class="sv-l">Starts<input class="field" type="time" step="300" data-svrush="from" value="'+esc(r.from)+'"></label>'+
+      '<label class="sv-l">Ends<input class="field" type="time" step="300" data-svrush="to" value="'+esc(r.to)+'"></label></div>'+
+    '<div class="sv-fs"><span class="sv-l" style="margin-bottom:6px">Days <small class="sv-rdays-n">'+esc(svRushDaysTxt(r))+'</small></span><div class="sv-rdays">'+
+      SV_DAYS.map((d,i) => '<button type="button" class="fchip" data-act="svrday" data-v="'+i+'" aria-pressed="'+(r.days.indexOf(i)>=0)+'">'+d+'</button>').join("")+'</div>'+
+      '<small class="muted" style="font-size:12px">None picked means every day.</small></div>'+
+    '<div class="sv-fs"><span class="sv-l">Packages in the deal <small>(<span class="sv-rn">'+n+'</span> picked; % off the normal price, 5 to 80)</small></span>'+
+      '<div class="sv-rlist">'+keys.map(k => '<label class="sv-rrow"><span><b>'+esc(k.split("|")[1])+'</b><small>'+esc(k.split("|")[0])+' · <span data-rprev="'+esc(k)+'">'+esc(svRushPrev(k))+'</span></small></span>'+
+        '<span class="sv-pct"><input class="field" type="number" inputmode="numeric" min="5" max="80" step="1" data-svrp="'+esc(k)+'" value="'+(r.items[k]||"")+'" placeholder="—"><i>%</i></span></label>').join("")+'</div></div>'+
+  '</section>';
+}
+function svRushField(el){
+  const r = S.sv.cur.rush, d = el.dataset;
+  if(d.svrush==="on") r.on = el.checked;
+  else if(d.svrush) r[d.svrush] = el.value.trim();
+  if(d.svrp){ const v = el.value.trim(); if(v==="") delete r.items[d.svrp]; else r.items[d.svrp] = Math.round(+v);
+    const pv = document.querySelector('[data-rprev="'+CSS.escape(d.svrp)+'"]'); if(pv) pv.textContent = svRushPrev(d.svrp);
+    const rn = document.querySelector('.sv-rn'); if(rn) rn.textContent = Object.keys(r.items).filter(k => r.items[k]).length; }
+  svBar(); return true;
 }
 
 /* ============ v2.26 website look: More as service cards, sheet headers, toast card ============ */
