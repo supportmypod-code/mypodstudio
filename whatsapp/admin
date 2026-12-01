@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPod WhatsApp Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bay:#E9EAEC; --panel:#FFFFFF; --ink:#1B1C1F; --ink-2:#4A4D55; --ink-3:#7B7F88;
+    --line:#D9DADC; --signal:#FFD51B; --signal-deep:#E8B800; --rinse:#1F7FBF;
+    --ok:#1E8E4A; --ok-bg:#E3F4EA; --bad:#C8321F; --bad-bg:#FBE7E3; --wait:#8A5D00; --wait-bg:#FFF4CC;
+    --wa-bg:#E7DFD4; --wa-bubble:#FFFFFF;
+    --r-sm:6px; --r-md:10px; --r-lg:18px;
+    --font:"Google Sans Flex","Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bay);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--rinse)}
+  :focus-visible{outline:3px solid var(--rinse);outline-offset:2px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* Shell */
+  .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--ink) 232px,transparent 232px)}
+  .rail{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--signal);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:15px}
+  .brand b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .brand small{display:block;color:#9FA3AB;font-size:12px;font-weight:500;line-height:1.2}
+  .nav{appearance:none;border:0;background:none;color:#C9CBD0;text-align:left;padding:10px 12px;border-radius:var(--r-sm);cursor:pointer;font-weight:500;display:flex;align-items:center;gap:10px;position:relative}
+  .nav svg{width:18px;height:18px;flex:none}
+  .nav:hover{background:#26282C;color:#fff}
+  .nav[aria-current="page"]{color:#fff;background:#26282C}
+  .nav[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--signal)}
+  .rail-foot{margin-top:auto;padding:12px;border-radius:var(--r-md);background:#26282C;font-size:13px;color:#C9CBD0}
+  .rail-foot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7B7F88;margin-right:6px}
+  .rail-foot.on .dot{background:#30D158}
+
+  main{padding:34px clamp(18px,4vw,48px) 80px;max-width:1180px;width:100%;min-width:0}
+  .page{display:none}
+  .page.active{display:block}
+  h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+  .lede{color:var(--ink-2);margin:0 0 28px;max-width:62ch}
+  h2{font-size:18px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+  h3{font-size:15px;font-weight:600;margin:0 0 6px}
+  .muted{color:var(--ink-3)}
+  .section{background:var(--panel);border-radius:var(--r-lg);padding:24px;margin-bottom:20px}
+  .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .section-head p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+
+  /* Buttons */
+  .btn{appearance:none;border:1.5px solid var(--ink);background:transparent;padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{background:var(--bay)}
+  .btn.primary{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+  .btn.primary:hover{background:var(--signal-deep);border-color:var(--signal-deep)}
+  .btn.quiet{border-color:transparent;color:var(--ink-2)}
+  .btn.danger{border-color:var(--bad);color:var(--bad)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .btn.small{padding:5px 12px;font-size:13px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  /* Forms */
+  label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  .hint{font-size:13px;color:var(--ink-3);margin:6px 0 0}
+  .field{margin-bottom:18px}
+  input[type=text],input[type=number],input[type=password],input[type=url],input[type=tel],select,textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:#fff;transition:border-color .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--rinse);outline:none;box-shadow:0 0 0 3px rgba(31,127,191,.15)}
+  textarea{min-height:150px;resize:vertical;line-height:1.5}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+  .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--ink)}
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+  .seg button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--ink-2)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  /* Status pills */
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bay);color:var(--ink-2)}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .pill.wait{background:var(--wait-bg);color:var(--wait)}
+
+  /* Overview */
+  .status-band{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:20px}
+  .status-band > div{background:var(--panel);padding:20px 22px}
+  .status-band .k{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .status-band .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .status-band .v small{font-size:14px;font-weight:500;color:var(--ink-3);margin-left:4px}
+  .status-band .who{font-size:17px;font-weight:700}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-weight:600;color:var(--ink-3);font-size:13px;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid #EEEFF1;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .bar{height:6px;border-radius:3px;background:var(--bay);overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:var(--ok)}
+  .table-wrap{overflow-x:auto}
+  td .num,td.num{white-space:nowrap}
+  .empty{padding:28px 10px;text-align:center;color:var(--ink-2)}
+  .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+  /* Composer + phone preview */
+  .composer{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  .phone-col{position:sticky;top:24px}
+  .phone{background:var(--ink);border-radius:34px;padding:10px;box-shadow:0 1px 0 #fff inset}
+  .phone-screen{border-radius:26px;overflow:hidden;background:var(--wa-bg);min-height:520px;display:flex;flex-direction:column}
+  .wa-top{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 14px 12px}
+  .wa-top .av{width:34px;height:34px;border-radius:50%;background:var(--signal);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .wa-top b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+  .wa-top small{font-size:11.5px;opacity:.8}
+  .wa-chat{padding:16px 12px;flex:1;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+  .wa-day{display:block;width:max-content;margin:0 auto 12px;background:#E1F2FB;color:#54656F;font-size:11.5px;padding:3px 10px;border-radius:6px}
+  .bubble{background:var(--wa-bubble);border-radius:0 10px 10px 10px;padding:7px 9px 6px;max-width:92%;box-shadow:0 1px .5px rgba(0,0,0,.13);font-size:14px;line-height:1.38;color:#111B21;position:relative;word-wrap:break-word}
+  .bubble .img{height:130px;border-radius:7px;margin:-1px -3px 7px;background:#C9CED3 center/cover no-repeat;display:grid;place-items:center;color:#54656F;font-size:12px}
+  .bubble .title{font-weight:700;margin-bottom:4px}
+  .bubble .body{white-space:pre-wrap}
+  .bubble .body .var{background:#FFF4CC;border-radius:3px;padding:0 2px}
+  .bubble .foot{color:#667781;font-size:12.5px;margin-top:4px}
+  .bubble .time{color:#667781;font-size:11px;text-align:right;margin-top:2px}
+  .wa-btns{max-width:92%;margin-top:2px;display:grid;gap:2px}
+  .wa-btns div{background:var(--wa-bubble);border-radius:8px;text-align:center;color:#027EB5;font-weight:500;font-size:14px;padding:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+  .phone-note{font-size:13px;color:var(--ink-2);margin:12px 4px 0}
+
+  /* Template list */
+  .tpl-list{display:grid;gap:10px}
+  .tpl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-md);background:#fff;text-align:left;cursor:pointer;width:100%}
+  .tpl:hover{border-color:var(--ink-3)}
+  .tpl[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .tpl .t-name{font-weight:700}
+  .tpl .t-body{grid-column:1/-1;color:var(--ink-2);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tpl .t-meta{grid-column:1/-1;font-size:12.5px;color:var(--ink-3)}
+
+  .steps{margin:0;padding-left:20px;color:var(--ink-2)}
+  .steps li{margin-bottom:8px;padding-left:4px}
+  .callout{border-left:4px solid var(--signal);background:#FFFBEA;padding:12px 16px;border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink-2);font-size:14px;margin-bottom:18px}
+  .callout b{color:var(--ink)}
+  .cost{display:flex;gap:28px;flex-wrap:wrap;padding:16px 18px;border-radius:var(--r-md);background:var(--bay);margin-bottom:18px}
+  .cost div{min-width:110px}
+  .cost .k{font-size:13px;color:var(--ink-3)}
+  .cost .v{font-size:20px;font-weight:700}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,560px);z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:var(--bad)}
+  .spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .demo{background:var(--signal);color:var(--ink);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--r-md);margin-bottom:20px}
+
+  @media (max-width:980px){
+    .composer{grid-template-columns:1fr}
+    .phone-col{position:static;max-width:360px}
+    .status-band{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .shell{grid-template-columns:minmax(0,1fr);background:none}
+    .section-head{flex-direction:column}
+    .status-band .v{font-size:22px}
+    .rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:40;justify-content:space-around}
+    .brand,.rail-foot{display:none}
+    .nav{flex-direction:column;gap:2px;font-size:11.5px;padding:8px 6px}
+    .nav[aria-current="page"]::before{left:20%;right:20%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+    main{padding:22px 16px 100px}
+    .grid-2{grid-template-columns:1fr}
+    .section{padding:18px}
+    h1{font-size:25px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">M</div><div><b>MyPod</b><small>WhatsApp admin</small></div></div>
+    <button class="nav" data-page="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</button>
+    <button class="nav" data-page="broadcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10v4h3l6 4V6L7 10H4zM17 9a4 4 0 010 6"/></svg>Broadcast</button>
+    <button class="nav" data-page="templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4V5z"/></svg>Templates</button>
+    <button class="nav" data-page="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.6c1.8.7 3 2.4 3.5 5.4"/></svg>Customers</button>
+    <button class="nav" data-page="connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 15l6-6M10 6l1.5-1.5a4.2 4.2 0 016 6L16 12M14 18l-1.5 1.5a4.2 4.2 0 01-6-6L8 12"/></svg>Connect</button>
+    <div class="rail-foot" id="railFoot"><span class="dot"></span><span id="railStatus">Not connected</span></div>
+  </nav>
+
+  <main>
+    <div class="demo" id="demoBanner" hidden>Preview mode with sample data. Install in Google Apps Script to connect your real account.</div>
+
+    <!-- Overview -->
+    <section class="page active" id="page-overview" aria-labelledby="h-overview">
+      <h1 id="h-overview">Overview</h1>
+      <p class="lede">Your official WhatsApp number, offer subscribers and recent broadcasts.</p>
+      <div class="status-band">
+        <div><div class="k">WhatsApp number</div><div class="who" id="ovNumber">Not connected</div><div class="muted" id="ovName" style="font-size:13.5px"></div></div>
+        <div><div class="k">Number health</div><div class="v" id="ovQuality">–</div></div>
+        <div><div class="k">Offer subscribers</div><div class="v num" id="ovSubs">–</div></div>
+        <div><div class="k">Offers sent today</div><div class="v num" id="ovToday">–</div></div>
+      </div>
+      <div class="section" id="ovConnectPrompt" hidden>
+        <div class="section-head"><div><h2>Connect your WhatsApp Business account</h2><p>Paste three details from Meta once, and you can create templates and send offers from here.</p></div>
+        <button class="btn primary" data-goto="connect">Connect</button></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><div><h2>Recent broadcasts</h2><p>Offers go out about 30 a minute, between your sending hours.</p></div>
+          <button class="btn primary" data-goto="broadcast">New broadcast</button></div>
+        <div class="table-wrap" id="ovCampaigns"></div>
+      </div>
+    </section>
+
+    <!-- Broadcast -->
+    <section class="page" id="page-broadcast" aria-labelledby="h-broadcast">
+      <h1 id="h-broadcast">Send an offer</h1>
+      <p class="lede">Send an approved template to every customer who subscribed to offers. People who replied STOP are never included.</p>
+      <div class="composer">
+        <div>
+          <div class="section">
+            <h2 style="margin-bottom:14px">1. Choose a template</h2>
+            <div class="tpl-list" id="bcTemplates"></div>
+          </div>
+          <div class="section" id="bcDetails">
+            <h2 style="margin-bottom:14px">2. Fill in the details</h2>
+            <div class="field"><label for="bcName">Broadcast name</label><input type="text" id="bcName" placeholder="e.g. December weekend offer"><p class="hint">Only you see this. It helps you find the results later.</p></div>
+            <div id="bcVars"></div>
+            <div class="field" id="bcImageField" hidden><label for="bcImage">Picture link</label><input type="url" id="bcImage" placeholder="https://…/offer.jpg"><p class="hint">This template has a picture at the top. Paste a public link to a JPG or PNG.</p></div>
+          </div>
+          <div class="section">
+            <h2 style="margin-bottom:14px">3. Check and send</h2>
+            <div class="cost">
+              <div><div class="k">Customers</div><div class="v num" id="bcCount">–</div></div>
+              <div><div class="k">Estimated cost</div><div class="v num" id="bcCost">–</div></div>
+              <div><div class="k">Daily limit</div><div class="v num" id="bcCap">–</div></div>
+              <div><div class="k">Sending hours</div><div class="v num" id="bcHours">–</div></div>
+            </div>
+            <p class="hint" style="margin:-8px 0 18px">Cost is Meta's marketing rate before GST, set on the Connect page. Meta may hold back offers from people who get many marketing messages; those show as failed.</p>
+            <div class="field"><label for="bcTest">Send a test first</label>
+              <div class="row"><input type="tel" id="bcTest" placeholder="Your mobile, e.g. 98869 50617" style="flex:1;min-width:200px"><button class="btn" id="bcSendTest">Send test</button></div></div>
+            <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn primary" id="bcStart">Send to all subscribers</button></div>
+          </div>
+        </div>
+        <div class="phone-col">
+          <div class="phone" aria-label="Preview of the message on WhatsApp"><div class="phone-screen">
+            <div class="wa-top"><div class="av">M</div><div><b>MyPod Detailing Studio</b><small>Business account</small></div></div>
+            <div class="wa-chat" id="bcPreview"></div>
+          </div></div>
+          <p class="phone-note">Preview with the first customer's name. Highlighted words change for each person.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates -->
+    <section class="page" id="page-templates" aria-labelledby="h-templates">
+      <h1 id="h-templates">Templates</h1>
+      <p class="lede">WhatsApp only lets businesses start a chat with an approved template. Write one here and Meta usually reviews it within minutes to a day.</p>
+      <div class="section">
+        <div class="section-head"><div><h2>Your templates</h2><p>Approved ones can be used in a broadcast.</p></div><button class="btn" id="tplRefresh">Refresh</button></div>
+        <div class="table-wrap" id="tplTable"></div>
+      </div>
+      <div class="composer">
+        <div class="section">
+          <h2 style="margin-bottom:4px">New template</h2>
+          <p class="muted" style="margin:0 0 18px;font-size:14px">Use {{1}}, {{2}} for parts that change, like the customer's name or a price.</p>
+          <div class="grid-2">
+            <div class="field"><label for="tName">Name</label><input type="text" id="tName" placeholder="winter_offer"><p class="hint">Lowercase letters, numbers and underscores.</p></div>
+            <div class="field"><label for="tLang">Language</label>
+              <select id="tLang"><option value="en">English</option><option value="en_US">English (US)</option><option value="hi">Hindi</option><option value="bn">Bengali</option></select></div>
+          </div>
+          <div class="field"><label>Type</label>
+            <div class="seg" role="group" aria-label="Template type"><button type="button" data-cat="MARKETING" aria-pressed="true">Offer or promotion</button><button type="button" data-cat="UTILITY" aria-pressed="false">Booking update</button></div>
+            <p class="hint" id="tCatHint">For sales, discounts and announcements. Only send to subscribers.</p></div>
+          <div class="field"><label for="tHeader">Title (optional)</label><input type="text" id="tHeader" maxlength="60" placeholder="Weekend foam wash deal"></div>
+          <div class="field"><label for="tBody">Message</label>
+            <textarea id="tBody" maxlength="1024">Hi {{1}}, this weekend only get Detail Boost for your car at {{2}} off at MyPod Detailing Studio, Newtown.
+
+Doorstep or drive-in. Book on WhatsApp or mypodstudio.in.</textarea>
+            <p class="hint"><span id="tBodyCount" class="num">0</span>/1024 characters</p></div>
+          <div id="tExamples"></div>
+          <div class="field"><label for="tFooter">Footer (optional)</label><input type="text" id="tFooter" maxlength="60" value="MyPod Detailing Studio"></div>
+          <h3 style="margin-top:6px">Buttons</h3>
+          <div class="field"><label class="check"><input type="checkbox" id="tStop" checked> Add a "Stop offers" button <span class="muted" style="font-weight:400">(recommended for offers)</span></label></div>
+          <div class="grid-2">
+            <div class="field"><label for="tUrlText">Website button text</label><input type="text" id="tUrlText" maxlength="25" placeholder="Book now"></div>
+            <div class="field"><label for="tUrl">Website link</label><input type="url" id="tUrl" placeholder="https://mypodstudio.in"></div>
+            <div class="field"><label for="tCallText">Call button text</label><input type="text" id="tCallText" maxlength="25" placeholder="Call us"></div>
+            <div class="field"><label for="tCall">Phone number</label><input type="tel" id="tCall" placeholder="98869 50617"></div>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="btn primary" id="tSubmit">Submit for approval</button></div>
+        </div>
+        <div class="phone-col">
+          <div class="phone" aria-label="Preview of the template on WhatsApp"><div class="phone-screen">
+            <div class="wa-top"><div class="av">M</div><div><b>MyPod Detailing Studio</b><small>Business account</small></div></div>
+            <div class="wa-chat" id="tPreview"></div>
+          </div></div>
+          <p class="phone-note">Example values are shown highlighted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers -->
+    <section class="page" id="page-customers" aria-labelledby="h-customers">
+      <h1 id="h-customers">Customers</h1>
+      <p class="lede">Everyone on your offers list. Customers join by replying YES or OFFERS on WhatsApp and leave with STOP. This list is the "Offers list" tab of your Google Sheet.</p>
+      <div class="section">
+        <div class="section-head"><div><h2>Add a customer</h2><p>Only add people who told you they want offers on WhatsApp.</p></div></div>
+        <div class="grid-2">
+          <div class="field"><label for="cNumber">Mobile number</label><input type="tel" id="cNumber" placeholder="98869 50617"></div>
+          <div class="field"><label for="cName">Name</label><input type="text" id="cName" placeholder="Rahul Sen"></div>
+        </div>
+        <div class="field"><label class="check"><input type="checkbox" id="cConsent"> This customer agreed to receive offers from MyPod on WhatsApp</label></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn primary" id="cAdd">Add to offers list</button></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><div><h2>Offers list</h2><p id="cSummary"></p></div>
+          <input type="text" id="cSearch" placeholder="Search name or number" style="max-width:240px"></div>
+        <div class="table-wrap" id="cTable"></div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="page" id="page-connect" aria-labelledby="h-connect">
+      <h1 id="h-connect">Connect WhatsApp</h1>
+      <p class="lede">Link your official WhatsApp Business number from your Meta (Facebook) business account. You only do this once.</p>
+      <div class="section">
+        <h2 style="margin-bottom:12px">Where to find these details</h2>
+        <ol class="steps">
+          <li>Open <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a>, open your MyPod app, then <b>WhatsApp → API setup</b>. Copy the <b>Phone number ID</b> and <b>WhatsApp Business Account ID</b>.</li>
+          <li>For a token that doesn't expire: in <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener">Business settings → System users</a>, add a system user (Admin), assign your app and WhatsApp account, then <b>Generate new token</b> with <b>whatsapp_business_messaging</b> and <b>whatsapp_business_management</b>.</li>
+          <li>Add a payment method in WhatsApp Manager. Meta charges per offer sent.</li>
+        </ol>
+      </div>
+      <div class="section">
+        <div class="section-head"><div><h2>Account details</h2><p id="cnStatus">Not connected</p></div><span class="pill" id="cnPill">Not connected</span></div>
+        <div class="field"><label for="sToken">Access token</label><input type="password" id="sToken" autocomplete="off" placeholder="Paste the system user token"><p class="hint" id="sTokenHint">Stored privately in your Apps Script project. Leave empty to keep the saved token.</p></div>
+        <div class="grid-2">
+          <div class="field"><label for="sPhone">Phone number ID</label><input type="text" id="sPhone" inputmode="numeric" placeholder="1234567890…"></div>
+          <div class="field"><label for="sWaba">WhatsApp Business Account ID</label><input type="text" id="sWaba" inputmode="numeric" placeholder="1029384756…"></div>
+          <div class="field"><label for="sRate">Marketing rate per message (₹)</label><input type="number" id="sRate" step="0.0001" min="0"><p class="hint">Used for cost estimates. Check Meta's current India rate.</p></div>
+          <div class="field"><label for="sCap">Daily sending limit</label><input type="number" id="sCap" min="1" max="10000"><p class="hint">Keep at or below your number's Meta limit.</p></div>
+          <div class="field"><label for="sFrom">Send offers from (hour)</label><input type="number" id="sFrom" min="0" max="23"></div>
+          <div class="field"><label for="sUntil">Until (hour)</label><input type="number" id="sUntil" min="1" max="24"></div>
+          <div class="field"><label for="sVersion">API version</label><input type="text" id="sVersion" placeholder="v26.0"></div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <button class="btn quiet" id="sDisconnect">Disconnect</button>
+          <div class="row"><button class="btn" id="sTest">Test connection</button><button class="btn primary" id="sSave">Save and connect</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const inr = v => '₹' + Number(v || 0).toLocaleString('en-IN', {maximumFractionDigits: 0});
+  const fmtNum = n => '+' + String(n).replace(/^(\d{2})(\d{5})(\d{5})$/, '$1 $2 $3');
+  const DEMO = !(window.google && google.script && google.script.run);
+
+  // ---------- server bridge (with demo data for previews) ----------
+  const demoState = {
+    settings: {phoneId:'', wabaId:'', version:'v26.0', rate:0.8631, dailyCap:200, sendFrom:9, sendUntil:20, hasToken:false, tokenHint:''},
+    templates: [
+      {name:'weekend_foam_offer', status:'APPROVED', category:'MARKETING', language:'en', headerFormat:'IMAGE', headerText:'', body:'Hi {{1}}, this weekend only get Detail Boost for your car at {{2}} off at MyPod Detailing Studio, Newtown. Doorstep or drive-in.', footer:'MyPod Detailing Studio', buttons:[{type:'QUICK_REPLY',text:'Stop offers'},{type:'URL',text:'Book now'}], varCount:2},
+      {name:'interior_gold_winter', status:'PENDING', category:'MARKETING', language:'en', headerFormat:'TEXT', headerText:'Winter interior deep clean', body:'Hi {{1}}, give your car a fresh cabin before the holidays. Interior Gold from ₹2,800.', footer:'', buttons:[{type:'QUICK_REPLY',text:'Stop offers'}], varCount:1},
+      {name:'booking_confirmed', status:'APPROVED', category:'UTILITY', language:'en', headerFormat:'', body:'Hi {{1}}, your booking {{2}} is confirmed for {{3}}.', footer:'', buttons:[], varCount:3},
+      {name:'diwali_bike_deal', status:'REJECTED', category:'MARKETING', language:'en', headerFormat:'', body:'Bike polish deal', footer:'', buttons:[], varCount:0, rejectedReason:'INVALID_FORMAT'}
+    ],
+    contacts: [
+      {number:'919830012345', name:'Rahul Sen', status:'Subscribed', updated:'2026-11-30 11:02', how:'WhatsApp chat'},
+      {number:'919748811223', name:'Priya Das', status:'Subscribed', updated:'2026-11-30 16:40', how:'Replied START/OFFERS'},
+      {number:'918017733445', name:'Amit Roy', status:'Unsubscribed', updated:'2026-12-01 09:15', how:'WhatsApp chat'},
+      {number:'919903344556', name:'Sourav Ghosh', status:'Subscribed', updated:'2026-12-01 12:20', how:'Added in admin (customer agreed)'}
+    ],
+    campaigns: [{id:'BC-20261130-180000', name:'Black Friday weekend', template:'weekend_foam_offer', created:'2026-11-30 18:00', status:'Completed', audience:42, accepted:39, failed:3, skipped:0}]
+  };
+  const demo = {
+    getDashboard: () => ({settings: demoState.settings, phone: demoState.settings.hasToken ? {display_phone_number:'+91 90071 52385', verified_name:'MyPod Detailing Studio', quality_rating:'GREEN', messaging_limit_tier:'TIER_1K'} : null, error:'', subscribers: demoState.contacts.filter(c=>c.status==='Subscribed').length, unsubscribed:1, campaigns: demoState.campaigns, sentToday: 0}),
+    getSettings: () => demoState.settings,
+    saveSettings: s => (Object.assign(demoState.settings, s, {hasToken: demoState.settings.hasToken || !!s.token, tokenHint:'…demo'}), demoState.settings),
+    testConnection: () => ({phone:{display_phone_number:'+91 90071 52385', verified_name:'MyPod Detailing Studio', quality_rating:'GREEN', messaging_limit_tier:'TIER_1K'}, waba:{name:'MyPod Detailing Studio'}}),
+    disconnect: () => (demoState.settings.hasToken = false, demoState.settings),
+    listTemplates: () => demoState.templates,
+    createTemplate: t => (demoState.templates.unshift({name:t.name, status:'PENDING', category:t.category, language:t.language, headerFormat:t.headerText?'TEXT':'', headerText:t.headerText, body:t.body, footer:t.footer, buttons:[], varCount:(t.body.match(/\{\{\d+\}\}/g)||[]).length}), {status:'PENDING', name:t.name}),
+    deleteTemplate: () => true,
+    getContacts: () => demoState.contacts,
+    addContact: c => (demoState.contacts.unshift({number:'91'+c.number.replace(/\D/g,'').slice(-10), name:c.name, status:'Subscribed', updated:'now', how:'Added in admin (customer agreed)'}), demoState.contacts),
+    setContactStatus: (n, s) => (demoState.contacts.forEach(c => { if (c.number === n) c.status = s; }), demoState.contacts),
+    audienceSummary: () => ({count: demoState.contacts.filter(c=>c.status==='Subscribed').length, rate: demoState.settings.rate, dailyCap: demoState.settings.dailyCap, sendFrom: 9, sendUntil: 20}),
+    sendTest: b => ({id:'wamid.demo', to:b.to}),
+    startBroadcast: b => (demoState.campaigns.unshift({id:'BC-demo', name:b.name, template:b.template, created:'now', status:'Running', audience:3, accepted:0, failed:0, skipped:0}), demoState.campaigns),
+    getCampaigns: () => demoState.campaigns,
+    setCampaignStatus: (id, s) => (demoState.campaigns.forEach(c => { if (c.id === id) c.status = s; }), demoState.campaigns)
+  };
+  function call(fn, ...args){
+    if (DEMO) return new Promise((res, rej) => setTimeout(() => { try { res(demo[fn](...args)); } catch(e){ rej(e); } }, 250));
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  }
+  let toastTimer;
+  function toast(msg, isErr){
+    const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast', isErr ? 6000 : 3200);
+  }
+  function busy(btn, on, label){
+    if (on){ btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span> ' + (label || 'Working'); }
+    else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
+  }
+  const errMsg = e => (e && e.message ? e.message : String(e)).replace(/^Exception:\s*/, '');
+
+  // ---------- navigation ----------
+  function show(page){
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+    document.querySelectorAll('.nav').forEach(n => n.setAttribute('aria-current', n.dataset.page === page ? 'page' : 'false'));
+    window.scrollTo(0, 0);
+    if (page === 'overview') loadOverview();
+    if (page === 'templates') loadTemplates();
+    if (page === 'broadcast') loadBroadcast();
+    if (page === 'customers') loadContacts();
+    if (page === 'connect') loadSettings();
+  }
+  document.querySelectorAll('.nav').forEach(n => n.addEventListener('click', () => show(n.dataset.page)));
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
+
+  // ---------- shared renderers ----------
+  const statusPill = s => {
+    const map = {APPROVED:['ok','Approved'], PENDING:['wait','In review'], IN_APPEAL:['wait','In appeal'], REJECTED:['bad','Rejected'], PAUSED:['bad','Paused'], DISABLED:['bad','Disabled'],
+      Running:['wait','Sending'], Paused:['', 'Paused'], Completed:['ok','Finished'], Stopped:['bad','Stopped'], Subscribed:['ok','Subscribed'], Unsubscribed:['', 'Unsubscribed']};
+    const m = map[s] || ['', s];
+    return '<span class="pill ' + m[0] + '">' + esc(m[1]) + '</span>';
+  };
+  const qualityText = q => ({GREEN:'Good', YELLOW:'Needs care', RED:'At risk'})[q] || 'Unknown';
+  const tierText = t => ({TIER_250:'250', TIER_1K:'1,000', TIER_10K:'10,000', TIER_100K:'100,000', TIER_UNLIMITED:'Unlimited'})[t] || '';
+
+  function bubble(opts){
+    // opts: {headerFormat, headerText, body, footer, buttons, values: {1:'Rahul',...}, image}
+    const body = esc(opts.body || '').replace(/\{\{\s*(\d+)\s*\}\}/g, (m, n) => '<span class="var">' + esc(opts.values && opts.values[n] ? opts.values[n] : '{{' + n + '}}') + '</span>');
+    let html = '<span class="wa-day">Today</span><div class="bubble">';
+    if (opts.headerFormat === 'IMAGE') html += '<div class="img"' + (opts.image ? ' style="background-image:url(\'' + esc(opts.image).replace(/'/g,'') + '\')"' : '') + '>' + (opts.image ? '' : 'Picture') + '</div>';
+    if (opts.headerFormat === 'TEXT' && opts.headerText) html += '<div class="title">' + esc(opts.headerText) + '</div>';
+    html += '<div class="body">' + (body || '<span class="muted">Your message appears here</span>') + '</div>';
+    if (opts.footer) html += '<div class="foot">' + esc(opts.footer) + '</div>';
+    html += '<div class="time">10:24</div></div>';
+    if (opts.buttons && opts.buttons.length) html += '<div class="wa-btns">' + opts.buttons.map(b => '<div>' + esc(b.text) + '</div>').join('') + '</div>';
+    return html;
+  }
+
+  function campaignsTable(list, withActions){
+    if (!list.length) return '<div class="empty"><b>No broadcasts yet</b>When you send an offer, its progress shows here.</div>';
+    return '<table><thead><tr><th>Broadcast</th><th>Status</th><th>Progress</th><th class="num">Sent</th><th class="num">Failed</th>' + (withActions ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      list.map(c => {
+        const done = c.accepted + c.failed + c.skipped, pct = c.audience ? Math.round(100 * done / c.audience) : 0;
+        const act = withActions && (c.status === 'Running' || c.status === 'Paused')
+          ? '<td style="white-space:nowrap">' + (c.status === 'Running' ? '<button class="btn small" data-camp="' + esc(c.id) + '" data-to="Paused">Pause</button>' : '<button class="btn small" data-camp="' + esc(c.id) + '" data-to="Running">Resume</button>') + ' <button class="btn small danger" data-camp="' + esc(c.id) + '" data-to="Stopped">Stop</button></td>'
+          : (withActions ? '<td></td>' : '');
+        return '<tr><td><b>' + esc(c.name) + '</b><div class="muted" style="font-size:12.5px">' + esc(c.template) + ', ' + esc(c.created) + '</div></td><td>' + statusPill(c.status) + '</td>' +
+          '<td><div class="bar" title="' + pct + '%"><i style="width:' + pct + '%"></i></div><div class="muted num" style="font-size:12px;margin-top:3px">' + done + ' of ' + c.audience + '</div></td>' +
+          '<td class="num">' + c.accepted + '</td><td class="num">' + c.failed + '</td>' + act + '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-camp]');
+    if (!b) return;
+    if (b.dataset.to === 'Stopped' && !confirmInline(b, 'Stop for good?')) return;
+    busy(b, true, '');
+    try { const list = await call('setCampaignStatus', b.dataset.camp, b.dataset.to); $('ovCampaigns').innerHTML = campaignsTable(list, true); toast(b.dataset.to === 'Paused' ? 'Broadcast paused' : b.dataset.to === 'Running' ? 'Broadcast resumed' : 'Broadcast stopped'); }
+    catch(err){ toast(errMsg(err), true); busy(b, false); }
+  });
+  // Two-tap confirmation instead of a browser dialog
+  function confirmInline(btn, text){
+    if (btn.dataset.armed === '1') return true;
+    btn.dataset.armed = '1'; const old = btn.textContent; btn.textContent = text;
+    setTimeout(() => { btn.dataset.armed = ''; btn.textContent = old; }, 3500);
+    return false;
+  }
+
+  function setRail(connected, label){
+    $('railFoot').classList.toggle('on', connected);
+    $('railStatus').textContent = label;
+  }
+
+  // ---------- Overview ----------
+  async function loadOverview(){
+    try {
+      const d = await call('getDashboard');
+      const connected = !!d.phone;
+      $('ovConnectPrompt').hidden = connected;
+      $('ovNumber').textContent = connected ? d.phone.display_phone_number : (d.settings.hasToken ? 'Connection problem' : 'Not connected');
+      $('ovName').textContent = connected ? d.phone.verified_name + (tierText(d.phone.messaging_limit_tier) ? ', up to ' + tierText(d.phone.messaging_limit_tier) + ' customers a day' : '') : (d.error || '');
+      $('ovQuality').textContent = connected ? qualityText(d.phone.quality_rating) : '–';
+      $('ovSubs').textContent = d.subscribers;
+      $('ovToday').textContent = d.sentToday;
+      $('ovCampaigns').innerHTML = campaignsTable(d.campaigns, true);
+      setRail(connected, connected ? d.phone.display_phone_number : 'Not connected');
+    } catch (e) { toast(errMsg(e), true); }
+  }
+
+  // ---------- Templates ----------
+  let templates = [];
+  async function loadTemplates(force){
+    $('tplTable').innerHTML = '<div class="empty"><span class="spin"></span></div>';
+    try {
+      templates = await call('listTemplates');
+      $('tplTable').innerHTML = templates.length ? '<table><thead><tr><th>Name</th><th>Type</th><th>Status</th><th>Language</th><th></th></tr></thead><tbody>' +
+        templates.map(t => '<tr><td><b>' + esc(t.name) + '</b><div class="muted" style="font-size:12.5px;max-width:52ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(t.body) + '</div>' + (t.rejectedReason ? '<div style="color:var(--bad);font-size:12.5px">Reason: ' + esc(t.rejectedReason.replace(/_/g, ' ').toLowerCase()) + '</div>' : '') + '</td><td>' + (t.category === 'MARKETING' ? 'Offer' : t.category === 'UTILITY' ? 'Booking update' : esc(t.category)) + '</td><td>' + statusPill(t.status) + '</td><td>' + esc(t.language) + '</td>' +
+          '<td style="text-align:right"><button class="btn small quiet" data-del="' + esc(t.name) + '">Delete</button></td></tr>').join('') + '</tbody></table>'
+        : '<div class="empty"><b>No templates yet</b>Write your first offer below and submit it to Meta.</div>';
+    } catch (e) { $('tplTable').innerHTML = '<div class="empty"><b>Could not load templates</b>' + esc(errMsg(e)) + '</div>'; }
+  }
+  $('tplRefresh').addEventListener('click', () => loadTemplates(true));
+  $('tplTable').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del]');
+    if (!b || !confirmInline(b, 'Delete?')) return;
+    busy(b, true, '');
+    try { await call('deleteTemplate', b.dataset.del); toast('Template deleted'); loadTemplates(); } catch (err) { toast(errMsg(err), true); busy(b, false); }
+  });
+
+  let tCategory = 'MARKETING';
+  document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+    tCategory = b.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $('tCatHint').textContent = tCategory === 'MARKETING' ? 'For sales, discounts and announcements. Only send to subscribers.' : 'For confirmations, reminders and status updates about a booking. No offers allowed in these.';
+    $('tStop').checked = tCategory === 'MARKETING';
+    renderTemplatePreview();
+  }));
+  const tExampleDefaults = ['Rahul', '20%', '₹1,400', 'Sunday', 'Detail Boost'];
+  function varNumbers(text){ return Array.from(new Set((String(text).match(/\{\{\s*(\d+)\s*\}\}/g) || []).map(s => Number(s.replace(/\D/g, ''))))).sort((a, b) => a - b); }
+  function renderExampleFields(){
+    const nums = varNumbers($('tBody').value);
+    const existing = {}; document.querySelectorAll('[data-ex]').forEach(i => existing[i.dataset.ex] = i.value);
+    $('tExamples').innerHTML = nums.length ? '<h3>Example values for Meta\'s review</h3><div class="grid-2">' + nums.map(n =>
+      '<div class="field"><label for="ex' + n + '">Example for {{' + n + '}}</label><input type="text" id="ex' + n + '" data-ex="' + n + '" value="' + esc(existing[n] != null ? existing[n] : (tExampleDefaults[n - 1] || '')) + '"></div>').join('') + '</div>' : '';
+  }
+  function templateDraft(){
+    const values = {}; document.querySelectorAll('[data-ex]').forEach(i => values[i.dataset.ex] = i.value);
+    const buttons = [];
+    if ($('tStop').checked) buttons.push({text:'Stop offers'});
+    if ($('tUrlText').value.trim()) buttons.push({text:$('tUrlText').value.trim()});
+    if ($('tCallText').value.trim()) buttons.push({text:$('tCallText').value.trim()});
+    return {headerFormat: $('tHeader').value.trim() ? 'TEXT' : '', headerText: $('tHeader').value.trim(), body: $('tBody').value, footer: $('tFooter').value.trim(), buttons: buttons, values: values};
+  }
+  function renderTemplatePreview(){ $('tPreview').innerHTML = bubble(templateDraft()); $('tBodyCount').textContent = $('tBody').value.length; }
+  ['tHeader','tBody','tFooter','tUrlText','tCallText','tStop'].forEach(id => $(id).addEventListener('input', () => { if (id === 'tBody') renderExampleFields(); renderTemplatePreview(); }));
+  $('tExamples').addEventListener('input', renderTemplatePreview);
+  $('tSubmit').addEventListener('click', async () => {
+    const nums = varNumbers($('tBody').value);
+    const maxN = nums.length ? nums[nums.length - 1] : 0;
+    if (nums.length && nums.some((n, i) => n !== i + 1)) return toast('Number the changing parts in order: {{1}}, {{2}}, {{3}}…', true);
+    const examples = []; for (let n = 1; n <= maxN; n++){ const el = document.querySelector('[data-ex="' + n + '"]'); examples.push(el ? el.value : ''); }
+    const t = {name: $('tName').value, language: $('tLang').value, category: tCategory, headerType: $('tHeader').value.trim() ? 'TEXT' : '', headerText: $('tHeader').value,
+      body: $('tBody').value, footer: $('tFooter').value, examples: examples, stopButton: $('tStop').checked,
+      urlText: $('tUrlText').value, url: $('tUrl').value, callText: $('tCallText').value, callNumber: $('tCall').value};
+    const btn = $('tSubmit'); busy(btn, true, 'Submitting');
+    try { const r = await call('createTemplate', t); toast('Submitted "' + r.name + '" to Meta. Status: ' + (r.status === 'APPROVED' ? 'approved' : 'in review')); loadTemplates(); }
+    catch (e) { toast(errMsg(e), true); }
+    busy(btn, false);
+  });
+
+  // ---------- Broadcast ----------
+  let bcSelected = null, bcAudience = null, bcFirstName = 'Rahul';
+  async function loadBroadcast(){
+    $('bcTemplates').innerHTML = '<div class="empty"><span class="spin"></span></div>';
+    try {
+      const [tpls, aud, contacts] = await Promise.all([call('listTemplates'), call('audienceSummary'), call('getContacts')]);
+      templates = tpls; bcAudience = aud;
+      const firstSub = contacts.find(c => c.status === 'Subscribed');
+      bcFirstName = firstSub && firstSub.name ? firstSub.name.split(' ')[0] : 'Rahul';
+      const usable = tpls.filter(t => t.status === 'APPROVED' && t.category === 'MARKETING');
+      $('bcTemplates').innerHTML = usable.length ? usable.map(t => '<button type="button" class="tpl" data-tpl="' + esc(t.name) + '" aria-pressed="' + (bcSelected && bcSelected.name === t.name ? 'true' : 'false') + '"><span class="t-name">' + esc(t.name) + '</span><span>' + statusPill(t.status) + '</span><span class="t-body">' + esc(t.body) + '</span><span class="t-meta">' + esc(t.language) + (t.headerFormat === 'IMAGE' ? ', with picture' : '') + '</span></button>').join('')
+        : '<div class="empty"><b>No approved offer templates yet</b>Create one on the Templates page. Meta needs to approve it before you can send it.</div>';
+      $('bcCount').textContent = aud.count; $('bcCap').textContent = aud.dailyCap + ' a day'; $('bcHours').textContent = aud.sendFrom + ':00–' + aud.sendUntil + ':00';
+      if (!bcSelected && usable.length) selectTemplate(usable[0].name); else updateBroadcastPreview();
+    } catch (e) { $('bcTemplates').innerHTML = '<div class="empty"><b>Could not load templates</b>' + esc(errMsg(e)) + '</div>'; }
+  }
+  $('bcTemplates').addEventListener('click', e => { const b = e.target.closest('[data-tpl]'); if (b) selectTemplate(b.dataset.tpl); });
+  function selectTemplate(name){
+    bcSelected = templates.find(t => t.name === name);
+    document.querySelectorAll('[data-tpl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tpl === name ? 'true' : 'false'));
+    const n = bcSelected ? bcSelected.varCount : 0;
+    let html = '';
+    for (let i = 1; i <= n; i++){
+      html += '<div class="field"><label>Fill {{' + i + '}}</label><div class="row" style="flex-wrap:nowrap">' +
+        '<select data-vtype="' + i + '" style="max-width:230px;flex:none"><option value="name"' + (i === 1 ? ' selected' : '') + '>Customer first name</option><option value="text"' + (i === 1 ? '' : ' selected') + '>Same text for everyone</option></select>' +
+        '<input type="text" data-vval="' + i + '" placeholder="e.g. 20%" ' + (i === 1 ? 'hidden' : '') + '></div></div>';
+    }
+    $('bcVars').innerHTML = html || '<p class="muted" style="margin:0 0 16px">This template has no parts to fill in.</p>';
+    $('bcImageField').hidden = !(bcSelected && bcSelected.headerFormat === 'IMAGE');
+    updateBroadcastPreview();
+  }
+  function broadcastVars(){
+    const out = [];
+    document.querySelectorAll('[data-vtype]').forEach(sel => {
+      const i = sel.dataset.vtype, input = document.querySelector('[data-vval="' + i + '"]');
+      out[Number(i) - 1] = sel.value === 'name' ? {type:'name'} : {type:'text', value: input.value};
+    });
+    return out;
+  }
+  function updateBroadcastPreview(){
+    if (!bcSelected){ $('bcPreview').innerHTML = bubble({body:''}); $('bcCost').textContent = '–'; return; }
+    const values = {};
+    broadcastVars().forEach((v, i) => values[i + 1] = v.type === 'name' ? bcFirstName : (v.value || '…'));
+    $('bcPreview').innerHTML = bubble(Object.assign({}, bcSelected, {values: values, image: $('bcImage').value.trim()}));
+    if (bcAudience) $('bcCost').textContent = inr(Math.ceil(bcAudience.count * bcAudience.rate));
+  }
+  $('bcVars').addEventListener('change', e => {
+    const sel = e.target.closest('[data-vtype]');
+    if (sel) document.querySelector('[data-vval="' + sel.dataset.vtype + '"]').hidden = sel.value === 'name';
+    updateBroadcastPreview();
+  });
+  $('bcVars').addEventListener('input', updateBroadcastPreview);
+  $('bcImage').addEventListener('input', updateBroadcastPreview);
+  function broadcastPayload(){
+    const vars = broadcastVars();
+    if (vars.some(v => v.type === 'text' && !String(v.value || '').trim())) throw new Error('Fill in every highlighted part before sending.');
+    if (bcSelected.headerFormat === 'IMAGE' && !/^https:\/\//.test($('bcImage').value.trim())) throw new Error('Add a picture link starting with https://');
+    return {template: bcSelected.name, language: bcSelected.language, vars: vars, headerImage: bcSelected.headerFormat === 'IMAGE' ? $('bcImage').value.trim() : '', name: $('bcName').value};
+  }
+  $('bcSendTest').addEventListener('click', async () => {
+    if (!bcSelected) return toast('Choose a template first.', true);
+    const btn = $('bcSendTest');
+    try { const p = broadcastPayload(); p.to = $('bcTest').value; p.testName = bcFirstName; busy(btn, true, 'Sending'); const r = await call('sendTest', p); toast('Test sent to ' + fmtNum(r.to)); }
+    catch (e) { toast(errMsg(e), true); }
+    busy(btn, false);
+  });
+  $('bcStart').addEventListener('click', async () => {
+    if (!bcSelected) return toast('Choose a template first.', true);
+    const btn = $('bcStart');
+    let p; try { p = broadcastPayload(); } catch (e) { return toast(errMsg(e), true); }
+    if (!p.name.trim()) return toast('Give the broadcast a name first.', true);
+    if (!confirmInline(btn, 'Tap again to send to ' + (bcAudience ? bcAudience.count : '') + ' customers')) return;
+    busy(btn, true, 'Starting');
+    try { await call('startBroadcast', p); toast('Broadcast started. Follow its progress on Overview.'); show('overview'); }
+    catch (e) { toast(errMsg(e), true); }
+    busy(btn, false);
+  });
+
+  // ---------- Customers ----------
+  let contacts = [];
+  function renderContacts(){
+    const q = $('cSearch').value.trim().toLowerCase();
+    const list = contacts.filter(c => !q || c.name.toLowerCase().includes(q) || c.number.includes(q.replace(/\D/g, '') || '~'));
+    const subs = contacts.filter(c => c.status === 'Subscribed').length;
+    $('cSummary').textContent = subs + ' subscribed, ' + (contacts.length - subs) + ' unsubscribed';
+    $('cTable').innerHTML = list.length ? '<table><thead><tr><th>Customer</th><th>Status</th><th>Joined</th><th>Updated</th><th></th></tr></thead><tbody>' +
+      list.map(c => '<tr><td><b>' + esc(c.name || 'No name') + '</b><div class="muted num" style="font-size:12.5px">' + esc(fmtNum(c.number)) + '</div></td><td>' + statusPill(c.status) + '</td><td>' + esc(c.how) + '</td><td class="num">' + esc(c.updated) + '</td>' +
+        '<td style="text-align:right">' + (c.status === 'Subscribed' ? '<button class="btn small quiet" data-unsub="' + esc(c.number) + '">Unsubscribe</button>' : '') + '</td></tr>').join('') + '</tbody></table>'
+      : '<div class="empty"><b>' + (contacts.length ? 'No match' : 'Nobody on the offers list yet') + '</b>' + (contacts.length ? 'Try a different name or number.' : 'Customers join when they reply YES to the bot\'s offer question or send OFFERS.') + '</div>';
+  }
+  async function loadContacts(){
+    try { contacts = await call('getContacts'); renderContacts(); } catch (e) { toast(errMsg(e), true); }
+  }
+  $('cSearch').addEventListener('input', renderContacts);
+  $('cTable').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unsub]'); if (!b || !confirmInline(b, 'Confirm')) return;
+    busy(b, true, '');
+    try { contacts = await call('setContactStatus', b.dataset.unsub, 'Unsubscribed'); renderContacts(); toast('Unsubscribed'); } catch (err) { toast(errMsg(err), true); busy(b, false); }
+  });
+  $('cAdd').addEventListener('click', async () => {
+    if (!$('cConsent').checked) return toast('Tick the box to confirm the customer agreed to offers.', true);
+    const btn = $('cAdd'); busy(btn, true, 'Adding');
+    try { contacts = await call('addContact', {number: $('cNumber').value, name: $('cName').value, consent: true}); renderContacts(); toast('Added to the offers list'); $('cNumber').value = ''; $('cName').value = ''; $('cConsent').checked = false; }
+    catch (e) { toast(errMsg(e), true); }
+    busy(btn, false);
+  });
+
+  // ---------- Connect ----------
+  function fillSettings(s){
+    $('sPhone').value = s.phoneId || ''; $('sWaba').value = s.wabaId || ''; $('sVersion').value = s.version || 'v26.0';
+    $('sRate').value = s.rate; $('sCap').value = s.dailyCap; $('sFrom').value = s.sendFrom; $('sUntil').value = s.sendUntil;
+    $('sToken').value = ''; $('sTokenHint').textContent = s.hasToken ? 'A token ending ' + s.tokenHint + ' is saved. Paste a new one only to replace it.' : 'Stored privately in your Apps Script project.';
+  }
+  function setConnState(ok, text){
+    $('cnPill').className = 'pill ' + (ok ? 'ok' : ok === false ? 'bad' : '');
+    $('cnPill').textContent = ok ? 'Connected' : ok === false ? 'Problem' : 'Not connected';
+    $('cnStatus').textContent = text;
+  }
+  async function loadSettings(){
+    try { const s = await call('getSettings'); fillSettings(s); setConnState(s.hasToken ? null : null, s.hasToken ? 'Details saved. Use Test connection to check them.' : 'Not connected'); if (s.hasToken) runTest(true); } catch (e) { toast(errMsg(e), true); }
+  }
+  async function runTest(silent){
+    const btn = $('sTest'); busy(btn, true, 'Testing');
+    try {
+      const r = await call('testConnection');
+      setConnState(true, r.phone.display_phone_number + ', ' + r.phone.verified_name + ', health ' + qualityText(r.phone.quality_rating).toLowerCase());
+      setRail(true, r.phone.display_phone_number);
+      if (!silent) toast('Connected to ' + r.phone.display_phone_number);
+    } catch (e) { setConnState(false, errMsg(e)); if (!silent) toast(errMsg(e), true); }
+    busy(btn, false);
+  }
+  $('sTest').addEventListener('click', () => runTest(false));
+  $('sSave').addEventListener('click', async () => {
+    const btn = $('sSave'); busy(btn, true, 'Saving');
+    try {
+      const s = await call('saveSettings', {token: $('sToken').value, phoneId: $('sPhone').value, wabaId: $('sWaba').value, version: $('sVersion').value,
+        rate: $('sRate').value, dailyCap: $('sCap').value, sendFrom: $('sFrom').value, sendUntil: $('sUntil').value});
+      fillSettings(s); busy(btn, false); toast('Saved'); runTest(false); return;
+    } catch (e) { toast(errMsg(e), true); }
+    busy(btn, false);
+  });
+  $('sDisconnect').addEventListener('click', async () => {
+    const btn = $('sDisconnect'); if (!confirmInline(btn, 'Tap again to disconnect')) return;
+    try { fillSettings(await call('disconnect')); setConnState(null, 'Not connected'); setRail(false, 'Not connected'); toast('Disconnected'); } catch (e) { toast(errMsg(e), true); }
+  });
+
+  // ---------- start ----------
+  if (DEMO) $('demoBanner').hidden = false;
+  renderExampleFields(); renderTemplatePreview();
+  loadOverview();
+  call('getSettings').then(s => { if (s.hasToken) call('testConnection').then(r => setRail(true, r.phone.display_phone_number)).catch(() => setRail(false, 'Connection problem')); });
+})();
+</script>
+</body>
+</html>
