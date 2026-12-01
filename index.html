@@ -3017,6 +3017,23 @@ html header .brand img{border-radius:12px;box-shadow:0 6px 16px -8px rgba(255,21
 .v3dc-tag s{white-space:nowrap}
 .v3dc-f{align-items:flex-end}
 
+/* ---------- v3.41 phone header: next-slot chip (like desktop) instead of Book now ---------- */
+@media(max-width:760px){
+  html .actions .btn{display:none}
+  html .actions{flex:1 1 auto;min-width:0;justify-content:flex-end;gap:6px}
+  html header,html[data-theme="light"] header{gap:8px}
+  html .nearby{flex:1 1 auto;min-width:0;max-width:230px;position:static}
+  html .nb-bar,html[data-theme="light"] .nb-bar{width:100%;max-width:none;height:44px;padding:0 8px 0 9px;gap:7px;justify-content:flex-start;border-radius:14px}
+  html .nb-txt,html .nb-chev{display:block}
+  html .nb-ico{width:19px;height:19px}
+  html .nb-txt b,html[data-theme="light"] .nb-txt b{font-size:13px;line-height:1.15}
+  html .nb-txt small{font-size:10.5px;margin-top:1px}
+  html .nb-chev{width:14px;height:14px}
+  html .hamb{flex:none}
+}
+@media(max-width:440px){ html header .brand img,html[data-theme="light"] header .brand img,html[data-theme="light"] .brand img{height:27px;width:auto} html header,html[data-theme="light"] header{padding:0 7px 0 10px} html .nb-bar,html[data-theme="light"] .nb-bar{padding:0 6px 0 8px;gap:6px} html .nb-chev{width:12px} }
+@media(max-width:370px){ html header .brand img,html[data-theme="light"] header .brand img,html[data-theme="light"] .brand img{height:24px;width:auto} html .nb-txt b,html[data-theme="light"] .nb-txt b{font-size:12.5px} html .nb-txt small{font-size:10px} html .nb-ico{width:17px;height:17px} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
