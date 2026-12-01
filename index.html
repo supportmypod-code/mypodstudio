@@ -3152,6 +3152,12 @@ html:not([data-theme="light"]) .v3dc.soon .v3dc-tag{background:#14161b;color:#ff
   .v3hs-hint i{width:6px;height:6px;border-radius:99px;background:var(--line2);transition:width .25s,background .25s}
   .v3hs-hint i.on{width:18px;background:var(--y)}
 }
+/* v3.47 smoother card slide: the row moves on its own layer, the pinned box clips it */
+@media(max-width:760px){
+  .v3hs.on>.v3hs-stick{overflow:hidden;margin:0 -16px;padding:0 16px}
+  #services .v3hs.on .cards{overflow:visible;will-change:transform;touch-action:pan-y;scroll-snap-type:none}
+  #services .v3hs.on .cards>.scard{transition:none}
+}
 
 </style>
 </head><body>
@@ -7978,63 +7984,116 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   window.v3RushView = { render:render };
 })();
 
-/* ---------- v3.46 phones: scrolling down through "Services & pricing" slides the cards sideways ----------
-   The row is pinned while you scroll; the card in the middle is full size, the others shrink a little.
-   Swiping the row still works and the page follows, so both stay in step. Off on wide screens and with reduced motion. */
+/* ---------- v3.47 phones: scrolling down through "Services & pricing" slides the cards sideways ----------
+   One source of truth: the page scroll. The row is pinned while you pass the section and moves with a GPU transform
+   (no scrollLeft, no layout reads while scrolling). A sideways swipe on the row is turned into page scrolling with
+   momentum, and the row settles on the nearest card when scrolling stops. Off on wide screens and with reduced motion. */
 (function(){
   var cards = document.getElementById('svcCards'); if (!cards) return;
   var mq = matchMedia('(max-width: 760px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
   var wrap = document.createElement('div'), stick = document.createElement('div'), dots = document.createElement('div');
   wrap.className = 'v3hs'; stick.className = 'v3hs-stick'; dots.className = 'v3hs-hint'; dots.setAttribute('aria-hidden', 'true');
   cards.parentNode.insertBefore(wrap, cards); stick.appendChild(cards); stick.appendChild(dots); wrap.appendChild(stick);
-  var K = .55, dist = 0, on = false,   // K: page pixels per pixel of sideways travel (lower = less scrolling)
-      fromPage = false, fromRow = false, raf = 0, topPx = 84;
+
+  var K = .55;                       // page pixels per pixel of sideways travel (lower = less scrolling)
+  var on = false, dist = 0, topPx = 84, wrapTop = 0, mid = 0, L = [], C = [], stops = [], lastW = 0, lastSW = 0, curDot = -1;
+  var raf = 0, idleT = 0, anim = 0, touching = false;
+
   function vis(){ return [].filter.call(cards.children, function(c){ return c.classList.contains('scard') && c.offsetParent; }); }
-  function measure(){
+  function docTop(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function reset(){ cards.style.transform = ''; L.forEach(function(c){ c.style.transform = ''; c.style.opacity = ''; }); }
+
+  /* all layout reads happen here, never while scrolling */
+  function measure(force){
     var want = mq.matches && !rm.matches;
+    if (!force && want && on && innerWidth === lastW && cards.scrollWidth === lastSW) return;   // a height-only resize (phone address bar): ignore
+    lastW = innerWidth;
+    wrap.classList.remove('on'); reset();
     var hd = document.querySelector('header'); topPx = hd ? Math.round(hd.getBoundingClientRect().bottom + 10) : 84;
     wrap.style.setProperty('--v3hs-top', topPx + 'px');
-    var L = vis();
+    L = vis(); lastSW = cards.scrollWidth;
     dist = want ? Math.max(0, cards.scrollWidth - cards.clientWidth) : 0;
-    on = want && dist > 20 && stick.offsetHeight + topPx < innerHeight;   // only when the row fits on screen while pinned
+    on = want && L.length > 1 && dist > 20 && stick.offsetHeight + topPx < innerHeight;
     wrap.classList.toggle('on', on);
     wrap.style.height = on ? Math.round(stick.offsetHeight + dist * K) + 'px' : '';
-    dots.innerHTML = on ? L.map(function(){ return '<i></i>'; }).join('') : '';
-    if (!on) L.forEach(function(c){ c.style.transform = ''; c.style.opacity = ''; });
-    paint();
+    if (on) {
+      var pad = L[0].offsetLeft;
+      C = L.map(function(c){ return c.offsetLeft + c.offsetWidth / 2; });
+      stops = L.map(function(c){ return Math.min(dist, Math.max(0, c.offsetLeft - pad)); });   // row offset that puts each card at the left edge
+      mid = cards.clientWidth / 2; wrapTop = docTop(wrap);
+    }
+    dots.innerHTML = on ? L.map(function(){ return '<i></i>'; }).join('') : ''; curDot = -1;
+    frame();
   }
-  function progress(){ var r = wrap.getBoundingClientRect(); return Math.min(1, Math.max(0, (topPx - r.top) / (dist * K))); }
-  function paint(){
-    if (!on) return;
-    var mid = cards.scrollLeft + cards.clientWidth / 2, L = vis(), best = 0, bd = 1e9;
-    L.forEach(function(c, i){
-      var cc = c.offsetLeft + c.offsetWidth / 2, d = Math.min(1, Math.abs(cc - mid) / c.offsetWidth);
-      c.style.transform = 'scale(' + (1 - d * .06).toFixed(3) + ')'; c.style.opacity = (1 - d * .3).toFixed(3);
-      if (Math.abs(cc - mid) < bd) { bd = Math.abs(cc - mid); best = i; }
-    });
-    [].forEach.call(dots.children, function(x, i){ x.classList.toggle('on', i === best); });
+  function x(){ return Math.min(dist, Math.max(0, (scrollY + topPx - wrapTop) / K)); }   // sideways offset for the current page scroll
+  function frame(){
+    raf = 0; if (!on) return;
+    var t = x(), w = L.length ? L[0].offsetWidth : 1, best = 0, bd = 1e9;
+    cards.style.transform = 'translate3d(' + (-t).toFixed(1) + 'px,0,0)';
+    for (var i = 0; i < L.length; i++) {
+      var d = Math.abs(C[i] - t - mid), k = Math.min(1, d / w);
+      L[i].style.transform = 'scale(' + (1 - k * .06).toFixed(3) + ')'; L[i].style.opacity = (1 - k * .3).toFixed(3);
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (best !== curDot) { curDot = best; [].forEach.call(dots.children, function(e, j){ e.classList.toggle('on', j === best); }); }
   }
-  function onPage(){
-    if (!on || fromRow) return;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function(){ fromPage = true; cards.scrollLeft = progress() * dist; paint(); requestAnimationFrame(function(){ fromPage = false; }); });
+  function req(){ if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* settle on the nearest card when the page stops inside the section */
+  function pinned(){ var y = scrollY + topPx - wrapTop; return y > 1 && y < dist * K - 1; }
+  var gliding = false, setY = 0;
+  function stopGlide(){ if (gliding) { cancelAnimationFrame(anim); gliding = false; } }
+  function glide(toY, ms){
+    stopGlide(); var from = scrollY, t0 = performance.now(); gliding = true; setY = from;
+    (function step(now){
+      if (!gliding) return;
+      if (Math.abs(scrollY - setY) > 3) { gliding = false; return; }   // the customer scrolled meanwhile: let go at once
+      var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      setY = Math.round(from + (toY - from) * e); scrollTo(0, setY);
+      if (p < 1) anim = requestAnimationFrame(step); else gliding = false;
+    })(t0);
   }
-  function onRow(){
-    if (!on) return; paint();
-    if (fromPage) return;
-    var r = wrap.getBoundingClientRect(), p = cards.scrollLeft / dist;
-    if (r.top > topPx + 2 || r.bottom < topPx + stick.offsetHeight - 2) return;   // only while pinned
-    fromRow = true; scrollTo(0, scrollY + (r.top - (topPx - p * dist * K)));   // move the page to match the swipe
-    requestAnimationFrame(function(){ fromRow = false; });
+  ['wheel', 'keydown', 'mousedown'].forEach(function(ev){ addEventListener(ev, stopGlide, { passive:true }); });
+  addEventListener('touchstart', stopGlide, { passive:true });
+  function settle(){
+    if (!on || touching || !pinned()) return;
+    var t = x(), near = stops.reduce(function(a, b){ return Math.abs(b - t) < Math.abs(a - t) ? b : a; }, stops[0]);
+    if (Math.abs(near - t) > 2) glide(wrapTop - topPx + near * K, 280);
   }
-  addEventListener('scroll', onPage, { passive:true });
-  cards.addEventListener('scroll', onRow, { passive:true });
-  addEventListener('resize', measure);
-  if (mq.addEventListener) { mq.addEventListener('change', measure); rm.addEventListener('change', measure); }
-  if ('ResizeObserver' in window) new ResizeObserver(function(){ measure(); }).observe(cards);
-  new MutationObserver(function(){ setTimeout(measure, 30); }).observe(cards, { childList:true, subtree:false, attributes:true, attributeFilter:['class','style','hidden'] });
-  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#services [data-f], #services .seg, #services .tabs')) setTimeout(measure, 60); });
-  setTimeout(measure, 300); addEventListener('load', measure);
+  addEventListener('scroll', function(){ req(); if (gliding) return; clearTimeout(idleT); idleT = setTimeout(settle, 160); }, { passive:true });
+
+  /* a sideways swipe on the row scrolls the page, with momentum */
+  var sx = 0, sy = 0, lx = 0, lt = 0, v = 0, mode = '';
+  stick.addEventListener('touchstart', function(e){
+    if (!on) return; stopGlide(); touching = true; mode = '';
+    var p = e.touches[0]; sx = lx = p.clientX; sy = p.clientY; lt = performance.now(); v = 0;
+  }, { passive:true });
+  stick.addEventListener('touchmove', function(e){
+    if (!on || !touching) return;
+    var p = e.touches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+    if (!mode) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; mode = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+    if (mode !== 'x') return;
+    e.preventDefault();
+    var now = performance.now(), step = p.clientX - lx;
+    scrollTo(0, scrollY - step * K);
+    v = .8 * v + .2 * (step / Math.max(1, now - lt)); lx = p.clientX; lt = now;
+  }, { passive:false });
+  stick.addEventListener('touchend', function(){
+    if (!on) return; touching = false;
+    if (mode !== 'x') return;
+    /* momentum: carry the flick on, then land on the card it is heading to */
+    var t = x(), aim = t - v * 260, near = stops.reduce(function(a, b){ return Math.abs(b - aim) < Math.abs(a - aim) ? b : a; }, stops[0]);
+    glide(wrapTop - topPx + near * K, 360);
+  });
+  stick.addEventListener('touchcancel', function(){ touching = false; });
+
+  addEventListener('resize', function(){ measure(false); });
+  if (mq.addEventListener) { mq.addEventListener('change', function(){ measure(true); }); rm.addEventListener('change', function(){ measure(true); }); }
+  new MutationObserver(function(){ setTimeout(function(){ measure(true); }, 40); }).observe(cards, { childList:true });
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#services [data-f], #services .seg, #services .tabs, #services button')) setTimeout(function(){ measure(true); }, 80); });
+  /* content above can change height (banner, rush deals): re-read the section's position now and then, never while scrolling */
+  setInterval(function(){ if (on && !raf && !touching) { var t = docTop(wrap); if (t !== wrapTop) { wrapTop = t; req(); } } }, 1000);
+  setTimeout(function(){ measure(true); }, 300); addEventListener('load', function(){ measure(true); });
 })();
 
 /* ---------- review a completed booking from My bookings ---------- */
