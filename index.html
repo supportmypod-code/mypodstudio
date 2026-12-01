@@ -2932,13 +2932,90 @@ html header .brand img{border-radius:12px;box-shadow:0 6px 16px -8px rgba(255,21
 @media(max-width:560px){ .v3sg-was{font-size:11px;margin:6px 0 -4px 2px} .v3sg-was+.v3sg-tag{margin-top:6px} }
 .v3sg-tag b{font-weight:900}
 @media(max-width:560px){ .v3sg-off{font-size:10.5px;padding:3px 7px;margin-bottom:5px} .v3sg-off small{display:none} }
-.v3-offr{position:absolute;top:-11px;left:22px;z-index:2;padding:5px 11px;border-radius:8px;background:#0c831f;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.02em;
-  box-shadow:0 8px 16px -10px rgba(12,131,31,1)}
+.v3-ribbon .badge.v3-offr,html[data-theme="light"] .v3-ribbon .badge.v3-offr{background:#0c831f;color:#fff;border:0;font-weight:900;letter-spacing:.02em;box-shadow:0 8px 20px -8px rgba(12,131,31,.9)}
+/* the tag row stays inside the card on small phones */
+.v3-ribbon{max-width:calc(100% - 20px)}
+.v3-ribbon .badge{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.v3-ribbon .badge.v3-offr{flex:none}
+@media(max-width:400px){ .v3-ribbon .badge{padding:7px 12px;font-size:12px} }
 .v3dc-ph{position:relative}
 .v3dc-offr{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:7px;background:#0c831f;color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
 .v3dc-tag s{font-size:11.5px;font-weight:600;color:#8b909a;text-decoration-thickness:1.5px;margin-right:2px}
 .v3dc-save{display:block;font-style:normal;font-size:11px;font-weight:800;color:#0c831f;margin-top:1px}
 .v3dc.soon .v3dc-offr{display:none}
+
+/* ---------- v3.39 animated sale banner (announcement style "Animated sale") ---------- */
+.v3an.v3as,.hero-copy .v3an.v3as{display:block;padding:14px 12px 12px;border-radius:24px;border:0;color:#07080a;isolation:isolate;
+  --g1:color-mix(in srgb,var(--c) 70%,#fff);--g2:var(--c);--g3:color-mix(in srgb,var(--c) 78%,#ff6a00);
+  background:radial-gradient(70% 60% at 50% 28%,var(--g1),transparent 70%),radial-gradient(120% 100% at 50% 0%,var(--g2),var(--g3));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -22px color-mix(in srgb,var(--c) 80%,#000)}
+.v3as[data-theme="yellow"]{--g1:#ffe27a;--g2:#ffc21f;--g3:#ff9d1c}
+.v3as[data-theme="red"],.v3as[data-theme="purple"],.v3as[data-theme="blue"],.v3as[data-theme="green"]{color:#fff}
+.v3as-snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.v3as-snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;filter:blur(.4px);
+  animation:v3asSnow var(--d) linear var(--o) infinite}
+@keyframes v3asSnow{0%{transform:translate(0,0)}50%{transform:translate(14px,170px)}100%{transform:translate(-6px,360px)}}
+.v3as-stage{display:grid;min-height:118px;place-items:center;text-align:center}
+.v3as-a,.v3as-b{grid-area:1/1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.v3as-stage.sa .v3as-a,.v3as-stage.sb .v3as-b{opacity:1;visibility:visible}
+.v3as-a{position:relative}
+.v3as-word{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.v3as-big{display:flex;flex-wrap:nowrap;justify-content:center;font-weight:900;font-stretch:72%;font-size:clamp(34px,10.5vw,52px);line-height:.92;letter-spacing:-.01em;color:#fff;
+  -webkit-text-stroke:2px #07080a;paint-order:stroke fill;text-shadow:1px 1px 0 #07080a,2px 2px 0 #07080a,3px 3px 0 #07080a,4px 4px 0 #07080a,5px 5px 0 #07080a,6px 7px 0 #07080a}
+.v3as-big span{display:inline-block;opacity:0;transform-origin:50% 80%}
+.v3as-big .sp{width:.28em}
+.sa .v3as-big span{animation:v3asPop .55s cubic-bezier(.2,1.6,.4,1) calc(120ms + var(--i) * 75ms) forwards}
+@keyframes v3asPop{0%{opacity:0;transform:translateY(-55%) scale(2.1) rotate(-10deg)}55%{opacity:1;transform:translateY(5%) scale(.9) rotate(2deg)}100%{opacity:1;transform:none}}
+.v3as-pill{margin-top:-6px;padding:2px 14px 3px;border-radius:999px;background:#ffd51b;color:#07080a;border:2.5px solid #07080a;font-weight:900;font-stretch:80%;font-size:clamp(17px,5vw,24px);letter-spacing:.04em;
+  box-shadow:3px 3px 0 #07080a;opacity:0;transform:rotate(-3deg)}
+.sa .v3as-pill{animation:v3asPill .5s cubic-bezier(.2,1.7,.4,1) calc(200ms + var(--n) * 75ms) forwards}
+@keyframes v3asPill{0%{opacity:0;transform:scale(.2) rotate(-14deg)}100%{opacity:1;transform:rotate(-3deg)}}
+.v3as-date{margin:7px 0 0;font-size:13px;font-weight:900;letter-spacing:.05em;opacity:0}
+.v3as-date sup{font-size:.62em;margin-left:1px}
+.sa .v3as-date{animation:v3asFade .4s ease calc(450ms + var(--n) * 75ms) forwards}
+@keyframes v3asFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.v3as-bolt{position:absolute;top:calc(50% - 22px);width:30px;opacity:0}
+.v3as-bolt.l{left:9%;transform:rotate(-14deg)}.v3as-bolt.r{right:9%;transform:rotate(14deg) scaleX(-1)}
+.v3as-bolt svg{display:block;width:100%;fill:#ffd51b;stroke:#07080a;stroke-width:2.6;stroke-linejoin:round;filter:drop-shadow(2px 3px 0 rgba(7,8,10,.35))}
+.sa .v3as-bolt{animation:v3asZap .45s cubic-bezier(.2,1.8,.4,1) calc(350ms + var(--n) * 75ms) forwards,v3asFlick 2.2s steps(1) calc(900ms + var(--n) * 75ms) infinite}
+.sa .v3as-bolt.r{animation-delay:calc(450ms + var(--n) * 75ms),calc(1000ms + var(--n) * 75ms)}
+@keyframes v3asZap{0%{opacity:0;scale:.2}100%{opacity:1;scale:1}}
+@keyframes v3asFlick{0%,100%{opacity:1}46%{opacity:.35}50%{opacity:1}54%{opacity:.5}58%{opacity:1}}
+.v3as-b{gap:6px;padding:0 6px}
+.v3as-t{margin:0;font-size:clamp(19px,5.4vw,24px);font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.v3as-s{margin:0;font-size:13.5px;font-weight:600;line-height:1.35;opacity:.85;max-width:36ch}
+.sb .v3as-t{animation:v3asFade .45s ease both}.sb .v3as-s{animation:v3asFade .45s ease .12s both}
+.v3as-code{display:inline-flex;align-items:center;gap:8px;margin-top:3px;padding:5px 12px;border-radius:12px;background:#07080a;color:#ffd51b;transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(7,8,10,.3)}
+.sb .v3as-code{animation:v3asPill .5s cubic-bezier(.2,1.7,.4,1) .25s both}
+.v3as-code small{font-size:11px;font-weight:700;color:#fff;opacity:.8}.v3as-code b{font-size:17px;font-weight:900;letter-spacing:.06em}
+.v3as-left{font-size:13px;font-weight:800}
+.v3as-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.v3as-tick,.v3as-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:104px;padding:9px 6px 6px;border-radius:16px;background:#fff8e1;color:#14161b;
+  border:0;font:inherit;text-align:center;overflow:hidden;box-shadow:0 6px 14px -10px rgba(7,8,10,.6)}
+.v3as-tick small{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#14161b}
+.v3as-flip{perspective:300px;width:100%}
+.v3as-deal{display:flex;flex-direction:column;align-items:center;gap:3px}
+.v3as-flip.go .v3as-deal{animation:v3asFlip .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes v3asFlip{0%{transform:rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.v3as-deal s{padding:1px 7px;border-radius:6px;background:#3b3f47;color:#fff;font-size:11px;font-weight:700;text-decoration-thickness:1.5px}
+.v3as-deal b{padding:3px 10px;border-radius:8px;background:#0c831f;color:#fff;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.v3as-flip.go .v3as-deal b{animation:v3asGreen .6s ease}
+@keyframes v3asGreen{0%{box-shadow:0 0 0 0 rgba(12,131,31,.7)}100%{box-shadow:0 0 0 10px rgba(12,131,31,0)}}
+.v3as-deal span{font-size:11.5px;font-weight:800;line-height:1.15;color:#14161b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3as-tile{cursor:pointer;justify-content:flex-start}
+.v3as-tile:focus-visible{outline:3px solid #07080a;outline-offset:2px}
+.v3as-off{display:inline-flex;padding:2px 7px;border-radius:6px;background:#0c831f;color:#fff;font-size:10.5px;font-weight:900;white-space:nowrap}
+.v3as-tile b{font-size:13px;font-weight:900;line-height:1.1}
+.v3as-art{display:block;width:78%;max-width:110px;margin-top:auto}
+.v3as-art svg{display:block;width:100%;height:auto}
+.v3as.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){ .v3as *{animation:none!important} .v3as-big span,.v3as-pill,.v3as-date,.v3as-bolt{opacity:1} .v3as-snow{display:none} }
+@media(min-width:900px){ .v3as-stage{min-height:132px} .v3as-big{font-size:54px} .v3as-bolt{width:36px} .v3as-bolt.l{left:14%}.v3as-bolt.r{right:14%} }
+/* v3.40 detailing price: regular price and price on one line, size and saving below */
+.v3dc-tag{border-radius:14px;line-height:1.2;padding:6px 12px 7px}
+.v3dc-tag small{display:block;margin-top:1px}
+.v3dc-tag s{white-space:nowrap}
+.v3dc-f{align-items:flex-end}
 
 </style>
 </head><body>
@@ -6287,7 +6364,72 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (a.kind === 'closed') return '<span class="v3an-when"><i></i>Back at ' + esc(whenText(e)) + '</span>';
     return '<span class="v3an-when"><i></i>Ends in <b data-left>' + left(e) + '</b></span>';
   }
+  /* ---------- v3.39 animated sale banner (fx 'show'): letter pop, SALE pill, bolts, snow, deal strip ---------- */
+  function ordDate(ms){
+    var d = new Date(ms), day = +d.toLocaleDateString('en-IN', {day:'numeric', timeZone:'Asia/Kolkata'}), mon = d.toLocaleDateString('en-IN', {month:'short', timeZone:'Asia/Kolkata'}).toUpperCase();
+    var suf = (day % 100 >= 11 && day % 100 <= 13) ? 'TH' : ({1:'ST', 2:'ND', 3:'RD'}[day % 10] || 'TH');
+    return day + '<sup>' + suf + '</sup> ' + mon;
+  }
+  var BOLT = '<svg viewBox="0 0 40 64" aria-hidden="true"><path d="M24 2 4 36h14l-6 26 24-38H22l8-22z"/></svg>';
+  function deals(){
+    var C = (typeof CATALOG !== 'undefined' && CATALOG.Car) || [], st = window.v3ServiceStatus || function(){ return 'on'; }, out = [];
+    C.forEach(function(it){
+      if (st('Car', it.name) !== 'on' || !window.v3Deal) return;
+      var z = it.prices.Sedan != null ? 'Sedan' : Object.keys(it.prices)[0], d = v3Deal.of(it, z);
+      if (d && d.mrp && d.pct >= 5) out.push({ name:it.name.replace(/\s*\(.*\)$/, ''), d:d });
+    });
+    return out.slice(0, 8);
+  }
+  function cat(k, label){
+    var li = document.querySelector('.v3sg-c [data-sg="' + k + '"]'); li = li && li.closest('.v3sg-c');
+    var off = li && li.querySelector('.v3sg-off b'), art = li && li.querySelector('.v3sg-art');
+    if (!li || li.classList.contains('soon')) return '';
+    return '<button type="button" class="v3as-tile" data-as="' + k + '">' + (off ? '<span class="v3as-off">' + esc(off.textContent.replace(/^UP TO /i, 'Up to ')) + '</span>' : '') +
+      '<b>' + esc(label) + '</b>' + (art ? '<span class="v3as-art" aria-hidden="true">' + art.innerHTML + '</span>' : '') + '</button>';
+  }
+  function showHtml(a){
+    var big = (a.sign1 || a.title || '').toUpperCase(), pill = (a.sign2 || 'SALE').toUpperCase(), i = 0;
+    var letters = big.split('').map(function(ch){ return ch === ' ' ? '<span class="sp"> </span>' : '<span style="--i:' + (i++) + '">' + esc(ch) + '</span>'; }).join('');
+    var dates = a.start && a.end ? ordDate(Date.parse(a.start)) + ' &ndash; ' + ordDate(Date.parse(a.end)) : a.end ? 'ENDS ' + ordDate(Date.parse(a.end)) : '';
+    var flakes = ''; for (var k = 0; k < 16; k++) flakes += '<i style="--x:' + ((k * 37) % 100) + '%;--d:' + (6 + (k * 7) % 6) + 's;--o:' + (-(k * 1.3) % 9).toFixed(1) + 's;--s:' + (3 + (k * 5) % 5) + 'px"></i>';
+    var D = deals(), tick = D.length ? '<div class="v3as-tick" aria-live="off"><small>' + esc(a.sign2 ? pill + ' DEALS' : 'TODAY\'S DEALS') + '</small><div class="v3as-flip"></div></div>' : '';
+    return '<section class="v3an v3as" data-theme="' + esc(a.theme || 'yellow') + '" data-kind="' + esc(a.kind) + '" aria-label="' + esc(a.title + (a.text ? '. ' + a.text : '') + (a.code ? '. Use code ' + a.code : '')) + '">' +
+      '<div class="v3as-snow" aria-hidden="true">' + flakes + '</div>' +
+      '<div class="v3as-stage" aria-hidden="true">' +
+        '<div class="v3as-a" style="--n:' + i + '"><span class="v3as-bolt l">' + BOLT + '</span><div class="v3as-word"><div class="v3as-big">' + letters + '</div><span class="v3as-pill">' + esc(pill) + '</span></div><span class="v3as-bolt r">' + BOLT + '</span>' +
+          (dates ? '<p class="v3as-date">' + dates + '</p>' : '') + '</div>' +
+        '<div class="v3as-b"><p class="v3as-t">' + esc(a.title) + '</p>' + (a.text ? '<p class="v3as-s">' + esc(a.text) + '</p>' : '') +
+          (a.code ? '<span class="v3as-code"><small>Use code</small><b>' + esc(a.code) + '</b></span>' : (a.end ? '<span class="v3as-left">Ends in <b data-left>' + left(Date.parse(a.end)) + '</b></span>' : '')) + '</div>' +
+      '</div>' +
+      (tick || D.length ? '<div class="v3as-row">' + tick + cat('wash', 'Car wash') + cat('detail', 'Car detailing') + '</div>' : '') +
+    '</section>';
+  }
+  var showT = null, flipT = null, seen = true, io = null;
+  function runShow(el){
+    clearTimeout(showT); clearInterval(flipT);
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stage = el.querySelector('.v3as-stage'), D = deals(), flip = el.querySelector('.v3as-flip'), n = 0;
+    function card(){
+      if (!flip || !D.length) return; var x = D[n++ % D.length];
+      flip.innerHTML = '<div class="v3as-deal"><s>₹' + x.d.mrp.toLocaleString('en-IN') + '</s><b>₹' + x.d.price.toLocaleString('en-IN') + '</b><span>' + esc(x.name) + '</span></div>';
+      flip.classList.remove('go'); void flip.offsetWidth; flip.classList.add('go');
+    }
+    card(); if (!reduce && D.length > 1) flipT = setInterval(function(){ if (seen && !document.hidden) card(); }, 2600);
+    if (reduce) { stage.className = 'v3as-stage sa'; return; }
+    var scene = 'b';
+    (function next(){
+      scene = scene === 'a' ? 'b' : 'a';
+      stage.classList.remove('sa', 'sb'); void stage.offsetWidth; stage.classList.add('s' + scene);
+      showT = setTimeout(next, scene === 'a' ? 5600 : 3800);
+    })();
+    if ('IntersectionObserver' in window) { if (io) io.disconnect(); io = new IntersectionObserver(function(es){ seen = es[0].isIntersecting; el.classList.toggle('paused', !seen); }); io.observe(el); }
+  }
+  slot.addEventListener('click', function(e){
+    var t = e.target.closest('[data-as]'); if (!t) return;
+    var c = document.querySelector('.v3sg-c [data-sg="' + t.dataset.as + '"]'); if (c) c.click();
+  });
   function html(a){
+    if (a.fx === 'show') return showHtml(a);
     var sub = a.text || (a.kind === 'closed' ? (a.pause ? 'You can still book a slot for after we reopen.' : 'You can still book a slot for later.') : '');
     var code = a.code ? '<span class="v3an-code"><small>Use code</small><b>' + esc(a.code) + '</b></span>' : '';
     var cta = '';   // display only: no buttons on the card
@@ -6299,11 +6441,11 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       '</section>';
   }
   function show(a){
-    clearInterval(tick); cur = a;
+    clearInterval(tick); clearTimeout(showT); clearInterval(flipT); cur = a;
     var hidden = J(HIDE);
     if (!live(a)) { slot.hidden = true; slot.innerHTML = ''; return; }
     slot.innerHTML = html(a); slot.hidden = false;
-    requestAnimationFrame(function(){ var s = slot.querySelector('.v3an'); if (s) s.classList.add('in'); });
+    requestAnimationFrame(function(){ var s = slot.querySelector('.v3an'); if (s) { s.classList.add('in'); if (a.fx === 'show') runShow(s); } });
     if (a.end) tick = setInterval(function(){
       if (!live(a)) return show(a);
       var l = slot.querySelector('[data-left]'); if (l) l.textContent = left(Date.parse(a.end));
@@ -7436,9 +7578,14 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
           pw.querySelectorAll('.pxoff').forEach(function(x){ x.remove(); });
         }
       }
-      var best = it1 && window.v3Deal ? v3Deal.best([it1]) : null, rb = c.querySelector('.v3-offr');
-      if (best && best.pct >= 5 && s === 'on') { if (!rb) { rb = document.createElement('span'); rb.className = 'v3-offr'; c.insertBefore(rb, c.firstChild); } rb.textContent = (best.many ? 'Up to ' : '') + best.pct + '% OFF'; }
-      else if (rb) rb.remove();
+      /* v2.31: the % OFF chip sits in the same row as the card's own tags (Popular, Monthly pack special), so they never cover each other */
+      var best = it1 && window.v3Deal ? v3Deal.best([it1]) : null, rb = c.querySelector('.v3-offr'), rib = c.querySelector('.v3-ribbon');
+      if (best && best.pct >= 5 && s === 'on') {
+        if (!rib) { rib = document.createElement('div'); rib.className = 'v3-ribbon'; c.appendChild(rib); }
+        if (!rb) { rb = document.createElement('span'); rb.className = 'badge v3-offr'; }
+        if (rb.parentNode !== rib || rib.firstChild !== rb) rib.insertBefore(rb, rib.firstChild);
+        rb.textContent = best.pct + '% OFF'; rb.setAttribute('aria-label', (best.many ? 'Up to ' : '') + best.pct + '% off the regular price');
+      } else if (rb) { var pr = rb.parentNode; rb.remove(); if (pr && pr.classList.contains('v3-ribbon') && !pr.children.length) pr.remove(); }
       var bk = c.querySelector('.cardbook');
       if (bk) { if (!bk.dataset.label) bk.dataset.label = bk.innerHTML; bk.disabled = s === 'soon'; bk.innerHTML = s === 'soon' ? '<span>Coming soon</span>' : bk.dataset.label; }
       var badge = c.querySelector('.v3-soonb');
