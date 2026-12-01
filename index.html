@@ -3093,6 +3093,51 @@ html:not([data-theme="light"]) .v3dc-grid span.on{background:rgba(255,213,27,.2)
 html:not([data-theme="light"]) .v3dc-go[disabled]{background:rgba(255,255,255,.1);color:#9aa1a9}
 html:not([data-theme="light"]) .v3dc-ph{background:#2a2b2f}
 html[data-theme="light"] .v3dc,html[data-theme="light"] .v3sg-b{background:#fff}
+/* v3.44 dark mode: Coming soon cards use the same grey, and price pills are solid (no fade into the card) */
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-b{background:#333439}
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-t{color:rgba(255,255,255,.7)}
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-s{color:#8f949c}
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-tag{background:#14161b;color:#ffd51b;box-shadow:inset 0 0 0 1px rgba(255,213,27,.35)}
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-go{background:rgba(255,255,255,.1);color:#8f949c}
+html:not([data-theme="light"]) .v3sg-c.soon .v3sg-art{filter:grayscale(.9);opacity:.45}
+html:not([data-theme="light"]) .v3sg-c:not(.soon) .v3sg-tag{background:#fff2b3;color:#8a6a00}
+html:not([data-theme="light"]) .v3dc-tag{background:#fff2b3}
+html:not([data-theme="light"]) .v3dc.soon .v3dc-tag{background:#14161b;color:#ffd51b}
+
+/* ---------- v3.45 phones: price cards in a sideways swipe row, smaller and shorter ---------- */
+@media(max-width:760px){
+  #services .cards{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;
+    margin:0 -16px;padding:22px 16px 12px;align-items:stretch;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #services .cards::-webkit-scrollbar{display:none}
+  #services .cards>.scard,html[data-theme="light"] #services .cards>.scard{flex:0 0 78%;max-width:300px;min-width:0;scroll-snap-align:start;padding:26px 16px 16px;border-radius:20px}
+  #services .scard .vt{font-size:12.5px}
+  #services .scard h3{font-size:19px;line-height:1.15;margin-top:2px}
+  #services .scard>p{font-size:13px;line-height:1.4;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #services .scard .pxw{margin-top:10px}
+  #services .scard .pxbadge{font-size:34px!important;letter-spacing:-.03em}
+  #services .scard .pxmrp{font-size:15px!important}
+  #services .scard .pxw small,#services .scard .pxw .onw{font-size:12px}
+  #services .scard .v3-save{margin-top:6px;padding:4px 10px;font-size:12.5px}
+  #services .scard .inc{margin-top:12px}
+  #services .scard .inc ul{gap:7px}
+  #services .scard .inc li{font-size:13.5px;line-height:1.35;padding-left:24px}
+  #services .scard .inc li::before{width:15px;height:15px}
+  #services .scard .inc li:nth-child(n+4){display:none}
+  #services .scard:has(.inc-toggle[aria-expanded="true"]) .inc li{display:block}
+  #services .scard .inc .inc-note{display:none}
+  #services .scard .inc-toggle{margin:8px 0 12px;min-height:28px;font-size:13px}
+  #services .scard .cardbook{margin-top:auto;min-height:44px;height:44px;font-size:15px}
+  #services .scard .v3-ribbon{top:-12px}
+  #services .scard .v3-ribbon .badge{padding:5px 10px;font-size:11.5px}
+}
+@media(max-width:760px){
+  #services .scard .pxrow{flex-wrap:nowrap;white-space:nowrap}
+  #services .scard .pxbadge{font-size:30px!important}
+  #services .scard .pxmrp{font-size:13.5px!important}
+  #services .scard h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+  #services .scard .inc li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #services .scard:has(.inc-toggle[aria-expanded="true"]) .inc li{white-space:normal}
+}
 
 </style>
 </head><body>
@@ -5080,8 +5125,14 @@ function nbRender(o){
   const retry = nbEl('button', 'main', 'Use my location'); retry.type = 'button'; retry.addEventListener('click', () => nbLocate());
   const typed = nbEl('button', '', 'Enter an address'); typed.type = 'button'; typed.addEventListener('click', () => { nbSetOpen(false); openLoc(); });
 
+  clearTimeout(window.nbWatch);
   if (o.status === 'asking') {
     title.textContent = "Finding services…"; sub.textContent = "Allow location access";
+    window.nbWatch = setTimeout(() => { if (root.dataset.s === 'asking' && !state.loc) nbRender({status: 'idle'}); }, 15000);   // no answer from the phone: let them tap
+  } else if (o.status === 'idle') {
+    title.textContent = "Services near you"; sub.textContent = "Tap to share your location";
+    body.appendChild(nbEl('p', 'nb-note', "We use your location only to check which MyPod services reach you and to show the earliest slot. It is never stored on our servers."));
+    foot.appendChild(retry); foot.appendChild(typed); body.appendChild(foot);
   } else if (o.status === 'loading') {
     title.textContent = "Checking availability…"; sub.textContent = o.loc.short || "Your location";
   } else if (o.status === 'denied' || o.status === 'error' || o.status === 'unsupported') {
@@ -5131,7 +5182,11 @@ function nbLocate(){
 }
 
 function nbInit(){
-  $('nbBar').addEventListener('click', () => nbSetOpen(!nbOpen));
+  $('nbBar').addEventListener('click', () => {
+    const st = $('nearby').dataset.s;
+    if (!state.loc && !nbOpen && (st === 'idle' || st === 'asking' || st === 'error' || !st)) { nbSetOpen(true); nbLocate(); return; }   // a tap is what lets the phone show its location question
+    nbSetOpen(!nbOpen);
+  });
   document.addEventListener('click', e => { if (nbOpen && !$('nearby').contains(e.target)) nbSetOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nbOpen) { nbSetOpen(false); $('nbBar').focus(); } });
   if (state.loc) nbRefresh();                          // location remembered from an earlier visit: show it straight away
@@ -5531,7 +5586,9 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     }
     var tg = $('.inc-toggle', c), panel = $('.inc', c), n = panel ? $$('li', panel).length : 0;
     if (tg){
-      if (n > 5) tg.innerHTML = '<span class="v3-more">+ ' + (n - 5) + ' more included</span><span class="v3-less">Show less</span>';
+      var K = window.matchMedia && matchMedia('(max-width: 760px)').matches ? 3 : 5;   // v3.45 phones show 3 lines in the smaller cards
+      tg.classList.remove('v3-none');
+      if (n > K) tg.innerHTML = '<span class="v3-more">+ ' + (n - K) + ' more included</span><span class="v3-less">Show less</span>';
       else tg.classList.add('v3-none');
     }
   });
@@ -6619,7 +6676,8 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     document.removeEventListener('keydown', esc_);
     setTimeout(function(){ x.remove(); }, 320);
   }
-  function later(){ try { localStorage.setItem(SNOOZE, String(Date.now())); } catch(_){} close(); }
+  function idle(){ if (!(typeof state !== 'undefined' && state.loc) && typeof nbRender === 'function') nbRender({status: denied ? 'denied' : 'idle'}); }
+  function later(){ try { localStorage.setItem(SNOOZE, String(Date.now())); } catch(_){} close(); idle(); }
   function setArea(area, short, pin){
     if (typeof setLoc === 'function') setLoc({lat:null, lng:null, ok:true, area:area, short:short.slice(0, 24), pin:pin || ''});
     close();
@@ -6655,11 +6713,14 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     onAsk = ask;
     var known = typeof state !== 'undefined' && state.loc;
     var snoozed = Date.now() - (+localStorage.getItem(SNOOZE) || 0) < DAY;
+    /* opened from the home-screen bookmark (installed web app): ask once per launch, even after "Not now" */
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true, launch = false;
+    try { if (app && !sessionStorage.getItem('mypod_lg_launch')) { launch = true; sessionStorage.setItem('mypod_lg_launch', '1'); } } catch(_){}
     var decide = function(st){
       denied = st === 'denied';
       if (st === 'granted') return ask();                  // already allowed: locate quietly
       if (known) return;                                   // we remember their area from last time
-      if (snoozed) { if (denied && typeof nbRender === 'function') nbRender({status:'denied'}); return; }
+      if (snoozed && !launch) { idle(); return; }   // said "Not now" today: the header chip waits for a tap
       open();
     };
     if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(function(s){ decide(s.state); }, function(){ decide('prompt'); });
