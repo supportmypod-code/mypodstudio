@@ -768,6 +768,52 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .qt-bk{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(31,170,89,.14);border:1px solid rgba(31,170,89,.5);font-size:14px}
 .qt-bk .muted{font-size:12.5px}
 
+/* v2.33 Team notice (same place and size as the old "Alerts on" bar) */
+.tn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid var(--line);position:relative;overflow:hidden}
+.tn-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--panel2)}
+.tn-ic svg{width:22px;height:22px}
+.tn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tn-tx b{font-size:15.5px;font-weight:800;line-height:1.25}
+.tn-tx span{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.tn-st{font-style:normal;font-size:12.5px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.tn-who{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tn .btn{flex:none}
+.tn-praise{border-color:rgba(48,209,88,.45);background:linear-gradient(100deg,rgba(48,209,88,.16),transparent 60%),var(--panel)}
+.tn-praise .tn-ic{background:rgba(48,209,88,.18);color:#30d158}.tn-praise .tn-st{color:#30d158}
+.tn-target{border-color:rgba(255,213,27,.5);background:linear-gradient(100deg,rgba(255,213,27,.16),transparent 60%),var(--panel)}
+.tn-target .tn-ic{background:rgba(255,213,27,.2);color:var(--y)}.tn-target .tn-st{color:var(--y)}
+.tn-info{border-color:rgba(64,156,255,.45);background:linear-gradient(100deg,rgba(64,156,255,.16),transparent 60%),var(--panel)}
+.tn-info .tn-ic{background:rgba(64,156,255,.18);color:#409cff}.tn-info .tn-st{color:#409cff}
+.tn-alert{border-color:rgba(255,69,58,.55);background:linear-gradient(100deg,rgba(255,69,58,.18),transparent 60%),var(--panel)}
+.tn-alert .tn-ic{background:rgba(255,69,58,.2);color:#ff453a}.tn-alert .tn-st{color:#ff6b61}
+html[data-theme="light"] .tn-praise .tn-st,html[data-theme="light"] .tn-praise .tn-ic{color:#14853b}
+html[data-theme="light"] .tn-target .tn-ic,html[data-theme="light"] .tn-target .tn-st{color:#7a5d00}
+html[data-theme="light"] .tn-target{border-color:rgba(214,170,0,.6)}
+html[data-theme="light"] .tn-info .tn-ic,html[data-theme="light"] .tn-info .tn-st{color:#1f6fd6}
+html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn-st{color:#d12a20}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]) .tn-praise .tn-st,:root:not([data-theme="dark"]) .tn-praise .tn-ic{color:#14853b}
+:root:not([data-theme="dark"]) .tn-target .tn-ic,:root:not([data-theme="dark"]) .tn-target .tn-st{color:#7a5d00}
+:root:not([data-theme="dark"]) .tn-target{border-color:rgba(214,170,0,.6)}
+:root:not([data-theme="dark"]) .tn-info .tn-ic,:root:not([data-theme="dark"]) .tn-info .tn-st{color:#1f6fd6}
+:root:not([data-theme="dark"]) .tn-alert .tn-ic,:root:not([data-theme="dark"]) .tn-alert .tn-st{color:#d12a20}
+}
+.tn-empty{cursor:pointer;border-style:dashed;background:var(--panel)}
+.tn-empty .tn-ic{color:var(--muted)}
+.tn-empty:hover{border-color:var(--y)}
+.tn-empty:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.tn-sh{display:flex;flex-direction:column;gap:12px}
+.tn-sh .field{width:100%;box-sizing:border-box}
+.tn-sh textarea.field{resize:vertical;font:inherit;font-size:14px}
+.tn-seg{display:flex;flex-wrap:wrap}
+.tn-roles{display:flex;flex-wrap:wrap;gap:6px}
+.tn-roles .fchip[aria-pressed="true"]{background:var(--y);color:#07080a;border-color:var(--y)}
+.tn-pv .tn{margin:0}
+.tn-seg{display:flex;flex-wrap:wrap;gap:6px}
+.tn-seg button{border:1px solid var(--line);background:var(--panel);color:inherit;font:600 13.5px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tn-seg button.on{background:var(--y);border-color:var(--y);color:#07080a}
+.tn-seg button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -956,7 +1002,7 @@ async function loadData(o){
   try{
     const t = today();
     const d = await api("adminBookings", S.all ? {} : { from:addDays(t,-CFG.HISTORY_DAYS), to:addDays(t,CFG.FUTURE_DAYS) });
-    S.bookings = d.bookings.map(normB); if(d.role && S.sess && (S.sess.role!==d.role || (Array.isArray(d.perms) && JSON.stringify(S.sess.perms)!==JSON.stringify(d.perms)))){ S.sess.role = d.role; if(d.roleName) S.sess.roleName = d.roleName; if(Array.isArray(d.perms)) S.sess.perms = d.perms; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); } S.fetchedAt = Date.now(); S.offline = false; S.loaded = true;
+    S.bookings = d.bookings.map(normB); S.notice = ("notice" in d) ? d.notice : (DEMO ? demoNoticeFor() : S.notice); if(d.role && S.sess && (S.sess.role!==d.role || (Array.isArray(d.perms) && JSON.stringify(S.sess.perms)!==JSON.stringify(d.perms)))){ S.sess.role = d.role; if(d.roleName) S.sess.roleName = d.roleName; if(Array.isArray(d.perms)) S.sess.perms = d.perms; if(!DEMO) store.set(SK, JSON.stringify(S.sess)); } S.fetchedAt = Date.now(); S.offline = false; S.loaded = true;
     if(!DEMO) store.set(CK, JSON.stringify({ at:S.fetchedAt, rows:d.bookings }));
     if(!o.quiet || !S.att.loaded || Date.now() - (S.att.at||0) > 5*60000) loadAtt();
     try{ detectNew(S.bookings); }catch(e2){}
@@ -1107,7 +1153,7 @@ function vBoard(){
       tile(m.done+"/"+m.act,"Vehicles done",plural(m.cars,"car")+" · "+plural(m.bikes,"bike"))+
       tile(inr(m.sales),"Total sales","Cash "+inr(ps.cash.a)+" · Online "+inr(ps.online.a)+(nop?" · "+nop+" with no price":""))+
       tile(inr(m.due),"To collect",plural(ps.due.n+ps.ver.n,"unpaid booking"),m.due>0?"hot":"")+'</div>'+
-    alertsHtml()+verifyHtml()+unpaidHtml()+collHtml(list.filter(live), isToday?"Collected today":"Collected")+dutyHtml()+activityHtml();
+    noticeHtml()+alertsHtml()+verifyHtml()+unpaidHtml()+collHtml(list.filter(live), isToday?"Collected today":"Collected")+dutyHtml()+activityHtml();
   if(!list.length) return h + '<div class="empty">No bookings for this day.<br><button class="btn pri" style="margin-top:14px" data-act="add">Add a booking</button></div>';
   const nowM = istNow().getHours()*60 + istNow().getMinutes(); let marked = !isToday;
   list.forEach(b => { if(!marked && toMin(b.time) >= nowM){ h += '<div class="now">NOW '+fmtMin(nowM)+'</div>'; marked = true; } h += ticket(b); });
@@ -1626,7 +1672,7 @@ function panelInner(){
   return h;
 }
 function alertsHtml(){
-  if(permState()==="granted" && bgOk()) return '<div class="card al-ok"><span class="chip s-ok">Alerts on</span><span class="muted" style="font-size:13px">7 s sound</span><span class="sp2"></span><button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="alertset">Settings</button></div>';
+  if(permState()==="granted" && bgOk()) return ''; if(0) return '<div class="card al-ok"><span class="chip s-ok">Alerts on</span><span class="muted" style="font-size:13px">7 s sound</span><span class="sp2"></span><button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="alertset">Settings</button></div>';
   return '<div class="card al-warn"><div class="ct">Turn on order alerts</div>'+panelInner()+'</div>';
 }
 function openAlertSet(){ $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet" id="alsheet"><h2>Alerts &amp; notifications</h2><div id="alp">'+panelInner()+'</div><button class="btn" style="width:100%;margin-top:14px" data-act="close">Close</button></div></div>'; }
@@ -1919,6 +1965,7 @@ function gateNeed(el){
   if(a==="tmopen") return "users";
   if(a==="svopen") return "services";
   if(a==="qtopenTab" || a==="qtopen") return "bookings";
+  if(a==="tnedit") return "users";
   if(a==="qtst") return "edit";
   if(a==="qtbook") return "create";
   if(a==="tab"){ return { staff:"attendance", coupons:"coupons", announce:"announce", team:"users", services:"services", quotes:"bookings" }[el.dataset.t] || ""; }
@@ -2491,6 +2538,7 @@ const MORE_ICON = {
   alerts:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   quotes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+  notice:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2514,6 +2562,7 @@ function vMore2(){
       moreTile("team","tmopen","Team","People and permissions")+
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
+      (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
       moreTile("theme","theme","Theme",th)+
       moreTile("refresh","refresh","Refresh","Get the latest bookings")+
       moreTile("install","install","Install app","Add MyPod Admin to this phone"," id=\"inst\" hidden")+
@@ -2886,6 +2935,105 @@ function demoQuotes(action, p){
   return null;
 }
 
+/* ============ v2.33 Team notice: a banner on the Board for managers and staff (replaces the "Alerts on" bar) ============ */
+const TN_TONES = { praise:["Praise","Well done"], target:["Target","Goal"], info:["Update","Info"], alert:["Urgent","Important"] };
+const TN_ROLES = [["manager","Managers"],["frontdesk","Front desk"],["crew","Crew"]];
+const TN_ICON = {
+  praise:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  info:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'
+};
+function tnWeek(){
+  const t = today(), d = new Date(t+"T00:00:00"), mon = addDays(t, -((d.getDay()+6)%7));
+  const L = (S.bookings||[]).filter(b => b.date>=mon && b.date<=t && b.status==="Completed");
+  return { n:L.length, sales:L.reduce((a,b) => a + (+b.price||0), 0) };
+}
+function tnStats(){
+  const w = tnWeek();
+  return 'This week: '+w.n+(w.n===1?' job':' jobs')+' done'+(can("payments") ? ' · '+inr(w.sales) : '');
+}
+function noticeHtml(){
+  const n = S.notice, ed = can("users");
+  if(!n || (!n.live && !ed)){
+    return ed ? '<button type="button" class="card tn tn-empty" data-act="tnedit"><span class="tn-ic">'+svg(TN_ICON.info)+'</span><span class="tn-tx"><b>Team notice</b><span>Write a message for your managers and staff: praise, targets or reminders.</span></span><span class="btn sm">Write</span></button>' : '';
+  }
+  if(!n.live) return '<button type="button" class="card tn tn-empty" data-act="tnedit"><span class="tn-ic">'+svg(TN_ICON[n.tone]||TN_ICON.info)+'</span><span class="tn-tx"><b>Team notice is off</b><span>'+esc(n.title||"Nothing to show")+'</span></span><span class="btn sm">Edit</span></button>';
+  const who = !n.roles || !n.roles.length ? "Everyone" : n.roles.map(r => (TN_ROLES.find(x => x[0]===r)||[r,r])[1]).join(", ");
+  return '<div class="card tn tn-'+esc(n.tone)+'" role="status"><span class="tn-ic">'+svg(TN_ICON[n.tone]||TN_ICON.info)+'</span>'+
+    '<div class="tn-tx"><b>'+esc(n.title)+'</b>'+(n.text ? '<span>'+esc(n.text)+'</span>' : '')+
+      (n.stats ? '<em class="tn-st">'+esc(tnStats())+'</em>' : '')+
+      (ed ? '<small class="tn-who">Shown to: '+esc(who)+(n.end ? ' · until '+esc(dLabel(n.end.slice(0,10))) : '')+'</small>' : '<small class="tn-who">From '+esc(n.by||"the owner")+'</small>')+'</div>'+
+    (ed ? '<button type="button" class="btn sm" data-act="tnedit">Edit</button>' : '')+'</div>';
+}
+function tnLocal(iso){ if(!iso) return ""; const d = new Date(iso); if(isNaN(d)) return ""; const p = x => String(x).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes()); }
+function tnOpen(){
+  const n = S.notice || {}, f = S.tnDraft = { on:n.on!==false, tone:n.tone||"praise", title:n.title||"", text:n.text||"", roles:(n.roles||[]).slice(), stats:!!n.stats, end:tnLocal(n.end) };
+  const seg = (v, l) => '<button type="button" class="'+(f.tone===v?"on":"")+'" data-act="tntone" data-v="'+v+'" aria-pressed="'+(f.tone===v)+'">'+l+'</button>';
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><form class="sheet tn-sh" id="tnf" autocomplete="off"><h2>Team notice</h2>'+
+    '<p class="muted" style="margin:-6px 0 2px;font-size:13px">Shows on the Board for the people you pick, the next time their app refreshes (within about 30 seconds).</p>'+
+    '<label class="rs-chk"><input type="checkbox" id="tn_on"'+(f.on?' checked':'')+'> Show the notice</label>'+
+    '<div><label class="lb">Type</label><div class="tn-seg">'+seg("praise","Praise")+seg("target","Target")+seg("info","Update")+seg("alert","Urgent")+'</div></div>'+
+    '<div><label class="lb" for="tn_t">Headline</label><input class="field" id="tn_t" maxlength="60" required value="'+esc(f.title)+'" placeholder="Great week, team!"></div>'+
+    '<div><label class="lb" for="tn_x">Message <small class="muted">(optional)</small></label><textarea class="field" id="tn_x" rows="2" maxlength="220" placeholder="42 washes and 4.9★ reviews. Keep it up!">'+esc(f.text)+'</textarea></div>'+
+    '<div><label class="lb">Who sees it</label><div class="tn-roles"><button type="button" class="fchip" data-act="tnrole" data-v="" aria-pressed="'+(!f.roles.length)+'">Everyone</button>'+
+      TN_ROLES.map(r => '<button type="button" class="fchip" data-act="tnrole" data-v="'+r[0]+'" aria-pressed="'+(f.roles.indexOf(r[0])>=0)+'">'+r[1]+'</button>').join("")+'</div></div>'+
+    '<label class="rs-chk"><input type="checkbox" id="tn_s"'+(f.stats?' checked':'')+'> Add this week\'s numbers <small class="muted">(jobs done; sales only for people who can see payments)</small></label>'+
+    '<div><label class="lb" for="tn_e">Hide it after <small class="muted">(optional)</small></label><input class="field" type="datetime-local" id="tn_e" value="'+esc(f.end)+'"></div>'+
+    '<div class="tn-pv" id="tn_pv"></div>'+
+    '<div class="row"><button type="button" class="btn sp" data-act="close">Cancel</button><button class="btn pri sp" id="tn_go">Save notice</button></div>'+
+  '</form></div>';
+  tnPreview();
+}
+function tnRead(){
+  const f = S.tnDraft; if(!f || !$("#tnf")) return f;
+  f.on = $("#tn_on").checked; f.title = $("#tn_t").value.trim(); f.text = $("#tn_x").value.trim(); f.stats = $("#tn_s").checked; f.end = $("#tn_e").value;
+  return f;
+}
+function tnPreview(){
+  const f = tnRead(), pv = $("#tn_pv"); if(!pv) return;
+  const keep = S.notice; S.notice = Object.assign({}, f, { live:true, editor:false, by:(S.sess||{}).name||"You", end:"" });
+  let h = "";
+  try{ h = noticeHtml(); }finally{ S.notice = keep; }
+  pv.innerHTML = '<span class="lb" style="display:block;margin-bottom:6px">Preview</span>'+(f.title ? h.replace(/<button type="button" class="btn sm" data-act="tnedit">Edit<\/button>/, "") : '<p class="muted" style="font-size:13px;margin:0">Write a headline to see it.</p>');
+}
+async function tnSubmit(e){
+  e.preventDefault(); const f = tnRead(), go = $("#tn_go");
+  if(f.on && !f.title){ toast("Write a headline first.", true); $("#tn_t").focus(); return; }
+  go.disabled = true; go.textContent = "Saving…";
+  try{
+    const d = await api("adminNoticeSave", { notice:{ on:f.on, tone:f.tone, title:f.title, text:f.text, roles:f.roles, stats:f.stats, end:f.end ? new Date(f.end).toISOString() : "" } });
+    S.notice = d.notice; $("#modal").innerHTML = ""; render(); toast(f.on ? "Team notice is live" : "Team notice switched off");
+  }catch(err){ go.disabled = false; go.textContent = "Save notice"; toast(err.message, true); }
+}
+function tnAct(t, a){
+  if(a==="tnedit"){ tnOpen(); return true; }
+  const f = S.tnDraft; if(!f) return false;
+  if(a==="tntone"){ tnRead(); f.tone = t.dataset.v; document.querySelectorAll('[data-act="tntone"]').forEach(b => { const on = b.dataset.v===f.tone; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); tnPreview(); return true; }
+  if(a==="tnrole"){ tnRead(); const v = t.dataset.v;
+    if(!v) f.roles = []; else { const i = f.roles.indexOf(v); if(i>=0) f.roles.splice(i,1); else f.roles.push(v); }
+    document.querySelectorAll('[data-act="tnrole"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v ? f.roles.indexOf(b.dataset.v)>=0 : !f.roles.length)));
+    tnPreview(); return true; }
+  return false;
+}
+/* demo: the same rules as the server */
+function demoNoticeFor(){
+  const n = S.demoNotice; if(!n) return null; const role = (S.sess||{}).role || "owner", ed = can("users");
+  const live = n.on && (!n.end || Date.parse(n.end) > Date.now()), forMe = !n.roles.length || n.roles.indexOf(role)>=0;
+  if(!ed && !(live && forMe)) return null; return Object.assign({}, n, { live:live && (forMe||ed), forMe, editor:ed });
+}
+function demoNotice(action, p){
+  if(action!=="adminNoticeSave") return null;
+  if(!can("users")) return { ok:false, code:"perm", message:"Your account cannot do this." };
+  const x = p.notice || {}; if(x.on && !x.title) return { ok:false, code:"bad", message:"Write a headline for the team notice." };
+  if(x.on && x.end && Date.parse(x.end) <= Date.now()) return { ok:false, code:"bad", message:"The end date has already passed." };
+  S.demoNotice = { id:Math.random().toString(36).slice(2,10), on:!!x.on, tone:x.tone||"info", title:String(x.title||"").slice(0,60), text:String(x.text||"").slice(0,220), roles:x.roles||[], stats:!!x.stats, end:x.end||"", by:(S.sess||{}).name||"Owner", at:new Date().toISOString() };
+  return { ok:true, notice:Object.assign({}, S.demoNotice, { live:S.demoNotice.on, forMe:true, editor:true }) };
+}
+document.addEventListener("input", e => { if(e.target.closest && e.target.closest("#tnf")) tnPreview(); });
+document.addEventListener("change", e => { if(e.target.closest && e.target.closest("#tnf")) tnPreview(); });
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -2897,6 +3045,7 @@ document.addEventListener("click", e => {
   if(a==="rs"){ openResched(id); return; }
   if(a==="asg"){ openAssign(id); return; }
   if(a.indexOf("qt")===0 && qtAct(t, a)) return;
+  if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -2946,7 +3095,7 @@ document.addEventListener("focusout", e => {
   const t = e.target; if(t.dataset && t.dataset.act==="note"){ const b = S.bookings.find(x => x.id===t.dataset.id); if(b && b.note!==t.value) patch(b.id, { note:t.value }); }
 });
 document.addEventListener("change", e => { if(tmChange(e)) return; rsInput(e); });
-document.addEventListener("submit", e => { if(e.target.id==="qtf"){ qtSubmit(e); return; } if(e.target.id==="asgf"){ submitAssign(e); return; } if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
+document.addEventListener("submit", e => { if(e.target.id==="tnf"){ tnSubmit(e); return; } if(e.target.id==="qtf"){ qtSubmit(e); return; } if(e.target.id==="asgf"){ submitAssign(e); return; } if(e.target.id==="rsf"){ submitResched(e); return; } if(e.target.id==="tmf"){ submitTeam(e); return; } if(e.target.id==="anf"){ e.preventDefault(); anRead(); anSave(); return; } if(e.target.id==="loginf") submitLogin(e); else if(e.target.id==="pwf") submitPw(e); else if(e.target.id==="addf") submitAdd(e); else if(e.target.id==="payf") submitPay(e); else if(e.target.id==="fixf") submitFix(e); else if(e.target.id==="reff") submitRef(e); else if(e.target.id==="closef") submitClose(e); else if(e.target.id==="cancf") submitCancel(e); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("#modal").innerHTML = ""; S.lb = null; } });
 
 /* ============ theme / install / lifecycle ============ */
@@ -3010,7 +3159,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
