@@ -3138,6 +3138,20 @@ html:not([data-theme="light"]) .v3dc.soon .v3dc-tag{background:#14161b;color:#ff
   #services .scard .inc li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #services .scard:has(.inc-toggle[aria-expanded="true"]) .inc li{white-space:normal}
 }
+/* v3.46 phones: offer and Most popular tags sit inside the card (the swipe row clips anything outside) */
+@media(max-width:760px){
+  #services .cards{padding-top:10px}
+  #services .scard .v3-ribbon{position:static;transform:none;order:-1;align-self:flex-start;max-width:100%;flex-wrap:wrap;margin:0 0 10px}
+  #services .cards>.scard,html[data-theme="light"] #services .cards>.scard{padding-top:16px}
+  #services .scard .v3-ribbon .badge{box-shadow:none}
+  .v3hs{position:relative}
+  .v3hs.on>.v3hs-stick{position:sticky;top:var(--v3hs-top,84px)}
+  .v3hs.on .cards{scroll-snap-type:none}
+  .v3hs.on .cards>.scard{transition:none;will-change:transform,opacity}
+  .v3hs-hint{display:flex;justify-content:center;gap:5px;margin:2px 0 0}
+  .v3hs-hint i{width:6px;height:6px;border-radius:99px;background:var(--line2);transition:width .25s,background .25s}
+  .v3hs-hint i.on{width:18px;background:var(--y)}
+}
 
 </style>
 </head><body>
@@ -7962,6 +7976,65 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
   render();
   window.v3RushView = { render:render };
+})();
+
+/* ---------- v3.46 phones: scrolling down through "Services & pricing" slides the cards sideways ----------
+   The row is pinned while you scroll; the card in the middle is full size, the others shrink a little.
+   Swiping the row still works and the page follows, so both stay in step. Off on wide screens and with reduced motion. */
+(function(){
+  var cards = document.getElementById('svcCards'); if (!cards) return;
+  var mq = matchMedia('(max-width: 760px)'), rm = matchMedia('(prefers-reduced-motion: reduce)');
+  var wrap = document.createElement('div'), stick = document.createElement('div'), dots = document.createElement('div');
+  wrap.className = 'v3hs'; stick.className = 'v3hs-stick'; dots.className = 'v3hs-hint'; dots.setAttribute('aria-hidden', 'true');
+  cards.parentNode.insertBefore(wrap, cards); stick.appendChild(cards); stick.appendChild(dots); wrap.appendChild(stick);
+  var K = .55, dist = 0, on = false,   // K: page pixels per pixel of sideways travel (lower = less scrolling)
+      fromPage = false, fromRow = false, raf = 0, topPx = 84;
+  function vis(){ return [].filter.call(cards.children, function(c){ return c.classList.contains('scard') && c.offsetParent; }); }
+  function measure(){
+    var want = mq.matches && !rm.matches;
+    var hd = document.querySelector('header'); topPx = hd ? Math.round(hd.getBoundingClientRect().bottom + 10) : 84;
+    wrap.style.setProperty('--v3hs-top', topPx + 'px');
+    var L = vis();
+    dist = want ? Math.max(0, cards.scrollWidth - cards.clientWidth) : 0;
+    on = want && dist > 20 && stick.offsetHeight + topPx < innerHeight;   // only when the row fits on screen while pinned
+    wrap.classList.toggle('on', on);
+    wrap.style.height = on ? Math.round(stick.offsetHeight + dist * K) + 'px' : '';
+    dots.innerHTML = on ? L.map(function(){ return '<i></i>'; }).join('') : '';
+    if (!on) L.forEach(function(c){ c.style.transform = ''; c.style.opacity = ''; });
+    paint();
+  }
+  function progress(){ var r = wrap.getBoundingClientRect(); return Math.min(1, Math.max(0, (topPx - r.top) / (dist * K))); }
+  function paint(){
+    if (!on) return;
+    var mid = cards.scrollLeft + cards.clientWidth / 2, L = vis(), best = 0, bd = 1e9;
+    L.forEach(function(c, i){
+      var cc = c.offsetLeft + c.offsetWidth / 2, d = Math.min(1, Math.abs(cc - mid) / c.offsetWidth);
+      c.style.transform = 'scale(' + (1 - d * .06).toFixed(3) + ')'; c.style.opacity = (1 - d * .3).toFixed(3);
+      if (Math.abs(cc - mid) < bd) { bd = Math.abs(cc - mid); best = i; }
+    });
+    [].forEach.call(dots.children, function(x, i){ x.classList.toggle('on', i === best); });
+  }
+  function onPage(){
+    if (!on || fromRow) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){ fromPage = true; cards.scrollLeft = progress() * dist; paint(); requestAnimationFrame(function(){ fromPage = false; }); });
+  }
+  function onRow(){
+    if (!on) return; paint();
+    if (fromPage) return;
+    var r = wrap.getBoundingClientRect(), p = cards.scrollLeft / dist;
+    if (r.top > topPx + 2 || r.bottom < topPx + stick.offsetHeight - 2) return;   // only while pinned
+    fromRow = true; scrollTo(0, scrollY + (r.top - (topPx - p * dist * K)));   // move the page to match the swipe
+    requestAnimationFrame(function(){ fromRow = false; });
+  }
+  addEventListener('scroll', onPage, { passive:true });
+  cards.addEventListener('scroll', onRow, { passive:true });
+  addEventListener('resize', measure);
+  if (mq.addEventListener) { mq.addEventListener('change', measure); rm.addEventListener('change', measure); }
+  if ('ResizeObserver' in window) new ResizeObserver(function(){ measure(); }).observe(cards);
+  new MutationObserver(function(){ setTimeout(measure, 30); }).observe(cards, { childList:true, subtree:false, attributes:true, attributeFilter:['class','style','hidden'] });
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#services [data-f], #services .seg, #services .tabs')) setTimeout(measure, 60); });
+  setTimeout(measure, 300); addEventListener('load', measure);
 })();
 
 /* ---------- review a completed booking from My bookings ---------- */
