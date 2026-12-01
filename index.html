@@ -3034,6 +3034,44 @@ html header .brand img{border-radius:12px;box-shadow:0 6px 16px -8px rgba(255,21
 @media(max-width:440px){ html header .brand img,html[data-theme="light"] header .brand img,html[data-theme="light"] .brand img{height:27px;width:auto} html header,html[data-theme="light"] header{padding:0 7px 0 10px} html .nb-bar,html[data-theme="light"] .nb-bar{padding:0 6px 0 8px;gap:6px} html .nb-chev{width:12px} }
 @media(max-width:370px){ html header .brand img,html[data-theme="light"] header .brand img,html[data-theme="light"] .brand img{height:24px;width:auto} html .nb-txt b,html[data-theme="light"] .nb-txt b{font-size:12.5px} html .nb-txt small{font-size:10px} html .nb-ico{width:17px;height:17px} }
 
+/* ---------- v3.42 Rush hour deals (replaces "Choose a service" in the hero) ---------- */
+.hero .cta-row.v3-gone{display:none!important}
+.v3rh-slot{margin:18px 0 6px}
+.v3rh{--rh-bg:#f6a6ef;--rh-ink:#6b1374;--rh-ink2:#7d2a86;padding:16px 0 14px;border-radius:24px;background:radial-gradient(120% 90% at 0% 0%,#fbc4f5,transparent 60%),var(--rh-bg);color:var(--rh-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 36px -24px rgba(107,19,116,.9);overflow:hidden}
+.v3rh-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
+.v3rh-tx{min-width:0}
+.v3rh-tx h2{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(19px,5.5vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.05;color:var(--rh-ink);text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 14px rgba(255,255,255,.55)}
+.v3rh-tx p{margin:3px 0 0;font-size:14px;font-weight:600;line-height:1.3;color:var(--rh-ink2)}
+.v3rh-tm{flex:none;display:flex;align-items:stretch;border-radius:999px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.45),0 6px 16px -8px rgba(107,19,116,.6);overflow:hidden}
+.v3rh-tm i{display:grid;place-items:center;padding:0 9px 0 11px;border-right:1.5px solid #f1cdee}
+.v3rh-tm svg{width:20px;height:20px;fill:var(--rh-ink)}
+.v3rh-tm span{display:flex;flex-direction:column;justify-content:center;padding:5px 13px 5px 10px;line-height:1}
+.v3rh-tm small{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--rh-ink2);margin-bottom:2px}
+.v3rh-tm b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--rh-ink);letter-spacing:.01em}
+.v3rh-row{display:flex;gap:10px;margin:12px 0 0;padding:2px 16px 4px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v3rh-row::-webkit-scrollbar{display:none}
+.v3rh-c{flex:0 0 138px;scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:#14161b;box-shadow:0 8px 18px -14px rgba(107,19,116,.9)}
+.v3rh-ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#1c1d22,#2a2c33)}
+.v3rh-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.v3rh-ph::before{content:"MyPod";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:18px;color:#ffd51b;z-index:0}
+.v3rh-ph img{position:relative;z-index:1}
+.v3rh-off{position:absolute;z-index:2;top:7px;left:7px;padding:3px 7px;border-radius:6px;background:#0c831f;color:#fff;font-size:11px;font-weight:900;letter-spacing:.02em}
+.v3rh-b{display:flex;flex-direction:column;gap:2px;padding:8px 9px 9px;flex:1}
+.v3rh-n{font-size:13.5px;font-weight:800;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.v3rh-b small{font-size:11px;font-weight:600;color:#6b7280}
+.v3rh-p{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.v3rh-p s{font-size:12px;font-weight:600;color:#8b909a;text-decoration-thickness:1.5px}
+.v3rh-p b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.v3rh-go{margin-top:7px;height:34px;border-radius:10px;border:1.5px solid #0c831f;background:#f1fbf3;color:#0c831f;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.v3rh-go:hover{background:#0c831f;color:#fff}
+.v3rh-go:focus-visible{outline:3px solid var(--rh-ink);outline-offset:2px}
+.v3rh-go[disabled]{border-color:#d1d5db;background:#f3f4f6;color:#6b7280;cursor:default;font-size:12.5px}
+.v3rh.soon .v3rh-p b{color:#6b7280}
+@media(min-width:1024px){ .v3rh-c{flex-basis:150px} }
+@media(max-width:420px){ .v3rh-h{padding:0 12px;gap:8px} .v3rh-tm span{padding:5px 11px 5px 8px} .v3rh-tm b{font-size:17px} .v3rh-tx p{font-size:13px} }
+@media(max-width:370px){ .v3rh-tm b{font-size:15px} .v3rh-tm i{padding:0 6px 0 8px} .v3rh-tx h2{font-size:18px} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -5262,12 +5300,12 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       if (save > 0) h += '<div class="v3-save-bar">You save ' + inr(save) + ' on this booking</div>';
       h += '</div>';
       /* Promo code card: applied code, the app offer, or a box for another code */
-      var APPC = 'WELCOME50', isApp = window.v3IsApp && window.v3IsApp(), appOk = !(s && s.isNew);   // the app offer is for washes and detailing packages
+      var APPC = 'WELCOME50', isApp = window.v3IsApp && window.v3IsApp(), appOk = !(s && (s.isNew || s.rushPct));   // the app offer is for washes and detailing packages
       h += '<div class="v3-promo">';
       if (state.coupon && p != null){
         h += '<div class="v3-pc-on"><i>%</i><div><b>' + esc(state.coupon.code) + ' applied</b><small>You save ' + inr(state.coupon.discount) + ' with this code</small></div><button type="button" data-pc="remove">Remove</button></div>';
       } else {
-        if (!appOk) h += '<div class="v3-pc-offer locked"><i>%</i><div><b>' + APPC + '</b><small>Works on washes and detailing packages, not on ' + esc(s.name) + '.</small></div></div>';
+        if (!appOk) h += '<div class="v3-pc-offer locked"><i>%</i><div><b>' + APPC + '</b><small>' + (s.rushPct ? 'Not needed: ' + esc(s.name) + ' already has its Rush hour price.' : 'Works on washes and detailing packages, not on ' + esc(s.name) + '.') + '</small></div></div>';
         else if (isApp) h += '<div class="v3-pc-offer"><i>%</i><div><b>' + APPC + '</b><small>50% off your first app booking. Thanks for installing MyPod.</small></div><button type="button" data-pc="' + APPC + '">Apply</button></div>';
         else h += '<div class="v3-pc-offer locked"><i>%</i><div><b>' + APPC + '</b><small>Get 50% off when you book from the MyPod app.</small></div><button type="button" data-pc="install">Install app</button></div>';
         h += '<div class="v3-pc-in"><input class="field" id="v3Promo" placeholder="Have a promo or flyer code?" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-label="Promo code" value="' + esc(state.v3PromoDraft || '') + '"><button type="button" data-pc="typed">Apply</button></div>';
@@ -7518,7 +7556,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       var out = { pct:0, pctApp:0, from:null, many:false }, seen = 0;
       items.forEach(function(it){ Object.keys(it.prices).forEach(function(z){ var d = v3Deal.of(it, z); if (!d) return; seen++;
         if (d.pct > out.pct) out.pct = d.pct;
-        if (app && !it.isNew && d.mrp) { var pa = Math.floor((d.mrp - d.price * (1 - APP_PCT / 100)) / d.mrp * 100); if (pa > out.pctApp) out.pctApp = pa; }
+        if (app && !it.isNew && !it.rushPct && d.mrp) { var pa = Math.floor((d.mrp - d.price * (1 - APP_PCT / 100)) / d.mrp * 100); if (pa > out.pctApp) out.pctApp = pa; }
         if (!out.from || d.price < out.from.price) out.from = d; }); });
       out.many = seen > 1; if (!out.pctApp) out.pctApp = out.pct; return out;
     }
@@ -7530,6 +7568,28 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   /* prices, descriptions, photos, durations and places set in the admin app */
   var BASE = {};
   ['Car', 'Bike'].forEach(function(v){ ORIG[v].forEach(function(it){ BASE[v + '|' + it.name] = { prices:Object.assign({}, it.prices), mrp:it.mrp ? Object.assign({}, it.mrp) : null, detail:it.detail, inc:(it.inc || []).slice(), img:it.img, dur:it.dur, modes:it.modes }; }); });
+  /* ---------- v2.32 Rush hour deals (same rule as the server: India time, 2 minutes' grace for prices) ---------- */
+  var skew = 0, GRACE = 2 * 60 * 1000;
+  function hm(x){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(x || '')); return m ? (+m[1]) * 60 + (+m[2]) : -1; }
+  function rushNow(at){
+    var r = cfg.rush; if (!r || !r.on) return null;
+    var now = (at || Date.now()) + skew, ist = new Date(now + 330 * 60000), day = ist.getUTCDay();
+    var dayStart = now - ((ist.getUTCHours() * 60 + ist.getUTCMinutes()) * 60 + ist.getUTCSeconds()) * 1000 - ist.getUTCMilliseconds();
+    var a = hm(r.from), z = hm(r.to), days = r.days && r.days.length ? r.days : [0,1,2,3,4,5,6];
+    if (a < 0 || z <= a || days.indexOf(day) < 0) return { state:'off', r:r };
+    var s0 = dayStart + a * 60000, e0 = dayStart + z * 60000;
+    return { r:r, start:s0 - skew, end:e0 - skew, state: now < s0 ? 'soon' : now < e0 ? 'live' : now < e0 + GRACE ? 'grace' : 'done' };
+  }
+  function rushPctOf(k){
+    var n = rushNow(); if (!n || (n.state !== 'live' && n.state !== 'grace')) return 0;
+    var p = +((n.r.items || {})[k] || 0); return p >= 5 && p <= 80 ? p : 0;
+  }
+  var rushLast = '';
+  setInterval(function(){
+    var n = rushNow(), st = n ? n.state : 'none';
+    if (st !== rushLast) { var was = rushLast; rushLast = st; if (was) { apply(); try { document.dispatchEvent(new CustomEvent('v3rush')); } catch(_){} } }
+  }, 1000);
+  window.v3Rush = { now:rushNow, cfg:function(){ return cfg.rush; }, pct:rushPctOf };
   function applyOverrides(){
     ['Car', 'Bike'].forEach(function(v){ ORIG[v].forEach(function(it){
       var k = v + '|' + it.name, b = BASE[k], o = cfg.catalog[k] || {};
@@ -7537,6 +7597,9 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       it.mrp = o.mrp ? Object.assign({}, b.mrp || {}, o.mrp) : (b.mrp ? Object.assign({}, b.mrp) : undefined);   // v2.30 regular price set in admin
       it.detail = o.desc || b.detail; it.inc = o.inc && o.inc.length ? o.inc.slice() : b.inc.slice();
       it.img = o.photo || b.img; it.dur = +o.dur || b.dur; it.modes = o.modes && o.modes.length ? o.modes.slice() : b.modes;
+      var rp = rushPctOf(k);   // v2.32 Rush hour: the normal price is crossed out and the lower one is charged
+      if (rp) { it.mrp = Object.assign({}, it.prices); Object.keys(it.prices).forEach(function(z){ it.prices[z] = Math.max(1, Math.round(it.prices[z] * (100 - rp) / 100)); }); it.rushPct = rp; }
+      else delete it.rushPct;
       it.priceChanged = Object.keys(b.prices).some(function(z){ return it.prices[z] !== b.prices[z]; });
       if (o.photo && typeof SERVICE_PHOTOS !== 'undefined' && !it.isNew) SERVICE_PHOTOS[k] = o.photo;
       if (typeof ADD_ON_CATALOG !== 'undefined') (ADD_ON_CATALOG[v] || []).forEach(function(a){ if (a.newSvc && a.name === it.name) a.price = +o.addon || it.addon || a.price; });
@@ -7685,11 +7748,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     toastMsg((c ? c.t : 'This service') + ' is coming soon. Message us on WhatsApp and we will tell you when it opens.');
   }, true);
 
-  function take(s){ if (!s) return; cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {}, offers:s.offers || {}, catalog:s.catalog || {} }; apply(); }
+  function take(s, now){ if (!s) return; if (now) skew = now - Date.now();
+    cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {}, offers:s.offers || {}, catalog:s.catalog || {}, rush:s.rush || null };
+    var n = rushNow(); rushLast = n ? n.state : 'none'; apply(); try { document.dispatchEvent(new CustomEvent('v3rush')); } catch(_){} }
   var cached = get(); if (cached && cached.s) take(cached.s); else { rebuildCatalog(); markPriceCards(); markHeroCards(); }
   try {
     if (typeof LIVE !== 'undefined' && LIVE && typeof api === 'function')
-      api('getServices', {}).then(function(r){ if (r && r.services) { put({ s:r.services, at:Date.now() }); take(r.services); } }, function(){});
+      api('getServices', {}).then(function(r){ if (r && r.services) { put({ s:r.services, at:Date.now() }); take(r.services, r.now); } }, function(){});
   } catch(_){}
   window.v3Services = { apply:take, status:pst, card:cst };
 })();
@@ -7736,6 +7801,84 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   if (typeof bp === 'function') window.pick = function(){ if (!ss('mypod_vb')) { ss('mypod_vb', '1'); send({ ev:'book' }); } return bp.apply(this, arguments); };
   /* homepage service card taps */
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-sg]'); if (b) send({ ev:'card', k:b.dataset.sg }); }, true);
+})();
+
+/* ---------- v3.42 Rush hour deals: replaces "Choose a service" in the hero. Set in admin > Services > Rush hour deals.
+   Prices come from v3_services (the same rule the server charges), the timer counts to the real end of today's window. ---------- */
+(function(){
+  var hero = document.querySelector('.hero-copy') || document.querySelector('.hero'); if (!hero) return;
+  var cta = hero.querySelector('.cta-row');
+  var slot = document.createElement('div'); slot.className = 'v3rh-slot'; slot.hidden = true;
+  if (cta) { cta.parentNode.insertBefore(slot, cta); cta.classList.add('v3-gone'); cta.setAttribute('aria-hidden', 'true'); }
+  else hero.appendChild(slot);
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var inr = function(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  var WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2H9z"/><path d="M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 8.6V9h-2v6.4l4.2 2.5 1-1.7z"/></svg>';
+  var timerT = null, lastKey = '';
+  function photo(v, it){
+    if (it.img) return it.img;
+    try { return (typeof SERVICE_PHOTOS !== 'undefined' && SERVICE_PHOTOS[v + '|' + it.name]) || ''; } catch(_){ return ''; }
+  }
+  function items(n){
+    var out = [], ids = (n && n.r && n.r.items) || {};
+    ['Car', 'Bike'].forEach(function(v){
+      ((typeof CATALOG !== 'undefined' && CATALOG[v]) || []).forEach(function(it){
+        var pct = +ids[v + '|' + it.name] || 0; if (!pct || it.soon) return;
+        if (window.v3ServiceStatus && v3ServiceStatus(v, it.name) !== 'on') return;
+        var zs = Object.keys(it.prices), z = zs.reduce(function(a, b){ return it.prices[b] < it.prices[a] ? b : a; }, zs[0]);
+        var live = !!it.rushPct, now = it.prices[z], was = live ? it.mrp[z] : now, deal = live ? now : Math.max(1, Math.round(now * (100 - pct) / 100));
+        out.push({ v:v, it:it, z:z, pct:pct, was:was, deal:deal, many:zs.length > 1 });
+      });
+    });
+    return out.sort(function(a, b){ return b.pct - a.pct; });
+  }
+  function clock(ms){
+    var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    var p = function(x){ return String(x).padStart(2, '0'); };
+    return p(h) + ':' + p(m) + ':' + p(s);
+  }
+  function spoken(ms){ var m = Math.ceil(ms / 60000), h = Math.floor(m / 60), r = m % 60, u = function(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }; return h ? u(h, 'hour') + (r ? ' ' + u(r, 'minute') : '') : u(m, 'minute'); }
+  function timeLabel(x){ var m = /^(\d{1,2}):(\d{2})$/.exec(x || ''); if (!m) return x; var h = +m[1], ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + (m[2] !== '00' ? ':' + m[2] : '') + ' ' + ap; }
+  function render(){
+    var n = window.v3Rush ? v3Rush.now() : null;
+    var show = n && (n.state === 'live' || n.state === 'soon');
+    var L = show ? items(n) : [];
+    if (!show || !L.length) { clearInterval(timerT); slot.hidden = true; slot.innerHTML = ''; lastKey = ''; document.documentElement.classList.remove('v3-rush'); return; }
+    var live = n.state === 'live', key = n.state + JSON.stringify(L.map(function(x){ return [x.it.name, x.deal, x.was]; }));
+    document.documentElement.classList.add('v3-rush');
+    if (key !== lastKey) {
+      lastKey = key;
+      slot.innerHTML = '<section class="v3rh' + (live ? '' : ' soon') + '" aria-labelledby="v3rhT">' +
+        '<div class="v3rh-h"><div class="v3rh-tx"><h2 id="v3rhT">' + esc(n.r.title || 'Rush hour deals') + '</h2>' +
+          '<p>' + esc(live ? (n.r.sub || 'Lower prices until the timer runs out') : 'Starts at ' + timeLabel(n.r.from) + ' today') + '</p></div>' +
+          '<div class="v3rh-tm" role="timer" aria-live="off"><i>' + WATCH + '</i><span><small>' + (live ? 'Ends in' : 'Starts in') + '</small><b data-rt>00:00:00</b></span></div></div>' +
+        '<ul class="v3rh-row">' + L.map(function(x){
+          var ph = photo(x.v, x.it), nm = x.it.name.replace(/\s*\(.*\)$/, '');
+          return '<li class="v3rh-c"><div class="v3rh-ph">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') +
+              '<span class="v3rh-off">' + x.pct + '% OFF</span></div>' +
+            '<div class="v3rh-b"><b class="v3rh-n">' + esc(nm) + '</b><small>' + esc(x.v === 'Bike' ? 'Bike' : 'Car') + (x.many ? ' · from ' + esc(x.z === 'SUV' ? 'SUV' : x.z.toLowerCase()) : '') + '</small>' +
+              '<span class="v3rh-p"><s>' + inr(x.was) + '</s><b>' + inr(x.deal) + '</b></span>' +
+              '<button type="button" class="v3rh-go" data-rb="' + esc(x.v + '|' + x.it.name) + '"' + (live ? '' : ' disabled') + ' aria-label="' + (live ? 'Book ' + esc(nm) + ' for ' + inr(x.deal) : esc(nm) + ', deal starts at ' + timeLabel(n.r.from)) + '">' + (live ? 'Book' : timeLabel(n.r.from)) + '</button></div></li>';
+        }).join('') + '</ul></section>';
+      slot.hidden = false;
+    }
+    var tick = function(){
+      var nn = v3Rush.now(), left = nn ? (nn.state === 'live' ? nn.end : nn.start) - Date.now() : 0, b = slot.querySelector('[data-rt]');
+      if (b) { b.textContent = clock(left); b.parentNode.parentNode.setAttribute('aria-label', (nn && nn.state === 'live' ? 'Deals end in ' : 'Deals start in ') + spoken(left)); }
+      if (!nn || nn.state !== n.state) render();
+    };
+    clearInterval(timerT); tick(); timerT = setInterval(tick, 1000);
+  }
+  slot.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rb]'); if (!b || b.disabled) return;
+    var k = b.dataset.rb.split('|'), v = k[0], name = k.slice(1).join('|');
+    try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+    if (typeof pick === 'function') pick(name, v);
+  });
+  document.addEventListener('v3rush', render);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
+  render();
+  window.v3RushView = { render:render };
 })();
 
 /* ---------- review a completed booking from My bookings ---------- */
