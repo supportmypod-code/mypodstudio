@@ -1,5 +1,5 @@
 /* MyPod service worker. Bump VERSION on every release so customers get the new files. */
-const VERSION = "mypod-v15";
+const VERSION = "mypod-v16";
 const CORE = ["./", "index.html", "manifest.webmanifest", "logo.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
@@ -18,13 +18,24 @@ self.addEventListener("fetch", e => {
 });
 
 
-/* Tapping a notification opens the site at "My booking". */
+/* v16 Flash notifications from MyPod (Firebase Cloud Messaging sends the message here). */
+self.addEventListener("push", e => {
+  let j = {};
+  try { j = e.data ? e.data.json() : {}; } catch (x) { j = { data: { title: "MyPod", body: e.data ? e.data.text() : "" } }; }
+  const d = j.data || {}, n = j.notification || {};
+  const title = d.title || n.title || "MyPod", body = d.body || n.body || "";
+  e.waitUntil(self.registration.showNotification(title, { body, tag: d.tag || "mypod", renotify: true,
+    icon: "icons/icon-192.png", badge: "icons/icon-192.png", vibrate: [200, 100, 200], data: { url: d.url || "./" } }));
+});
+
+/* Tapping a notification opens the page it is about (a booking alert opens "My booking"). */
 self.addEventListener("notificationclick", e => {
   e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "./#manage", self.registration.scope).href;
   e.waitUntil((async () => {
     const all = await clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of all) { if ("focus" in c) { await c.focus(); return; } }
-    if (clients.openWindow) await clients.openWindow("./#manage");
+    for (const c of all) { if ("focus" in c) { try { if (c.url !== url && "navigate" in c) await c.navigate(url); } catch (x) {} await c.focus(); return; } }
+    if (clients.openWindow) await clients.openWindow(url);
   })());
 });
 

@@ -3269,6 +3269,148 @@ html[data-theme="light"] .v3ac-link{color:#8a6a00}
 .v3-tag + .v3-word{margin-top:clamp(10px,2vw,22px)}
 @media(max-width:560px){ .v3-tag{margin-top:34px;max-width:none;font-size:clamp(20px,6vw,26px);letter-spacing:-.02em} }
 
+/* ---------- v3.56 Slot tags (animated stickers) ---------- */
+#slots.v3st{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px 10px!important;padding-top:12px}
+#slots.v3st .chip{position:relative;display:flex}
+#slots.v3st .chip>span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 4px;font-size:14.5px;font-weight:700;border-radius:16px}
+#slots.v3st .chip[data-tag]>span{padding-top:12px}
+#slots.v3st .chip input:checked+span{transform:none}
+.v3st-t{--st-bg:#2b2d33;position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:3px;height:21px;padding:0 8px 0 3px;border-radius:99px;
+  font-size:9.2px;font-weight:900;letter-spacing:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-width:calc(100% + 10px);box-sizing:border-box;pointer-events:none;
+  box-shadow:0 4px 10px -3px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.v3st-t,.v3st-t b{font-style:normal;font-weight:900}
+.v3st-t svg{width:16px;height:16px;flex:none;overflow:visible}
+.v3st-t::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:v3stShine 2.4s infinite}
+@keyframes v3stShine{0%,55%{left:-60%}100%{left:130%}}
+.v3st-fast{background:linear-gradient(135deg,#1fd16b,#a8f03c);color:#06240f}
+.v3st-hot{background:linear-gradient(135deg,#ff3d2e,#ff9a1f);color:#fff}
+.v3st-rush{background:linear-gradient(135deg,#ffe14a,#ffb800);color:#111}
+.v3st-left{background:linear-gradient(135deg,#2b2d33,#3a3d45);color:#ffd51b;border:1px solid rgba(255,213,27,.5)}
+html[data-theme="light"] .v3st-left{--st-bg:#fff;background:#fff;color:#8a6500;border-color:#e0b400}
+.v3st-t .bolt{transform-origin:50% 50%;animation:v3stZap 1.4s infinite}
+@keyframes v3stZap{0%,60%,100%{transform:scale(1)}64%{transform:scale(1.35) rotate(-8deg);filter:drop-shadow(0 0 4px #fff)}70%{transform:scale(.9)}76%{transform:scale(1.2);filter:drop-shadow(0 0 3px #fff)}}
+.v3st-t .spd{stroke:#06240f;stroke-width:1.6;stroke-linecap:round;animation:v3stSpd 1.4s infinite}
+.v3st-t .spd:nth-child(2){animation-delay:.12s}.v3st-t .spd:nth-child(3){animation-delay:.24s}
+@keyframes v3stSpd{0%{transform:translateX(4px);opacity:0}30%{opacity:1}60%,100%{transform:translateX(-5px);opacity:0}}
+.v3st-t .fl1{transform-origin:50% 100%;animation:v3stFl .9s ease-in-out infinite alternate}
+.v3st-t .fl2{transform-origin:50% 100%;animation:v3stFl2 .6s ease-in-out infinite alternate}
+@keyframes v3stFl{0%{transform:none}50%{transform:scale(.94,1.08) skewX(4deg)}100%{transform:scale(1.04,.95) skewX(-4deg)}}
+@keyframes v3stFl2{0%{transform:none}100%{transform:scale(.8,1.18) translateY(1px)}}
+.v3st-t .spark{fill:#ffe9a8;animation:v3stSpark 1.2s infinite}
+.v3st-t .spark:nth-of-type(2){animation-delay:.5s}
+@keyframes v3stSpark{0%{transform:translate(0,2px);opacity:0}30%{opacity:1}100%{transform:translate(3px,-9px);opacity:0}}
+.v3st-t .hand{transform-origin:12px 13px;animation:v3stTick 2s steps(8) infinite}
+@keyframes v3stTick{to{transform:rotate(360deg)}}
+.v3st-t .bay{animation:v3stBay 1.6s infinite}
+@keyframes v3stBay{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}
+.v3st-t .dot{fill:#ff5a3c;transform-origin:19px 5px;animation:v3stBeat 1s infinite}
+@keyframes v3stBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.6)}40%{transform:scale(1)}}
+#slots .chip.v3st-rushc input:not(:checked)+span{box-shadow:inset 0 0 0 1.5px #ffd51b;animation:v3stRing 2s infinite}
+@keyframes v3stRing{0%{box-shadow:inset 0 0 0 1.5px #ffd51b,0 0 0 0 rgba(255,213,27,.45)}70%{box-shadow:inset 0 0 0 1.5px #ffd51b,0 0 0 9px rgba(255,213,27,0)}100%{box-shadow:inset 0 0 0 1.5px #ffd51b,0 0 0 0 rgba(255,213,27,0)}}
+.v3st-p{font-size:11px;font-weight:800;color:#ffd51b;line-height:1}
+html[data-theme="light"] .v3st-p{color:#8a6500}
+#slots .chip:has(input:checked) .v3st-p{color:#111}
+.v3st-bar{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:11px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(37,211,102,.16),rgba(37,211,102,.03));border:1px solid rgba(37,211,102,.35);font-size:13px;color:var(--text);line-height:1.35}
+.v3st-bar b{font-weight:800}
+.v3st-dot{width:9px;height:9px;border-radius:50%;background:#25d366;flex:none;animation:v3stPulse 1.6s infinite}
+@keyframes v3stPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.v3st-rbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,213,27,.1);border:1px solid rgba(255,213,27,.4);font-size:13px;color:var(--text)}
+.v3st-rbar b{color:#ffd51b;font-variant-numeric:tabular-nums;font-weight:900}
+html[data-theme="light"] .v3st-rbar b{color:#8a6500}
+@media(prefers-reduced-motion:reduce){ .v3st-t *,.v3st-t::after,.v3st-dot,#slots .chip.v3st-rushc{animation:none!important} }
+
+/* ---------- v3.57 Booking form, in the website style (dark glass header, card options, ADD buttons, date tiles, floating bar) ---------- */
+#book{--bk-card:#26272c;--bk-card2:#333439;--bk-line:rgba(255,255,255,.07);--bk-y:#ffd51b}
+html[data-theme="light"] #book{--bk-card:#fff;--bk-card2:#f3f4f6;--bk-line:rgba(0,0,0,.08)}
+#book .v3bm-p{background:radial-gradient(120% 40% at 50% 0%,rgba(255,213,27,.10),transparent 60%),var(--bg)!important}
+/* header: dark glass instead of the yellow band */
+#book .bhead{background:transparent!important;padding:22px 20px 6px!important;border:0!important;box-shadow:none!important}
+#book .bhead h2{color:var(--text)!important;font:900 26px/1.05 var(--disp)!important;letter-spacing:-.03em}
+#book .bhead span{color:var(--muted)!important}
+#book .bhead::before,#book .bhead::after{display:none!important}
+#book .v3bm-x{background:rgba(255,255,255,.08)!important;color:var(--text)!important;border:1px solid var(--bk-line)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-theme="light"] #book .v3bm-x{background:rgba(0,0,0,.05)!important}
+/* progress: one slim yellow track, label for the current step only */
+#book .prog{gap:6px!important;padding:0 20px!important;margin:6px 0 14px!important}
+#book .prog li{flex:1}
+#book .prog li i{width:auto!important;height:auto!important;background:none!important;color:transparent!important;font-size:0!important;border:0!important;box-shadow:none!important}
+#book .prog li::before{height:5px!important;border-radius:99px!important;background:var(--bk-card2)!important}
+#book .prog li.on::before,#book .prog li.done::before{background:linear-gradient(90deg,#ffd51b,#ffb800)!important;box-shadow:0 0 12px rgba(255,213,27,.45)}
+/* recap: a compact strip of glass pills */
+#book .v3-recap{gap:6px!important;padding:0 20px!important}
+#book .v3-recap button{background:var(--bk-card)!important;border:1px solid var(--bk-line)!important;color:var(--text)!important;border-radius:99px!important;font-weight:700!important;font-size:12.5px!important;padding:7px 12px!important}
+#book .v3-recap button::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-y);margin-right:7px;vertical-align:1px}
+#book .v3-recap-edit{color:var(--bk-y)!important;font-weight:700!important;font-size:12px!important}
+/* section titles */
+#book .pane .lbl{font:900 20px/1.15 var(--disp)!important;letter-spacing:-.02em;color:var(--text)!important;margin:18px 0 12px!important}
+/* option cards (mode, vehicle, size, payment) */
+#book .opt>span{background:var(--bk-card)!important;border:1.5px solid var(--bk-line)!important;border-radius:20px!important;box-shadow:0 10px 24px -18px rgba(0,0,0,.8)!important;transition:transform .15s,border-color .15s}
+#book .opt:active>span{transform:scale(.98)}
+#book .opt input:checked+span{background:linear-gradient(160deg,rgba(255,213,27,.16),var(--bk-card) 60%)!important;border-color:var(--bk-y)!important;color:var(--text)!important;box-shadow:0 0 0 4px rgba(255,213,27,.12),0 14px 30px -18px rgba(255,213,27,.6)!important}
+#book .opt input:checked+span b{color:var(--text)!important}
+#book .opt input:checked+span small{color:var(--muted)!important}
+#book .opt input:checked+span::after{background:var(--bk-y)!important;color:#111!important}
+/* package rows */
+#book .svcrow,#book .svc{background:var(--bk-card)!important;border-color:var(--bk-line)!important;border-radius:20px!important}
+/* extras */
+#book .addon,#book [class*="xrow"],#book .pane[data-pane="4"] label{border-radius:18px!important}
+/* inputs */
+#book .field:not(#customerPhone),#book .v3ph-num{background:var(--bk-card)!important;border:1.5px solid var(--bk-line)!important;border-radius:16px!important}
+#book .field:focus,#book .v3ph-num:focus-within{border-color:var(--bk-y)!important;box-shadow:0 0 0 4px rgba(255,213,27,.14)!important}
+/* quick dates become date tiles */
+#book .quick{display:flex!important;gap:8px!important;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px!important}
+#book .quick button{flex:0 0 74px!important;display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:10px 0 9px!important;border-radius:18px!important;background:var(--bk-card)!important;border:1.5px solid var(--bk-line)!important;color:var(--muted)!important;font-weight:700!important;font-size:12px!important}
+#book .quick button b{font:900 22px/1 var(--disp);color:var(--text)}
+#book .quick button .v3q-w{font-size:12px;font-weight:700}
+#book .quick button.on,#book .quick button[aria-pressed="true"]{background:var(--bk-y)!important;border-color:var(--bk-y)!important;color:#111!important}
+#book .quick button.on b,#book .quick button[aria-pressed="true"] b{color:#111}
+/* studio card */
+#book .studio{background:linear-gradient(135deg,rgba(255,213,27,.12),var(--bk-card) 55%)!important;border:1px solid rgba(255,213,27,.3)!important;border-radius:20px!important}
+/* bottom bar: floating liquid glass */
+#book .nav2{position:sticky;bottom:10px;z-index:5;margin:18px 0 6px!important;padding:10px!important;border-radius:26px!important;background:rgba(30,31,36,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,213,27,.28)!important;box-shadow:0 18px 40px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme="light"] #book .nav2{background:rgba(255,255,255,.75)!important}
+#book .nav2 .btn{border-radius:99px!important;height:54px!important;font-weight:900!important}
+#book .nav2 .btn.ghost{flex:0 0 54px!important;width:54px!important;padding:0!important;font-size:0!important;background:var(--bk-card2)!important;border:0!important;position:relative}
+#book .nav2 .btn.ghost::before{content:"←";font-size:22px;color:var(--text)}
+#book .nav2 .btn:not(.ghost){background:linear-gradient(180deg,#ffe04d,#ffc800)!important;color:#111!important;box-shadow:0 10px 24px -10px rgba(255,200,0,.8)!important}
+#book .v3-pbar{background:transparent!important;border:0!important}
+/* bill + payment */
+#book .v3-bill,#book .summary{background:var(--bk-card)!important;border:1px solid var(--bk-line)!important;border-radius:22px!important}
+#book .v3-save-bar{border-radius:0 0 22px 22px!important;background:linear-gradient(90deg,rgba(37,211,102,.2),rgba(37,211,102,.06))!important}
+/* extras: no checkbox, an Add pill like a food app */
+#book .v3ad{position:relative;display:grid!important;grid-template-columns:1fr auto!important;gap:4px 12px!important;padding:14px 14px 14px 16px!important;border-radius:20px!important;background:var(--bk-card)!important;border:1.5px solid var(--bk-line)!important}
+#book .v3ad input{position:absolute;opacity:0;pointer-events:none}
+#book .v3ad .addon-name{grid-column:1;grid-row:1 / span 2}
+#book .v3ad .addon-name b{font-size:15.5px;font-weight:800}
+#book .v3ad .v3ad-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+#book .v3ad .v3ad-why{display:flex!important;gap:6px;align-items:flex-start;background:none!important;padding:6px 0 0!important;color:var(--bk-y)!important;font-weight:600}
+#book .v3ad .v3ad-why::before{content:"✦";flex:none}
+#book .v3ad .addon-price{grid-column:2;grid-row:1;align-self:start;font-weight:900;font-size:15px;color:var(--text)}
+#book .v3ad::after{content:"+ ADD";grid-column:2;grid-row:2;align-self:end;justify-self:end;font:900 12.5px/1 var(--body);letter-spacing:.04em;color:#111;background:var(--bk-y);padding:10px 14px;border-radius:12px;box-shadow:0 8px 18px -10px rgba(255,213,27,.9);transition:transform .15s}
+#book .v3ad:has(input:checked){border-color:var(--bk-y)!important;background:linear-gradient(160deg,rgba(255,213,27,.14),var(--bk-card) 60%)!important}
+#book .v3ad:has(input:checked)::after{content:"✓ ADDED";background:transparent;color:var(--bk-y);border:1.5px solid var(--bk-y);box-shadow:none}
+#book .v3ad.off::after{content:"";display:none}
+#book .v3ad-tag{background:linear-gradient(135deg,#ffe14a,#ffb800)!important;color:#111!important;border-radius:99px!important}
+#book .v3ad-h b{font:900 18px var(--disp)!important;letter-spacing:-.02em}
+/* payment choices */
+#book #payOptUpi+*, #book .pane[data-pane="7"] .opt>span{padding:16px!important}
+#book .v3ad:has(input:checked) b,#book .v3ad:has(input:checked) .addon-price{color:var(--text)!important}
+#book .v3ad:has(input:checked) .v3ad-d{color:var(--muted)!important}
+#book .v3ad:has(input:checked) *:not(input){opacity:1!important}
+#book .v3ad:has(input:checked){opacity:1!important;color:var(--text)!important}
+#book .v3-recap{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -20px 4px!important;padding:2px 20px 6px!important}
+#book .v3-recap::-webkit-scrollbar{display:none}
+#book .v3-recap button,#book .v3-recap-edit{flex:none;white-space:nowrap}
+#book #customerPhone{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"] #book .v3ad:has(input:checked)::after{border-color:#d9a800}
+#book #customerPhone{letter-spacing:.02em!important;min-width:0;flex:1}
+#book #date{height:46px!important;font-size:14px!important;margin-top:10px!important}
+#book #slots.v3st .chip>span{background:var(--bk-card);box-shadow:inset 0 0 0 1.5px var(--bk-line)}
+#book #slots.v3st .chip input:checked+span{background:var(--bk-y);color:#111;box-shadow:none}
+#book #slots.v3st .chip input:disabled+span{opacity:.35}
+#book #slots.v3st .chip.v3st-rushc input:not(:checked)+span{box-shadow:inset 0 0 0 1.5px #ffd51b}
+
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -4954,8 +5096,8 @@ const notifyUI = (() => {
     const needInstall = ISIOS && !isApp();
     barEl = document.createElement('div'); barEl.className = "nbar"; barEl.setAttribute('role','region'); barEl.setAttribute('aria-label','Booking updates');
     const t = document.createElement('div'); t.className = "nbar-t";
-    const b = document.createElement('b'); b.textContent = "Get booking updates";
-    const sm = document.createElement('small'); sm.textContent = needInstall ? "Tap Share, then Add to Home Screen, and open MyPod from there to allow notifications." : "Allow notifications to know when your wash starts and when your vehicle is ready.";
+    const b = document.createElement('b'); b.textContent = "Get flash deals and booking updates";
+    const sm = document.createElement('small'); sm.textContent = needInstall ? "Tap Share, then Add to Home Screen, and open MyPod from there to allow notifications." : "Allow notifications for Rush hour deals, and to know when your wash starts and when your vehicle is ready.";
     t.append(b, sm); barEl.appendChild(t);
     if(!needInstall){ const a = document.createElement('button'); a.type = "button"; a.className = "nbar-go"; a.textContent = "Allow"; a.addEventListener('click', () => { ask(); hideBar(); }); barEl.appendChild(a); }
     const x = document.createElement('button'); x.type = "button"; x.className = "nbar-x"; x.setAttribute('aria-label','Dismiss'); x.textContent = "\u00d7";
@@ -8484,7 +8626,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261202205824";
+  window.MYPOD_BUILD = "20261202214530";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -8791,6 +8933,161 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (ph && !ph.readOnly && !ten(ph.value) && p.phone && p.phoneVerified) { ph.value = p.phone; ph.dispatchEvent(new Event('input', { bubbles:true })); }
     var wb = $('waOpt'); try { if (wb && localStorage.getItem('mypod_waopt') === null && p.whatsapp) wb.checked = true; } catch(_){}
   }).observe(pane, { attributes:true, attributeFilter:['hidden'] });
+})();
+
+/* ---------- v3.56 Slot tags (animated stickers), from real data ----------
+   Superfast     the earliest open time on the chosen day
+   Rush hour     today's times inside the Rush hour window, when the chosen package has a Rush hour price right now
+   Most demanded the times booked most often in the last 30 days (server: hotTimes_, at least 3 bookings)
+   1 bay left    drive-through times where one of the two bays is already booked
+   One tag per time. Above the times: the next open time and when the car will be ready. */
+(function(){
+  var box = document.getElementById('slots'); if (!box) return;
+  var last = null;
+  var apiBefore = window.api;
+  if (typeof apiBefore === 'function') window.api = function(action, payload){
+    var out = apiBefore.apply(this, arguments);
+    if (action === 'getSlots' && out && out.then) out.then(function(r){ last = { mode:payload && payload.serviceMode, date:payload && payload.date, r:r }; setTimeout(paint, 0); }, function(){});
+    return out;
+  };
+  var SVG = {
+    fast:'<svg viewBox="0 0 24 24" aria-hidden="true"><g><line class="spd" x1="2" y1="8" x2="6" y2="8"/><line class="spd" x1="1" y1="12" x2="5" y2="12"/><line class="spd" x1="2" y1="16" x2="6" y2="16"/></g><path class="bolt" d="M14 2 7 13h5l-2 9 8-12h-5l2-8z" fill="#fff" stroke="#06240f" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    hot:'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl1" d="M12 22c-4.4 0-7-2.9-7-6.6 0-3.4 2.4-5.2 3.6-8.1.4 1.8 1.5 3 2.6 3.3C11 7 12.4 4.2 15 2c-.3 3.4 4 6.6 4 12 0 4.3-2.8 8-7 8z" fill="#ffd84d"/><path class="fl2" d="M12 22c-2.2 0-3.6-1.5-3.6-3.4 0-2 1.6-3 2.4-4.8.9 1.2 1.2 2 2.6 2.4.3-1 .6-2 1.4-2.8.6 1.6 1.8 2.8 1.8 5 0 2-1.6 3.6-4.6 3.6z" fill="#fff6d6"/><circle class="spark" cx="16" cy="6" r="1"/><circle class="spark" cx="8" cy="7" r=".8"/></svg>',
+    rush:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="btn2" x="10" y="1.5" width="4" height="2.6" rx="1" fill="#111"/><circle cx="12" cy="13" r="8" fill="#fff" stroke="#111" stroke-width="2"/><line class="hand" x1="12" y1="13" x2="12" y2="7.5" stroke="#ff3d2e" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.4" fill="#111"/></svg>',
+    left:'<svg viewBox="0 0 24 24" aria-hidden="true"><g class="bay"><path d="M4 15v-3l2-4h12l2 4v3z" fill="currentColor"/><rect x="3" y="14" width="18" height="4" rx="1.5" fill="currentColor"/><circle cx="7.5" cy="18.5" r="1.8" fill="var(--st-bg)" stroke="currentColor" stroke-width="1.2"/><circle cx="16.5" cy="18.5" r="1.8" fill="var(--st-bg)" stroke="currentColor" stroke-width="1.2"/></g><circle class="dot" cx="19" cy="5" r="2.4"/></svg>'
+  };
+  var TXT = { fast:'Superfast', hot:'Most demanded', rush:'Rush hour', left:'1 bay left' };
+  var mins = function(t){ var m = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(String(t || '')); if (!m) return NaN; var h = +m[1] % 12; if (m[3] === 'PM') h += 12; return h * 60 + (+m[2]); };
+  var fmt = function(x){ var h = Math.floor(x / 60) % 24, m = x % 60; return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h >= 12 ? 'PM' : 'AM'); };
+  var istToday = function(){ return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); };
+  function pkg(){ try { return service(); } catch(_){ return null; } }
+  function rushInfo(){
+    try {
+      if (!window.v3Rush) return null;
+      var n = v3Rush.now(); if (!n || (n.state !== 'live' && n.state !== 'grace')) return null;
+      var p = pkg(); if (!p) return null;
+      var pct = v3Rush.pct(vehicle() + '|' + p.name); if (!pct) return null;
+      var hm = function(x){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(x || '')); return m ? (+m[1]) * 60 + (+m[2]) : -1; };
+      return { pct:pct, from:hm(n.r.from), to:hm(n.r.to), end:n.end };
+    } catch(_){ return null; }
+  }
+  var timer = 0;
+  function paint(){
+    var chips = [].slice.call(box.querySelectorAll('label.chip'));
+    var old = box.parentNode.querySelector('.v3st-bar'); if (old) old.remove();
+    var oldR = box.parentNode.querySelector('.v3st-rbar'); if (oldR) oldR.remove();
+    clearInterval(timer);
+    if (!chips.length) { box.classList.remove('v3st'); return; }
+    box.classList.add('v3st');
+    var date = (document.getElementById('date') || {}).value || '';
+    var r = last && last.r && last.date === date ? last.r : null;
+    var hot = (r && r.hot) || [], left = {};
+    ((r && r.slots) || []).forEach(function(s){ left[s.time] = s.left; });
+    var drive = (function(){ try { return mode() === 'Drive-through'; } catch(_){ return true; } })();
+    var rush = date === istToday() ? rushInfo() : null;
+    var open = chips.filter(function(c){ var i = c.querySelector('input'); return i && !i.disabled; });
+    chips.forEach(function(c){ var t = c.querySelector('.v3st-t'); if (t) t.remove(); var p = c.querySelector('.v3st-p'); if (p) p.remove(); c.classList.remove('v3st-rushc'); c.removeAttribute('data-tag'); });
+    open.forEach(function(c, i){
+      var t = c.querySelector('input').value, m = mins(t), k = '';
+      if (i === 0) k = 'fast';
+      else if (rush && m >= rush.from && m < rush.to) k = 'rush';
+      else if (hot.indexOf(t) >= 0) k = 'hot';
+      else if (drive && left[t] === 1) k = 'left';
+      if (!k) return;
+      var tag = document.createElement('i'); tag.className = 'v3st-t v3st-' + k; tag.innerHTML = SVG[k] + '<b>' + TXT[k] + '</b>';
+      c.appendChild(tag); c.setAttribute('data-tag', k);
+      c.querySelector('input').setAttribute('aria-label', t + ', ' + TXT[k]);
+      if (k === 'rush') { c.classList.add('v3st-rushc'); var p = document.createElement('small'); p.className = 'v3st-p'; p.textContent = rush.pct + '% off'; c.querySelector('span').appendChild(p); }
+    });
+    if (open.length) {
+      var f = open[0].querySelector('input').value, p = pkg(), dur = (p && +p.dur) || 40;
+      var bar = document.createElement('div'); bar.className = 'v3st-bar';
+      var today = date === istToday();
+      bar.innerHTML = '<i class="v3st-dot" aria-hidden="true"></i><span></span>';
+      bar.lastChild.innerHTML = drive
+        ? '<b>' + (today ? 'Next free bay: ' : 'First free bay: ') + f + '.</b> Your car is ready by ' + fmt(mins(f) + dur) + '.'
+        : '<b>' + (today ? 'Next free visit: ' : 'First free visit: ') + f + '.</b> Our crew comes to your door.';
+      box.parentNode.insertBefore(bar, box);
+    }
+    if (rush) {
+      var rb = document.createElement('div'); rb.className = 'v3st-rbar'; rb.innerHTML = '<span>Rush hour price on this booking ends in</span><b>--:--:--</b>';
+      box.after(rb);
+      var tick = function(){ var s = Math.max(0, Math.round((rush.end - Date.now()) / 1000)); rb.lastChild.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function(x){ return String(x).padStart(2, '0'); }).join(':'); if (!s) { clearInterval(timer); setTimeout(paint, 2500); } };
+      tick(); timer = setInterval(tick, 1000);
+    }
+  }
+  var queued = 0;
+  new MutationObserver(function(){ if (!queued) queued = setTimeout(function(){ queued = 0; paint(); }, 0); }).observe(box, { childList:true });
+  document.addEventListener('v3rush', function(){ if (box.querySelector('.chip')) paint(); });
+})();
+
+/* ---------- v3.57 Booking form look: date tiles ("Tomorrow" over a big "3") ---------- */
+(function(){
+  var q = document.getElementById('quickDates'); if (!q) return;
+  function tiles(){
+    q.querySelectorAll('button').forEach(function(b){
+      if (b.querySelector('.v3q-d')) return;
+      var m = /^(.*?)\s*(\d{1,2})$/.exec(b.textContent.trim()); if (!m) return;
+      b.innerHTML = '<span class="v3q-w"></span><b class="v3q-d"></b>';
+      b.firstChild.textContent = m[1]; b.lastChild.textContent = m[2];
+    });
+  }
+  tiles();
+  new MutationObserver(tiles).observe(q, { childList:true, subtree:true, characterData:true });
+})();
+
+/* ---------- v3.58 Flash notifications: register this phone with Firebase Cloud Messaging ----------
+   When notifications are allowed (the site's existing "Get booking updates" prompts), the phone is registered so MyPod
+   can send Rush hour deals, offers and "your car is ready". A signed-in or verified customer's phone is linked to their
+   mobile number. Re-registered once a week, and right after sign-in. */
+(function(){
+  if (!('serviceWorker' in navigator) || !('Notification' in window) || !/^https:$/.test(location.protocol)) { window.v3Push = { on:false }; return; }
+  var FB = { apiKey:"AIzaSyB0J7d0hKP2oEQuJEhFcQPwTgCfTGnEFDw", authDomain:"mypod-studio.firebaseapp.com", projectId:"mypod-studio",
+             storageBucket:"mypod-studio.firebasestorage.app", messagingSenderId:"57687610461", appId:"1:57687610461:web:d94268c360c09c6e7b29b4" };
+  var SDK = "https://www.gstatic.com/firebasejs/10.14.1/", KEY = 'mypod_push', loading = null, busy = false;
+  function script(src){ return new Promise(function(ok, no){ if (document.querySelector('script[src="' + src + '"]')) return ok(); var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = function(){ no(new Error('load')); }; document.head.appendChild(s); }); }
+  function fb(){
+    if (!loading) loading = (window.v3Phone && v3Phone.fb ? v3Phone.fb() : script(SDK + 'firebase-app-compat.js').then(function(){ if (!firebase.apps.length) firebase.initializeApp(FB); }))
+      .then(function(){ return script(SDK + 'firebase-messaging-compat.js'); })
+      .then(function(){ if (!firebase.apps.length) firebase.initializeApp(FB); return firebase; })
+      .catch(function(e){ loading = null; throw e; });
+    return loading;
+  }
+  function saved(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(_){ return null; } }
+  function sessTok(){
+    try { var s = acct.info().sess; if (s && s.token) return s.token; } catch(_){}
+    try { var k = window.v3Phone && v3Phone.kept && v3Phone.kept(); if (k && k.t) return k.t; } catch(_){}
+    return '';
+  }
+  function register(force){
+    if (busy || Notification.permission !== 'granted') return Promise.resolve(false);
+    var who = sessTok(), s = saved();
+    if (!force && s && s.who === who && Date.now() - s.at < 7 * 864e5) return Promise.resolve(true);
+    busy = true;
+    return fb().then(function(){ return firebase.messaging.isSupported ? firebase.messaging.isSupported() : true; })
+      .then(function(ok){ if (!ok) throw new Error('unsupported'); return navigator.serviceWorker.ready; })
+      .then(function(reg){ return firebase.messaging().getToken({ serviceWorkerRegistration:reg }); })
+      .then(function(t){ if (!t) throw new Error('no token'); return api('savePush', { pushToken:t, token:who }).then(function(){ try { localStorage.setItem(KEY, JSON.stringify({ t:t.slice(-12), who:who, at:Date.now() })); } catch(_){} return true; }); })
+      .catch(function(){ return false; })
+      .then(function(x){ busy = false; return x; });
+  }
+  /* the site already asks for notification permission; register as soon as it is given */
+  var askBefore = Notification.requestPermission && Notification.requestPermission.bind(Notification);
+  if (askBefore) Notification.requestPermission = function(){
+    var p = askBefore.apply(null, arguments);
+    if (p && p.then) p.then(function(r){ if (r === 'granted') setTimeout(function(){ register(true); }, 300); });
+    return p;
+  };
+  /* sign-in links the phone to the customer */
+  var apiBefore = window.api;
+  if (typeof apiBefore === 'function') window.api = function(action){
+    var out = apiBefore.apply(this, arguments);
+    if (/^(phoneLogin|verifyOtp)$/.test(action) && out && out.then) out.then(function(){ setTimeout(function(){ register(true); }, 1200); }, function(){});
+    return out;
+  };
+  setTimeout(function(){ register(false); }, 6000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) register(false); });
+  window.v3Push = { on:true, register:register };
 })();
 
 </script></body></html>
