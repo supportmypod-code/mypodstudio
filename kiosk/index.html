@@ -485,6 +485,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="group">
         <h4>1 · Who are you?</h4>
         <div class="staffgrid" id="aStaff"></div>
+        <p class="note" id="aStaffMsg" role="status" aria-live="polite"></p>
         <p class="note" id="aSyncMsg" role="status" aria-live="polite"></p>
         <form class="addrow" id="aAdd" novalidate>
           <input id="aName" placeholder="Add staff name" autocomplete="off" aria-label="New staff name" maxlength="28">
@@ -1134,8 +1135,21 @@ function persist(){
   while(!wr(KEY,shifts)&&n<80){n++;var o=shifts.slice().sort(function(a,b){return a.inTs-b.inTs}).filter(function(s){return s.inPhoto||s.outPhoto})[0];if(!o)break;delete o.inPhoto;delete o.outPhoto}
 }
 
+/* what happened on the last staff-list load, shown on screen so a problem can be seen on the iPad itself */
+var staffState='idle',staffErr='',staffAt=0;
+function staffMsg(){
+  var m=$('aStaffMsg');if(!m)return;
+  var retry=' <button class="btn" type="button" id="aRetry" style="min-height:40px;padding:8px 14px;font-size:14px;margin-left:6px">Retry</button>';
+  if(staffState==='loading'){m.className='note';m.innerHTML='Loading the staff list from the Google Sheet…';return}
+  if(staffState==='nosend'){m.className='note bad';m.innerHTML='The sync script did not start on this iPad, so the staff list cannot load. Reload the page.'+retry;return}
+  if(staffState==='reject'){m.className='note bad';m.innerHTML='The Google Sheet refused the staff list: '+esc(staffErr||'no reason given')+'. Check that KIOSK_KEY in this page matches the Apps Script, and that the script has a getStaff action.'+retry;return}
+  if(staffState==='fail'){m.className='note bad';m.innerHTML='Could not reach the Google Sheet for the staff list. Check the iPad\'s Wi-Fi. It tries again every minute.'+(staff.length?' Showing the names saved on this iPad.':'')+retry;return}
+  if(staffState==='empty'){m.className='note bad';m.innerHTML='The Google Sheet answered, but its Staff tab has no names. Add a row there (or add a name below).'+retry;return}
+  m.className='note';m.innerHTML=staffState==='ok'?'Staff list updated '+esc(tm(staffAt))+'.':'';
+}
 function renderStaff(){
-  if(!staff.length){$('aStaff').innerHTML='<p class="note">No staff yet. Add a name below, or add a row in the Staff tab of the Google Sheet.</p>';return}
+  staffMsg();
+  if(!staff.length){$('aStaff').innerHTML='<p class="note">No staff on this iPad yet.</p>';return}
   $('aStaff').innerHTML=uniqByName(staff).map(function(s){var st=status(s.id);
     return '<div role="button" tabindex="0" class="stf" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'"><span class="av">'+esc(ini(s.name))+'</span><span class="who"><b>'+esc(s.name)+'</b><small>'+esc(s.role)+'</small></span><span class="chip '+(st.k==='in'?'in':'')+'">'+esc(st.t)+'</span></div>'}).join('');
 }
@@ -1261,7 +1275,7 @@ var loadingOpenAttendance=false;
 function loadOpenAttendance(){
   if(loadingOpenAttendance||!window.MPSEND)return;
   loadingOpenAttendance=true;
-  window.MPSEND({action:'getOpenAttendance',kioskKey:window.MPKEY,website:''},20000,function(st,d){
+  window.MPSEND({action:'getOpenAttendance',kioskKey:window.MPKEY,website:''},45000,function(st,d){
     loadingOpenAttendance=false;
     if(st==='ok'&&d&&Object.prototype.toString.call(d.shifts)==='[object Array]'){
       $('aSyncMsg').textContent='';
@@ -1273,15 +1287,21 @@ function loadOpenAttendance(){
   });
 }
 function loadStaff(){
-  if(!window.MPSEND||loadingStaff)return;loadingStaff=true;
-  window.MPSEND({action:'getStaff',kioskKey:window.MPKEY,website:''},20000,function(st,d){
+  if(!window.MPSEND){staffState='nosend';staffMsg();return}
+  if(loadingStaff)return;loadingStaff=true;
+  if(!staff.length||staffState!=='ok'){staffState='loading';staffMsg()}
+  window.MPSEND({action:'getStaff',kioskKey:window.MPKEY,website:''},45000,function(st,d){
     loadingStaff=false;
     if(st==='ok'&&d&&Object.prototype.toString.call(d.staff)==='[object Array]'){
-      mergeStaff(d.staff.map(function(x){return {id:String(x.id),name:String(x.name),role:String(x.role||'Staff')}}));
+      mergeStaff(d.staff.filter(function(x){return x&&x.name}).map(function(x){return {id:String(x.id),name:String(x.name),role:String(x.role||'Staff')}}));
       wr(SKEY,staff);
       if(sel&&!sb(sel))closeCam();
-      renderStaff();
+      staffState=d.staff.length?'ok':'empty';staffAt=Date.now();
     }
+    else if(st==='ok'){staffState='reject';staffErr='the reply had no staff list in it'}
+    else if(st==='reject'){staffState='reject';staffErr=(d&&d.message)||''}
+    else staffState='fail';
+    renderStaff();
     loadOpenAttendance();
   });
 }
@@ -1355,6 +1375,7 @@ function confirmMark(){
 $('att').addEventListener('click',function(e){
   var t=e.target,b=t.closest('.stf');
   if(b){openCam(b.dataset.id);return}
+  if(t.closest('#aRetry')){loadStaff();return}
   if(t.closest('#aSnap')){snap();return}
   if(t.closest('#aCbX')){closeCam();return}
 });
