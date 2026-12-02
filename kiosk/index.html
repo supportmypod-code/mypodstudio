@@ -420,6 +420,14 @@ body{background-image:none}
 .fullnote{border:2px solid #ffd51b;border-radius:14px;padding:18px 20px;margin-top:6px;background:#13161a}
 .fullnote b{display:block;font-size:28px;line-height:1.15;color:#ffd51b}
 .fullnote p{margin:8px 0 0;color:#c3c8ce;font-size:16px}
+/* sync indicator: bookings saved on this iPad but not yet in the Google Sheet */
+.khr{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.syncb{margin-right:12px;padding:8px 12px;border-radius:999px;font:600 13px 'JetBrains Mono',Menlo,Courier,monospace;color:#f5c542;border:1px solid rgba(245,197,66,.5);background:rgba(245,197,66,.1)}
+.syncb.bad{color:#ff6b6b;border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.1)}
+.syncrow{border-top:1px solid #2a2d31;padding:10px 0;font-size:15px}
+.syncrow b{display:block;font-size:16px}
+.syncrow small{display:block;color:#9aa1a9}
+.syncrow .why{color:#ff6b6b}
 /* per-panel add-ons: quantity stepper inside the tile */
 .price small{font:500 12px 'JetBrains Mono',Menlo,Courier,monospace;color:#9aa1a9;letter-spacing:0}
 .tile>.qty{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:12px 0 0}
@@ -463,7 +471,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   </div>
 
   <section id="kiosk" class="kiosk" aria-label="Customer kiosk">
-    <div class="khead"><div class="logo"><i></i>MyPod <span>Detailing</span></div><div class="clock" id="kclock"></div></div>
+    <div class="khead"><div class="logo"><i></i>MyPod <span>Detailing</span></div><div class="khr"><button class="syncb" id="syncb" data-a="syncinfo" hidden></button><div class="clock" id="kclock"></div></div></div>
+    <div id="syncbox" class="cb" hidden role="dialog" aria-modal="true" aria-labelledby="syncT">
+      <div class="cbi">
+        <h3 id="syncT">Bookings not in the Google Sheet yet</h3>
+        <div id="synclist"></div>
+        <div class="caprow"><button class="btn pri" type="button" data-a="syncnow">Send again now</button><button class="btn" type="button" data-a="syncx">Close</button></div>
+      </div>
+    </div>
     <div class="rail" id="rail"></div>
     <div class="screen" id="screen"></div>
     <div class="kfoot" id="foot"></div>
@@ -569,6 +584,9 @@ function nextToken(){
   var d=ymd(new Date()),o=null;
   try{o=JSON.parse(localStorage.getItem(TKEY)||'null')}catch(e){}
   var n=(o&&o.d===d&&o.n>0)?o.n+1:1;
+  /* also count today's bookings already in the Google Sheet (plus any still waiting on this iPad), so a second device,
+     a reload in Private Browsing, or cleared Safari data never hands out a token that was already used today */
+  if(SB.ready&&SB.date===d)n=Math.max(n,(SB.count||0)+localToday()+1);
   try{localStorage.setItem(TKEY,JSON.stringify({d:d,n:n}))}catch(e){}
   return 'A'+n;
 }
@@ -799,6 +817,9 @@ function onTap(e){
   else if(a==='vt'){if(S.vt!==v){S.vt=v;S.size=null;S.sel={}}render()}
   else if(a==='size'){S.size=v;S.sel={};render()}
   else if(a==='noop'){}
+  else if(a==='syncinfo'){syncList();$('syncbox').hidden=false}
+  else if(a==='syncx'){$('syncbox').hidden=true}
+  else if(a==='syncnow'){var rj=rejGet();if(rj.length){rejSet([]);qSet(qGet().concat(rj.map(function(x){delete x.error;return x})))}badge();syncQueue()}  /* the sheet ignores a repeated Booking ID, so a resend never makes a second row */
   else if(a==='svc'){if(S.sel[v])delete S.sel[v];else S.sel[v]=1;S.slot=null;S.startNow=false;render()}
   else if(a==='qty'){var qs=svById(v);if(!qs)return;var qn=Math.max(0,Math.min(MAXQ,qty(qs)+(parseInt(b.dataset.d,10)||0)));if(qn)S.sel[v]=qn;else delete S.sel[v];S.slot=null;S.startNow=false;render()}
   else if(a==='slot'){S.slot=v;S.startNow=false;render()}
@@ -978,7 +999,24 @@ function qGet(){return MEMQ.slice()}
 function qSet(a){MEMQ=a.slice();try{localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
 function rejGet(){return MEMR.slice()}
 function rejSet(a){MEMR=a.slice();try{localStorage.setItem(REJKEY,JSON.stringify(a))}catch(e){}}
-function badge(){}
+/* Shows staff, in the kiosk header, how many bookings are still only on this iPad, and any the sheet refused. */
+var lastSyncErr='',lastSyncAt=0;
+function badge(){
+  var b=$('syncb');if(!b)return;
+  var w=qGet().length,r=rejGet().length;
+  if(!w&&!r){b.hidden=true;if(!$('syncbox').hidden)$('syncbox').hidden=true;return}
+  b.hidden=false;b.className='syncb'+(r?' bad':'');
+  b.textContent=(w?w+' waiting to sync':'')+(w&&r?' · ':'')+(r?r+' not saved':'');
+  if(!$('syncbox').hidden)syncList();
+}
+function syncList(){
+  var row=function(x,why){return '<div class="syncrow"><b>'+esc(x.token||'')+' · '+esc(x.customerName||'')+' · '+esc(x.customerPhone||'')+'</b><small>'+esc(x.date||'')+' '+esc(x.time||'')+' · '+esc(x.serviceName||'')+' · ₹'+MP.grp(Number(x.price)||0)+'</small>'+(why?'<small class="why">'+esc(why)+'</small>':'')+'</div>'};
+  var w=qGet(),r=rejGet(),h='';
+  if(w.length)h+='<p class="cbw">'+w.length+' booking'+(w.length>1?'s are':' is')+' saved on this iPad and will be sent automatically.'+(lastSyncErr?' Last try: '+esc(lastSyncErr)+(lastSyncAt?' ('+MP.time(lastSyncAt)+')':'')+'.':'')+'</p>'+w.map(function(x){return row(x,'')}).join('');
+  if(r.length)h+='<p class="cbw" style="margin-top:14px">The Google Sheet refused '+r.length+' booking'+(r.length>1?'s':'')+'. The reason is in red. "Send again" retries them.</p>'+r.map(function(x){return row(x,x.error||'refused')}).join('');
+  h+='<p class="note">Do not clear Safari data on this iPad while bookings are waiting, or they will be lost.</p>';
+  $('synclist').innerHTML=h;
+}
 var TRANSIENT=/lock|timeout|try again|too many times|quota|service invoked/i;
 function classify(d){
   if(d&&d.ok===true)return 'ok';
@@ -1037,14 +1075,15 @@ function syncQueue(){
   var rec=q[0],id=rec.bookingId;
   postOne(rec,function(st,d){
     syncing=false;
-    if(st==='ok'){qSet(qGet().filter(function(r){return r.bookingId!==id}));if(SB.ready&&d&&!d.duplicate&&rec.date===SB.date)SB.count++;syncQueue()}
+    lastSyncAt=new Date().getTime();
+    if(st==='ok'){lastSyncErr='';qSet(qGet().filter(function(r){return r.bookingId!==id}));if(SB.ready&&d&&!d.duplicate&&rec.date===SB.date)SB.count++;badge();syncQueue()}
     else if(st==='reject'){
       rec.error=(d&&d.message)||'rejected';
       rejSet(rejGet().concat([rec]));
       qSet(qGet().filter(function(r){return r.bookingId!==id}));   /* a bad booking must never block the ones behind it */
-      syncQueue();
+      badge();syncQueue();
     }
-    else badge();
+    else{lastSyncErr=(d&&d.message)?String(d.message):'no reply from the Google Sheet (check Wi-Fi)';badge()}
   });
 }
 setInterval(syncQueue,30000);
@@ -1099,6 +1138,8 @@ var shifts=ld(KEY,null)||[];
 (function(){
   var ns=staff.filter(function(s){return !(DEMO[s.id]&&DEMO[s.id]===s.name)});
   var nh=shifts.filter(function(r){return !r.sample&&!DEMO[r.staffId]});
+  /* old versions kept every selfie in this list; they are already uploaded, so drop them to free the iPad's storage */
+  nh.forEach(function(r){delete r.inPhoto;delete r.outPhoto});
   if(ns.length!==staff.length||nh.length!==shifts.length){staff=ns;shifts=nh}
   /* profiles added on this device before staff moved to the Google Sheet are sent up once */
   if(!ld(MK,0)){
@@ -1366,7 +1407,8 @@ function confirmMark(){
   stamp(s.name,type,now);
   var photo=$('aCv').toDataURL('image/jpeg',.6);
   var rec=op;
-  if(op){op.outTs=now;op.outPhoto=photo}else{rec={id:'h'+now,staffId:s.id,name:s.name,role:s.role,inTs:now,outTs:null,inPhoto:photo};shifts.push(rec)}
+  /* the selfie goes to Google Drive through the photo queue only; it is not kept in the shift list, which used to fill the iPad's storage */
+  if(op){op.outTs=now}else{rec={id:'h'+now,staffId:s.id,name:s.name,role:s.role,inTs:now,outTs:null};shifts.push(rec)}
   persist();enqueue(type,rec);enqueuePhoto(type,rec,photo);
   flash={t:s.name+(op?' checked out':' checked in'),s:(op?'Exit':'Entry')+' recorded at '+tms(now)+(op?' · '+hrs(now-op.inTs)+' on shift':''),img:photo};
   closeCam();renderAll();
