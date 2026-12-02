@@ -8154,6 +8154,15 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   var SDK = "https://www.gstatic.com/firebasejs/10.14.1/", KEEP = "mypod_vphone", DAYS = 29;
   var pane = document.querySelector('.pane[data-pane="6"]'), phone = document.getElementById('customerPhone');
   if (!pane || !phone) return;
+  /* OTP switch. false = the booking works as before OTP (name, mobile, email; no SMS code). Set true to turn OTP back on
+     (and set REQUIRE_PHONE_OTP = true in Code.gs). The promo code stays on the payment page either way. */
+  var OTP_ON = true;
+  if (!OTP_ON) {
+    var cr0 = pane.querySelector('.couponrow'); if (cr0) cr0.style.display = 'none';
+    ['couponHint', 'couponMsg'].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    window.v3Phone = { on:false };
+    return;
+  }
   var $ = function(id){ return document.getElementById(id); };
   var ten = function(v){ return String(v || '').replace(/\D/g, '').slice(-10); };
 
@@ -8392,6 +8401,54 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (b.review && b.review.rating) showDone(b.review); else showForm(null);
     return box;
   };
+})();
+
+/* ---------- v3.51 Keep the home-screen app up to date ----------
+   The installed app stays open in the background, so coming back to it does not load the page again. When the app
+   comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
+   If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
+(function(){
+  window.MYPOD_BUILD = "20261202122554";
+  if (!/^https?:$/.test(location.protocol)) return;
+  /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
+  try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
+  var pending = false, target = '', last = 0, hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+
+  function busy(){
+    try { if (window.v3Booking && v3Booking.isOpen && v3Booking.isOpen()) return true; } catch(_){}
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    var dl = document.querySelectorAll('dialog[open], [aria-modal="true"]');   // any popup that is actually on screen
+    for (var i = 0; i < dl.length; i++) { var r = dl[i].getBoundingClientRect(), cs = getComputedStyle(dl[i]); if (r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.05) return true; }
+    return false;
+  }
+  function reloadSoon(){
+    pending = true;
+    if (document.hidden || busy()) return;          // try again when it is safe
+    pending = false;
+    /* never loop: one reload per new version (GitHub can serve the old page for a few minutes) */
+    try { if (target && sessionStorage.getItem('mypod_upd') === target) return; sessionStorage.setItem('mypod_upd', target || 'sw'); } catch(_){}
+    if (target) location.replace(location.pathname + '?v=' + target + location.hash); else location.reload();
+  }
+  function check(force){
+    var now = Date.now();
+    if (!force && now - last < 60000) return;      // at most once a minute
+    last = now;
+    if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(function(r){ if (r) r.update().catch(function(){}); }).catch(function(){});
+    fetch(location.pathname + '?v=' + now, { cache: 'no-store', credentials: 'same-origin' })
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(t){
+        var m = /MYPOD_BUILD = "(\d{14})"/.exec(t || '');
+        if (m && m[1] !== window.MYPOD_BUILD && /^\d{14}$/.test(window.MYPOD_BUILD) && m[1] > window.MYPOD_BUILD) { target = m[1]; reloadSoon(); }
+      }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { if (pending) reloadSoon(); else check(); } });
+  addEventListener('pageshow', function(e){ if (e.persisted) check(true); });
+  setInterval(function(){ if (pending) reloadSoon(); else if (!document.hidden) check(); }, 20 * 60000);
+  setInterval(function(){ if (pending) reloadSoon(); }, 15000);
+  /* a new service worker took over: load the new page once it is safe (not on the very first install) */
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', function(){ if (hadController) reloadSoon(); hadController = true; });
+  setTimeout(function(){ check(true); }, 8000);
 })();
 
 </script></body></html>
