@@ -814,6 +814,51 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .tn-seg button.on{background:var(--y);border-color:var(--y);color:#07080a}
 .tn-seg button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 
+/* v2.40 Flash notifications */
+.pu-sh{display:flex;flex-direction:column;gap:12px}
+.pu-sh .field{width:100%;box-sizing:border-box}
+.pu-sh textarea.field{resize:vertical;font:inherit;font-size:14px}
+.pu-lead{margin:-6px 0 2px;font-size:13px}
+.pu-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pu-stats div{padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.pu-stats b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.pu-stats small{color:var(--muted);font-size:12px}
+.pu-conn{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid rgba(255,213,27,.45);background:rgba(255,213,27,.08)}
+.pu-conn ol{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--muted)}
+.pu-tpl,.pu-aud{display:flex;flex-wrap:wrap;gap:6px}
+.pu-aud .fchip small{opacity:.7;font-weight:700;margin-left:4px}
+.pu-tip{font-size:12px;margin:4px 0 0}
+.pu-pv .lb{display:block;margin-bottom:6px}
+.pu-lock{padding:16px 10px;border-radius:20px;background:radial-gradient(120% 90% at 20% 0%,#3b2f0b,transparent 60%),radial-gradient(90% 70% at 100% 100%,#0f3b25,transparent 60%),#0c0c0e}
+.pu-n{display:flex;gap:11px;padding:12px 13px;border-radius:20px;background:rgba(48,48,52,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff}
+.pu-n>div{flex:1;min-width:0}
+.pu-nh{display:flex;justify-content:space-between;gap:8px}
+.pu-nh b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu-nh em{font-style:normal;font-size:12px;color:rgba(255,255,255,.55)}
+.pu-n p{margin:2px 0 0;font-size:14px;line-height:1.3;color:rgba(255,255,255,.9);overflow-wrap:anywhere}
+.pu-app{flex:none;position:relative;width:36px;height:36px;border-radius:9px;background:#ffd51b}
+.pu-app i{position:absolute;left:8px;top:19px;width:5px;height:5px;background:#111;border-radius:1px}
+.pu-app b{position:absolute;left:15px;top:11px;width:14px;height:13px;border:4px solid #111;border-radius:3px;box-sizing:border-box}
+.pu-test{display:flex;gap:8px}
+.pu-test .field{flex:1}
+.pu-go{width:100%;height:52px;font-size:16px}
+.pu-h{margin:10px 0 0;font-size:16px}
+.pu-auto{display:flex;flex-direction:column;gap:8px}
+.pu-sw{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.pu-sw input{position:absolute;opacity:0;pointer-events:none}
+.pu-tg{flex:none;position:relative;width:42px;height:24px;border-radius:99px;background:var(--line);transition:background .2s;margin-top:2px}
+.pu-tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.pu-sw input:checked+.pu-tg{background:#25d366}
+.pu-sw input:checked+.pu-tg::after{transform:translateX(18px)}
+.pu-sw input:focus-visible+.pu-tg{outline:2px solid var(--y);outline-offset:2px}
+.pu-sw b{display:block;font-size:14px}.pu-sw small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.pu-log{display:flex;flex-direction:column;gap:6px}
+.pu-li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.pu-li b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu-li small{grid-column:1;color:var(--muted);font-size:12px}
+.pu-li span{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;font-weight:800;color:#25d366;white-space:nowrap}
+.linkbtn{border:0;background:none;color:var(--y);font:inherit;font-weight:700;cursor:pointer;padding:0}
+
 </style>
 </head>
 <body>
@@ -1935,13 +1980,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services","push"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -2539,6 +2584,7 @@ const MORE_ICON = {
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   quotes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
   notice:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+  push:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M13.5 6.5 10 12h3l-1.5 5 4-6.5h-3l1-4z"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2562,6 +2608,7 @@ function vMore2(){
       moreTile("team","tmopen","Team","People and permissions")+
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
+      (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
       moreTile("theme","theme","Theme",th)+
       moreTile("refresh","refresh","Refresh","Get the latest bookings")+
@@ -3034,6 +3081,124 @@ function demoNotice(action, p){
 document.addEventListener("input", e => { if(e.target.closest && e.target.closest("#tnf")) tnPreview(); });
 document.addEventListener("change", e => { if(e.target.closest && e.target.closest("#tnf")) tnPreview(); });
 
+/* ============ v2.40 Flash notifications: offers and alerts to customers' phones (More > Flash notifications) ============ */
+const PU_AUD = [["all","Everyone"],["customers","Customers"],["lapsed","Not booked 21+ days"],["new","Never booked"]];
+const PU_LINK = [["book","Book now"],["services","Services and prices"],["home","Home page"],["bookings","My bookings"]];
+const PU_TPL = [
+  ["Rush hour", "⚡ 20% OFF till 4 PM ⚡", "Rush hour at MyPod: washes at a lower price until 4 PM. Tap to book."],
+  ["Sunny day", "☀️ Perfect wash weather", "Your car can be ready in 40 minutes. Tap to pick a time."],
+  ["After rain", "🌧️ Rain's gone. Your car's next!", "Wash off the mud today. Doorstep or drive-through, from ₹550."],
+  ["Weekend", "🚗 Weekend shine, {name}?", "Book Saturday or Sunday now, the best times go first."],
+  ["Win-back", "{name}, it's been 3 weeks 👀", "Your car misses its shine. Book again in 2 taps."]
+];
+function puIcon(){ return '<span class="pu-app" aria-hidden="true"><i></i><b></b></span>'; }
+async function puLoad(){
+  try { const d = await api("adminPushInfo", {}); S.pu = Object.assign(S.pu || {}, { info:d }); }
+  catch(err){ S.pu = Object.assign(S.pu || {}, { info:null, err:err.message }); }
+}
+async function puOpen(){
+  S.pu = S.pu || {}; S.pu.draft = S.pu.draft || { title:"", body:"", audience:"all", link:"book" };
+  puPaint(true);
+  await puLoad(); puPaint();
+}
+function puPaint(loading){
+  const P = S.pu || {}, d = P.info, f = P.draft, own = (S.sess||{}).role === "owner" || !S.sess;
+  const n = k => d && d.audience ? d.audience[k] : 0;
+  const seg = (v, l) => '<button type="button" class="fchip" data-act="puaud" data-v="'+v+'" aria-pressed="'+(f.audience===v)+'">'+l+(d ? ' <small>'+n(v)+'</small>' : '')+'</button>';
+  const sw = (k, t, s) => '<label class="pu-sw"><input type="checkbox" data-pucfg="'+k+'"'+(d && d.cfg && d.cfg[k] ? ' checked' : '')+(d ? '' : ' disabled')+'><span class="pu-tg" aria-hidden="true"></span><span><b>'+t+'</b><small>'+s+'</small></span></label>';
+  let h = '<div class="scrim" data-act="closeScrim"><form class="sheet pu-sh" id="puf" autocomplete="off"><h2>Flash notifications</h2>'+
+    '<p class="muted pu-lead">Send offers and alerts to customers who allowed notifications in the MyPod app. They appear on the lock screen, like Swiggy\'s.</p>';
+  if (loading && !d) h += '<p class="muted">Loading…</p>';
+  else if (!d) h += '<p class="muted">'+esc(P.err || "Could not load.")+'</p>';
+  else {
+    h += '<div class="pu-stats"><div><b>'+d.devices+'</b><small>'+(d.devices===1?'phone':'phones')+' can get notifications</small></div><div><b>'+d.linked+'</b><small>linked to a customer</small></div></div>';
+    if (!d.connected) {
+      h += '<div class="card pu-conn"><b>Connect Firebase first</b><ol><li>Open the Firebase console, project <b>mypod-studio</b>.</li><li>Project settings (gear) &gt; <b>Service accounts</b> &gt; <b>Generate new private key</b>. A .json file downloads.</li><li>Open that file, copy everything, and paste it here.</li></ol>'+
+        (own ? '<textarea class="field" id="pu_sa" rows="4" placeholder=\'{ "type": "service_account", ... }\'></textarea><button type="button" class="btn pri" data-act="puconnect">Connect Firebase</button>' : '<p class="muted">Only the owner can connect Firebase.</p>')+'</div>';
+    }
+    h += '<div><label class="lb">Quick start</label><div class="pu-tpl">'+PU_TPL.map((t, i) => '<button type="button" class="fchip" data-act="putpl" data-v="'+i+'">'+t[0]+'</button>').join("")+'</div></div>'+
+      '<div><label class="lb" for="pu_t">Title</label><input class="field" id="pu_t" maxlength="70" value="'+esc(f.title)+'" placeholder="⚡ 20% OFF till 4 PM ⚡"></div>'+
+      '<div><label class="lb" for="pu_b">Message</label><textarea class="field" id="pu_b" rows="2" maxlength="160" placeholder="Rush hour at MyPod: Basic Wash ₹480. 2 bays free right now.">'+esc(f.body)+'</textarea>'+
+        '<small class="muted pu-tip">Type {name} for the customer\'s first name. Customers we do not know see "there".</small></div>'+
+      '<div><label class="lb">Send to</label><div class="pu-aud">'+PU_AUD.map(a => seg(a[0], a[1])).join("")+'</div></div>'+
+      '<div><label class="lb" for="pu_l">Opens</label><select class="field" id="pu_l">'+PU_LINK.map(l => '<option value="'+l[0]+'"'+(f.link===l[0]?' selected':'')+'>'+l[1]+'</option>').join("")+'</select></div>'+
+      '<div class="pu-pv"><span class="lb">Preview</span><div class="pu-lock"><div class="pu-n">'+puIcon()+'<div><div class="pu-nh"><b id="pu_pt"></b><em>now</em></div><p id="pu_pb"></p></div></div></div></div>'+
+      '<p class="muted pu-tip">Offers reach a phone at most '+d.maxPerDay+' times a day, so customers do not switch notifications off.'+(d.offerHours ? '' : ' <b>It is outside 9 AM to 9 PM now: think about sending later.</b>')+'</p>'+
+      '<div class="pu-test"><input class="field" id="pu_tp" inputmode="numeric" maxlength="10" placeholder="Your mobile, for a test"><button type="button" class="btn sm" data-act="putest"'+(d.connected?'':' disabled')+'>Send test</button></div>'+
+      '<button type="button" class="btn pri pu-go" data-act="pusend"'+(d.connected?'':' disabled')+'>Send to '+n(f.audience)+' '+(n(f.audience)===1?'phone':'phones')+'</button>'+
+      '<h3 class="pu-h">Automatic</h3><div class="pu-auto">'+
+        sw("rush", "Rush hour alert", "When a Rush hour deal starts, everyone gets the deal (once per Rush hour).")+
+        sw("winback", "Miss you", "Customers who have not booked for 21 days get a nudge around 11 AM (at most every 21 days).")+
+        sw("ready", "Wash started / car ready", "Sent when you mark a job In Progress or Completed on the Board.")+'</div>'+
+      '<h3 class="pu-h">Sent</h3><div class="pu-log">'+(d.log && d.log.length ? d.log.map(l => '<div class="pu-li"><b>'+esc(l.title)+'</b><small>'+esc(l.type)+' · '+esc(l.audience)+' · '+esc(String(l.at).slice(5,16))+'</small><span>'+(+l.sent||0)+' sent'+(+l.skipped ? ' · '+l.skipped+' skipped' : '')+(+l.failed ? ' · '+l.failed+' failed' : '')+'</span></div>').join("") : '<p class="muted">Nothing sent yet.</p>')+'</div>'+
+      (d.connected && own ? '<p class="muted pu-tip">Connected to Firebase as '+esc(d.account)+'. <button type="button" class="linkbtn" data-act="pudisconnect">Disconnect</button></p>' : '');
+  }
+  h += '<div class="row"><button type="button" class="btn sp" data-act="close">Close</button></div></form></div>';
+  $("#modal").innerHTML = h;
+  puPreview();
+}
+function puRead(){ const f = S.pu && S.pu.draft; if (!f || !$("#puf")) return f; const t = $("#pu_t"), b = $("#pu_b"), l = $("#pu_l"); if (t) f.title = t.value; if (b) f.body = b.value; if (l) f.link = l.value; return f; }
+function puPreview(){
+  const f = puRead(); if (!f) return; const nm = (s) => String(s || "").replace(/\{name\}/g, "Ravi");
+  const pt = $("#pu_pt"), pb = $("#pu_pb"); if (pt) pt.textContent = nm(f.title) || "Your title"; if (pb) pb.textContent = nm(f.body) || "Your message";
+}
+async function puAct(t, a){
+  if (a === "puopen") { puOpen(); return true; }
+  const P = S.pu; if (!P) return false;
+  if (a === "putpl") { const x = PU_TPL[+t.dataset.v]; puRead(); P.draft.title = x[1]; P.draft.body = x[2]; puPaint(); return true; }
+  if (a === "puaud") { puRead(); P.draft.audience = t.dataset.v; puPaint(); return true; }
+  if (a === "pusend" || a === "putest") {
+    const f = puRead(), test = a === "putest", tp = ($("#pu_tp") || {}).value || "";
+    if (f.title.trim().length < 3) { toast("Write a title first.", true); $("#pu_t").focus(); return true; }
+    if (f.body.trim().length < 3) { toast("Write a message first.", true); $("#pu_b").focus(); return true; }
+    if (test && !/^\d{10}$/.test(tp.replace(/\D/g, ""))) { toast("Enter your 10-digit mobile for the test.", true); $("#pu_tp").focus(); return true; }
+    const cnt = P.info && P.info.audience ? P.info.audience[f.audience] : 0;
+    if (!test && !confirm("Send \"" + f.title.trim() + "\" to " + cnt + " phones now?")) return true;
+    t.disabled = true; const was = t.textContent; t.textContent = "Sending…";
+    try {
+      const r = await api("adminPushSend", Object.assign({ title:f.title, body:f.body, link:f.link }, test ? { testPhone:tp } : { audience:f.audience }));
+      toast(test ? "Test sent to " + r.sent + (r.sent === 1 ? " phone" : " phones") : "Sent to " + r.sent + (r.sent === 1 ? " phone" : " phones") + (r.skipped ? " (" + r.skipped + " already had 2 offers today)" : ""));
+      if (!test) { P.draft.title = ""; P.draft.body = ""; }
+      await puLoad(); puPaint();
+    } catch(err){ toast(err.message, true); t.disabled = false; t.textContent = was; }
+    return true;
+  }
+  if (a === "puconnect" || a === "pudisconnect") {
+    const v = a === "puconnect" ? ($("#pu_sa") || {}).value || "" : "";
+    if (a === "puconnect" && !v.trim()) { toast("Paste the service account file first.", true); return true; }
+    if (a === "pudisconnect" && !confirm("Disconnect Firebase? Notifications stop until you connect it again.")) return true;
+    t.disabled = true;
+    try { const d = await api("adminPushSave", { serviceAccount:v.trim() }); P.info = d; toast(d.connected ? "Firebase connected" : "Firebase disconnected"); puPaint(); }
+    catch(err){ toast(err.message, true); t.disabled = false; }
+    return true;
+  }
+  return false;
+}
+document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#puf")) puPreview(); });
+document.addEventListener("change", async e => {
+  const k = e.target.dataset && e.target.dataset.pucfg; if (!k) return;
+  const cfg = {}; cfg[k] = e.target.checked;
+  try { const d = await api("adminPushSave", { cfg:cfg }); S.pu.info = d; toast(e.target.checked ? "Switched on" : "Switched off"); }
+  catch(err){ e.target.checked = !e.target.checked; toast(err.message, true); }
+});
+/* demo */
+function demoPush(action, p){
+  if (["adminPushInfo","adminPushSend","adminPushSave"].indexOf(action) < 0) return null;
+  const D = S.demoPush = S.demoPush || { connected:false, cfg:{ rush:true, winback:true, ready:true }, log:[] };
+  const info = () => ({ ok:true, devices:148, linked:96, audience:{ all:148, customers:96, lapsed:31, new:52 }, cfg:D.cfg, connected:D.connected,
+    account:"firebase-adminsdk-demo@mypod-studio.iam.gserviceaccount.com", offerHours:true, log:D.log, maxPerDay:2 });
+  if (action === "adminPushInfo") return info();
+  if (action === "adminPushSave") {
+    if (p.cfg) Object.assign(D.cfg, p.cfg);
+    if (p.serviceAccount !== undefined) { if (p.serviceAccount && !/service_account/.test(p.serviceAccount)) return { ok:false, code:"bad", message:"That is not a Firebase service account key." }; D.connected = !!p.serviceAccount; }
+    return info();
+  }
+  if (!D.connected) return { ok:false, code:"config", message:"Connect Firebase first (below)." };
+  const n = p.testPhone ? 1 : info().audience[p.audience] || 0;
+  D.log.unshift({ at:new Date().toISOString().replace("T"," ").slice(0,19), type:p.testPhone ? "test" : "flash", title:p.title, audience:p.testPhone ? "test " + p.testPhone : p.audience, sent:n, failed:0, skipped:0 });
+  return { ok:true, sent:n, failed:0, skipped:0 };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3046,6 +3211,7 @@ document.addEventListener("click", e => {
   if(a==="asg"){ openAssign(id); return; }
   if(a.indexOf("qt")===0 && qtAct(t, a)) return;
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
+  if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -3159,7 +3325,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
