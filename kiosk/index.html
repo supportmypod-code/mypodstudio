@@ -579,6 +579,11 @@ var S;
 function fresh(){return{step:'welcome',vt:null,size:null,sel:{},slot:null,startNow:false,name:'',phone:'',plate:'',email:'',field:'phone',q:'',matches:[],ret:false,auto:'',method:'upi',disc:'',discOpen:false,token:null,paid:false,tried:false};}
 S=fresh();
 /* Token number is saved on the iPad and starts again at A1 each day, so a reload never hands out the same token twice. */
+/* Saving on the iPad. If Safari's storage is full, clear the old staff selfies (already on Google Drive) and try once more.
+   storeFail is shown in the kiosk header, because a booking that cannot be saved is lost if the page reloads. */
+var storeFail=false;
+function freeSpace(){try{var k='mypod_att_v1',a=JSON.parse(localStorage.getItem(k)||'[]'),ch=false;a.forEach(function(x){if(x.inPhoto||x.outPhoto){delete x.inPhoto;delete x.outPhoto;ch=true}});if(ch)localStorage.setItem(k,JSON.stringify(a));return ch}catch(e){return false}}
+function store(k,v){try{localStorage.setItem(k,v);return true}catch(e){freeSpace();try{localStorage.setItem(k,v);return true}catch(e2){return false}}}
 var TKEY='mypod_kiosk_token';
 function nextToken(){
   var d=ymd(new Date()),o=null;
@@ -587,7 +592,7 @@ function nextToken(){
   /* also count today's bookings already in the Google Sheet (plus any still waiting on this iPad), so a second device,
      a reload in Private Browsing, or cleared Safari data never hands out a token that was already used today */
   if(SB.ready&&SB.date===d)n=Math.max(n,(SB.count||0)+localToday()+1);
-  try{localStorage.setItem(TKEY,JSON.stringify({d:d,n:n}))}catch(e){}
+  store(TKEY,JSON.stringify({d:d,n:n}));
   return 'A'+n;
 }
 var jobs=[
@@ -867,7 +872,7 @@ document.addEventListener('keydown',function(e){
 /* ---------- Customer book: remembers every customer on this iPad, found by mobile number or last 4 digits of the vehicle number ---------- */
 var CBKEY='mypod_kiosk_customers';
 var CB=(function(){try{var o=JSON.parse(localStorage.getItem(CBKEY)||'{}');return(o&&typeof o==='object')?o:{}}catch(e){return {}}})();
-function cbSave(){try{localStorage.setItem(CBKEY,JSON.stringify(CB))}catch(e){}}
+function cbSave(){store(CBKEY,JSON.stringify(CB))}
 function cbGet(ph){return CB.hasOwnProperty(ph)?CB[ph]:null}
 function plk(p){return String(p||'').replace(/\s+/g,'').toUpperCase()}
 function cbRemember(){
@@ -996,14 +1001,15 @@ var REJKEY='mypod_kiosk_rejected';
 var MEMQ=(function(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(e){return []}})();
 var MEMR=(function(){try{return JSON.parse(localStorage.getItem(REJKEY)||'[]')}catch(e){return []}})();
 function qGet(){return MEMQ.slice()}
-function qSet(a){MEMQ=a.slice();try{localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
+function qSet(a){MEMQ=a.slice();storeFail=!store(QKEY,JSON.stringify(a))}
 function rejGet(){return MEMR.slice()}
-function rejSet(a){MEMR=a.slice();try{localStorage.setItem(REJKEY,JSON.stringify(a))}catch(e){}}
+function rejSet(a){MEMR=a.slice();if(!store(REJKEY,JSON.stringify(a)))storeFail=true}
 /* Shows staff, in the kiosk header, how many bookings are still only on this iPad, and any the sheet refused. */
 var lastSyncErr='',lastSyncAt=0;
 function badge(){
   var b=$('syncb');if(!b)return;
   var w=qGet().length,r=rejGet().length;
+  if(storeFail&&w){b.hidden=false;b.className='syncb bad';b.textContent=w+' not saved on iPad · do not reload';if(!$('syncbox').hidden)syncList();return}
   if(!w&&!r){b.hidden=true;if(!$('syncbox').hidden)$('syncbox').hidden=true;return}
   b.hidden=false;b.className='syncb'+(r?' bad':'');
   b.textContent=(w?w+' waiting to sync':'')+(w&&r?' · ':'')+(r?r+' not saved':'');
@@ -1014,6 +1020,7 @@ function syncList(){
   var w=qGet(),r=rejGet(),h='';
   if(w.length)h+='<p class="cbw">'+w.length+' booking'+(w.length>1?'s are':' is')+' saved on this iPad and will be sent automatically.'+(lastSyncErr?' Last try: '+esc(lastSyncErr)+(lastSyncAt?' ('+MP.time(lastSyncAt)+')':'')+'.':'')+'</p>'+w.map(function(x){return row(x,'')}).join('');
   if(r.length)h+='<p class="cbw" style="margin-top:14px">The Google Sheet refused '+r.length+' booking'+(r.length>1?'s':'')+'. The reason is in red. "Send again" retries them.</p>'+r.map(function(x){return row(x,x.error||'refused')}).join('');
+  if(storeFail)h='<p class="formerr">This iPad could not save these bookings (Safari storage is full or Private Browsing is on). They are only in this page now: do not reload or close Safari until they reach the Google Sheet. Write down the details below to be safe.</p>'+h;
   h+='<p class="note">Do not clear Safari data on this iPad while bookings are waiting, or they will be lost.</p>';
   $('synclist').innerHTML=h;
 }
@@ -1178,13 +1185,14 @@ function persist(){
 
 /* what happened on the last staff-list load, shown on screen so a problem can be seen on the iPad itself */
 var staffState='idle',staffErr='',staffAt=0;
+var quickTry=0,quickT=null;
 function staffMsg(){
   var m=$('aStaffMsg');if(!m)return;
   var retry=' <button class="btn" type="button" id="aRetry" style="min-height:40px;padding:8px 14px;font-size:14px;margin-left:6px">Retry</button>';
   if(staffState==='loading'){m.className='note';m.innerHTML='Loading the staff list from the Google Sheet…';return}
   if(staffState==='nosend'){m.className='note bad';m.innerHTML='The sync script did not start on this iPad, so the staff list cannot load. Reload the page.'+retry;return}
   if(staffState==='reject'){m.className='note bad';m.innerHTML='The Google Sheet refused the staff list: '+esc(staffErr||'no reason given')+'. Check that KIOSK_KEY in this page matches the Apps Script, and that the script has a getStaff action.'+retry;return}
-  if(staffState==='fail'){m.className='note bad';m.innerHTML='Could not reach the Google Sheet for the staff list. Check the iPad\'s Wi-Fi. It tries again every minute.'+(staff.length?' Showing the names saved on this iPad.':'')+retry;return}
+  if(staffState==='fail'){m.className='note bad';m.innerHTML=(staffErr?'The Google Sheet is busy and did not send the staff list ('+esc(staffErr)+').':'No reply from the Google Sheet for the staff list (the request timed out or was blocked).')+' Trying again '+(quickTry<4?'in 15 seconds':'every minute')+'.'+(staff.length?' Showing the names saved on this iPad.':'')+retry;return}
   if(staffState==='empty'){m.className='note bad';m.innerHTML='The Google Sheet answered, but its Staff tab has no names. Add a row there (or add a name below).'+retry;return}
   m.className='note';m.innerHTML=staffState==='ok'?'Staff list updated '+esc(tm(staffAt))+'.':'';
 }
@@ -1341,7 +1349,9 @@ function loadStaff(){
     }
     else if(st==='ok'){staffState='reject';staffErr='the reply had no staff list in it'}
     else if(st==='reject'){staffState='reject';staffErr=(d&&d.message)||''}
-    else staffState='fail';
+    else{staffState='fail';staffErr=(d&&d.message)?String(d.message):'';
+      if(quickTry<4){quickTry++;clearTimeout(quickT);quickT=setTimeout(loadStaff,15000)}}   /* a busy sheet usually answers a few seconds later */
+    if(staffState!=='fail')quickTry=0;
     renderStaff();
     loadOpenAttendance();
   });
@@ -1417,7 +1427,7 @@ function confirmMark(){
 $('att').addEventListener('click',function(e){
   var t=e.target,b=t.closest('.stf');
   if(b){openCam(b.dataset.id);return}
-  if(t.closest('#aRetry')){loadStaff();return}
+  if(t.closest('#aRetry')){quickTry=0;loadStaff();return}
   if(t.closest('#aSnap')){snap();return}
   if(t.closest('#aCbX')){closeCam();return}
 });
