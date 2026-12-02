@@ -3237,6 +3237,38 @@ html[data-theme="light"] .v3ph-ok b{color:#14853b;background:rgba(20,133,59,.12)
 .v3wa-txt b{color:#25d366;font-weight:800}
 html[data-theme="light"] .v3wa-txt b{color:#1a9e4b}
 
+/* ---------- v3.54 Sign in with mobile or email, edit profile ---------- */
+.v3ac-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:4px 0 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.v3ac-tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:10px;border-radius:10px;cursor:pointer}
+.v3ac-tabs button.on{background:var(--y);color:#111}
+.v3ac-tabs button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.v3ac-num{display:flex;align-items:center;gap:8px;border-radius:14px;border:1.5px solid var(--line2);background:var(--panel2);padding:0 12px}
+.v3ac-num:focus-within{border-color:var(--y);box-shadow:0 0 0 3px var(--y-soft)}
+.v3ac-num span{font-weight:800;color:var(--text);font-size:16px}
+.v3ac-num input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:17px;font-weight:700;letter-spacing:.04em;padding:14px 0;outline:0}
+.v3ac-code{margin-top:8px;letter-spacing:.3em;font-weight:800;text-align:center}
+.v3ac-go{width:100%;margin-top:10px}
+.v3ac-pbox .v3ph-rc{margin-top:8px}
+.v3ac-l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 6px}
+.v3ac-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.v3ac-row span{flex:1;min-width:0;display:flex;flex-direction:column}
+.v3ac-row small{font-size:12px;color:var(--muted)}
+.v3ac-row b{font-size:15px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3ac-ok,.v3ac-no{font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.v3ac-ok{background:rgba(37,211,102,.15);color:#25d366}
+.v3ac-no{background:rgba(255,170,0,.14);color:#f0a500}
+html[data-theme="light"] .v3ac-ok{color:#178a43} html[data-theme="light"] .v3ac-no{color:#a86a00}
+.v3ac-link{border:0;background:none;color:var(--y);font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:6px 2px}
+html[data-theme="light"] .v3ac-link{color:#8a6a00}
+.v3ac-hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.v3ac-ed .v3wa-opt{margin-top:14px}
+.v3p-edit{margin-left:auto;align-self:center;border:1.5px solid var(--line2);background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer}
+
+/* ---------- v3.55 Footer line above the big MyPod word ---------- */
+.v3-tag{margin:44px auto 0;padding:0 20px;max-width:16ch;text-align:center;font:800 clamp(30px,5.4vw,72px)/1.06 var(--disp);letter-spacing:-.035em;color:color-mix(in srgb,var(--muted) 72%,transparent);text-wrap:balance}
+.v3-tag + .v3-word{margin-top:clamp(10px,2vw,22px)}
+@media(max-width:560px){ .v3-tag{margin-top:34px;max-width:none;font-size:clamp(20px,6vw,26px);letter-spacing:-.02em} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -3596,6 +3628,7 @@ s.addEventListener('pointerleave',function(){tx=0;ty=0;kick()});
 <div><h4>Talk to us</h4><nav><a href="tel:+919886950617">Call 98869 50617</a><a href="tel:+918167504253">Call 81675 04253</a><a href="https://wa.me/919886950617" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:supportmypod@gmail.com">supportmypod@gmail.com</a></nav></div>
 <div><h4>Explore</h4><nav aria-label="Footer"><a href="#booking">Book now</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#manage">My booking</a><a href="areas-we-serve-newtown-kolkata.html">Areas we serve</a><a href="faq.html">FAQ</a></nav></div>
 </div>
+<p class="v3-tag">The perfect place that meets all your needs</p>
 <p class="v3-word" aria-hidden="true">MyPod<span>MyPod</span></p>
 <div class="v3-bar"><small>© <span id="year"></span> MyPod Detailing Studio</small><button type="button" class="themebtn tb-foot" aria-label="Switch between dark and light theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span>Switch theme</span></button></div>
 </div></footer><div class="fabs"><button class="fab" id="fabInstall" type="button" aria-label="Tap to install the MyPod app" hidden><span class="install-label">Tap to install our app <span class="install-arrow" aria-hidden="true">›</span></span><span class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span></button><a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="Chat with MyPod on WhatsApp" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.400-1.300-3.300-2.900-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.7.700-1 1.500-1 2.400.1 1 .5 2 1.200 2.800 1.300 1.700 3 3 5.100 3.700.9.300 1.500.3 2.100.2.700-.1 1.700-.7 1.900-1.400.2-.6.200-1.200.1-1.300-.1-.1-.3-.2-.6-.3Z"/></svg></a></div>
@@ -4668,7 +4701,7 @@ const acct = (() => {
     else { show("login"); sent=false; $('acCode').hidden=true; $('acResend').hidden=true; $('acGo').textContent="Send code"; $('acEmail').value=store.get('mypod_email')||""; msg(""); $('acEmail').focus(); }
   }
   function close(){ $('acctModal').hidden=true; document.body.style.overflow=""; if(focus&&focus.focus) focus.focus(); }
-  function signOut(){ sess=null; list=[]; try{localStorage.removeItem(KEY);}catch(e){} badge(); close(); toast("Signed out"); }
+  function signOut(){ try{ window.v3OnSignOut&&window.v3OnSignOut(); }catch(e){} sess=null; list=[]; try{localStorage.removeItem(KEY);}catch(e){} badge(); close(); toast("Signed out"); }
   async function sendCode(){
     const email=$('acEmail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(email)) return msg("Enter a valid email address.","bad");
     $('acGo').disabled=true; msg("Sending…");
@@ -4750,7 +4783,7 @@ const acct = (() => {
   $('acCode').addEventListener('keydown',e=>{ if(e.key==="Enter"){ e.preventDefault(); $('acGo').click(); } });
   document.querySelectorAll('.actabs button').forEach(x=>x.addEventListener('click',()=>{ tab=x.dataset.t; render(); }));
   badge(); if(sess) load(true);
-  return { refresh(){ load(true); }, open, close, signOut, unread(){ return sess?unread():0; }, info(){ return {sess:sess, list:list}; }, load(silent){ return load(silent); }, useSession(x){ sess=x; store.set(KEY,JSON.stringify(x)); tab='up'; show('home'); $('acWho').textContent='Signed in as '+x.email; list=[]; render(); load().then(badge, badge); toast('Signed in'); } };
+  return { refresh(){ load(true); }, open, close, signOut, unread(){ return sess?unread():0; }, info(){ return {sess:sess, list:list}; }, load(silent){ return load(silent); }, useSession(x,quiet){ sess=x; store.set(KEY,JSON.stringify(x)); tab='up'; show('home'); $('acWho').textContent='Signed in as '+x.email; list=[]; render(); load().then(badge, badge); if(!quiet) toast('Signed in'); } };
 })();
 
 /* ---------- Logo tap and pull-down refresh ---------- */
@@ -6132,9 +6165,10 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
 
   function data(){
     var a = (typeof acct !== 'undefined' && acct.info) ? acct.info() : {sess:null, list:[]};
-    var c = J('mypod_customer') || {}, list = a.list || [];
+    var c = J('mypod_customer') || {}, list = a.list || [], pf = (a.sess && window.v3Prof) || null;   // v3.54 server profile
     var named = list.filter(function(b){ return b.customerName; })[0];
-    var name = c.name || (named && named.customerName) || (a.sess ? String(a.sess.email).split('@')[0] : '');
+    var se = a.sess && /@/.test(String(a.sess.email)) ? String(a.sess.email) : '';
+    var name = (pf && pf.name) || c.name || (named && named.customerName) || (se ? se.split('@')[0] : '');
     var done = list.filter(function(b){ return b.status !== 'Cancelled'; });
     var saved = done.reduce(function(s, b){ return s + (+b.discount || 0); }, 0);
     var vmap = {};
@@ -6142,7 +6176,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     var sorted = list.slice().sort(function(x, y){ return String(y.date).localeCompare(String(x.date)); });
     var lastDone = sorted.filter(function(b){ return b.status !== 'Cancelled'; })[0] || null;
     var live = J('mypod_live_booking');
-    return { sess:a.sess, list:list, name:name, phone:c.phone || '', email:(a.sess && a.sess.email) || c.email || '', cust:c,
+    return { sess:a.sess, list:list, name:name, phone:(pf && pf.phone) || c.phone || '', email:(pf ? pf.email : se) || c.email || '', pf:pf, cust:c,
              washes:done.length, saved:saved, vehicles:Object.keys(vmap).map(function(k){ return vmap[k]; }), last:lastDone, live:live,
              unread:(a.unread ? a.unread() : 0), isApp:!!(window.v3IsApp && window.v3IsApp()) };
   }
@@ -6156,9 +6190,10 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   function home(d){
     var who = d.sess || d.name
       ? '<div class="v3p-av" aria-hidden="true">' + (initials(d.name) || ic('car')) + '</div><div class="v3p-id"><h2>' + esc(d.name || 'MyPod customer') + '</h2>' +
-        (fmtPhone(d.phone) ? '<p>' + fmtPhone(d.phone) + '</p>' : '') + (d.email ? '<p>' + esc(d.email) + '</p>' : '') + '</div>'
-      : '<div class="v3p-av" aria-hidden="true">' + ic('car') + '</div><div class="v3p-id"><h2>Your profile</h2><p>Sign in with your email to see bookings and alerts.</p></div>';
-    var signin = d.sess ? '' : '<button type="button" class="v3p-signin" data-a="signin">Sign in with email</button>';
+        (fmtPhone(d.phone) ? '<p>' + fmtPhone(d.phone) + '</p>' : '') + (d.email ? '<p>' + esc(d.email) + '</p>' : '') + '</div>' +
+        (d.sess ? '<button type="button" class="v3p-edit" data-a="edit">Edit</button>' : '')
+      : '<div class="v3p-av" aria-hidden="true">' + ic('car') + '</div><div class="v3p-id"><h2>Your profile</h2><p>Sign in with your mobile or email to see bookings and alerts.</p></div>';
+    var signin = d.sess ? '' : '<button type="button" class="v3p-signin" data-a="signin">Sign in</button>';
 
     var stats = d.sess && d.washes ? '<div class="v3p-stats"><div><b>' + d.washes + '</b><small>' + (d.washes === 1 ? 'booking' : 'bookings') + '</small></div><div><b>' + d.vehicles.length + '</b><small>' + (d.vehicles.length === 1 ? 'vehicle' : 'vehicles') + '</small></div><div><b>' + rs(d.saved) + '</b><small>saved</small></div></div>' : '';
 
@@ -6198,7 +6233,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
         row('theme', 'moon', 'Appearance', theme + ' theme') +
         row('faq', 'q', 'Questions and answers', '') +
         row('areas', 'map', 'Service areas', 'Newtown Action Area I, II and III') +
-        (d.sess ? row('signout', 'out', 'Sign out', esc(d.email)) : '') +
+        (d.sess ? row('profile', 'tick', 'Edit profile', 'Name, mobile, email, WhatsApp updates') + row('signout', 'out', 'Sign out', esc(d.email || fmtPhone(d.phone))) : '') +
       '</div><p class="v3p-foot">MyPod Detailing Studio · Newtown, Kolkata</p>';
   }
 
@@ -6221,7 +6256,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       '<button type="button" class="v3p-row" data-veh="desk"><i>' + ic('store') + '</i><span><b>Help at the studio</b><small>We help while your vehicle is washed</small></span><em>' + ic('go') + '</em></button></div>');
   }
   function vehicles(d){
-    if (!d.sess) return sub('Your vehicles', '<div class="v3p-empty">' + ic('car') + '<b>Sign in to see your vehicles</b><p>We list every car and bike you have booked a wash for.</p><button type="button" class="v3p-signin" data-a="signin">Sign in with email</button></div>');
+    if (!d.sess) return sub('Your vehicles', '<div class="v3p-empty">' + ic('car') + '<b>Sign in to see your vehicles</b><p>We list every car and bike you have booked a wash for.</p><button type="button" class="v3p-signin" data-a="signin">Sign in</button></div>');
     if (!d.vehicles.length) return sub('Your vehicles', '<div class="v3p-empty">' + ic('car') + '<b>No vehicles yet</b><p>Your car or bike shows up here after your first booking.</p><button type="button" class="v3p-signin" data-a="book">Book a wash</button></div>');
     return sub('Your vehicles', '<div class="v3p-vlist">' + d.vehicles.map(function(v, i){
       return '<div class="v3p-veh"><i>' + ic(/bike/i.test(v.type) ? 'bike' : 'car') + '</i><span><b>' + esc(v.k) + '</b><small>' + v.n + (v.n === 1 ? ' wash' : ' washes') + ' · last: ' + esc(v.last.serviceName) + '</small></span><button type="button" data-a="again" data-v="' + i + '">Book</button></div>';
@@ -6256,6 +6291,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (a === 'close') close();
     else if (a === 'home' || a === 'help' || a === 'vehicles' || a === 'address' || a === 'vsvc') go(a);
     else if (a === 'signin') { close(); acct.open(); }
+    else if (a === 'edit') { if (window.v3Account) v3Account.edit(); }
     else if (a === 'bookings') { close(); acct.open(d = (data().unread ? 'alerts' : 'up')); }
     else if (a === 'alerts') { close(); acct.open('alerts'); }
     else if (a === 'install') { var f = document.getElementById('fabInstall'); if (f) f.click(); else if (typeof toast === 'function') toast('Open this page in Chrome or Safari and choose "Add to Home screen".'); }
@@ -6277,6 +6313,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     else if (a === 'track') { d = data(); if (d.live && window.v3OpenTrack) { close(); window.v3OpenTrack(d.live); } }
     else if (a === 'theme') { var tb = document.querySelector('.themebtn'); if (tb) tb.click(); paint(); }
     else if (a === 'forget') { if (confirm('Remove your saved name, phone and address from this device?')) { try { localStorage.removeItem('mypod_customer'); } catch(x){} if (typeof toast === 'function') toast('Saved details removed'); go('home'); } }
+    else if (a === 'profile') { if (window.v3Account) v3Account.edit(); }
     else if (a === 'signout') { if (acct.signOut) acct.signOut(); go('home'); }
   }
   function open(v){
@@ -8317,6 +8354,8 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       .then(function(r){
         try { firebase.auth().signOut(); } catch(_){}   // we only needed the proof, not a Firebase login
         keep(r.phone, r.token); phone.value = r.phone; conf = null; s2.hidden = true; clearInterval(timer);
+        /* v3.54 verifying the mobile also signs the customer in (their profile is made on the server) */
+        try { if (typeof acct !== 'undefined' && acct.useSession && !(acct.info && acct.info().sess)) acct.useSession({ token:r.token, email:r.label, phone:r.phone }, true); } catch(_){}
         say('Mobile verified.', 'ok'); buzz('success');
         busy = false; paint();
         /* straight on: a returning customer whose name is already filled goes to payment; otherwise the name box opens */
@@ -8377,7 +8416,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   new MutationObserver(function(){ if (!pane.hidden) { if (!conf && !phone.readOnly && kept() && !ten(phone.value)) phone.value = kept().p; paint(); if (!verified() && s2.hidden && !phone.value) setTimeout(function(){ phone.focus(); }, 80); } })
     .observe(pane, { attributes:true, attributeFilter:['hidden'] });
   paint();
-  window.v3Phone = { verified:verified, proofFor:proofFor };
+  window.v3Phone = { on:true, verified:verified, proofFor:proofFor, keep:keep, kept:kept, fb:fb, why:why, ten:ten, forget:function(){ try { localStorage.removeItem(KEEP); } catch(_){} phone.readOnly = false; paint(); } };
 })();
 
 /* ---------- review a completed booking from My bookings ---------- */
@@ -8445,7 +8484,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261202130738";
+  window.MYPOD_BUILD = "20261202205824";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -8529,6 +8568,229 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     return prev.apply(this, arguments);
   };
   window.v3WaOpt = { get: function(){ return !!box.checked; } };
+})();
+
+/* ---------- v3.54 Customer profile: sign in with mobile OR email, edit your profile ----------
+   - Sign in sheet: "Mobile" (SMS code, Firebase) or "Email" (email code). Both open the same profile on the server.
+   - Verifying the mobile at the booking step also signs the customer in (v3_phone.js), so the profile is made automatically.
+   - Edit profile: name, WhatsApp updates, add / change email (with an email code), add a mobile (with an SMS code).
+   - The profile fills the booking form, and a verified mobile on the profile means no new SMS at booking. */
+(function(){
+  if (typeof acct === 'undefined') return;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var ten = function(v){ return String(v || '').replace(/\D/g, '').slice(-10); };
+  var fmtPhone = function(p){ p = ten(p); return p.length === 10 ? '+91 ' + p.slice(0, 5) + ' ' + p.slice(5) : ''; };
+  var PKEY = 'mypod_profile';
+  var buzz = function(k){ try { typeof haptic === 'function' && haptic(k); } catch(_){} };
+  var sess = function(){ try { return acct.info().sess; } catch(_){ return null; } };
+
+  /* ---- keep the latest profile from any server answer ---- */
+  function prof(){ try { return JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch(_){ return null; } }
+  function setProf(p){
+    if (!p) return;
+    try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch(_){}
+    window.v3Prof = p;
+    var s = sess();
+    /* a verified mobile on the profile: the booking step needs no new SMS */
+    if (s && p.phoneVerified && p.phone && window.v3Phone && v3Phone.keep && !(v3Phone.proofFor && v3Phone.proofFor(p.phone))) v3Phone.keep(p.phone, s.token);
+    /* the booking form and the profile screen read these */
+    try { var c = JSON.parse(localStorage.getItem('mypod_customer') || '{}') || {};
+      if (p.name) c.name = p.name; if (p.phone) c.phone = p.phone; if (p.email) c.email = p.email;
+      localStorage.setItem('mypod_customer', JSON.stringify(c)); } catch(_){}
+    if (s && s.email !== label(p, s)) { s.email = label(p, s); try { localStorage.setItem('mypod_session', JSON.stringify(s)); } catch(_){} var w = $('acWho'); if (w) w.textContent = 'Signed in as ' + s.email; }
+  }
+  function label(p, s){ return p && p.signedInWith === 'phone' ? fmtPhone(p.phone) : (p && p.email) || (s && s.email) || ''; }
+  window.v3Prof = prof();
+  var apiBefore = window.api;
+  if (typeof apiBefore === 'function') window.api = function(action){
+    var out = apiBefore.apply(this, arguments);
+    if (out && out.then) out.then(function(r){ if (r && r.profile) setProf(r.profile); }, function(){});
+    return out;
+  };
+  window.v3OnSignOut = function(){
+    try { localStorage.removeItem(PKEY); } catch(_){}
+    window.v3Prof = null;
+    if (window.v3Phone && v3Phone.forget) v3Phone.forget();   // a shared phone: the next person verifies their own number
+  };
+
+  /* ---- a small SMS-code widget (used by Sign in and by "Add mobile") ---- */
+  var smsN = 0;
+  function smsWidget(host, done, opts){
+    opts = opts || {};
+    var id = 'v3sms' + (++smsN);
+    host.innerHTML =
+      '<div class="v3ac-num"><span aria-hidden="true">+91</span><input id="' + id + 'n" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile number" aria-label="Mobile number"></div>' +
+      '<input class="field v3ac-code" id="' + id + 'c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code from the SMS" aria-label="6-digit code" hidden>' +
+      '<button class="btn v3ac-go" id="' + id + 'g" type="button">' + (opts.cta || 'Send code') + '</button>' +
+      '<button class="lsec" id="' + id + 'r" type="button" hidden>Send a new code</button>' +
+      '<div class="small-note" id="' + id + 'm" role="status" aria-live="polite"></div>' +
+      '<p class="v3ph-rc">Protected by reCAPTCHA. Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>' +
+      '<div id="' + id + 'x"></div>';
+    var num = $(id + 'n'), codeIn = $(id + 'c'), go = $(id + 'g'), again = $(id + 'r'), m = $(id + 'm');
+    var conf = null, verifier = null, busy = false, sentTo = '';
+    var say = function(t, k){ m.textContent = t || ''; m.className = 'small-note' + (k ? ' ' + k : ''); };
+    var fresh = function(){ try { verifier && verifier.clear(); } catch(_){} verifier = null; var x = $(id + 'x'); if (x) x.innerHTML = ''; };
+    if (opts.prefill) num.value = ten(opts.prefill);
+    function send(){
+      if (busy) return;
+      var n = ten(num.value);
+      if (!/^[6-9]\d{9}$/.test(n)) { say('Enter a 10-digit Indian mobile number.', 'bad'); num.focus(); buzz('error'); return; }
+      if (!window.v3Phone || !v3Phone.fb) { say('Mobile sign-in is not available right now. Please use your email.', 'bad'); return; }
+      busy = true; go.disabled = true; say('Sending…');
+      v3Phone.fb().then(function(){
+        if (!verifier) verifier = new firebase.auth.RecaptchaVerifier(id + 'x', { size:'invisible' });
+        return firebase.auth().signInWithPhoneNumber('+91' + n, verifier);
+      }).then(function(c){
+        conf = c; sentTo = n; codeIn.hidden = false; again.hidden = false; codeIn.value = ''; go.textContent = opts.verifyCta || 'Verify';
+        say('Code sent to ' + fmtPhone(n) + '. It can take up to a minute to arrive.', 'ok'); codeIn.focus(); buzz('success');
+      }).catch(function(e){ fresh(); say(e && e.message === 'load' ? 'Could not load the verification. Check your connection and try again.' : (v3Phone.why ? v3Phone.why(e) : 'Something went wrong. Please try again.'), 'bad'); buzz('error'); })
+        .then(function(){ busy = false; go.disabled = false; });
+    }
+    function verify(){
+      if (busy || !conf) return;
+      var c = codeIn.value.replace(/\D/g, '');
+      if (!/^\d{6}$/.test(c)) { say('Enter the 6-digit code from the SMS.', 'bad'); codeIn.focus(); return; }
+      busy = true; go.disabled = true; say('Checking…');
+      conf.confirm(c).then(function(cred){ return cred.user.getIdToken(); })
+        .then(function(t){ return api('phoneLogin', { idToken:t }); })
+        .then(function(r){
+          try { firebase.auth().signOut(); } catch(_){}
+          if (window.v3Phone && v3Phone.keep) v3Phone.keep(r.phone, r.token);
+          conf = null; buzz('success'); busy = false; go.disabled = false;
+          return done(r, say);
+        })
+        .catch(function(e){ say(v3Phone.why ? v3Phone.why(e) : (e && e.message) || 'That did not work. Please try again.', 'bad'); codeIn.value = ''; codeIn.focus(); buzz('error'); })
+        .then(function(){ busy = false; go.disabled = false; });
+    }
+    go.addEventListener('click', function(){ conf ? verify() : send(); });
+    again.addEventListener('click', function(){ fresh(); conf = null; send(); });
+    num.addEventListener('input', function(){ if (conf && ten(num.value) !== sentTo) { conf = null; codeIn.hidden = true; again.hidden = true; go.textContent = opts.cta || 'Send code'; } say(''); });
+    num.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); conf ? verify() : send(); } });
+    codeIn.addEventListener('input', function(){ codeIn.value = codeIn.value.replace(/\D/g, '').slice(0, 6); if (codeIn.value.length === 6) verify(); });
+    codeIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') verify(); });
+    return { focus:function(){ (conf ? codeIn : num).focus(); } };
+  }
+
+  /* ---- Sign in sheet: Mobile | Email ---- */
+  var login = $('acLogin');
+  if (login) {
+    var sub = login.querySelector('.sub'); if (sub) sub.textContent = 'Use your mobile number or email. We send a 6-digit code, so there is no password to remember.';
+    var tabs = document.createElement('div'); tabs.className = 'v3ac-tabs'; tabs.setAttribute('role', 'tablist');
+    tabs.innerHTML = '<button type="button" role="tab" data-m="phone" class="on" aria-selected="true">Mobile</button><button type="button" role="tab" data-m="email" aria-selected="false">Email</button>';
+    var phoneBox = document.createElement('div'); phoneBox.className = 'v3ac-pbox';
+    var emailBox = document.createElement('div'); emailBox.className = 'v3ac-ebox';
+    ['acEmail', 'acCode', 'acGo', 'acResend', 'acMsg'].forEach(function(k){ var el = $(k); if (el) emailBox.appendChild(el); });
+    if (sub) sub.after(tabs); else login.insertBefore(tabs, login.firstChild);
+    tabs.after(phoneBox); phoneBox.after(emailBox);
+    var w = smsWidget(phoneBox, function(r){
+      acct.useSession({ token:r.token, email:r.label, phone:r.phone });
+      if (r.profile) setProf(r.profile);
+    }, { cta:'Send code', verifyCta:'Sign in' });
+    var mode = 'phone';
+    try { mode = localStorage.getItem('mypod_signin_mode') === 'email' ? 'email' : 'phone'; } catch(_){}
+    var setMode = function(m, focus){
+      mode = m; try { localStorage.setItem('mypod_signin_mode', m); } catch(_){}
+      tabs.querySelectorAll('button').forEach(function(b){ var on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      phoneBox.hidden = m !== 'phone'; emailBox.hidden = m !== 'email';
+      if (focus) setTimeout(function(){ m === 'phone' ? w.focus() : ($('acEmail') && $('acEmail').focus()); }, 30);
+    };
+    tabs.addEventListener('click', function(e){ var b = e.target.closest('button[data-m]'); if (b) { buzz('select'); setMode(b.dataset.m, true); } });
+    setMode(mode, false);
+    new MutationObserver(function(){ if (!$('acctModal').hidden && !login.hidden) setMode(mode, true); })
+      .observe($('acctModal'), { attributes:true, attributeFilter:['hidden'] });
+  }
+
+  /* ---- Edit profile sheet ---- */
+  var ed = null, edView = 'main';
+  function buildEd(){
+    ed = document.createElement('div'); ed.className = 'imodal v3ac-ed'; ed.hidden = true;
+    ed.innerHTML = '<div class="isheet acct" role="dialog" aria-modal="true" aria-labelledby="v3acH"><button class="iclose" type="button" data-x aria-label="Close">✕</button><div class="v3ac-body"></div></div>';
+    document.body.appendChild(ed);
+    ed.addEventListener('click', function(e){ if (e.target === ed || e.target.closest('[data-x]')) closeEd(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ed && !ed.hidden) closeEd(); });
+  }
+  function closeEd(){ if (!ed) return; ed.hidden = true; document.body.style.overflow = ''; if (window.v3Profile) try { v3Profile.open(); } catch(_){} }
+  function badge(ok){ return ok ? '<em class="v3ac-ok">Verified</em>' : '<em class="v3ac-no">Not verified</em>'; }
+  function paintEd(){
+    var p = window.v3Prof || {}, s = sess(), body = ed.querySelector('.v3ac-body');
+    if (!s) { closeEd(); acct.open(); return; }
+    if (edView === 'email') {
+      body.innerHTML = '<h2 id="v3acH">' + (p.email ? 'Change email' : 'Add email') + '</h2><p class="sub">We send a 6-digit code to the email to confirm it is yours.</p>' +
+        '<input class="field" id="v3acE" type="email" inputmode="email" autocomplete="email" placeholder="Email address" value="' + esc(p.email && !p.emailVerified ? p.email : '') + '">' +
+        '<input class="field" id="v3acC" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code from the email" style="margin-top:8px" hidden>' +
+        '<button class="btn v3ac-go" id="v3acG" type="button">Send code</button><button class="lsec" type="button" data-v="main">Back</button>' +
+        '<div class="small-note" id="v3acM" role="status" aria-live="polite"></div>';
+      var e = $('v3acE'), c = $('v3acC'), g = $('v3acG'), m = $('v3acM'), sent = false;
+      var say = function(t, k){ m.textContent = t || ''; m.className = 'small-note' + (k ? ' ' + k : ''); };
+      g.addEventListener('click', function(){
+        var em = e.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(em)) { say('Enter a valid email address.', 'bad'); e.focus(); return; }
+        g.disabled = true; say(sent ? 'Checking…' : 'Sending…');
+        (sent ? api('profileEmailVerify', { token:s.token, email:em, code:c.value.trim() }) : api('profileEmailCode', { token:s.token, email:em }))
+          .then(function(r){
+            if (!sent) { sent = true; c.hidden = false; g.textContent = 'Confirm email'; e.readOnly = true; say(r.message || 'Code sent.', 'ok'); c.focus(); }
+            else { buzz('success'); toast('Email added to your profile'); edView = 'main'; paintEd(); }
+          }, function(x){ say(x.message, 'bad'); buzz('error'); })
+          .then(function(){ g.disabled = false; });
+      });
+      c.addEventListener('input', function(){ c.value = c.value.replace(/\D/g, '').slice(0, 6); });
+      setTimeout(function(){ e.focus(); }, 40);
+      return;
+    }
+    if (edView === 'phone') {
+      body.innerHTML = '<h2 id="v3acH">' + (p.phone ? 'Change mobile' : 'Add mobile') + '</h2><p class="sub">We send an SMS code to confirm the number. Then you can also sign in with it.</p><div id="v3acS"></div><button class="lsec" type="button" data-v="main">Back</button>';
+      smsWidget($('v3acS'), function(r, say){
+        return api('profileAddPhone', { token:s.token, phoneToken:r.token }).then(function(){ toast('Mobile added to your profile'); edView = 'main'; paintEd(); },
+          function(x){ say(x.message, 'bad'); });
+      }, { cta:'Send code', verifyCta:'Confirm mobile' }).focus();
+      return;
+    }
+    var withPhone = p.signedInWith === 'phone';
+    body.innerHTML = '<h2 id="v3acH">Edit profile</h2><p class="sub">Sign in with your mobile or email. Both open this profile once verified.</p>' +
+      '<label class="v3ac-l" for="v3acN">Name</label><input class="field" id="v3acN" autocomplete="name" maxlength="80" value="' + esc(p.name || '') + '" placeholder="Your name">' +
+      '<div class="v3ac-row"><span><small>Mobile</small><b>' + (p.phone ? fmtPhone(p.phone) : 'Not added') + '</b></span>' + (p.phone ? badge(p.phoneVerified) : '') +
+        (withPhone ? '' : '<button type="button" class="v3ac-link" data-v="phone">' + (p.phone ? 'Change' : 'Add') + '</button>') + '</div>' +
+      '<div class="v3ac-row"><span><small>Email</small><b>' + (p.email ? esc(p.email) : 'Not added') + '</b></span>' + (p.email ? badge(p.emailVerified) : '') +
+        (!withPhone && p.emailVerified ? '' : '<button type="button" class="v3ac-link" data-v="email">' + (!p.email ? 'Add' : p.emailVerified ? 'Change' : 'Verify') + '</button>') + '</div>' +
+      (p.email && !p.emailVerified ? '<p class="v3ac-hint">Verify your email to sign in with it and get booking emails.</p>' : '') +
+      '<label class="v3wa-opt"><input type="checkbox" id="v3acW"' + (p.whatsapp ? ' checked' : '') + '><span class="v3wa-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="v3wa-txt">Send my booking updates on <b>WhatsApp</b></span></label>' +
+      '<button class="btn v3ac-go" id="v3acSave" type="button">Save</button><div class="small-note" id="v3acM" role="status" aria-live="polite"></div>';
+    $('v3acSave').addEventListener('click', function(){
+      var n = $('v3acN').value.trim(), m = $('v3acM'), b = $('v3acSave');
+      if (n.length < 2) { m.textContent = 'Please enter your name.'; m.className = 'small-note bad'; $('v3acN').focus(); return; }
+      b.disabled = true; m.textContent = 'Saving…'; m.className = 'small-note';
+      api('saveProfile', { token:s.token, name:n, whatsapp:$('v3acW').checked }).then(function(){
+        try { localStorage.setItem('mypod_waopt', $('v3acW').checked ? '1' : '0'); var wb = $('waOpt'); if (wb) wb.checked = $('v3acW').checked; } catch(_){}
+        buzz('success'); toast('Profile saved'); closeEd();
+      }, function(x){ m.textContent = x.message; m.className = 'small-note bad'; buzz('error'); }).then(function(){ b.disabled = false; });
+    });
+  }
+  function openEd(v){
+    if (!sess()) { acct.open(); return; }
+    if (!ed) buildEd();
+    ed.onclick = null;
+    edView = v || 'main';
+    if (window.v3Profile) try { v3Profile.close(); } catch(_){}
+    ed.hidden = false; document.body.style.overflow = 'hidden';
+    paintEd();
+    api('getProfile', { token:sess().token }).then(function(){ if (!ed.hidden && edView === 'main') paintEd(); }, function(x){ if (/sign in/i.test(x.message)) { closeEd(); acct.open(); } });
+  }
+  document.addEventListener('click', function(e){ var b = e.target.closest('.v3ac-ed [data-v]'); if (b) { edView = b.dataset.v; paintEd(); } });
+  window.v3Account = { edit:openEd, profile:function(){ return window.v3Prof; } };
+
+  /* ---- signed in: fetch the profile once, and fill the booking form from it ---- */
+  if (sess()) setTimeout(function(){ api('getProfile', { token:sess().token }).catch(function(){}); }, 2500);
+  var pane = document.querySelector('.pane[data-pane="6"]');
+  if (pane) new MutationObserver(function(){
+    if (pane.hidden) return;
+    var p = window.v3Prof; if (!p || !sess()) return;
+    var nm = $('customerName'), em = $('customerEmail'), ph = $('customerPhone');
+    if (nm && !nm.value.trim() && p.name) nm.value = p.name;
+    if (em && !em.value.trim() && p.email) em.value = p.email;
+    if (ph && !ph.readOnly && !ten(ph.value) && p.phone && p.phoneVerified) { ph.value = p.phone; ph.dispatchEvent(new Event('input', { bubbles:true })); }
+    var wb = $('waOpt'); try { if (wb && localStorage.getItem('mypod_waopt') === null && p.whatsapp) wb.checked = true; } catch(_){}
+  }).observe(pane, { attributes:true, attributeFilter:['hidden'] });
 })();
 
 </script></body></html>
