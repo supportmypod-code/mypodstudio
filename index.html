@@ -3200,6 +3200,31 @@ html[data-theme="light"] .v3ph-link{color:#8a6a00;text-decoration-color:rgba(138
 html[data-theme="light"] .v3ph-num,html[data-theme="light"] .v3ph-otp input{background:#fff}
 html[data-theme="light"] .v3ph-ok b{color:#14853b;background:rgba(20,133,59,.12)}
 
+/* ---------- v3.52 Round WhatsApp button beside the app bar (phones) ---------- */
+.abwa{display:none}
+@media(max-width:760px){
+  html.v3wa-on .appbar,html.v3wa-on[data-theme="light"] .appbar{right:calc(18px + var(--abwa,68px))}
+  html.v3wa-on .appbar button span{white-space:nowrap;font-size:10.5px;letter-spacing:-.01em}
+  html.v3wa-on .appbar button{padding-left:0;padding-right:0;min-width:0}
+  html.v3wa-on .appbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.v3wa-on .appbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .abwa.on{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;
+    width:var(--abwa,68px);height:var(--abwa,68px);border-radius:50%;box-sizing:border-box;color:#25d366;text-decoration:none;
+    background:var(--lg-tint),var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);border:1.5px solid var(--lg-edge);box-shadow:var(--lg-shadow);
+    transition:transform .15s}
+  .abwa.on::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+  html[data-theme="light"] .abwa.on{color:#1da851}
+  html[data-theme="light"] .abwa.on::before{background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.75),rgba(255,255,255,0) 60%)}
+  .abwa svg{width:46%;height:46%;filter:drop-shadow(0 2px 6px rgba(37,211,102,.35))}
+  .abwa:active{transform:scale(.93)}
+  .abwa:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+  /* the floating green WhatsApp button would repeat it on phones */
+  html.v3wa-on #fabWa{display:none!important}
+}
+@media(max-width:380px){ html.v3wa-on .appbar button span{font-size:10px} }
+@media(max-width:340px){ html.v3wa-on .appbar button span{font-size:8.5px;letter-spacing:-.02em} }
+@media(prefers-reduced-transparency:reduce){ .abwa.on{background:var(--panel)!important;-webkit-backdrop-filter:none;backdrop-filter:none} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -8408,7 +8433,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261202122554";
+  window.MYPOD_BUILD = "20261202124047";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -8449,6 +8474,27 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   /* a new service worker took over: load the new page once it is safe (not on the very first install) */
   if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', function(){ if (hadController) reloadSoon(); hadController = true; });
   setTimeout(function(){ check(true); }, 8000);
+})();
+
+/* ---------- v3.52 Round WhatsApp button beside the app bar (phones) ----------
+   Sits to the right of the bottom bar, the same height, in the same glass. It shows and hides with the bar. */
+(function(){
+  var bar = document.getElementById('appbar'); if (!bar) return;
+  var NUM = '919007152385';
+  var a = document.createElement('a');
+  a.className = 'abwa'; a.id = 'abWa'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Hi MyPod, I have a question.');
+  a.setAttribute('aria-label', 'Chat with MyPod on WhatsApp (90071 52385)');
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.400-1.300-3.300-2.900-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.7.700-1 1.500-1 2.400.1 1 .5 2 1.200 2.800 1.300 1.700 3 3 5.100 3.700.9.300 1.500.3 2.100.2.700-.1 1.700-.7 1.900-1.400.2-.6.200-1.200.1-1.300-.1-.1-.3-.2-.6-.3Z"/></svg>';
+  bar.parentNode.insertBefore(a, bar.nextSibling);
+  /* follow the bar: same height, and hidden whenever the bar is hidden (booking form, popups, desktop) */
+  var lastH = 0, lastShow = null;
+  function sync(){
+    var cs = getComputedStyle(bar), show = cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
+    if (show !== lastShow) { a.classList.toggle('on', show); document.documentElement.classList.toggle('v3wa-on', show); lastShow = show; }
+    var h = bar.offsetHeight; if (show && h && h !== lastH) { document.documentElement.style.setProperty('--abwa', h + 'px'); lastH = h; }
+  }
+  sync(); setInterval(sync, 300); addEventListener('resize', sync);
 })();
 
 </script></body></html>
