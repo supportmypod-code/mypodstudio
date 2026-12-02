@@ -3225,6 +3225,18 @@ html[data-theme="light"] .v3ph-ok b{color:#14853b;background:rgba(20,133,59,.12)
 @media(max-width:340px){ html.v3wa-on .appbar button span{font-size:8.5px;letter-spacing:-.02em} }
 @media(prefers-reduced-transparency:reduce){ .abwa.on{background:var(--panel)!important;-webkit-backdrop-filter:none;backdrop-filter:none} }
 
+/* ---------- v3.53 WhatsApp updates tick box ---------- */
+.v3wa-opt{display:flex;align-items:center;gap:10px;margin:10px 0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.v3wa-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.v3wa-box{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line2);background:var(--panel2);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.v3wa-box svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.v3wa-opt input:checked + .v3wa-box{background:#25d366;border-color:#25d366}
+.v3wa-opt input:checked + .v3wa-box svg{opacity:1;transform:none}
+.v3wa-opt input:focus-visible + .v3wa-box{outline:2px solid var(--y);outline-offset:2px}
+.v3wa-txt{font-size:14px;line-height:1.35;color:var(--text)}
+.v3wa-txt b{color:#25d366;font-weight:800}
+html[data-theme="light"] .v3wa-txt b{color:#1a9e4b}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -8433,7 +8445,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261202124047";
+  window.MYPOD_BUILD = "20261202130738";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -8495,6 +8507,28 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     var h = bar.offsetHeight; if (show && h && h !== lastH) { document.documentElement.style.setProperty('--abwa', h + 'px'); lastH = h; }
   }
   sync(); setInterval(sync, 300); addEventListener('resize', sync);
+})();
+
+/* ---------- v3.53 "Booking updates on WhatsApp" tick box under the mobile number ----------
+   Off until the customer ticks it (a clear yes). The choice is remembered on this phone and sent with the booking;
+   the server saves it in the "WhatsApp Updates" column. */
+(function(){
+  var phone = document.getElementById('customerPhone'); if (!phone) return;
+  var KEY = 'mypod_waopt';
+  var row = document.createElement('label'); row.className = 'v3wa-opt';
+  row.innerHTML = '<input type="checkbox" id="waOpt"><span class="v3wa-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>' +
+    '<span class="v3wa-txt">Send my booking updates on <b>WhatsApp</b></span>';
+  var anchor = phone.closest('.v3ph-num') || phone;
+  anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  var box = row.querySelector('input');
+  try { box.checked = localStorage.getItem(KEY) === '1'; } catch(_){}
+  box.addEventListener('change', function(){ try { localStorage.setItem(KEY, box.checked ? '1' : '0'); } catch(_){} });
+  var prev = window.api;
+  if (typeof prev === 'function') window.api = function(action, payload){
+    if (action === 'createBooking' && payload) payload.whatsappUpdates = !!box.checked;
+    return prev.apply(this, arguments);
+  };
+  window.v3WaOpt = { get: function(){ return !!box.checked; } };
 })();
 
 </script></body></html>
