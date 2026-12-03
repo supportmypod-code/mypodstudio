@@ -890,6 +890,24 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .ld-off textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;margin:6px 0 4px}
 .ld-type{margin-left:auto;margin-right:6px;background:rgba(80,140,255,.16);color:#7fb0ff;font-size:11.5px}
 
+/* v2.44 Website colours */
+.co-sh{display:flex;flex-direction:column;gap:12px}
+.co-lead{margin:-6px 0 0;font-size:13px}
+.co-c{display:flex;flex-direction:column;gap:12px;padding:14px}
+.co-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.co-top>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.co-top small{font-size:12px}
+.co-prev{flex:none;padding:7px 11px;border-radius:9px;background:var(--line);color:var(--text);font:900 11px/1 var(--body,inherit);letter-spacing:.04em;box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
+.co-sw{display:flex;flex-wrap:wrap;gap:10px}
+.co-dot{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer;padding:0}
+.co-dot.on{border-color:var(--text);box-shadow:0 0 0 3px rgba(255,213,27,.35)}
+.co-own{position:relative;width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--muted);display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.co-own input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.co-own span{font-weight:900;color:var(--muted);pointer-events:none}
+.co-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.co-hex{font-size:12.5px;font-variant-numeric:tabular-nums}
+.co-save{height:50px}
+
 </style>
 </head>
 <body>
@@ -2616,6 +2634,7 @@ const MORE_ICON = {
   quotes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
   notice:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
   push:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M13.5 6.5 10 12h3l-1.5 5 4-6.5h-3l1-4z"/>',
+  colors:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2a2 2 0 0 0 2-2"/>',
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
@@ -2634,6 +2653,7 @@ function vMore2(){
     '<div class="mgrid">'+
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
       moreTile("services","svopen","Services","Prices, details, on or off")+
+      (can("services") ? moreTile("colors","coopen","Website colours","Sale banner, offer cards and rush hour") : "")+
       moreTile("quotes","qtopenTab","PPF quotes", (S.qt && S.qt.list) ? (qtNewCount() ? qtNewCount()+" new to answer" : "Quote, then book") : "Quote, then book")+
       moreTile("announce","tab","Announcement","Sale banner or closed notice"," data-t=\"announce\"")+
       moreTile("coupons","tab","Coupons","Flyer codes and how they are used"," data-t=\"coupons\"")+
@@ -3343,6 +3363,63 @@ function demoLeads(action, p){
   return { ok:true, lead:l };
 }
 
+/* ============ v2.44 Website colours: sale banner, offer cards, rush hour (More > Website colours) ============ */
+const CO_PARTS = [
+  ["banner", "Sale banner", "The announcement banner at the top of the website", "SALE LIVE NOW"],
+  ["offer", "Offer cards", "Deals for you cards and the “Up to % off” tags", "UP TO 20% OFF"],
+  ["rush", "Rush hour", "Rush hour deals, slot tags and the countdown", "RUSH HOUR"]
+];
+const CO_PRESETS = ["#ffd51b","#ff7a1a","#ef3b45","#f6a6ef","#6a1b9a","#2f6bff","#1fae5b","#17181b"];
+function coInk(h){
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||""); if (!m) return "#111";
+  const l = [m[1],m[2],m[3]].map(x => { x = parseInt(x,16)/255; return x <= .03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4); });
+  const L = .2126*l[0] + .7152*l[1] + .0722*l[2]; return (L+.05)/.05 > 1.05/(L+.05) ? "#111" : "#fff";
+}
+async function coOpen(){
+  S.co = { c:null, err:null, dirty:false }; coPaint();
+  try { const r = await api("adminColors", {}); S.co.c = Object.assign({ banner:"", offer:"", rush:"" }, r.colors || {}); }
+  catch(err){ S.co.err = err.message; }
+  coPaint();
+}
+function coPaint(){
+  const C = S.co || {}, c = C.c;
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet co-sh"><h2>Website colours</h2><p class="muted co-lead">Pick a colour for each part of the website. Customers see it the next time they open the site.</p>';
+  if (!c) h += '<p class="muted">' + esc(C.err || "Loading…") + '</p>';
+  else {
+    CO_PARTS.forEach(p => {
+      const v = c[p[0]], ink = coInk(v);
+      h += '<div class="card co-c" data-k="' + p[0] + '"><div class="co-top"><span><b>' + esc(p[1]) + '</b><small class="muted">' + esc(p[2]) + '</small></span>' +
+        '<span class="co-prev" style="' + (v ? 'background:' + v + ';color:' + ink : '') + '">' + esc(p[3]) + '</span></div>' +
+        '<div class="co-sw">' + CO_PRESETS.map(x => '<button type="button" class="co-dot' + (x === v ? ' on' : '') + '" style="background:' + x + '" data-act="copick" data-v="' + x + '" aria-label="' + x + '"></button>').join("") +
+        '<label class="co-own" title="Your own colour"><input type="color" value="' + (v || "#ffd51b") + '" data-co-in aria-label="Your own colour for ' + esc(p[1]) + '"><span>+</span></label></div>' +
+        '<div class="co-foot"><span class="muted co-hex">' + (v ? v.toUpperCase() : 'Default colour') + '</span>' + (v ? '<button type="button" class="btn sm ghost" data-act="codef">Use default</button>' : '') + '</div></div>';
+    });
+    h += '<button type="button" class="btn pri co-save" data-act="cosave"' + (C.dirty ? '' : ' disabled') + '>Save colours</button>';
+  }
+  $("#modal").innerHTML = h + '</div></div>';
+}
+function coSet(card, v){ if (!S.co || !S.co.c || !card) return; S.co.c[card.dataset.k] = v; S.co.dirty = true; coPaint(); }
+async function coAct(t, a){
+  if (a === "coopen") { coOpen(); return true; }
+  const card = t.closest && t.closest(".co-c");
+  if (a === "copick") { coSet(card, t.dataset.v); return true; }
+  if (a === "codef") { coSet(card, ""); return true; }
+  if (a === "cosave") {
+    t.disabled = true; t.textContent = "Saving…";
+    try { const r = await api("adminColorsSave", { colors:S.co.c }); S.co.c = r.colors; S.co.dirty = false; coPaint(); toast("Colours saved. The website shows them on the next visit."); }
+    catch(err){ toast(err.message, true); t.disabled = false; t.textContent = "Save colours"; }
+    return true;
+  }
+  return false;
+}
+document.addEventListener("change", e => { if (e.target.matches && e.target.matches("[data-co-in]")) coSet(e.target.closest(".co-c"), e.target.value.toLowerCase()); });
+function demoColors(action, p){
+  if (action !== "adminColors" && action !== "adminColorsSave") return null;
+  S.demoCo = S.demoCo || { banner:"", offer:"", rush:"" };
+  if (action === "adminColorsSave") S.demoCo = Object.assign({}, p.colors);
+  return { ok:true, colors:S.demoCo };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3357,6 +3434,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
+  if(["coopen","copick","codef","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -3470,7 +3548,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
