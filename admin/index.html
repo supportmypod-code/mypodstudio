@@ -888,6 +888,7 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .ld-wa{min-width:0}
 .ld-off summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0}
 .ld-off textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;margin:6px 0 4px}
+.ld-type{margin-left:auto;margin-right:6px;background:rgba(80,140,255,.16);color:#7fb0ff;font-size:11.5px}
 
 </style>
 </head>
@@ -2639,7 +2640,7 @@ function vMore2(){
       moreTile("team","tmopen","Team","People and permissions")+
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
-      (can("leads") ? moreTile("leads","ldopen","Challan check leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Free challan checks to follow up on WhatsApp") : "")+
+      (can("leads") ? moreTile("leads","ldopen","Challan and FASTag leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan checks and FASTag help to follow up on WhatsApp") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
       moreTile("theme","theme","Theme",th)+
@@ -3242,6 +3243,11 @@ function ldAgo(at){
   const m = Math.round((Date.now() - t) / 6e4);
   return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
 }
+function ldFastagMsg(l){
+  return "Hi" + (l.name ? " " + String(l.name).split(" ")[0] : "") + "! This is MyPod Detailing Studio. You asked about recharging the FASTag on " + ldPlate(l.vehicle) + ".\n\n" +
+    "You can recharge from any UPI app: pay to netc." + l.vehicle + "@ followed by your FASTag bank's handle (for example netc." + l.vehicle + "@sbi for SBI). Your UPI app shows the name on the FASTag before you pay.\n\n" +
+    "Washing with us? Our team can help you recharge while we wash.\n\n" + ldOffer();
+}
 function ldMsg(l, found, detail){
   const hi = "Hi" + (l.name ? " " + String(l.name).split(" ")[0] : "") + "! This is MyPod Detailing Studio with your free challan check for " + ldPlate(l.vehicle) + ".";
   const res = found
@@ -3256,7 +3262,7 @@ async function ldLoad(){
 async function ldOpen(){ S.ld = S.ld || { tab:"New", res:{} }; ldPaint(true); await ldLoad(); ldPaint(); }
 function ldPaint(loading){
   const L = S.ld || {}, d = L.data;
-  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet ld-sh"><h2>Challan check leads</h2>'+
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet ld-sh"><h2>Challan and FASTag leads</h2>'+
     '<p class="muted ld-lead">People who asked for the free challan check on the website. Check the number on e-Challan, then send the result and your offer on WhatsApp.</p>';
   if (loading && !d) h += '<p class="muted">Loading…</p>';
   else if (!d) h += '<p class="muted">'+esc(L.err || "Could not load.")+'</p>';
@@ -3266,18 +3272,20 @@ function ldPaint(loading){
     const list = d.leads.filter(l => L.tab === "all" || l.status === L.tab);
     if (!list.length) h += '<div class="ld-empty">'+(L.tab === "New" ? "No new requests. New challan checks from the website appear here." : "Nothing here yet.")+'</div>';
     list.forEach(l => {
-      const r = L.res[l.id] || (l.result ? (/no pending/i.test(l.result) ? "none" : "found") : "");
+      const fast = l.type === "FASTag help";
+      const r = fast ? "fastag" : L.res[l.id] || (l.result ? (/no pending/i.test(l.result) ? "none" : "found") : "");
       h += '<div class="card ld-c" data-id="'+esc(l.id)+'">'+
-        '<div class="ld-top"><span class="ld-plate"><i>IND</i>'+esc(ldPlate(l.vehicle))+'</span><span class="chip ld-st ld-'+esc(l.status.replace(/\s+/g,"-").toLowerCase())+'">'+esc(l.status)+'</span></div>'+
+        '<div class="ld-top"><span class="ld-plate"><i>IND</i>'+esc(ldPlate(l.vehicle))+'</span>'+(fast ? '<span class="chip ld-type">FASTag</span>' : '')+'<span class="chip ld-st ld-'+esc(l.status.replace(/\s+/g,"-").toLowerCase())+'">'+esc(l.status)+'</span></div>'+
         '<div class="ld-meta"><a href="tel:+91'+esc(l.phone)+'">+91 '+esc(l.phone.slice(0,5))+' '+esc(l.phone.slice(5))+'</a>'+(l.name ? ' · '+esc(l.name) : '')+' · '+esc(ldAgo(l.at))+'</div>'+
         (l.result ? '<div class="ld-res">Result: '+esc(l.result)+'</div>' : '')+
         (l.offerAt ? '<div class="ld-res muted">Offer sent '+esc(l.offerAt)+'</div>' : '')+
+        (fast ? '<div class="ld-res muted">Asked for FASTag recharge help. Send the recharge steps and your offer.</div>' :
         '<div class="ld-step"><a class="btn sm" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener">1. Check on e-Challan</a></div>'+
         '<div class="ld-step"><span class="ld-k">2. Result</span><div class="ld-rs">'+
           '<button type="button" class="fchip" data-act="ldres" data-v="none" aria-pressed="'+(r==="none")+'">No challans</button>'+
-          '<button type="button" class="fchip" data-act="ldres" data-v="found" aria-pressed="'+(r==="found")+'">Challans found</button></div></div>'+
+          '<button type="button" class="fchip" data-act="ldres" data-v="found" aria-pressed="'+(r==="found")+'">Challans found</button></div></div>')+
         (r === "found" ? '<input class="field ld-det" maxlength="120" placeholder="Details, e.g. 2 challans, ₹1,000" value="'+esc((L.det||{})[l.id] || "")+'">' : '')+
-        '<div class="ld-acts"><button type="button" class="btn pri ld-wa" data-act="ldwa"'+(r ? '' : ' disabled')+'>3. WhatsApp result + offer</button>'+
+        '<div class="ld-acts"><button type="button" class="btn pri ld-wa" data-act="ldwa"'+(r ? '' : ' disabled')+'>'+(fast ? 'WhatsApp FASTag help + offer' : '3. WhatsApp result + offer')+'</button>'+
           '<select class="field ld-sel" data-ldst aria-label="Status">'+(d.statuses||[]).map(s => '<option'+(s===l.status?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></div>'+
       '</div>';
     });
@@ -3294,12 +3302,13 @@ async function ldAct(t, a){
   if (a === "ldtab") { L.tab = t.dataset.v; ldPaint(); return true; }
   if (a === "ldres" && lead) { const det = card.querySelector(".ld-det"); if (det) (L.det = L.det || {})[id] = det.value; L.res[id] = t.dataset.v; ldPaint(); const n = document.querySelector('.ld-c[data-id="'+id+'"] .ld-det'); if (n) n.focus(); return true; }
   if (a === "ldwa" && lead) {
-    const found = L.res[id] === "found" || (!L.res[id] && lead.result && !/no pending/i.test(lead.result));
+    const fast = lead.type === "FASTag help";
+    const found = !fast && (L.res[id] === "found" || (!L.res[id] && lead.result && !/no pending/i.test(lead.result)));
     const detEl = card.querySelector(".ld-det"), detail = detEl ? detEl.value.trim() : "";
-    const msg = ldMsg(lead, found, detail);
+    const msg = fast ? ldFastagMsg(lead) : ldMsg(lead, found, detail);
     window.open("https://wa.me/91" + lead.phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     try {
-      const r = await api("adminLeadUpdate", { id:id, result: found ? "Challans found" + (detail ? ": " + detail : "") : "No pending challans", offerSent:true });
+      const r = await api("adminLeadUpdate", { id:id, result: fast ? "FASTag help sent" : found ? "Challans found" + (detail ? ": " + detail : "") : "No pending challans", offerSent:true });
       Object.assign(lead, r.lead); await ldLoad(); ldPaint(); toast("Marked as offer sent");
     } catch(err){ toast(err.message, true); }
     return true;
@@ -3321,6 +3330,7 @@ function demoLeads(action, p){
   if (["adminLeads","adminLeadUpdate"].indexOf(action) < 0) return null;
   const D = S.demoLd = S.demoLd || { leads:[
     { id:"CH-261203-A1B2", at:new Date(Date.now()-25*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB02AB1234", phone:"9876543210", name:"Ravi Kumar", status:"New", result:"", offerAt:"", notes:"" },
+    { id:"CH-261203-F7G8", type:"FASTag help", at:new Date(Date.now()-50*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB06D4567", phone:"9831100002", name:"Amit", status:"New", result:"", offerAt:"", notes:"" },
     { id:"CH-261203-C3D4", at:new Date(Date.now()-3*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB26K4521", phone:"9830012345", name:"", status:"New", result:"", offerAt:"", notes:"" },
     { id:"CH-261202-E5F6", at:new Date(Date.now()-26*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"22BH1234AA", phone:"9007000001", name:"Priya", status:"Offer sent", result:"No pending challans", offerAt:"2026-12-02 18:10:04 by demo@example.com", notes:"" }
   ]};
