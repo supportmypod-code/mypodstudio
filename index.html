@@ -4100,11 +4100,6 @@ html.v3-hidebars .appbar,html.v3-hidebars #abWa,html.v3-hidebars .fabs{translate
 .dw-dest button small{font-weight:600;color:#a3a5ac;font-size:11.5px}
 .dw-dest button svg{width:26px;height:26px;color:#ffd51b}
 .dw-dest button:hover,.dw-dest button:focus-visible{border-color:#ffd51b}
-.dw-sheet{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));translate:-50% 140%;width:min(460px,calc(100% - 24px));z-index:90;background:#17181c;color:#f5f5f6;border:1px solid rgba(255,213,27,.35);border-radius:24px;padding:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);display:flex;gap:12px;align-items:center;transition:translate .45s cubic-bezier(.2,1.2,.3,1)}
-.dw-sheet.show{translate:-50% 0}
-.dw-sheet b{display:block;font-size:16px}.dw-sheet span{font-size:13px;color:#a3a5ac}
-.dw-sheet .dw-go{height:46px;flex:none}
-.dw-sheet .dw-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#25262b;color:#f5f5f6;font-size:18px}
 
 .dw-promo{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;margin-top:16px;padding:18px 20px;border-radius:28px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,213,27,.3),transparent 60%),#121318;border:1px solid rgba(255,213,27,.35);color:#f5f5f6}
 .dw-toy{flex:none;width:120px;height:auto}
@@ -4115,14 +4110,33 @@ html.v3-hidebars .appbar,html.v3-hidebars #abWa,html.v3-hidebars .fabs{translate
 @media(max-width:700px){.dw-promo{flex-wrap:wrap;padding:16px}.dw-toy{width:84px;position:absolute;right:10px;top:10px}.dw-pt{flex-basis:100%;padding-right:80px}.dw-promo .dw-go{width:100%}}
 html.dw-lock,html.dw-lock body{overflow:hidden}
 .dw-gm .dw-go:disabled{opacity:.7;cursor:wait}
-html.dw-lock .nbar,html.dw-lock .dw-sheet{display:none!important}
 html.dw-lock .dw-gm{z-index:9500}
-.dw-gm button,.dw-sheet button,.dw-promo button{font:inherit;cursor:pointer}
 .dw-go{height:54px;border:0;border-radius:99px;background:linear-gradient(180deg,#ffe04d,#ffc800);color:#111;font-weight:800;font-size:16px;box-shadow:0 10px 26px -10px rgba(255,200,0,.9);padding:0 22px}
 .dw-ghost{height:50px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#f5f5f6;font-weight:700}
 .dw-go:focus-visible,.dw-ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dw-tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#ffd51b;color:#111;font-size:12px;font-weight:800}
-body:has(.nbar) .dw-sheet{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+
+/* v3.80 game controls: pedals on the left, steering on the right; no auto acceleration */
+.dw-gm,.dw-gm *{box-sizing:border-box}
+.dw-gbox .dw-ctl{display:flex;position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
+.dw-ctl>*{pointer-events:auto}
+.dw-gbox.washing .dw-ctl{display:none}
+.dw-pedals,.dw-steer{display:flex;gap:12px;align-items:flex-end}
+.dw-pedal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:22px;border:2px solid;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s;color:#fff}
+.dw-pedal b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.dw-pedal small{font-size:10.5px;font-weight:600;opacity:.75}
+.dw-brk{width:84px;height:84px;border-color:#ff6b6b;background:rgba(40,12,14,.72)}
+.dw-brk.down{background:#ff6b6b;color:#111;transform:scale(.94)}
+.dw-gas{width:92px;height:118px;border-color:#ffd51b;background:rgba(36,30,6,.72)}
+.dw-gas.down{background:#ffd51b;color:#111;transform:scale(.94) translateY(3px)}
+.dw-gbox .dw-tb{opacity:1;width:84px;height:84px;font-size:28px;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s}
+.dw-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:6px}
+.dw-spd{font-size:13px;font-weight:800;color:#fff;background:rgba(14,15,18,.6);padding:4px 10px;border-radius:99px}
+@media(max-width:420px){.dw-brk,.dw-gbox .dw-tb{width:72px;height:72px}.dw-gas{width:80px;height:104px}.dw-pedals,.dw-steer{gap:8px}.dw-pedal small{display:none}}
+@media(max-height:500px){.dw-brk,.dw-gbox .dw-tb{width:64px;height:64px}.dw-gas{width:72px;height:88px}}
+.dw-gbox .dw-mid{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);flex:none;padding:0;width:max-content}
+.dw-spd{white-space:nowrap}
+.dw-pedal b{white-space:nowrap}
 
 </style>
 </head><body>
@@ -8083,7 +8097,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   var sec=stage.closest('section'),wrap=document.createElement('div');
   wrap.innerHTML="<div class=\"dw-promo\"><svg class=\"dw-toy\" viewBox=\"0 0 130 92\" aria-hidden=\"true\"><ellipse cx=\"66\" cy=\"84\" rx=\"56\" ry=\"5\" fill=\"#000\" opacity=\".3\"/><path d=\"M10 70v-9c0-4 3-7 7-8l15-4 13-13c3-3 7-5 12-5h16c5 0 9 2 12 5l12 13 11 3c4 1 7 5 7 9v9z\" fill=\"#ffd51b\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M42 48l9-9c2-2 4-3 7-3h7v12zM73 36h3c3 0 5 1 7 3l9 9H73z\" fill=\"#9fd4ff\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"28\" cy=\"58\" r=\"4\" fill=\"#7a5a32\"/><circle cx=\"60\" cy=\"62\" r=\"5\" fill=\"#7a5a32\"/><circle cx=\"88\" cy=\"56\" r=\"3.5\" fill=\"#7a5a32\"/></svg>\n<div class=\"dw-pt\"><span class=\"dw-tag\">New \u00b7 Drive and Wash</span><h3>Drive it dirty. We make it shine.</h3><p>A 2-minute 3D game on a map of Newtown. Pick your car, drive past Eco Park and Biswa Bangla Gate, then get it washed at our studio, or by our doorstep van at home or office.</p></div>\n<button type=\"button\" class=\"dw-go\" data-dw-open>Play now</button></div>";stage.parentNode.insertBefore(wrap.firstChild,stage.nextSibling);
   var lead=sec.querySelector('.lead');if(lead)lead.textContent='See how your ride gets its shine back, or play it yourself in 3D.';
-  var host=document.createElement('div');host.innerHTML="<div class=\"dw-sheet\" id=\"dwSheet\" role=\"dialog\" aria-label=\"Play the Drive and Wash game\">\n<div style=\"flex:1\"><b>Take your car for a spin?</b><span>Drive around Newtown, then get it washed. 2 minutes.</span></div>\n<button class=\"dw-go\" id=\"dwSheetGo\">Play</button>\n<button class=\"dw-x\" id=\"dwSheetX\" aria-label=\"Not now\">\u00d7</button>\n</div>\n\n"+"<div class=\"dw-gm\" id=\"dwGm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Drive and Wash game\" tabindex=\"-1\">\n<div class=\"dw-gbox\" id=\"dwGbox\">\n<canvas id=\"dwCv\"></canvas>\n<div class=\"dw-top\">\n<div class=\"dw-meter\"><span id=\"dwDirtTxt\">Car is clean</span><div class=\"dw-bar\"><i id=\"dwDirtBar\"></i></div></div>\n<span class=\"dw-sp\"></span>\n<button class=\"dw-ib\" id=\"dwMute\" aria-label=\"Sound off\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"/><path id=\"dwWave\" d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/></svg></button>\n<button class=\"dw-ib\" id=\"dwCloseGame\" aria-label=\"Close the game\">\u00d7</button>\n</div>\n<div class=\"dw-nav\" id=\"dwNav\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20V5M6 11l6-6 6 6\"/></svg></i><span><b id=\"dwNavT\">Go straight</b><small id=\"dwNavS\">to MyPod studio</small></span></div>\n<canvas class=\"dw-mini\" id=\"dwMini\" width=\"232\" height=\"232\" aria-label=\"Map\"></canvas>\n<div class=\"dw-msg\" id=\"dwMsg\"></div>\n<div class=\"dw-ctl\" id=\"dwCtl\">\n<button class=\"dw-tb\" data-k=\"left\" aria-label=\"Steer left\">\u25c0</button>\n<div class=\"dw-mid\"><span class=\"dw-spd\" id=\"dwSpd\">0 km/h</span><div class=\"dw-row\" style=\"gap:8px\"><button class=\"dw-brake\" id=\"dwBrake\" aria-label=\"Brake\">Brake</button><button class=\"dw-pill\" id=\"dwAuto\" aria-pressed=\"false\">Auto drive</button><button class=\"dw-pill dw-wash\" id=\"dwWashNow\" hidden>Wash now</button></div></div>\n<button class=\"dw-tb\" data-k=\"right\" aria-label=\"Steer right\">\u25b6</button>\n</div>\n<div class=\"dw-choose\" id=\"dwChoose\" role=\"dialog\" aria-label=\"Where should we wash it\">\n<h4>Your car needs a wash</h4><p>Where should we clean it?</p>\n<div class=\"dw-dest\">\n<button data-d=\"studio\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5v11H3z\"/><path d=\"M8 20v-6h8v6\"/></svg>MyPod studio<small>Drive in, Action Area I</small></button>\n<button data-d=\"home\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/></svg>Home<small>Doorstep van comes</small></button>\n<button data-d=\"office\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4\"/></svg>Office<small>Doorstep van comes</small></button>\n</div>\n</div>\n<div class=\"dw-steps3\" id=\"dwSteps3\"><span>Foam</span><span>Rinse</span><span>Shine</span></div>\n<div class=\"dw-ov\" id=\"dwOvStart\"><div>\n<span class=\"dw-tag\">MyPod Drive and Wash</span><h3>Pick your ride</h3>\n<p>The car drives forward by itself. Steer with the arrows, or drag across the screen. Tap Brake to slow down.</p>\n<div class=\"dw-lbl\">Car</div><div class=\"dw-opts\" id=\"dwModels\"><button class=\"dw-opt\" data-m=\"hatch\" aria-pressed=\"false\">Hatchback</button><button class=\"dw-opt\" data-m=\"sedan\" aria-pressed=\"true\">Sedan</button><button class=\"dw-opt\" data-m=\"suv\" aria-pressed=\"false\">SUV</button></div>\n<div class=\"dw-lbl\">Colour</div><div class=\"dw-opts\" id=\"dwColors\"><button class=\"dw-opt\" data-c=\"#ffd51b\" aria-pressed=\"true\"><i style=\"background:#ffd51b\"></i>Yellow</button><button class=\"dw-opt\" data-c=\"#e23b3b\" aria-pressed=\"false\"><i style=\"background:#e23b3b\"></i>Red</button><button class=\"dw-opt\" data-c=\"#f2f3f5\" aria-pressed=\"false\"><i style=\"background:#f2f3f5\"></i>White</button><button class=\"dw-opt\" data-c=\"#2f6bff\" aria-pressed=\"false\"><i style=\"background:#2f6bff\"></i>Blue</button></div>\n<div class=\"dw-row\" style=\"margin-top:18px\"><button class=\"dw-go\" id=\"dwStartBtn\">Start driving</button></div>\n<p style=\"margin-top:12px;font-size:13px;color:#8d9098\">Keyboard: \u2190 \u2192 steer, \u2193 brake, Space for Auto drive.</p>\n</div></div>\n<div class=\"dw-ov\" id=\"dwOvDone\" hidden><div>\n<span class=\"dw-tag\">Washed in <b id=\"dwTime\">0:00</b></span><h3>MyPod Clean!</h3>\n<p id=\"dwDoneP\">That was the game version.</p>\n<div class=\"dw-row\"><button class=\"dw-go\" id=\"dwBookBtn\">Book a real wash</button><button class=\"dw-ghost\" id=\"dwAgainBtn\">Drive again</button></div>\n</div></div>\n</div>\n</div>\n";while(host.firstChild)document.body.appendChild(host.firstChild);
+  var host=document.createElement('div');host.innerHTML="<div class=\"dw-gm\" id=\"dwGm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Drive and Wash game\" tabindex=\"-1\">\n<div class=\"dw-gbox\" id=\"dwGbox\">\n<canvas id=\"dwCv\"></canvas>\n<div class=\"dw-top\">\n<div class=\"dw-meter\"><span id=\"dwDirtTxt\">Car is clean</span><div class=\"dw-bar\"><i id=\"dwDirtBar\"></i></div></div>\n<span class=\"dw-sp\"></span>\n<button class=\"dw-ib\" id=\"dwMute\" aria-label=\"Sound off\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"/><path id=\"dwWave\" d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/></svg></button>\n<button class=\"dw-ib\" id=\"dwCloseGame\" aria-label=\"Close the game\">\u00d7</button>\n</div>\n<div class=\"dw-nav\" id=\"dwNav\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20V5M6 11l6-6 6 6\"/></svg></i><span><b id=\"dwNavT\">Go straight</b><small id=\"dwNavS\">to MyPod studio</small></span></div>\n<canvas class=\"dw-mini\" id=\"dwMini\" width=\"232\" height=\"232\" aria-label=\"Map\"></canvas>\n<div class=\"dw-msg\" id=\"dwMsg\"></div>\n<div class=\"dw-ctl\" id=\"dwCtl\"><div class=\"dw-pedals\"><button class=\"dw-pedal dw-brk\" id=\"dwBrake\" data-k=\"brake\" aria-label=\"Brake (hold to reverse)\"><b>Brake</b><small>hold to reverse</small></button><button class=\"dw-pedal dw-gas\" id=\"dwGas\" data-k=\"gas\" aria-label=\"Accelerator\"><b>Gas</b><small>hold to go</small></button></div><div class=\"dw-mid\"><span class=\"dw-spd\" id=\"dwSpd\">0 km/h</span><button class=\"dw-pill dw-wash\" id=\"dwWashNow\" hidden>Wash now</button></div><div class=\"dw-steer\"><button class=\"dw-tb\" data-k=\"left\" aria-label=\"Steer left\">\u25c0</button><button class=\"dw-tb\" data-k=\"right\" aria-label=\"Steer right\">\u25b6</button></div></div>\n<div class=\"dw-choose\" id=\"dwChoose\" role=\"dialog\" aria-label=\"Where should we wash it\">\n<h4>Your car needs a wash</h4><p>Where should we clean it?</p>\n<div class=\"dw-dest\">\n<button data-d=\"studio\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5v11H3z\"/><path d=\"M8 20v-6h8v6\"/></svg>MyPod studio<small>Drive in, Action Area I</small></button>\n<button data-d=\"home\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/></svg>Home<small>Doorstep van comes</small></button>\n<button data-d=\"office\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4\"/></svg>Office<small>Doorstep van comes</small></button>\n</div>\n</div>\n<div class=\"dw-steps3\" id=\"dwSteps3\"><span>Foam</span><span>Rinse</span><span>Shine</span></div>\n<div class=\"dw-ov\" id=\"dwOvStart\"><div>\n<span class=\"dw-tag\">MyPod Drive and Wash</span><h3>Pick your ride</h3>\n<p>Hold the accelerator on the left to drive and Brake to slow down. Steer with the arrows on the right.</p>\n<div class=\"dw-lbl\">Car</div><div class=\"dw-opts\" id=\"dwModels\"><button class=\"dw-opt\" data-m=\"hatch\" aria-pressed=\"false\">Hatchback</button><button class=\"dw-opt\" data-m=\"sedan\" aria-pressed=\"true\">Sedan</button><button class=\"dw-opt\" data-m=\"suv\" aria-pressed=\"false\">SUV</button></div>\n<div class=\"dw-lbl\">Colour</div><div class=\"dw-opts\" id=\"dwColors\"><button class=\"dw-opt\" data-c=\"#ffd51b\" aria-pressed=\"true\"><i style=\"background:#ffd51b\"></i>Yellow</button><button class=\"dw-opt\" data-c=\"#e23b3b\" aria-pressed=\"false\"><i style=\"background:#e23b3b\"></i>Red</button><button class=\"dw-opt\" data-c=\"#f2f3f5\" aria-pressed=\"false\"><i style=\"background:#f2f3f5\"></i>White</button><button class=\"dw-opt\" data-c=\"#2f6bff\" aria-pressed=\"false\"><i style=\"background:#2f6bff\"></i>Blue</button></div>\n<div class=\"dw-row\" style=\"margin-top:18px\"><button class=\"dw-go\" id=\"dwStartBtn\">Start driving</button></div>\n<p style=\"margin-top:12px;font-size:13px;color:#8d9098\">Keyboard: \u2191 accelerate, \u2193 brake, \u2190 \u2192 steer.</p>\n</div></div>\n<div class=\"dw-ov\" id=\"dwOvDone\" hidden><div>\n<span class=\"dw-tag\">Washed in <b id=\"dwTime\">0:00</b></span><h3>MyPod Clean!</h3>\n<p id=\"dwDoneP\">That was the game version.</p>\n<div class=\"dw-row\"><button class=\"dw-go\" id=\"dwBookBtn\">Book a real wash</button><button class=\"dw-ghost\" id=\"dwAgainBtn\">Drive again</button></div>\n</div></div>\n</div>\n</div>\n";while(host.firstChild)document.body.appendChild(host.firstChild);
   var $=function(id){return document.getElementById(id)};
   var toast=function(t){try{window.toast(t)}catch(e){}};
   let T=window.THREE;
@@ -8136,7 +8150,8 @@ function route(from,d){
 }
 
 let R,S,C,clock,raf=0,car,carMat,mud,van,routeG,dust,foam=[],drops,spark,confetti,miniCtx,signs={};
-const keys={left:0,right:0,brake:0};let drag=null;
+let SUN=null,frame=0,lastSpd=-1;
+const keys={left:0,right:0,brake:0,gas:0};let drag=null;
 const st={x:60,z:40,yaw:Math.PI,spd:0,steer:0,dirt:0,state:'idle',auto:false,dest:null,path:[],pi:0,t0:0,phase:0,pt:0,asked:false,model:'sedan',color:'#ffd51b',roll:0};
 const vs={x:0,z:0,yaw:0,spd:0,path:[],pi:0,on:false};
 
@@ -8147,18 +8162,19 @@ function label(text,sub,w=6){
   if(sub){g.fillStyle='#c9cbd1';g.font='600 38px "Plus Jakarta Sans",sans-serif';g.fillText(sub,256,132)}
   const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.scale.set(w,w*c.height/512,1);s.renderOrder=5;return s;
 }
-function box(w,h,d,m,x,y,z,sh=true){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;S.add(o);return o}
-function tree(x,z,s=1){const t=new T.Group(),tr=new T.Mesh(new T.CylinderGeometry(.25*s,.35*s,1.8*s,6),M.trunk),cr=new T.Mesh(new T.IcosahedronGeometry(1.6*s,0),M.leaf);tr.position.y=.9*s;cr.position.y=2.6*s;tr.castShadow=cr.castShadow=true;t.add(tr,cr);t.position.set(x,0,z);S.add(t)}
+function box(w,h,d,m,x,y,z,sh=false){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;S.add(o);return o}
+function tree(x,z,s=1){const t=new T.Group(),tr=new T.Mesh(new T.CylinderGeometry(.25*s,.35*s,1.8*s,6),M.trunk),cr=new T.Mesh(new T.IcosahedronGeometry(1.6*s,0),M.leaf);tr.position.y=.9*s;cr.position.y=2.6*s;t.add(tr,cr);t.position.set(x,0,z);S.add(t)}
 let M={};
 function windowsTex(base){const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,64,128);for(let y=6;y<128;y+=12)for(let x=5;x<64;x+=12){g.fillStyle=Math.random()>.4?'#ffe9a8':'rgba(0,0,0,.35)';g.fillRect(x,y,7,7)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
 function tower(x,z,w,h,d,col,glass){const m=new T.MeshStandardMaterial({map:windowsTex(col),color:0xffffff,roughness:glass?.2:.8,metalness:glass?.4:0});m.map.repeat.set(Math.max(1,w/5),Math.max(1,h/8));return box(w,h,d,m,x,h/2,z)}
 
 function buildWorld(){
-  R=new T.WebGLRenderer({canvas:$('dwCv'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  const LOW=matchMedia('(pointer:coarse)').matches||devicePixelRatio>2||(navigator.hardwareConcurrency||8)<=4;
+  R=new T.WebGLRenderer({canvas:$('dwCv'),antialias:!LOW,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,LOW?1.25:1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=true;
   S=new T.Scene();S.background=new T.Color(0x9fc4e8);S.fog=new T.Fog(0x9fc4e8,70,170);
   C=new T.PerspectiveCamera(58,1,.1,400);
   S.add(new T.HemisphereLight(0xdfeeff,0x4a4030,.8));
-  const sun=new T.DirectionalLight(0xfff0d2,1.1);sun.position.set(40,70,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:200});S.add(sun);
+  const sun=new T.DirectionalLight(0xfff0d2,1.1);sun.position.set(40,70,30);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:20,far:140});S.add(sun);S.add(sun.target);SUN=sun; /* a small shadow box that follows the car */
   M={grass:new T.MeshStandardMaterial({color:0x6c9a52,roughness:1}),road:new T.MeshStandardMaterial({color:0x34363d,roughness:.95}),walk:new T.MeshStandardMaterial({color:0xb9b4a8,roughness:1}),
      line:new T.MeshBasicMaterial({color:0xffd51b}),white:new T.MeshBasicMaterial({color:0xf2f2f2}),leaf:new T.MeshStandardMaterial({color:0x3f8f4a,roughness:.9,flatShading:true}),trunk:new T.MeshStandardMaterial({color:0x6b4a2e}),
      steel:new T.MeshStandardMaterial({color:0x2e3037,metalness:.5,roughness:.45}),water:new T.MeshStandardMaterial({color:0x3f8fd0,roughness:.15,metalness:.2})};
@@ -8176,8 +8192,8 @@ function buildWorld(){
   const ep=label('Eco Park','Prakriti Tirtha',8);ep.position.set(-40,9,-40);S.add(ep);
   /* MyPod studio, Action Area I */
   const bay=new T.Group();
-  const roof=new T.Mesh(new T.BoxGeometry(14,.6,13),M.steel);roof.position.y=6.4;roof.castShadow=true;bay.add(roof);
-  [[-6.6,-6],[6.6,-6],[-6.6,6],[6.6,6]].forEach(([x,z])=>{const p=new T.Mesh(new T.BoxGeometry(.6,6.4,.6),M.steel);p.position.set(x,3.2,z);p.castShadow=true;bay.add(p)});
+  const roof=new T.Mesh(new T.BoxGeometry(14,.6,13),M.steel);roof.position.y=6.4;bay.add(roof);
+  [[-6.6,-6],[6.6,-6],[-6.6,6],[6.6,6]].forEach(([x,z])=>{const p=new T.Mesh(new T.BoxGeometry(.6,6.4,.6),M.steel);p.position.set(x,3.2,z);bay.add(p)});
   const back=new T.Mesh(new T.BoxGeometry(14,6.4,.4),new T.MeshStandardMaterial({color:0x22242a}));back.position.set(0,3.2,-6.3);bay.add(back);
   const sc=document.createElement('canvas');sc.width=512;sc.height=96;const sg=sc.getContext('2d');sg.fillStyle='#ffd51b';sg.fillRect(0,0,512,96);sg.fillStyle='#111';sg.font='800 52px "Plus Jakarta Sans",sans-serif';sg.textAlign='center';sg.fillText('MYPOD WASH',256,66);
   const sign=new T.Mesh(new T.PlaneGeometry(9,1.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc)}));sign.position.set(0,7.7,6.56);bay.add(sign);
@@ -8192,13 +8208,13 @@ function buildWorld(){
   const cc=label('City Centre 2','Mall',8);cc.position.set(40,13,-42);S.add(cc);
   /* Biswa Bangla Gate: the ring over the Major Arterial Road crossing */
   const gate=new T.Group();const gm=new T.MeshStandardMaterial({color:0xd7dbe0,metalness:.6,roughness:.3});
-  const ring=new T.Mesh(new T.TorusGeometry(10,1,10,48),gm);ring.rotation.x=Math.PI/2;ring.position.y=14;ring.castShadow=true;gate.add(ring);
+  const ring=new T.Mesh(new T.TorusGeometry(10,1,10,48),gm);ring.rotation.x=Math.PI/2;ring.position.y=14;gate.add(ring);
   const deck=new T.Mesh(new T.TorusGeometry(10,.5,6,48),new T.MeshStandardMaterial({color:0x6aa9e6,metalness:.4,roughness:.2,transparent:true,opacity:.7}));deck.rotation.x=Math.PI/2;deck.position.y=13;gate.add(deck);
-  [[8,8],[-8,8],[8,-8],[-8,-8]].forEach(([x,z])=>{const l=new T.Mesh(new T.CylinderGeometry(.55,.75,14,8),gm);l.position.set(x*.9,7,z*.9);l.rotation.set(z>0?-.12:.12,0,x>0?.12:-.12);l.castShadow=true;gate.add(l)});
+  [[8,8],[-8,8],[8,-8],[-8,-8]].forEach(([x,z])=>{const l=new T.Mesh(new T.CylinderGeometry(.55,.75,14,8),gm);l.position.set(x*.9,7,z*.9);l.rotation.set(z>0?-.12:.12,0,x>0?.12:-.12);gate.add(l)});
   gate.position.set(-20,0,-20);S.add(gate);const bg=label('Biswa Bangla Gate','',8);bg.position.set(-20,18.5,-20);S.add(bg);
   /* Home in Action Area II */
   const houseM=new T.MeshStandardMaterial({color:0xf0e2c8});box(12,5,8,houseM,-40,2.5,0);
-  const rf=new T.Mesh(new T.ConeGeometry(9,3.4,4),new T.MeshStandardMaterial({color:0xb5482f,flatShading:true}));rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.7);rf.position.set(-40,6.7,0);rf.castShadow=true;S.add(rf);
+  const rf=new T.Mesh(new T.ConeGeometry(9,3.4,4),new T.MeshStandardMaterial({color:0xb5482f,flatShading:true}));rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.7);rf.position.set(-40,6.7,0);S.add(rf);
   box(2,3,.2,new T.MeshStandardMaterial({color:0x6b4a2e}),-40,1.5,4.05,false);flat(7,12,M.walk,-40,11,.019);
   tree(-50,8);tree(-30,8,.8);const hm=label('Home','Action Area II',6.5);hm.position.set(-40,10.5,0);S.add(hm);signs.home=hm;
   tower(-48,-10,6,12,6,'#a58e6e');tower(-32,-12,6,16,6,'#7d6a86');
@@ -8219,9 +8235,10 @@ function buildWorld(){
   confetti=pts(160,0xffd51b,.35,0);confetti.userData.v=new Float32Array(160*3);S.add(confetti);
   miniCtx=$('dwMini').getContext('2d');
   clock=new T.Clock();
+  S.traverse(o=>{if(o.isMesh&&!o.castShadow){o.updateMatrix();o.matrixAutoUpdate=false}});
   new ResizeObserver(size).observe($('dwGbox'));size();
 }
-function size(){if(!R)return;const b=$('dwGbox'),w=b.clientWidth,h=b.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+function size(){if(!R)return;const b=$('dwGbox'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
 
 /* ---------------- cars: side profiles extruded into 3D ---------------- */
 const PROFILES={
@@ -8271,7 +8288,7 @@ function reset(){
   Object.assign(st,{x:60,z:40,yaw:Math.PI,spd:0,steer:0,dirt:0,state:'drive',auto:false,dest:null,path:[],pi:0,t0:performance.now(),phase:0,pt:0,asked:false,roll:0});
   newCar();if(van){S.remove(van);van=null}vs.on=false;
   foam.forEach(f=>S.remove(f));foam=[];drops.visible=false;spark.material.opacity=0;confetti.material.opacity=0;clearRoute();
-  $('dwGbox').classList.remove('washing','auto');$('dwAuto').classList.remove('on');$('dwAuto').setAttribute('aria-pressed','false');$('dwAuto').textContent='Auto drive';
+  $('dwGbox').classList.remove('washing');for(const k in keys)keys[k]=0;document.querySelectorAll('#dwCtl .down').forEach(b=>b.classList.remove('down'));
   $('dwSteps3').style.display='none';$('dwChoose').style.display='none';$('dwNav').style.display='none';$('dwWashNow').hidden=true;say('');hudDirt();
   C.position.set(st.x,5,st.z+11);
 }
@@ -8286,7 +8303,7 @@ function choose(d){
   const D=DEST[d];st.dest=d;st.path=route({x:st.x,z:st.z},D);st.pi=0;drawRoute();
   $('dwChoose').style.display='none';$('dwWashNow').hidden=true;$('dwNav').style.display='flex';
   blip([660,880],.1,'triangle');
-  say(D.kind==='studio'?'Follow the green line to the MyPod studio. Tip: tap Auto drive.':'Follow the green line to your '+(d==='home'?'home':'office')+'. A MyPod van will meet you there.',4200);
+  say(D.kind==='studio'?'Follow the green line to the MyPod studio.':'Follow the green line to your '+(d==='home'?'home':'office')+'. A MyPod van will meet you there.',4200);
 }
 function angDiff(a,b){return ((a-b)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI}
 function navUpdate(){
@@ -8308,19 +8325,17 @@ function navUpdate(){
 function onRoad(x,z){return LX.some(q=>Math.abs(x-q)<RW/2+.5)||LZ.some(q=>Math.abs(z-q)<RW/2+.5)}
 function drive(dt){
   const ahead=st.path[st.pi];
-  if(st.auto&&ahead){ /* auto drive: steer toward the next point, slow down for turns */
-    const want=Math.atan2(ahead.x-st.x,ahead.z-st.z),d=angDiff(want,st.yaw);
-    st.steer+=(Math.max(-1,Math.min(1,d*2.4))-st.steer)*Math.min(1,dt*8);
-    var target=Math.abs(d)>.5?6:ahead.last?Math.min(8,Math.hypot(ahead.x-st.x,ahead.z-st.z)*1.2):14;
-  }else{
-    let s=(keys.left?1:0)-(keys.right?1:0);if(drag)s=Math.max(-1,Math.min(1,-drag.dx/90));
-    st.steer+=(s-st.steer)*Math.min(1,dt*7);var target=keys.brake?(st.spd<.5&&keys.brakeT>1?-5:0):13;
+  { /* you drive: accelerator and brake on the left, steering on the right */
+    const s=(keys.left?1:0)-(keys.right?1:0);
+    st.steer+=(s-st.steer)*Math.min(1,dt*(s?6:9));
+    if(keys.brake){ if(st.spd>.3)st.spd=Math.max(0,st.spd-dt*16); else if(keys.brakeT>.5)st.spd=Math.max(-5,st.spd-dt*6); else st.spd=Math.min(0,st.spd+dt*8) }
+    else if(keys.gas){ st.spd+= st.spd<0? dt*14 : (15-st.spd)*dt*.9 }
+    else { st.spd-=Math.sign(st.spd)*Math.min(Math.abs(st.spd),dt*5) } /* lift off: the car rolls to a stop */
   }
-  st.spd+=(target-st.spd)*Math.min(1,dt*(target<st.spd?3.2:1.1));
   st.yaw+=st.steer*dt*1.7*Math.min(1,Math.abs(st.spd)/5)*Math.sign(st.spd||1);
   st.x+=Math.sin(st.yaw)*st.spd*dt;st.z+=Math.cos(st.yaw)*st.spd*dt;
   const nx=Math.max(-68,Math.min(68,st.x)),nz=Math.max(-68,Math.min(68,st.z));if(nx!==st.x||nz!==st.z){st.edge=1.2;say('Edge of Newtown, turning you around',1800)}st.x=nx;st.z=nz;
-  if(st.edge>0){st.edge-=dt;st.yaw+=angDiff(Math.atan2(-st.x,-st.z),st.yaw)*Math.min(1,dt*3.2);st.spd=Math.max(st.spd,4)} /* U-turn assist at the map edge */
+  if(st.edge>0){st.edge-=dt;st.yaw+=angDiff(Math.atan2(-st.x,-st.z),st.yaw)*Math.min(1,dt*3.2);st.spd=Math.min(st.spd,4)} /* U-turn assist at the map edge */
   if(keys.brake)keys.brakeT=(keys.brakeT||0)+dt;else keys.brakeT=0;
   const road=onRoad(st.x,st.z);
   st.dirt=Math.min(1,st.dirt+Math.abs(st.spd)*dt*(road?.0021:.009));
@@ -8423,10 +8438,11 @@ function loop(){
   /* driving: chase camera; parked: a wider view from behind and to one side so the wash is easy to see */
   const ang=still?st.yaw+Math.PI+(st.dest==='studio'?.35:.75):st.yaw+Math.PI,cd=still?12:11+Math.abs(st.spd)*.12,ch=still?7:4.8;
   const tx=st.x+Math.sin(ang)*cd,tz=st.z+Math.cos(ang)*cd;
-  C.position.lerp(new T.Vector3(tx,ch,tz),Math.min(1,dt*(still?1.6:3)));
+  const kk=Math.min(1,dt*(still?1.6:3));C.position.x+=(tx-C.position.x)*kk;C.position.y+=(ch-C.position.y)*kk;C.position.z+=(tz-C.position.z)*kk;
   if(still)C.lookAt(st.x,1,st.z);else C.lookAt(st.x+Math.sin(st.yaw)*3,1.2,st.z+Math.cos(st.yaw)*3);
-  $('dwSpd').textContent=Math.round(Math.abs(st.spd)*4)+' km/h';
-  mini();R.render(S,C);
+  const kmh=Math.round(Math.abs(st.spd)*4);if(kmh!==lastSpd){lastSpd=kmh;$('dwSpd').textContent=kmh+' km/h'}
+  if(SUN){SUN.position.set(st.x+40,70,st.z+30);SUN.target.position.set(st.x,0,st.z)}
+  if((frame++&3)===0)mini();R.render(S,C);
 }
 function openGame(){
   $('dwGm').classList.add('open');document.documentElement.classList.add('dw-lock');$('dwGm').focus();
@@ -8442,7 +8458,7 @@ function closeGame(){$('dwGm').classList.remove('open');document.documentElement
 /* start screen choices */
 const pickOpt=(wrap,attr)=>wrap.addEventListener('click',e=>{const b=e.target.closest('.dw-opt');if(!b)return;wrap.querySelectorAll('.dw-opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));st[attr]=b.dataset[attr==='model'?'m':'c'];newCar();blip([700],.05,'sine',.06)});
 pickOpt($('dwModels'),'model');pickOpt($('dwColors'),'color');
-$('dwStartBtn').onclick=()=>{audioInit();if(snd.ctx&&snd.ctx.state==='suspended')snd.ctx.resume();const m=st.model,c=st.color;$('dwOvStart').hidden=true;reset();st.model=m;st.color=c;newCar();blip([523,784],.09,'triangle');say('Your car drives forward by itself. Just steer!',3200)};
+$('dwStartBtn').onclick=()=>{audioInit();if(snd.ctx&&snd.ctx.state==='suspended')snd.ctx.resume();const m=st.model,c=st.color;$('dwOvStart').hidden=true;reset();st.model=m;st.color=c;newCar();blip([523,784],.09,'triangle');say('Hold Accelerate to drive. Steer on the right.',3200)};
 $('dwAgainBtn').onclick=()=>{$('dwOvDone').hidden=true;const m=st.model,c=st.color;reset();st.model=m;st.color=c;newCar()};
 $('dwBookBtn').onclick=()=>{
   const D=DEST[st.dest]||DEST.studio,size={hatch:'Hatchback',sedan:'Sedan',suv:'SUV'}[st.model]||'Sedan';closeGame();
@@ -8452,27 +8468,15 @@ $('dwBookBtn').onclick=()=>{
 $('dwCloseGame').onclick=closeGame;
 $('dwChoose').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)choose(b.dataset.d)});
 $('dwWashNow').onclick=()=>askWash();
-const setAuto=v=>{if(v&&!st.dest){say('Pick where to wash first',2000);askWash();return}st.auto=v;$('dwAuto').classList.toggle('on',v);$('dwAuto').setAttribute('aria-pressed',String(v));$('dwAuto').textContent=v?'Auto drive on':'Auto drive';$('dwGbox').classList.toggle('auto',v);blip([v?880:440],.06)};
-$('dwAuto').onclick=()=>setAuto(!st.auto);
-/* steering: hold the arrows, drag across the screen, or use the keyboard */
-document.querySelectorAll('.dw-tb').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=1;b.classList.add('down');if(st.auto)setAuto(false)},off=()=>{keys[k]=0;b.classList.remove('down')};
-  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
-const br=$('dwBrake'),bon=e=>{e.preventDefault();keys.brake=1;br.classList.add('down')},boff=()=>{keys.brake=0;br.classList.remove('down')};
-br.addEventListener('pointerdown',bon);br.addEventListener('pointerup',boff);br.addEventListener('pointerleave',boff);br.addEventListener('pointercancel',boff);
-const cv=$('dwCv');
-cv.addEventListener('pointerdown',e=>{if(st.state!=='drive')return;drag={x:e.clientX,dx:0};cv.setPointerCapture(e.pointerId);if(st.auto)setAuto(false)});
-cv.addEventListener('pointermove',e=>{if(drag)drag.dx=e.clientX-drag.x});
-const dend=()=>{drag=null};cv.addEventListener('pointerup',dend);cv.addEventListener('pointercancel',dend);
-const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brake',KeyS:'brake'};
-$('dwGm').addEventListener('keydown',e=>{if(e.key==='Escape')return closeGame();if(e.code==='Space'&&st.state==='drive'&&!e.target.closest('button')){e.preventDefault();setAuto(!st.auto);return}const k=map[e.code];if(k){keys[k]=1;e.preventDefault();if(st.auto&&k!=='brake')setAuto(false)}});
-$('dwGm').addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
+/* pedals and steering: hold to use; several fingers at once work */
+document.querySelectorAll('#dwCtl [data-k]').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys[k]=1;b.classList.add('down');if(k==='gas')audioInit()},off=()=>{keys[k]=0;b.classList.remove('down')};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('lostpointercapture',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+const map={ArrowUp:'gas',KeyW:'gas',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brake',KeyS:'brake'};
+document.addEventListener('keydown',e=>{if(!$('dwGm').classList.contains('open'))return;if(e.key==='Escape')return closeGame();const k=map[e.code];if(k){keys[k]=1;e.preventDefault()}});
+document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
 
-  /* the prompt when someone reaches the section (once per visit) */
-  var sh=$('dwSheet'),seen=false;try{seen=!!sessionStorage.getItem('dw_prompt')}catch(e){}
-  if(!seen&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();try{sessionStorage.setItem('dw_prompt','1')}catch(e){}setTimeout(function(){sh.classList.add('show')},900);setTimeout(function(){sh.classList.remove('show')},14000)}},{threshold:.45});io.observe(stage)}
-  $('dwSheetX').onclick=function(){sh.classList.remove('show')};
-  $('dwSheetGo').onclick=function(){sh.classList.remove('show');openGame()};
-  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-dw-open]')){sh.classList.remove('show');openGame()}});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-dw-open]')){openGame()}});
+  document.addEventListener('visibilitychange',function(){if(!$('dwGm').classList.contains('open')||!R)return;if(document.hidden)cancelAnimationFrame(raf);else{cancelAnimationFrame(raf);clock.getDelta();loop()}});
   window.v3Drive={open:openGame,close:closeGame};
 })();
 
@@ -9733,7 +9737,7 @@ $('dwGm').addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203235153";
+  window.MYPOD_BUILD = "20261204001328";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
