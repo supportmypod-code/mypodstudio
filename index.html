@@ -7361,7 +7361,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
         '<div class="v3as-b"><p class="v3as-t">' + esc(a.title) + '</p>' + (a.text ? '<p class="v3as-s">' + esc(a.text) + '</p>' : '') +
           (a.code ? '<span class="v3as-code"><small>Use code</small><b>' + esc(a.code) + '</b></span>' : (a.end ? '<span class="v3as-left">Ends in <b data-left>' + left(Date.parse(a.end)) + '</b></span>' : '')) + '</div>' +
       '</div>' +
-      (tick || D.length ? '<div class="v3as-row">' + tick + cat('wash', 'Car wash') + cat('detail', 'Car detailing') + '</div>' : '') +
+      /* v3.70: no service cards under the sale banner (Sale deals, Car wash, Car detailing removed) */
     '</section>';
   }
   var showT = null, flipT = null, seen = true, io = null;
@@ -9278,7 +9278,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203191112";
+  window.MYPOD_BUILD = "20261203192529";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
