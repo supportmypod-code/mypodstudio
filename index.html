@@ -4008,6 +4008,38 @@ html .hero h1,html[data-theme="light"] .hero h1,html.v3-sg .hero h1{font-size:cl
 }
 @media(min-width:561px){ .v3-facts div{padding:18px 18px 20px} .v3-facts b{font-size:32px} .v3-facts span{font-size:13.5px} }
 
+/* ---------- v3.74 sale banner slides ---------- */
+.v3as-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:14px}
+.v3as-track::-webkit-scrollbar{display:none}
+.v3as-sl{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.v3as-dl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px;border:0;background:none;color:inherit;text-align:left;font-family:inherit;cursor:pointer}
+.v3as-dl-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.v3as-dl-l small{font:900 11px/1 var(--body);letter-spacing:.08em;opacity:.8}
+.v3as-dl-l b{font:900 clamp(20px,5.4vw,30px)/1.05 var(--disp);letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.v3as-dl-l i{font-style:normal;margin-top:3px;padding:4px 10px;border-radius:99px;background:#111;color:#ffd51b;font:900 11.5px/1 var(--body);letter-spacing:.04em}
+.v3as-dl-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.v3as-dl-r s{font-size:12.5px;font-weight:700;opacity:.65}
+.v3as-dl-r b{padding:5px 12px;border-radius:12px;background:#0c831f;color:#fff;font:900 clamp(20px,5.6vw,28px)/1.1 var(--disp);box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.v3as-dl-r em{font-style:normal;font-size:12.5px;font-weight:800}
+.v3as-cd{justify-content:center;text-align:center;cursor:default}
+.v3as-cd .v3as-dl-l{align-items:center}
+.v3as-dots{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.v3as-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.v3as-dots button::before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
+.v3as-dots button.on::before{width:18px;opacity:.9}
+.v3as-sl.v3as-dl:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:12px}
+/* Deals for you: cards grow to fit, nothing cut at the bottom */
+.v3dl-c{height:auto!important;min-height:336px}
+@media(max-width:560px){ .v3dl-c{min-height:318px} }
+/* v3.75 Profile "Offers for you": smaller cards */
+.v3p .v3p-offers{grid-auto-columns:minmax(168px,58%)!important;gap:8px!important;align-items:stretch}
+@media(min-width:600px){ .v3p .v3p-offers{grid-auto-columns:minmax(180px,220px)!important} }
+.v3p .v3p-off{padding:12px!important;border-radius:16px!important;min-height:0!important}
+.v3p .v3p-off small{font-size:11.5px!important}
+.v3p .v3p-off b{font-size:17px!important;line-height:1.2!important;margin:2px 0 3px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3p .v3p-off p{font-size:12px!important;line-height:1.35!important;margin:0 0 10px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3p .v3p-off button{height:32px!important;padding:0 12px!important;font-size:12.5px!important;border-radius:9px!important}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -7438,7 +7470,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     C.forEach(function(it){
       if (st('Car', it.name) !== 'on' || !window.v3Deal) return;
       var z = it.prices.Sedan != null ? 'Sedan' : Object.keys(it.prices)[0], d = v3Deal.of(it, z);
-      if (d && d.mrp && d.pct >= 5) out.push({ name:it.name.replace(/\s*\(.*\)$/, ''), d:d });
+      if (d && d.mrp && d.pct >= 5) out.push({ name:it.name.replace(/\s*\(.*\)$/, ''), full:it.name, d:d });
     });
     return out.slice(0, 8);
   }
@@ -7457,18 +7489,31 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     var D = deals(), tick = D.length ? '<div class="v3as-tick" aria-live="off"><small>' + esc(a.sign2 ? pill + ' DEALS' : 'TODAY\'S DEALS') + '</small><div class="v3as-flip"></div></div>' : '';
     return '<section class="v3an v3as" data-theme="' + esc(a.theme || 'yellow') + '" data-kind="' + esc(a.kind) + '" aria-label="' + esc(a.title + (a.text ? '. ' + a.text : '') + (a.code ? '. Use code ' + a.code : '')) + '">' +
       '<div class="v3as-snow" aria-hidden="true">' + flakes + '</div>' +
+      '<div class="v3as-track" tabindex="-1"><div class="v3as-sl v3as-sl0">' +
       '<div class="v3as-stage" aria-hidden="true">' +
         '<div class="v3as-a" style="--n:' + i + '"><span class="v3as-bolt l">' + BOLT + '</span><div class="v3as-word"><div class="v3as-big">' + letters + '</div><span class="v3as-pill">' + esc(pill) + '</span></div><span class="v3as-bolt r">' + BOLT + '</span>' +
           (dates ? '<p class="v3as-date">' + dates + '</p>' : '') + '</div>' +
         '<div class="v3as-b"><p class="v3as-t">' + esc(a.title) + '</p>' + (a.text ? '<p class="v3as-s">' + esc(a.text) + '</p>' : '') +
           (a.code ? '<span class="v3as-code"><small>Use code</small><b>' + esc(a.code) + '</b></span>' : (a.end ? '<span class="v3as-left">Ends in <b data-left>' + left(Date.parse(a.end)) + '</b></span>' : '')) + '</div>' +
-      '</div>' +
+      '</div></div>' + (function(){ var sh = slidesHtml(a), c = (sh.match(/class="v3as-sl /g) || []).length; slidesHtml.c = c; return sh; })() + '</div>' +
+      (slidesHtml.c ? '<div class="v3as-dots" role="group" aria-label="Banner slides">' + Array.apply(null, Array(slidesHtml.c + 1)).map(function(_, k){ return '<button type="button" data-k="' + k + '" aria-label="Slide ' + (k + 1) + '"></button>'; }).join('') + '</div>' : '') +
       /* v3.70: no service cards under the sale banner (Sale deals, Car wash, Car detailing removed) */
     '</section>';
   }
-  var showT = null, flipT = null, seen = true, io = null;
+  /* v3.74 slides after the animation: the best deals, one per slide (tap one to book it) */
+  function slidesHtml(a){
+    var D = deals().slice().sort(function(x, y){ return y.d.pct - x.d.pct; }).slice(0, 3), out = '';
+    D.forEach(function(x){
+      out += '<button type="button" class="v3as-sl v3as-dl" data-asb="' + esc(x.full) + '" aria-label="' + esc(x.name + ', now ₹' + x.d.price.toLocaleString('en-IN') + ', was ₹' + x.d.mrp.toLocaleString('en-IN') + '. Book now') + '">' +
+        '<span class="v3as-dl-l"><small>' + esc((a.sign1 || 'Sale').toUpperCase()) + ' DEAL</small><b>' + esc(x.name) + '</b><i>' + x.d.pct + '% OFF</i></span>' +
+        '<span class="v3as-dl-r"><s>₹' + x.d.mrp.toLocaleString('en-IN') + '</s><b>₹' + x.d.price.toLocaleString('en-IN') + '</b><em>Book now ›</em></span></button>';
+    });
+    if (a.code) out += '<div class="v3as-sl v3as-dl v3as-cd"><span class="v3as-dl-l"><small>EXTRA SAVING</small><b>Use code ' + esc(a.code) + '</b><i>AT CHECKOUT</i></span></div>';
+    return out;
+  }
+  var showT = null, flipT = null, slideT = null, seen = true, io = null;
   function runShow(el){
-    clearTimeout(showT); clearInterval(flipT);
+    clearTimeout(showT); clearInterval(flipT); clearTimeout(slideT);
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var stage = el.querySelector('.v3as-stage'), D = deals(), flip = el.querySelector('.v3as-flip'), n = 0;
     function card(){
@@ -7479,14 +7524,36 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     card(); if (!reduce && D.length > 1) flipT = setInterval(function(){ if (seen && !document.hidden) card(); }, 2600);
     if (reduce) { stage.className = 'v3as-stage sa'; return; }
     var scene = 'b';
-    (function next(){
+    function next(){
       scene = scene === 'a' ? 'b' : 'a';
       stage.classList.remove('sa', 'sb'); void stage.offsetWidth; stage.classList.add('s' + scene);
       showT = setTimeout(next, scene === 'a' ? 5600 : 3800);
-    })();
+    }
+    next();
+    /* slider: the animation plays once (sale word, then the offer line), then the deal slides glide in, then back to the start */
+    var track = el.querySelector('.v3as-track'), n = track ? track.children.length : 1, idx = 0, held = 0;
+    var dots = el.querySelector('.v3as-dots');
+    function paint(){ if (dots) [].forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === idx); }); }
+    function go(k){
+      idx = (k + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' }); paint();
+      if (idx === 0) { clearTimeout(showT); scene = 'b'; next(); }
+      plan();
+    }
+    function plan(){
+      clearTimeout(slideT); if (n < 2) return;
+      slideT = setTimeout(function(){ if (!seen || document.hidden || Date.now() < held) return plan(); go(idx + 1); }, idx === 0 ? 9400 : 3600);
+    }
+    if (track && n > 1) {
+      track.addEventListener('scroll', function(){ var k = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (k !== idx) { idx = k; paint(); } }, { passive:true });
+      ['pointerdown', 'touchstart', 'wheel'].forEach(function(t){ track.addEventListener(t, function(){ held = Date.now() + 7000; plan(); }, { passive:true }); });
+      if (dots) dots.addEventListener('click', function(e){ var d = e.target.closest('button'); if (d) { held = Date.now() + 7000; go(+d.dataset.k); } });
+      paint(); plan();
+    }
     if ('IntersectionObserver' in window) { if (io) io.disconnect(); io = new IntersectionObserver(function(es){ seen = es[0].isIntersecting; el.classList.toggle('paused', !seen); }); io.observe(el); }
   }
   slot.addEventListener('click', function(e){
+    var bk = e.target.closest('[data-asb]');
+    if (bk && typeof pick === 'function') { try { if (typeof haptic === 'function') haptic('select'); } catch(_){} pick(bk.dataset.asb, 'Car'); return; }
     var t = e.target.closest('[data-as]'); if (!t) return;
     var c = document.querySelector('.v3sg-c [data-sg="' + t.dataset.as + '"]'); if (c) c.click();
   });
@@ -7503,7 +7570,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       '</section>';
   }
   function show(a){
-    clearInterval(tick); clearTimeout(showT); clearInterval(flipT); cur = a;
+    clearInterval(tick); clearTimeout(showT); clearInterval(flipT); clearTimeout(slideT); cur = a;
     var hidden = J(HIDE);
     if (!live(a)) { slot.hidden = true; slot.innerHTML = ''; return; }
     slot.innerHTML = html(a); slot.hidden = false;
@@ -9380,7 +9447,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203205358";
+  window.MYPOD_BUILD = "20261203210957";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
