@@ -4040,6 +4040,13 @@ html .hero h1,html[data-theme="light"] .hero h1,html.v3-sg .hero h1{font-size:cl
 .v3p .v3p-off p{font-size:12px!important;line-height:1.35!important;margin:0 0 10px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v3p .v3p-off button{height:32px!important;padding:0 12px!important;font-size:12.5px!important;border-radius:9px!important}
 
+
+/* ---------- v3.78 auto-hide header and bottom bar while scrolling ---------- */
+html header,.appbar,#abWa,.fabs{transition:translate .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+html.v3-hidebars header{translate:0 calc(-100% - 24px);opacity:0;pointer-events:none}
+html.v3-hidebars .appbar,html.v3-hidebars #abWa,html.v3-hidebars .fabs{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){ html header,.appbar,#abWa,.fabs{transition:opacity .2s} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -9447,7 +9454,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203210957";
+  window.MYPOD_BUILD = "20261203224754";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -10345,6 +10352,39 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   var first = J()[0]; if (first && !area.value && !house.value) use(first);
   paint();
   window.v3Addr = { paint:paint, save:save };
+})();
+
+/* ---------- v3.78 Header and bottom bar hide while scrolling down, come back on the first scroll up (like native apps) ---------- */
+(function(){
+  var root = document.documentElement, last = window.scrollY || 0, acc = 0, hidden = false, ticking = false;
+  var busy = function(){
+    var b = document.body;
+    if (b.classList.contains('v3p-open') || b.classList.contains('modal-open') || b.style.overflow === 'hidden') return true;
+    if (document.querySelector('.nearby.open, .imodal:not([hidden]), #book:not([hidden])')) return true;
+    var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+  };
+  function set(h){ if (h === hidden) return; hidden = h; root.classList.toggle('v3-hidebars', h); }
+  function onScroll(){
+    ticking = false;
+    var y = Math.max(0, window.scrollY || 0), d = y - last; last = y;
+    if (y < 90 || busy()) { acc = 0; return set(false); }
+    if ((window.innerHeight + y) >= document.documentElement.scrollHeight - 40) return set(false);   // at the very bottom: show the bars again
+    if ((d > 0) !== (acc > 0)) acc = 0;
+    acc += d;
+    if (acc > 24) set(true);        // scrolled down a little: hide
+    else if (acc < -16) set(false); // scrolled up a little: show
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+  /* a tap at the top edge of the screen, or any jump to a section, shows them again */
+  window.addEventListener('hashchange', function(){ set(false); });
+  document.addEventListener('focusin', function(e){ if (e.target.closest && e.target.closest('header, .appbar, #abWa')) set(false); });
+  /* a sheet or the profile opens: bring the bars back */
+  try {
+    var mo = new MutationObserver(function(){ if (hidden && busy()) set(false); });
+    mo.observe(document.body, { attributes:true, attributeFilter:['class', 'style'] });
+    ['book', 'acctModal'].forEach(function(id){ var el = document.getElementById(id); if (el) mo.observe(el, { attributes:true, attributeFilter:['hidden', 'class'] }); });
+  } catch(_){}
+  window.v3Bars = { show:function(){ set(false); }, hide:function(){ set(true); } };
 })();
 
 </script></body></html>
