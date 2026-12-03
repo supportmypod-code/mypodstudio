@@ -915,6 +915,48 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .co-hex{font-size:12.5px;font-variant-numeric:tabular-nums}
 .co-save{height:50px}
 
+/* v2.45 banner promo codes */
+.pr-box{margin-bottom:14px;padding:16px}
+.pr-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pr-hd>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pr-hd b{font-size:16px}
+.pr-hd small{font-size:12.5px;line-height:1.4}
+.pr-hd .btn{flex:none}
+.pr-empty{margin:12px 0 0;font-size:13px}
+.pr-list{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--line)}
+.pr-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pr-row:last-child{border-bottom:0}
+.pr-row:disabled{cursor:default;opacity:1}
+.pr-row:focus-visible{outline:2px solid var(--y,#ffd51b);outline-offset:2px;border-radius:10px}
+.pr-code{flex:none;padding:7px 10px;border-radius:10px;border:1.5px dashed rgba(255,213,27,.7);background:rgba(255,213,27,.1);font-weight:900;font-size:13.5px;letter-spacing:.04em}
+.pr-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pr-mid b{font-size:14px;font-weight:700;line-height:1.3}
+.pr-mid small{font-size:12px;line-height:1.35}
+.pr-tags{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pr-tags .chip{font-size:11px;white-space:nowrap}
+.pr-ban{background:#ffd51b!important;color:#111!important}
+.pr-sh{display:flex;flex-direction:column;gap:14px}
+.pr-sh .field{width:100%;box-sizing:border-box}
+.pr-codein{font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.pr-tip{margin:6px 0 0;font-size:12px}
+.pr-seg,.pr-svc{display:flex;flex-wrap:wrap;gap:6px}
+.pr-svc{margin-top:8px;max-height:168px;overflow:auto;padding:2px}
+.pr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pr-two label,.pr-min{display:flex;flex-direction:column;gap:5px;font-size:12.5px;min-width:0}
+.pr-min{margin-top:10px}
+.pr-tg{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.pr-tg input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#ffd51b}
+.pr-tg span{display:flex;flex-direction:column;gap:2px}
+.pr-tg small{font-size:12px;line-height:1.35}
+.pr-tg:has(input:disabled){opacity:.6;cursor:default}
+.pr-tgban:has(input:checked){border-color:rgba(255,213,27,.6);background:rgba(255,213,27,.08)}
+div>.pr-tg{margin-top:10px}
+.pr-pv{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;border:1.5px dashed rgba(255,213,27,.55)}
+.pr-pv b{font-size:15px}
+.pr-save{width:100%}
+.pr-del{width:100%}
+@media(max-width:380px){.pr-two{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1321,12 +1363,13 @@ function vInsights(){
 
 /* ---- coupons ---- */
 async function loadCoupons(){
-  try{ const d = await api("adminCoupons"); S.coupons = d; }catch(e){ S.coupons = { headers:[], rows:[], message:e.message }; }
+  prLoad(); try{ const d = await api("adminCoupons"); S.coupons = d; }catch(e){ S.coupons = { headers:[], rows:[], message:e.message }; }
   if(S.tab==="coupons") render();
 }
 function vCoupons(){
   const used = S.bookings.filter(b => b.coupon && live(b)), c = S.coupons;
   let h = '<div class="kpis" style="margin-bottom:14px"><div class="stat"><b>'+used.length+'</b><span>Redeemed in bookings</span></div><div class="stat"><b>'+inr(used.reduce((s,b)=>s+num(b.disc),0))+'</b><span>Discount given</span></div></div>';
+  h += prHtml();
   if(!c) return h + '<div class="empty">Loading coupon sheet…</div>';
   if(!c.headers.length) return h + '<div class="empty">'+esc(c.message||"No coupon data.")+'</div>';
   h += '<input class="field" id="cq" type="search" placeholder="Search a coupon code" autocomplete="off" style="margin-bottom:12px"><div id="ctab">'+couponTable("")+'</div>';
@@ -2036,13 +2079,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services","push","leads"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -3427,6 +3470,139 @@ function demoColors(action, p){
   return { ok:true, colors:S.demoCo };
 }
 
+/* ============ v2.45 Banner promo codes (More > Coupons > Promo codes) ============
+   Create codes such as MEGA20 for the website sale banner: percent or rupees off, cap, packages,
+   dates, total uses and once per mobile. "Show on banner" puts the code on the announcement banner. */
+const PR_VEH = [["any","Car and bike"],["Car","Car only"],["Bike","Bike only"]];
+async function prLoad(){
+  try { S.pr = Object.assign(S.pr || {}, { data: await api("adminPromos", {}), err:null }); }
+  catch(err){ S.pr = Object.assign(S.pr || {}, { err:err.message }); }
+  if (S.tab === "coupons" && !$("#modal").innerHTML) render();
+}
+function prOff(p){ return p.type === "percent" ? p.value + "% off" + (p.cap ? " up to " + inr(p.cap) : "") : inr(p.value) + " off"; }
+function prWhen(v){ if (!v) return ""; const d = new Date(v); return isNaN(d) ? v : d.toLocaleString("en-IN", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit", timeZone:"Asia/Kolkata" }); }
+const PR_STATE = { live:["Live","s-ok"], scheduled:["Starts later","s-warn"], ended:["Ended","s-bad"], off:["Off",""] };
+function prHtml(){
+  const P = S.pr || {}, d = P.data, mine = can("promos");
+  let h = '<div class="card pr-box"><div class="pr-hd"><span><b>Promo codes for the banner</b><small class="muted">Codes customers type at checkout, like MEGA20. Put one on the sale banner.</small></span>' +
+    (mine ? '<button type="button" class="btn pri sm" data-act="prnew">New code</button>' : '') + '</div>';
+  if (!d) return h + '<p class="muted pr-empty">' + esc(P.err || "Loading promo codes…") + '</p></div>';
+  if (!d.promos.length) return h + '<p class="muted pr-empty">No promo codes yet.' + (mine ? ' Tap New code to make one.' : '') + '</p></div>';
+  const bc = d.banner && d.banner.code;
+  h += '<div class="pr-list">' + d.promos.map(p => {
+    const st = PR_STATE[p.state] || PR_STATE.off;
+    return '<button type="button" class="pr-row" data-act="predit" data-v="' + esc(p.code) + '"' + (mine ? '' : ' disabled') + '>' +
+      '<span class="pr-code">' + esc(p.code) + '</span>' +
+      '<span class="pr-mid"><b>' + esc(prOff(p)) + (p.services.length ? ' · ' + p.services.length + (p.services.length === 1 ? ' package' : ' packages') : '') + '</b>' +
+      '<small class="muted">' + p.used + (p.limit ? ' of ' + p.limit : '') + ' used · ' + inr(p.saved) + ' given' + (p.end ? ' · ends ' + esc(prWhen(p.end)) : '') + '</small></span>' +
+      '<span class="pr-tags">' + (bc === p.code ? '<span class="chip pr-ban">On banner</span>' : '') + '<span class="chip ' + st[1] + '">' + st[0] + '</span></span></button>';
+  }).join("") + '</div></div>';
+  return h;
+}
+function prBlank(){ return { orig:"", code:"", on:true, type:"percent", value:20, cap:0, min:0, vehicle:"any", services:[], start:"", end:"", limit:0, once:true, banner:false, note:"" }; }
+function prLocal(v){ if (!v) return ""; const d = new Date(v); if (isNaN(d)) return ""; const x = new Date(d.getTime() + 330 * 6e4); return x.toISOString().slice(0, 16); }
+function prOpen(code){
+  const d = (S.pr || {}).data || { promos:[], services:{} }, p = d.promos.filter(x => x.code === code)[0];
+  S.pr.f = p ? Object.assign(prBlank(), p, { orig:p.code, start:prLocal(p.start), end:prLocal(p.end), banner: !!(d.banner && d.banner.code === p.code) }) : prBlank();
+  prSheet();
+}
+function prSheet(){
+  const f = S.pr.f, d = S.pr.data || { services:{} }, ban = d.banner;
+  const chip = (act, v, label, on) => '<button type="button" class="fchip" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + label + '</button>';
+  const vehs = f.vehicle === "any" ? Object.keys(d.services) : [f.vehicle];
+  const svc = []; vehs.forEach(v => (d.services[v] || []).forEach(n => { if (svc.indexOf(n) < 0) svc.push(n); }));
+  let h = '<div class="scrim" data-act="closeScrim"><form class="sheet pr-sh" id="prf" autocomplete="off"><h2>' + (f.orig ? 'Edit ' + esc(f.orig) : 'New promo code') + '</h2>' +
+    '<div><label class="lb" for="pr_code">Code</label><input class="field pr-codein" id="pr_code" maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="MEGA20" value="' + esc(f.code) + '">' +
+      '<p class="muted pr-tip">4 to 16 letters or numbers. Customers type it at checkout.</p></div>' +
+    '<div><label class="lb">Discount</label><div class="pr-seg">' + chip("prtype", "percent", "Percent off", f.type === "percent") + chip("prtype", "off", "Rupees off", f.type === "off") + '</div>' +
+      '<div class="pr-two"><label><span class="muted">' + (f.type === "percent" ? "Percent" : "Rupees") + '</span><input class="field" id="pr_value" type="number" inputmode="numeric" min="1" value="' + (f.value || "") + '"></label>' +
+      (f.type === "percent" ? '<label><span class="muted">Up to ₹ (optional)</span><input class="field" id="pr_cap" type="number" inputmode="numeric" min="0" placeholder="No cap" value="' + (f.cap || "") + '"></label>' : '') + '</div>' +
+      '<p class="muted pr-tip">Taken off the package price. Add-ons and Rush hour prices are not discounted.</p></div>' +
+    '<div><label class="lb">Works on</label><div class="pr-seg">' + PR_VEH.map(v => chip("prveh", v[0], v[1], f.vehicle === v[0])).join("") + '</div>' +
+      '<div class="pr-svc">' + chip("prsvc", "*", "All packages", !f.services.length) + svc.map(n => chip("prsvc", n, esc(n), f.services.indexOf(n) >= 0)).join("") + '</div>' +
+      '<label class="pr-min"><span class="muted">Package price at least ₹ (optional)</span><input class="field" id="pr_min" type="number" inputmode="numeric" min="0" placeholder="Any price" value="' + (f.min || "") + '"></label></div>' +
+    '<div><label class="lb">When</label><div class="pr-two"><label><span class="muted">Starts (optional)</span><input class="field" id="pr_start" type="datetime-local" value="' + esc(f.start) + '"></label>' +
+      '<label><span class="muted">Ends (optional)</span><input class="field" id="pr_end" type="datetime-local" value="' + esc(f.end) + '"></label></div></div>' +
+    '<div><label class="lb">Limits</label><div class="pr-two"><label><span class="muted">Total uses</span><input class="field" id="pr_limit" type="number" inputmode="numeric" min="0" placeholder="No limit" value="' + (f.limit || "") + '"></label></div>' +
+      '<label class="pr-tg"><input type="checkbox" id="pr_once"' + (f.once ? ' checked' : '') + '><span><b>Once per mobile number</b><small class="muted">A customer can use it on one booking only</small></span></label></div>' +
+    '<label class="pr-tg pr-tgban"><input type="checkbox" id="pr_ban"' + (f.banner ? ' checked' : '') + (ban ? '' : ' disabled') + '><span><b>Show on the website banner</b><small class="muted">' +
+      (ban ? 'Banner now: ' + esc(ban.title) + (ban.code && ban.code !== f.orig ? ' (shows ' + esc(ban.code) + ')' : '') : 'Turn on a banner in More > Announcement first') + '</small></span></label>' +
+    '<label class="pr-tg"><input type="checkbox" id="pr_on"' + (f.on ? ' checked' : '') + '><span><b>Code is on</b><small class="muted">Switch off to stop it working without deleting it</small></span></label>' +
+    '<div><label class="lb" for="pr_note">Note for your team (optional)</label><input class="field" id="pr_note" maxlength="80" value="' + esc(f.note) + '" placeholder="Mega Wash week, Instagram ad"></div>' +
+    '<div class="pr-pv"><span class="muted">Customers see</span><b id="pr_pv">' + esc(prPreview()) + '</b></div>' +
+    '<button type="submit" class="btn pri pr-save">' + (f.orig ? 'Save changes' : 'Create code') + '</button>' +
+    (f.orig ? '<button type="button" class="btn ghost bad pr-del" data-act="prdel">Delete ' + esc(f.orig) + '</button>' : '') +
+    '</form></div>';
+  $("#modal").innerHTML = h;
+}
+function prPreview(){
+  const f = S.pr.f, c = (f.code || "MEGA20").toUpperCase();
+  return (f.type === "percent" ? (f.value || 0) + "% off" + (f.cap ? " (up to ₹" + f.cap + ")" : "") : "₹" + (f.value || 0) + " off") + " with code " + c;
+}
+function prRead(){
+  const f = S.pr.f, v = id => { const e = $("#" + id); return e ? e.value : ""; }, c = id => { const e = $("#" + id); return !!(e && e.checked); };
+  if (!$("#prf")) return f;
+  f.code = v("pr_code").toUpperCase().replace(/[^A-Z0-9]/g, ""); f.value = Number(v("pr_value")) || 0;
+  f.cap = f.type === "percent" ? Number(v("pr_cap")) || 0 : 0; f.min = Number(v("pr_min")) || 0;
+  f.start = v("pr_start"); f.end = v("pr_end"); f.limit = Number(v("pr_limit")) || 0;
+  f.once = c("pr_once"); f.banner = c("pr_ban"); f.on = c("pr_on"); f.note = v("pr_note");
+  return f;
+}
+async function prAct(t, a){
+  if (a === "prnew") { S.pr = S.pr || {}; if (!S.pr.data) await prLoad(); prOpen(""); return true; }
+  if (a === "predit") { prOpen(t.dataset.v); return true; }
+  const f = S.pr && S.pr.f; if (!f) return false;
+  if (a === "prtype") { prRead(); f.type = t.dataset.v; if (f.type === "percent" && f.value > 90) f.value = 20; prSheet(); return true; }
+  if (a === "prveh") { prRead(); f.vehicle = t.dataset.v; prSheet(); return true; }
+  if (a === "prsvc") {
+    prRead(); const n = t.dataset.v;
+    if (n === "*") f.services = []; else { const i = f.services.indexOf(n); if (i >= 0) f.services.splice(i, 1); else f.services.push(n); }
+    prSheet(); return true;
+  }
+  if (a === "prdel") {
+    if (!confirm("Delete " + f.orig + "? Customers can no longer use it. Bookings that used it keep their discount.")) return true;
+    try { S.pr.data = await api("adminPromoDelete", { code:f.orig }); S.pr.f = null; $("#modal").innerHTML = ""; render(); toast(f.orig + " deleted"); }
+    catch(err){ toast(err.message, true); }
+    return true;
+  }
+  return false;
+}
+async function prSubmit(e){
+  e.preventDefault(); const f = prRead(), b = $("#prf .pr-save");
+  if (f.code.length < 4) { toast("The code needs at least 4 letters or numbers.", true); $("#pr_code").focus(); return; }
+  if (!(f.value > 0)) { toast("Enter the discount.", true); $("#pr_value").focus(); return; }
+  b.disabled = true; b.textContent = "Saving…";
+  try {
+    const p = Object.assign({}, f, { start: f.start ? f.start : "", end: f.end ? f.end : "" });
+    S.pr.data = await api("adminPromoSave", { promo:p });
+    $("#modal").innerHTML = ""; S.pr.f = null; render();
+    toast(f.code + (f.orig ? " saved" : " created") + (f.banner ? ". It shows on the banner now." : ""));
+  } catch(err){ toast(err.message, true); b.disabled = false; b.textContent = f.orig ? "Save changes" : "Create code"; }
+}
+document.addEventListener("submit", e => { if (e.target && e.target.id === "prf") prSubmit(e); });
+document.addEventListener("input", e => {
+  if (!e.target.closest || !e.target.closest("#prf")) return;
+  if (e.target.id === "pr_code") { const p = e.target.selectionStart; e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); try { e.target.setSelectionRange(p, p); } catch(_){} }
+  prRead(); const pv = $("#pr_pv"); if (pv) pv.textContent = prPreview();
+});
+function demoPromos(action, p){
+  if (["adminPromos","adminPromoSave","adminPromoDelete"].indexOf(action) < 0) return null;
+  const D = S.demoPr = S.demoPr || { promos:[{ code:"MEGA20", on:true, type:"percent", value:20, cap:150, min:0, vehicle:"any", services:[], start:"", end:"", limit:100, once:true, note:"Mega Wash week", state:"live", used:12, saved:1640 }],
+    banner:{ title:"Mega Wash Week", code:"MEGA20" }, services:{ Car:["Basic Wash","Express Plus","Detail Boost","Interior Gold (Deep Cleaning)"], Bike:["Bike Basic Wash","Bike Detail"] } };
+  if (action === "adminPromoSave") {
+    const x = Object.assign({}, p.promo), i = D.promos.findIndex(q => q.code === (x.orig || x.code));
+    if (!x.orig && i >= 0) throw new Error(x.code + " already exists. Edit that code instead.");
+    const now = Date.now(), s = x.start ? Date.parse(x.start + ":00+05:30") : 0, e = x.end ? Date.parse(x.end + ":00+05:30") : 0;
+    x.start = s ? new Date(s).toISOString() : ""; x.end = e ? new Date(e).toISOString() : "";
+    x.state = !x.on ? "off" : s > now ? "scheduled" : e && e <= now ? "ended" : "live";
+    x.used = i >= 0 ? D.promos[i].used : 0; x.saved = i >= 0 ? D.promos[i].saved : 0;
+    if (i >= 0) D.promos[i] = x; else D.promos.unshift(x);
+    if (x.banner) D.banner.code = x.code; else if (D.banner.code === x.code || D.banner.code === x.orig) D.banner.code = "";
+  }
+  if (action === "adminPromoDelete") { D.promos = D.promos.filter(q => q.code !== p.code); if (D.banner.code === p.code) D.banner.code = ""; }
+  return JSON.parse(JSON.stringify({ ok:true, promos:D.promos, banner:D.banner, services:D.services }));
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3441,6 +3617,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
+  if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
   if(["coopen","copick","codef","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
@@ -3555,7 +3732,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
