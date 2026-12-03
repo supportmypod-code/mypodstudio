@@ -3906,6 +3906,108 @@ html.c-rush .v3st-rbar b{color:var(--mp-rush)!important}
 html.c-rush #slots .chip.v3st-rushc input:not(:checked)+span,html.c-rush #book #slots.v3st .chip.v3st-rushc input:not(:checked)+span{box-shadow:inset 0 0 0 1.5px var(--mp-rush)!important}
 .v3dl .v3dl-tabs span.on{background:var(--o);color:var(--oi);transform:translateY(-2px);box-shadow:0 8px 16px -10px var(--o)}
 
+/* ---------- v3.71 doorstep address: one card, one box ---------- */
+.v3a2{display:flex;flex-direction:column;gap:10px}
+#book .v3a2 .field{margin:0!important}
+.v3a2-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--k-card,#1c1d21);border:1.5px solid var(--k-line2,rgba(255,255,255,.16));box-shadow:var(--k-sh,none)}
+.v3a2-card.has{border-color:rgba(255,196,0,.55);background:linear-gradient(150deg,var(--k-tint,rgba(255,213,27,.1)),var(--k-card,#1c1d21) 70%)}
+.v3a2-card.bad{border-color:rgba(229,72,77,.6);background:linear-gradient(150deg,rgba(229,72,77,.1),var(--k-card,#1c1d21) 70%)}
+.v3a2-pin{flex:none;width:44px;height:44px;border-radius:50%;background:#ffd51b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.v3a2-card.bad .v3a2-pin{background-color:#ff8a8f}
+.v3a2-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v3a2-t small{font-size:11.5px;font-weight:700;color:var(--k-mut,#a3a5ac)}
+.v3a2-t b{font-size:16px;font-weight:800;color:var(--k-ink,#f5f5f6);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.v3a2-t span{font-size:12.5px;color:var(--k-mut,#a3a5ac);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3a2-chg{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:#ffd51b;color:#111;font:800 13.5px/1 var(--body);cursor:pointer;max-width:120px;white-space:normal;line-height:1.15}
+.v3a2-card.has .v3a2-chg{background:transparent;color:var(--k-ink,#f5f5f6);box-shadow:inset 0 0 0 1.5px var(--k-line2,rgba(255,255,255,.2))}
+.v3a2-st{margin:-2px 2px 0;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.v3a2-st.ok{color:#1f9d55}.v3a2-st.ok::before{content:"✓";font-weight:900}
+html:not([data-theme="light"]) .v3a2-st.ok{color:#43d17f}
+.v3a2-st.bad{color:#e5484d}.v3a2-st.warn{color:var(--k-yt,#a77a00)}
+.v3a2-l{font-size:13px;font-weight:700;color:var(--k-mut,#a3a5ac);margin:4px 2px -4px}
+.v3a2-man{display:flex;flex-direction:column;gap:10px}
+.v3a2-type{align-self:flex-start;background:none;border:0;padding:4px 2px;color:var(--k-yt,#ffd51b);font:700 13.5px/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.v3a2-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 2px;font-size:13.5px;font-weight:700;color:var(--k-ink,#f5f5f6)}
+.v3a2-more>summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--k-soft,#25262b);font-weight:900}
+.v3a2-more[open]>summary::before{content:"–"}
+.v3a2-more>summary::-webkit-details-marker{display:none}
+.v3a2-more>summary small{font-weight:500;color:var(--k-mut,#a3a5ac)}
+.v3a2-more .field{margin-top:6px!important}
+.v3a2-as{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.v3a2-as>span{font-size:13px;font-weight:700;color:var(--k-mut,#a3a5ac);margin-right:2px}
+.v3a2-as button{height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--k-line2,rgba(255,255,255,.16));background:var(--k-card,#1c1d21);color:var(--k-ink,#f5f5f6);font:700 13px/1 var(--body);cursor:pointer}
+.v3a2-as button[aria-checked="true"]{background:var(--k-ink,#f5f5f6);color:var(--k-bg,#141518);border-color:var(--k-ink,#f5f5f6)}
+.v3a2-saved{display:flex;flex-direction:column;gap:6px}
+.v3a2-sl{font-size:13px;font-weight:700;color:var(--k-mut,#a3a5ac);margin-left:2px}
+.v3a2-sr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 2px}
+.v3a2-sr::-webkit-scrollbar{display:none}
+.v3a2-sv{flex:0 0 auto;max-width:220px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--k-line2,rgba(255,255,255,.16));background:var(--k-card,#1c1d21);color:var(--k-ink,#f5f5f6);text-align:left;cursor:pointer}
+.v3a2-sv b{font-size:13px;font-weight:800}
+.v3a2-sv span{font-size:12px;color:var(--k-mut,#a3a5ac);max-width:196px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3a2-sv.on{border-color:#ffd51b;box-shadow:0 0 0 3px rgba(255,213,27,.18)}
+#book .loccard .locres[hidden],#book .loccard #pinMsg[hidden]{display:none!important}
+.v3a2 [hidden]{display:none!important}
+#book #doorstepFields>*,.v3a2>*{min-width:0}
+
+/* =====================================================================
+   v3.72 Homepage sizing: calmer headline, smaller sale banner, compact service cards
+   ===================================================================== */
+html .hero h1,html[data-theme="light"] .hero h1,html.v3-sg .hero h1{font-size:clamp(32px,4.2vw,60px);margin:16px 0 16px}
+.v3an.v3as,.hero-copy .v3an.v3as{padding:10px 10px 10px;border-radius:20px}
+.v3as-stage{min-height:92px}
+.v3as-big{font-size:clamp(28px,7.4vw,42px)}
+.v3sg-grid{gap:12px}
+.v3sg-b{min-height:132px;padding:14px 14px 12px;border-radius:20px}
+.v3sg-c.big .v3sg-b{min-height:118px;padding-right:42%}
+.v3sg-t{font-size:clamp(14px,1.2vw,17px)}
+.v3sg-s{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3sg-tag{margin-top:8px;padding:4px 10px;font-size:11.5px}
+.v3sg-go{width:34px;height:34px}
+.v3sg-go svg{width:17px;height:17px}
+.v3sg-art{width:46%;max-width:112px}
+.v3sg-c.big .v3sg-art{width:38%;max-width:170px}
+.v3sg-off{font-size:10.5px;padding:3px 8px;margin-bottom:6px}
+.v3dl-c{height:336px}
+.v3dl-tile{height:110px}
+.v3dl-ph{height:44px}
+.v3dl-flip{height:74px}
+.v3dl-big{font-size:25px}
+@media(max-width:560px){
+  .hero-copy .v3an.v3as{margin-top:4px}
+  .v3as-stage{min-height:78px}
+  .v3as-big{font-size:clamp(26px,8vw,34px)}
+  .v3sg-grid{gap:10px}
+  .v3sg-b{min-height:0;padding:12px 12px 10px;border-radius:18px}
+  .v3sg-c:not(.big) .v3sg-b{aspect-ratio:1/0.82}
+  .v3sg-c.big .v3sg-b{min-height:0;padding-right:40%}
+  .v3sg-t{font-size:13.5px}
+  .v3sg-c:not(.big) .v3sg-s{display:none}
+  .v3sg-tag{margin-top:6px;padding:3px 9px;font-size:11px}
+  .v3sg-go{width:30px;height:30px}
+  .v3sg-art{width:44%;max-width:84px}
+  .v3sg-c.big .v3sg-art{width:36%;max-width:130px}
+  .v3dl-c{height:318px;flex-basis:min(282px,78vw)}
+  .v3dl-tile{height:100px}
+  .v3dl-ph{height:38px}
+  .v3dl-every,.v3dl-dotd{padding-top:14px}
+  .v3dl-rows{gap:6px}
+  .v3dl-row{padding:6px}
+}
+/* phones: the promise rows and the numbers take half the room */
+@media(max-width:560px){
+  .hero .specs{margin-top:14px!important;gap:0!important}
+  .hero .specs>div{padding:9px 0 9px 30px!important;min-height:0!important}
+  .hero .specs>div::before{top:9px!important}
+  .hero .specs small{font-size:13px!important}
+  .hero .specs b{font-size:13px!important;line-height:1.35!important}
+  .v3-facts{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:4px}
+  .v3-facts div,.v3-facts div:nth-child(-n+2){padding:12px 4px!important;border-left:1px solid var(--line)!important;border-bottom:0!important;text-align:center}
+  .v3-facts div:first-child{border-left:0!important}
+  .v3-facts b{font-size:22px!important;display:inline-block!important}
+  .v3-facts span{font-size:10.5px!important;line-height:1.3!important;margin-top:4px!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(min-width:561px){ .v3-facts div{padding:18px 18px 20px} .v3-facts b{font-size:32px} .v3-facts span{font-size:13.5px} }
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -9278,7 +9380,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203192529";
+  window.MYPOD_BUILD = "20261203205358";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -10075,6 +10177,107 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     cards = [].slice.call(strip.children); odoEl = sec.querySelector('.v3dl-odo'); tabs = [].slice.call(sec.querySelectorAll('.v3dl-tabs span')); flips = [].slice.call(sec.querySelectorAll('.v3dl-s'));
     prices = tabs.map(function(t){ return +t.querySelector('i').textContent.replace(/\D/g, ''); }); if (odoEl && prices.length) setOdo(odoEl, prices[beat % prices.length]);
   });
+})();
+
+/* ---------- v3.71 Doorstep address: one smart card + one house/flat box (saved addresses, optional landmark) ----------
+   The old boxes (#addrArea, #addrPin, #landmark) stay in the page for the booking code, filled for the customer. */
+(function(){
+  var box = document.getElementById('doorstepFields'); if (!box || typeof renderLoc !== 'function') return;
+  var $ = function(id){ return document.getElementById(id); };
+  var area = $('addrArea'), house = $('address'), pin = $('addrPin'), pinMsg = $('pinMsg'), land = $('landmark'), openLoc = $('locOpen');
+  var KEY = 'mypod_addrs', label = 'Home', manual = false;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var J = function(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(_){ return []; } };
+  /* Google plus codes ("JF5G+J7M, ...") and "West Bengal, India" are noise for a customer */
+  var tidy = function(s){ return String(s || '').replace(/^\s*[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\s*,?\s*/i, '').replace(/,\s*(West Bengal|WB)(\s*\d{6})?(,\s*India)?\s*$/i, '').replace(/,\s*India\s*$/i, '').replace(/\s{2,}/g, ' ').trim(); };
+
+  var ui = document.createElement('div'); ui.className = 'v3a2';
+  ui.innerHTML =
+    '<div class="v3a2-saved" hidden></div>' +
+    '<div class="v3a2-card"><span class="v3a2-pin" aria-hidden="true"></span><div class="v3a2-t"><small id="v3a2Tag">Doorstep address</small><b id="v3a2Main">Where should we come?</b><span id="v3a2Sub">Share your location and we fill in the area for you.</span></div>' +
+      '<button type="button" class="v3a2-chg" id="v3a2Chg">Use my location</button></div>' +
+    '<p class="v3a2-st" id="v3a2St" role="status" aria-live="polite" hidden></p>' +
+    '<div class="v3a2-man" hidden><label class="v3a2-l" for="addrArea">Area or street</label><div class="v3a2-slot-a"></div><label class="v3a2-l" for="addrPin">PIN code</label><div class="v3a2-slot-p"></div></div>' +
+    '<button type="button" class="v3a2-type" id="v3a2Type">Type the area instead</button>' +
+    '<label class="v3a2-l" for="address">House / flat no., building, floor</label><div class="v3a2-slot-h"></div>' +
+    '<details class="v3a2-more"><summary>Add a landmark <small>(optional)</small></summary><div class="v3a2-slot-l"></div></details>' +
+    '<div class="v3a2-as" role="radiogroup" aria-label="Save this address as"><span>Save as</span>' +
+      ['Home', 'Work', 'Other'].map(function(x){ return '<button type="button" role="radio" aria-checked="' + (x === label) + '" data-a2l="' + x + '">' + x + '</button>'; }).join('') + '</div>';
+  box.appendChild(ui);
+  /* move the real inputs into the new layout (same ids, so everything else keeps working) */
+  ui.querySelector('.v3a2-slot-a').appendChild(area);
+  box.insertBefore(ui, box.firstChild);
+  var pw = ui.querySelector('.v3a2-slot-p'); pw.appendChild(pin);
+  ui.querySelector('.v3a2-slot-h').appendChild(house);
+  ui.querySelector('.v3a2-slot-l').appendChild(land);
+  house.placeholder = 'e.g. Flat 4B, Sunrise Tower, 3rd floor';
+  area.placeholder = 'e.g. CE Block, Action Area I, Newtown';
+  pin.placeholder = '6-digit PIN';
+  land.placeholder = 'e.g. Opposite City Centre 2';
+  var old = box.querySelector('.locres'); if (old) old.hidden = true;
+  if (pinMsg) pinMsg.hidden = true;
+
+  var st = $('v3a2St'), main = $('v3a2Main'), sub = $('v3a2Sub'), chg = $('v3a2Chg'), typ = $('v3a2Type'), man = ui.querySelector('.v3a2-man'), card = ui.querySelector('.v3a2-card');
+  function paint(){
+    var l = (typeof state !== 'undefined' && state.loc) || null, a = tidy(area.value), p = pin.value.replace(/\D/g, '');
+    if (a !== area.value && document.activeElement !== area) area.value = a;
+    var parts = a.split(/\s*,\s*/).filter(Boolean), ps = typeof pinState === 'function' ? pinState() : 'none';
+    card.classList.toggle('has', !!a); card.classList.toggle('bad', !!(l && !l.ok) || ps === 'bad');
+    main.textContent = a ? parts.slice(0, 2).join(', ') : 'Where should we come?';
+    sub.textContent = a ? [parts.slice(2).join(', ') || 'Kolkata', p].filter(Boolean).join(' · ') : 'Share your location and we fill in the area for you.';
+    chg.textContent = a || l ? 'Change' : 'Use my location';
+    var msg = '', cls = '';
+    if (l && !l.ok) { msg = 'We do not come to this area yet. Try another location, or choose Drive-through.'; cls = 'bad'; }
+    else if (ps === 'ok') { msg = ''; }   // v3.73: no confirmation line when the PIN is served
+    else if (ps === 'bad') { msg = 'We do not serve PIN ' + p + ' yet. Choose Drive-through, or call us.'; cls = 'bad'; }
+    else if (a && ps === 'short') { msg = 'Add your 6-digit PIN code.'; cls = 'warn'; }
+    st.textContent = msg; st.className = 'v3a2-st ' + cls; st.hidden = !msg;
+    /* the area and PIN boxes show only when needed: no location yet, typing by hand, or the PIN is missing */
+    var need = manual || (a && ps === 'short');
+    man.hidden = !need; typ.hidden = need || !!a;
+    paintSaved();
+  }
+  function paintSaved(){
+    var list = J(), el = ui.querySelector('.v3a2-saved');
+    el.hidden = !list.length;
+    el.innerHTML = list.length ? '<span class="v3a2-sl">Saved addresses</span><div class="v3a2-sr">' + list.map(function(x, k){
+      var on = x.address === house.value && tidy(x.area) === tidy(area.value);
+      return '<button type="button" class="v3a2-sv' + (on ? ' on' : '') + '" data-a2s="' + k + '"><b>' + esc(x.label) + '</b><span>' + esc([x.address, tidy(x.area)].filter(Boolean).join(', ')) + '</span></button>';
+    }).join('') + '</div>' : '';
+  }
+  function use(x){
+    area.value = tidy(x.area || ''); house.value = x.address || ''; land.value = x.landmark || ''; pin.value = x.pin || '';
+    label = x.label || 'Home'; setLabel();
+    if (x.loc && typeof setLoc === 'function') { try { setLoc(x.loc); } catch(_){} area.value = tidy(x.area || ''); }
+    ['input', 'change'].forEach(function(t){ [area, house, land, pin].forEach(function(i){ i.dispatchEvent(new Event(t, { bubbles:true })); }); });
+    if (typeof pinCheck === 'function') pinCheck(); if (typeof renderSummary === 'function') renderSummary();
+    manual = false; paint();
+    if (typeof haptic === 'function') haptic('select');
+  }
+  function setLabel(){ ui.querySelectorAll('[data-a2l]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.a2l === label)); }); }
+  function save(){
+    var a = tidy(area.value), h = house.value.trim(); if (!a || !h) return;
+    var list = J().filter(function(x){ return x.label !== label && !(x.address === h && tidy(x.area) === a); });
+    list.unshift({ label:label, area:a, address:h, landmark:land.value.trim(), pin:pin.value.replace(/\D/g, ''), loc:(typeof state !== 'undefined' && state.loc && state.loc.ok) ? state.loc : null });
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 3))); } catch(_){}
+  }
+  ui.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('button'); if (!t) return;
+    if (t === chg) { if (openLoc) openLoc.click(); return; }
+    if (t === typ) { manual = true; paint(); area.focus(); return; }
+    if (t.dataset.a2l) { label = t.dataset.a2l; setLabel(); return; }
+    if (t.dataset.a2s != null) { var x = J()[+t.dataset.a2s]; if (x) use(x); }
+  });
+  [area, pin, house].forEach(function(i){ i.addEventListener('input', function(){ if (i === pin && pin.value.replace(/\D/g, '').length === 6 && !manual) setTimeout(paint, 0); else paint(); }); });
+  area.addEventListener('blur', paint);
+  /* redraw whenever the location changes */
+  var rl = renderLoc; renderLoc = function(){ var r = rl.apply(this, arguments); try { paint(); } catch(_){} return r; };
+  /* remember the address once a doorstep booking goes through */
+  if (typeof api === 'function') { var o = api; api = function(action, p){ var pr = o(action, p); if (action === 'createBooking' && p && p.serviceMode === 'Doorstep') Promise.resolve(pr).then(function(r){ if (r && r.ok !== false) save(); }, function(){}); return pr; }; }
+  /* first visit with nothing filled: offer the last saved address straight away */
+  var first = J()[0]; if (first && !area.value && !house.value) use(first);
+  paint();
+  window.v3Addr = { paint:paint, save:save };
 })();
 
 </script></body></html>
