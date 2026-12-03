@@ -3776,6 +3776,136 @@ html[data-theme="light"] .v3ch-chg{color:#a77a00}
 .v3v-self{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center}
 .v3v-self button{background:none;border:0;padding:0;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
+/* =====================================================================
+   v3.69 Deals for you: moving offer cards (flip headlines, rolling price, Ken Burns photo, confetti)
+   ===================================================================== */
+.v3dl{padding:26px 0 4px;--o:var(--mp-offer,#6a1b9a);--oi:var(--mp-offer-ink,#fff);--oh:var(--mp-offer-hi,#ffd51b)}
+.v3dl-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.v3dl-hd h2{margin:0;font:900 clamp(22px,3vw,30px)/1.1 var(--disp);letter-spacing:-.02em;color:var(--text)}
+.v3dl-dots{display:flex;gap:5px}
+.v3dl-dots i{width:6px;height:6px;border-radius:99px;background:var(--line2);transition:width .3s,background .3s}
+.v3dl-dots i.on{width:18px;background:var(--y)}
+.v3dl-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;overscroll-behavior-x:contain}
+.v3dl-strip::-webkit-scrollbar{display:none}
+.v3dl-strip:focus-visible{outline:2px solid var(--y);outline-offset:-2px;border-radius:24px}
+.v3dl-c{position:relative;flex:0 0 min(300px,80vw);height:372px;border-radius:24px;overflow:hidden;isolation:isolate;scroll-snap-align:start;box-shadow:0 18px 36px -24px rgba(0,0,0,.7)}
+@media(min-width:1100px){ .v3dl-strip{margin:0;padding:4px 0 14px} .v3dl-c{flex:1 1 0;min-width:250px} .v3dl-dots{display:none} }
+.v3dl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v3dl button{font-family:inherit;cursor:pointer}
+/* card 1: sale */
+.v3dl-sale{padding:14px 12px 12px;color:var(--oi);
+  background:radial-gradient(110% 60% at 50% 0%,color-mix(in srgb,var(--o) 62%,#fff),transparent 62%),radial-gradient(80% 50% at 100% 100%,color-mix(in srgb,var(--o) 70%,#000),transparent 70%),var(--o)}
+.v3dl-sale::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-radial-gradient(circle at 50% 10%,transparent 0 18px,rgba(255,255,255,.5) 19px 20px)}
+.v3dl-flip{position:relative;height:84px;perspective:600px;margin-bottom:8px}
+.v3dl-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;opacity:0;transform:rotateX(-80deg);transform-origin:50% 100%;transition:opacity .35s,transform .55s cubic-bezier(.2,.9,.25,1.2)}
+.v3dl-s.on{opacity:1;transform:none}
+.v3dl-big{font:900 28px/1 var(--disp);letter-spacing:-.01em;color:var(--oh);text-shadow:0 2px 0 color-mix(in srgb,var(--o) 60%,#000),0 8px 18px rgba(0,0,0,.25);white-space:nowrap}
+.v3dl-big i{display:inline-block;font-style:normal}
+.v3dl.live .v3dl-s.on .v3dl-big i{animation:v3dlHop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k) * 35ms)}
+@keyframes v3dlHop{0%{transform:translateY(14px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.v3dl-pill{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--oi);color:var(--o);font:900 11px/1 var(--body);letter-spacing:.04em}
+.v3dl-s small{font-size:11px;font-weight:700;opacity:.85}
+.v3dl-logos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.v3dl-logos b{padding:5px 9px;border-radius:8px;background:color-mix(in srgb,var(--oi) 14%,transparent);font-size:11.5px;font-weight:800}
+.v3dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v3dl-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:128px;padding:8px;border:0;border-radius:14px;text-align:left;overflow:hidden;
+  background:color-mix(in srgb,var(--o) 78%,#000);color:var(--oi);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.v3dl-tile b{font-size:12.5px;font-weight:800;line-height:1.15}
+.v3dl-tag{padding:2px 5px;border-radius:4px;background:#ffd51b;color:#111;font:900 8.5px/1.2 var(--body);letter-spacing:.02em}
+.v3dl-ph{position:absolute;left:8px;right:8px;bottom:8px;height:54px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04))}
+.v3dl-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.v3dl.live .v3dl-tile{animation:v3dlBob 3.6s ease-in-out infinite}
+.v3dl.live .v3dl-tile:nth-child(2){animation-delay:-.9s}.v3dl.live .v3dl-tile:nth-child(3){animation-delay:-1.8s}.v3dl.live .v3dl-tile:nth-child(4){animation-delay:-2.7s}
+@keyframes v3dlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.v3dl-shine{position:absolute;inset:-40% auto -40% -60%;width:40%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg)}
+.v3dl.live .v3dl-shine{animation:v3dlShine 5.2s ease-in-out infinite}
+@keyframes v3dlShine{0%,55%{left:-60%}85%,100%{left:130%}}
+/* card 2: everyday */
+.v3dl-every{padding:16px 14px 12px;background:color-mix(in srgb,var(--o) 13%,#fff);color:#17181b}
+html:not([data-theme="light"]) .v3dl-every{background:color-mix(in srgb,var(--o) 20%,#141518);color:var(--text)}
+.v3dl-eh{display:flex;align-items:center;gap:8px}
+.v3dl-badge{display:inline-flex;padding:3px 9px 3px 7px;border-radius:10px;background:var(--o);color:var(--oi);font:900 27px/1 var(--disp);box-shadow:0 8px 16px -10px var(--o);transform:rotate(-3deg)}
+.v3dl-odo{display:inline-flex;align-items:flex-start;height:1em;line-height:1em}
+.v3dl-odo .r{font-style:normal;margin-right:1px}
+.v3dl-odo .d{display:inline-block;height:1em;overflow:hidden;width:.6em;transition:width .4s}
+.v3dl-odo .d.gone{width:0}
+.v3dl-odo .d>span{display:block;transition:transform .75s cubic-bezier(.2,.9,.25,1.15)}
+.v3dl-ew{font:900 27px/1 var(--disp);letter-spacing:-.02em}
+.v3dl-ew em{font-style:normal;background:linear-gradient(90deg,var(--o),#ffb400,var(--o));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.v3dl.live .v3dl-ew em{animation:v3dlGlint 3s linear infinite}
+@keyframes v3dlGlint{to{background-position:-200% 0}}
+html:not([data-theme="light"]) .v3dl-ew em{background-image:linear-gradient(90deg,color-mix(in srgb,var(--o) 55%,#fff),#ffd51b,color-mix(in srgb,var(--o) 55%,#fff))}
+.v3dl-sub{margin:8px 0 10px;font-size:12.5px;line-height:1.35;opacity:.75}
+.v3dl-tabs{display:flex;gap:6px;margin-bottom:10px}
+.v3dl-tabs span{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;background:rgba(255,255,255,.6);font-size:10.5px;font-weight:700;text-align:center;transition:background .3s,color .3s,transform .3s}
+html:not([data-theme="light"]) .v3dl-tabs span{background:rgba(255,255,255,.06)}
+.v3dl-tabs i{font-style:normal;font-weight:900;font-size:12.5px}
+.v3dl-tabs span.on{background:var(--o);color:var(--oi);transform:translateY(-2px)}
+.v3dl-rows{display:flex;flex-direction:column;gap:8px}
+.v3dl-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px;border-radius:14px;background:rgba(255,255,255,.75)}
+html:not([data-theme="light"]) .v3dl-row{background:rgba(255,255,255,.05)}
+.v3dl-th{width:44px;height:44px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2c2d33,#141518)}
+.v3dl-th img{width:100%;height:100%;object-fit:cover;display:block}
+.v3dl-rt{min-width:0;display:flex;flex-direction:column}
+.v3dl-rt b{font-size:13px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3dl-rt small{font-size:10.5px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3dl-pr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.v3dl-pr b{font-size:13.5px;font-weight:900}
+.v3dl-pr s,.v3dl-pr small{font-size:10px;opacity:.6}
+.v3dl-add{height:30px;padding:0 12px;border-radius:9px;background:#fff;border:1.5px solid var(--o);color:var(--o);font:900 12px/1 var(--body);letter-spacing:.03em}
+html:not([data-theme="light"]) .v3dl-add{background:transparent;border-color:color-mix(in srgb,var(--o) 50%,#fff);color:color-mix(in srgb,var(--o) 40%,#fff)}
+.v3dl-add:active{transform:scale(.94)}
+.v3dl.live .v3dl-every .v3dl-row{animation:v3dlIn .5s both}
+.v3dl.live .v3dl-every .v3dl-row:nth-child(2){animation-delay:.12s}.v3dl.live .v3dl-every .v3dl-row:nth-child(3){animation-delay:.24s}
+@keyframes v3dlIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* card 3: photo */
+.v3dl-photo{background:#101114;color:#fff}
+.v3dl-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 60% at 60% 70%,#4a3a12,#101114)}
+.v3dl-bg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:60% 60%}
+.v3dl.live .v3dl-bg img{animation:v3dlKen 14s ease-in-out infinite alternate}
+@keyframes v3dlKen{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
+.v3dl-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.05) 45%,rgba(0,0,0,.55))}
+.v3dl-pt{padding:18px 16px}
+.v3dl-pt h3{margin:0;font:900 27px/1.05 var(--disp);letter-spacing:-.02em}
+.v3dl-pt button{margin-top:6px;padding:0;border:0;background:none;color:#fff;font:700 14px/1 var(--body);opacity:.9}
+.v3dl-pb{position:absolute;left:12px;right:12px;bottom:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(20,21,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px}
+.v3dl-pb span{color:#ffd51b;font-weight:900}
+.v3dl-spark i{position:absolute;width:14px;height:14px;background:#fff6c2;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+.v3dl-spark i:nth-child(1){left:62%;top:46%}.v3dl-spark i:nth-child(2){left:30%;top:58%;width:10px;height:10px}.v3dl-spark i:nth-child(3){left:78%;top:66%;width:9px;height:9px}.v3dl-spark i:nth-child(4){left:46%;top:38%;width:11px;height:11px}
+.v3dl.live .v3dl-spark i{animation:v3dlTw 2.6s ease-in-out infinite}
+.v3dl.live .v3dl-spark i:nth-child(2){animation-delay:.7s}.v3dl.live .v3dl-spark i:nth-child(3){animation-delay:1.4s}.v3dl.live .v3dl-spark i:nth-child(4){animation-delay:2s}
+@keyframes v3dlTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* card 4: deals of the day */
+.v3dl-dotd{padding:16px 14px 12px;background:radial-gradient(90% 50% at 50% 0%,#fff,transparent 70%),#fff1c7;color:#17181b}
+html:not([data-theme="light"]) .v3dl-dotd{background:radial-gradient(90% 50% at 50% 0%,#3b3110,transparent 70%),#1d1a10;color:var(--text)}
+.v3dl-conf{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.v3dl-conf i{position:absolute;top:-14px;left:var(--x);width:6px;height:10px;border-radius:2px;background:var(--c);opacity:.85;transform:rotate(var(--r))}
+.v3dl.live .v3dl-conf i{animation:v3dlFall var(--d) linear var(--o) infinite}
+@keyframes v3dlFall{to{transform:translate(18px,400px) rotate(calc(var(--r) + 540deg))}}
+.v3dl-dh{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
+.v3dl-dw{font:900 34px/1 var(--disp);letter-spacing:.01em;color:#ff4d2e;text-shadow:0 2px 0 #b8260f,0 8px 16px rgba(255,77,46,.3)}
+.v3dl-dw i{display:inline-block;font-style:normal}
+.v3dl-dw em{font-style:normal;color:#ffb400;margin-left:2px}
+.v3dl.live .v3dl-dw i{animation:v3dlWob 1.8s ease-in-out infinite;animation-delay:calc(var(--k) * 120ms)}
+@keyframes v3dlWob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-6deg)}60%{transform:translateY(1px) rotate(4deg)}}
+.v3dl-dh small{margin-top:3px;padding:3px 10px;border-radius:99px;background:#ff4d2e;color:#fff;font:900 10px/1 var(--body);letter-spacing:.12em}
+.v3dl-dotd .v3dl-row{grid-template-columns:40px minmax(0,1fr) auto auto;padding:6px;background:rgba(255,255,255,.8)}
+html:not([data-theme="light"]) .v3dl-dotd .v3dl-row{background:rgba(255,255,255,.05)}
+.v3dl-dotd .v3dl-th{width:40px;height:40px;box-shadow:0 0 0 1.5px #ffd51b}
+.v3dl-dotd .v3dl-add{border-color:#ff4d2e;color:#ff4d2e}
+@media(prefers-reduced-motion:reduce){ .v3dl *,.v3dl *::before,.v3dl *::after{animation:none!important;transition:none!important} .v3dl-conf{display:none} }
+
+/* ---------- v3.69 colours chosen in the admin app ---------- */
+html.c-banner .v3an,html.c-banner .v3an[data-theme]{--c:var(--mp-banner)!important;--ink:var(--mp-banner-ink)!important}
+html.c-banner .v3an.v3as,html.c-banner .v3an.v3as[data-theme]{--g1:color-mix(in srgb,var(--mp-banner) 68%,#fff)!important;--g2:var(--mp-banner)!important;--g3:color-mix(in srgb,var(--mp-banner) 80%,#000)!important;color:var(--mp-banner-ink)!important}
+html.c-offer .v3sg-off,html.c-offer .v3-offr,html.c-offer .v3-ribbon .badge.v3-offr{background:var(--mp-offer)!important;color:var(--mp-offer-ink)!important;box-shadow:0 8px 20px -10px var(--mp-offer)!important}
+html.c-rush .v3rh{--rh-bg:var(--mp-rush)!important;--rh-ink:var(--mp-rush-ink)!important;--rh-ink2:var(--mp-rush-ink)!important;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--mp-rush) 65%,#fff),transparent 60%),var(--mp-rush)!important}
+html.c-rush .v3st-rush{background:linear-gradient(135deg,color-mix(in srgb,var(--mp-rush) 65%,#fff),var(--mp-rush))!important;color:var(--mp-rush-ink)!important}
+html.c-rush .v3st-rbar{background:color-mix(in srgb,var(--mp-rush) 14%,transparent)!important;border-color:color-mix(in srgb,var(--mp-rush) 50%,transparent)!important}
+html.c-rush .v3st-rbar b{color:var(--mp-rush)!important}
+html.c-rush #slots .chip.v3st-rushc input:not(:checked)+span,html.c-rush #book #slots.v3st .chip.v3st-rushc input:not(:checked)+span{box-shadow:inset 0 0 0 1.5px var(--mp-rush)!important}
+.v3dl .v3dl-tabs span.on{background:var(--o);color:var(--oi);transform:translateY(-2px);box-shadow:0 8px 16px -10px var(--o)}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -8628,6 +8758,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
 
   function take(s, now){ if (!s) return; if (now) skew = now - Date.now();
     cfg = { cards:s.cards || {}, packages:s.packages || {}, tags:s.tags || {}, links:s.links || {}, offers:s.offers || {}, catalog:s.catalog || {}, rush:s.rush || null };
+    try { if (window.v3Colors) v3Colors.apply(s.colors || {}); else window.v3PendingColors = s.colors || {}; } catch(_){}   // v3.69 colours from the admin app
     var n = rushNow(); rushLast = n ? n.state : 'none'; apply(); try { document.dispatchEvent(new CustomEvent('v3rush')); } catch(_){} }
   var cached = get(); if (cached && cached.s) take(cached.s); else { rebuildCatalog(); markPriceCards(); markHeroCards(); }
   try {
@@ -8637,12 +8768,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   window.v3Services = { apply:take, status:pst, card:cst };
 })();
 
-/* ---------- no pinch or double-tap zoom (the layout is built for phones) ---------- */
-(function(){
-  ['gesturestart', 'gesturechange'].forEach(function(n){ document.addEventListener(n, function(e){ e.preventDefault(); }, { passive:false }); });
-  document.addEventListener('touchmove', function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive:false });
-  document.addEventListener('wheel', function(e){ if (e.ctrlKey) e.preventDefault(); }, { passive:false });   // trackpad pinch on a laptop
-})();
+/* v3.69: pinch-zoom is allowed (the old block on pinch and ctrl+wheel zoom is removed, for accessibility) */
 
 /* ---------- anonymous visit counts for the admin Insights tab ----------
    Sends daily totals only: a visit, whether this is the first visit today (and ever), where it came from and the
@@ -9152,7 +9278,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203174541";
+  window.MYPOD_BUILD = "20261203191112";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -9793,6 +9919,161 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     var b = e.target.closest && e.target.closest('[data-v3ch="book"]'); if (!b) return;
     if (window.v3Veh) try { v3Veh.close(); } catch(_){}
     var s = document.getElementById('services'); if (s) s.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+})();
+
+/* ---------- v3.69 Website colours from the admin app (banner, offer cards, rush hour) ---------- */
+(function(){
+  var root = document.documentElement, KEY = 'mypod_colors';
+  function ink(hex){   // dark or light text, whichever reads better on this colour
+    var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || ''); if (!m) return '#111';
+    var l = [m[1], m[2], m[3]].map(function(x){ x = parseInt(x, 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+    var L = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
+    return (L + .05) / .05 > 1.05 / (L + .05) ? '#111111' : '#ffffff';
+  }
+  function apply(c){
+    c = c || {};
+    ['banner', 'offer', 'rush'].forEach(function(k){
+      var v = /^#[0-9a-f]{6}$/i.test(c[k] || '') ? c[k] : '';
+      root.classList.toggle('c-' + k, !!v);
+      if (v) { var i = ink(v); root.style.setProperty('--mp-' + k, v); root.style.setProperty('--mp-' + k + '-ink', i); root.style.setProperty('--mp-' + k + '-hi', i === '#ffffff' ? '#ffd51b' : '#111111'); }
+      else { ['', '-ink', '-hi'].forEach(function(x){ root.style.removeProperty('--mp-' + k + x); }); }
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(_){}
+  }
+  try { apply(window.v3PendingColors || JSON.parse(localStorage.getItem(KEY) || 'null')); } catch(_){}
+  window.v3Colors = { apply:apply, ink:ink };
+})();
+
+/* ---------- v3.69 "Deals for you": a strip of moving offer cards (rolling prices, flipping headlines, confetti) ---------- */
+(function(){
+  if (typeof CATALOG === 'undefined') return;
+  var home = document.getElementById('showcase') || document.getElementById('why'); if (!home) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN'); };
+  var on = function(v, n){ try { return !window.v3ServiceStatus || v3ServiceStatus(v, n) === 'on'; } catch(_){ return true; } };
+  var item = function(v, n){ return (CATALOG[v] || []).filter(function(x){ return x.name === n; })[0]; };
+  var low = function(it){ var p = Object.keys(it.prices).map(function(k){ return it.prices[k]; }).filter(function(x){ return x != null; }); return p.length ? Math.min.apply(null, p) : null; };
+  var deal = function(it){ try { return window.v3Deal ? v3Deal.best([it]) : null; } catch(_){ return null; } };
+  var short = function(n){ return String(n).replace(/\s*\(.*\)$/, ''); };
+  var IMG = { 'Basic Wash':'images/01_Basic_Wash_Car_1920x1080.webp', 'Express Plus':'images/02_Express_Plus_Dashboard_Cleaning_1920x1080.webp',
+    'Detail Boost':'images/03_Detail_Boost_Car_Polishing_1920x1080.webp', 'Interior Gold (Deep Cleaning)':'images/04_Interior_Gold_Seat_Extraction_1920x1080.webp',
+    'Exterior Gold (Polish)':'images/05_Exterior_Gold_Paint_Polishing_1920x1080.webp', 'Ultimate Revival Detail':'images/06_Ultimate_Revival_Detail_1920x1080.webp',
+    'Go Premium':'images/07_Go_Premium_Bike_Wash_1920x1080.webp' };
+  var img = function(v, n){ var it = item(v, n); return (it && it.img) || IMG[n] || ''; };
+  var pic = function(src){ return src ? '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : ''; };
+
+  /* odometer digits: each digit is a column 0-9 that rolls to its value */
+  function odo(n){
+    var s = String(n), h = '<span class="v3dl-odo" aria-hidden="true"><i class="r">₹</i>';
+    for (var k = 0; k < 5; k++) h += '<span class="d' + (k < 5 - s.length ? ' gone' : '') + '"><span>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>';
+    return h + '</span>';
+  }
+  function setOdo(el, n){
+    var s = String(n), cols = el.querySelectorAll('.d'), pad = cols.length - s.length;
+    cols.forEach(function(c, k){ var d = k - pad; c.classList.toggle('gone', d < 0); c.firstChild.style.transform = 'translateY(' + (d < 0 ? 0 : -(+s[d])) + 'em)'; });
+  }
+
+  function build(){
+    var sec = document.createElement('section'); sec.className = 'v3dl'; sec.id = 'deals'; sec.setAttribute('aria-labelledby', 'v3dlH');
+    /* card 1: sale headline that flips + four tiles */
+    var groups = [
+      ['Car wash', 'Car', ['Basic Wash', 'Express Plus']], ['Detailing', 'Car', ['Detail Boost', 'Exterior Gold (Polish)', 'Ultimate Revival Detail']],
+      ['Interior clean', 'Car', ['Interior Gold (Deep Cleaning)']], ['Bike care', 'Bike', ['Go Premium', 'Detail Boost', 'Ultimate Pods']] ];
+    var best = 0;
+    var tiles = groups.map(function(g){
+      var its = g[2].map(function(n){ return item(g[1], n); }).filter(function(x){ return x && on(g[1], x.name); }); if (!its.length) return '';
+      var d = window.v3Deal ? v3Deal.best(its) : null, pct = d && d.pct >= 5 ? d.pct : 0, from = Math.min.apply(null, its.map(low).filter(function(x){ return x != null; }));
+      if (pct > best) best = pct;
+      return '<button type="button" class="v3dl-tile" data-dl-book="' + esc(its[0].name) + '" data-dl-v="' + g[1] + '"><b>' + esc(g[0]) + '</b>' +
+        '<span class="v3dl-tag">' + (pct ? 'UP TO ' + pct + '% OFF' : 'FROM ' + inr(from)) + '</span><span class="v3dl-ph">' + pic(img(g[1], its[0].name)) + '</span></button>';
+    }).join('');
+    var c1 = '<article class="v3dl-c v3dl-sale"><div class="v3dl-flip" aria-hidden="true">' +
+        '<div class="v3dl-s on"><span class="v3dl-big">' + 'SALE LIVE NOW'.split('').map(function(ch, k){ return ch === ' ' ? ' ' : '<i style="--k:' + k + '">' + ch + '</i>'; }).join('') + '</span><span class="v3dl-pill">' + (best ? 'UP TO ' + best + '% OFF' : 'APP OFFERS ON') + '</span></div>' +
+        '<div class="v3dl-s"><span class="v3dl-big">FIRST WASH</span><span class="v3dl-pill">50% OFF IN THE APP</span></div>' +
+        '<div class="v3dl-s"><small>Your choice</small><span class="v3dl-logos"><b>Doorstep</b><b>Drive-through</b><b>Detailing</b></span></div>' +
+      '</div><h3 class="v3dl-sr">Sale live now' + (best ? ', up to ' + best + '% off' : '') + '</h3><div class="v3dl-grid">' + tiles + '</div><i class="v3dl-shine" aria-hidden="true"></i></article>';
+    /* card 2: rolling "from" price + everyday washes */
+    var ev = [['Bike', 'Go Premium', 'Bike wash'], ['Car', 'Basic Wash', 'Car wash'], ['Car', 'Express Plus', 'Wash + dashboard']]
+      .map(function(x){ var it = item(x[0], x[1]); return it && on(x[0], it.name) ? { v:x[0], it:it, label:x[2], p:low(it) } : null; }).filter(Boolean);
+    var rows = ev.map(function(x){
+      var d = deal(x.it), mrp = d && d.from && d.from.mrp && d.pct >= 5 ? d.from.mrp : 0;
+      return '<div class="v3dl-row"><span class="v3dl-th">' + pic(img(x.v, x.it.name)) + '</span><span class="v3dl-rt"><b>' + esc(short(x.it.name)) + '</b><small>' + esc(x.v === 'Bike' ? 'Bikes and scooters' : x.it.detail || '') + '</small></span>' +
+        '<span class="v3dl-pr">' + (mrp ? '<s>' + inr(mrp) + '</s>' : '<small>from</small>') + '<b>' + inr(x.p) + '</b></span><button type="button" class="v3dl-add" data-dl-book="' + esc(x.it.name) + '" data-dl-v="' + x.v + '">ADD</button></div>';
+    }).join('');
+    var c2 = ev.length ? '<article class="v3dl-c v3dl-every"><div class="v3dl-eh"><span class="v3dl-badge">' + odo(ev[0].p) + '</span><span class="v3dl-ew">every<em>day</em></span></div>' +
+      '<p class="v3dl-sub">Washes for every day, at the studio or at your door</p><div class="v3dl-tabs" aria-hidden="true">' +
+      ev.map(function(x, k){ return '<span' + (k ? '' : ' class="on"') + '><i>' + inr(x.p) + '</i>' + esc(x.label) + '</span>'; }).join('') + '</div>' +
+      '<h3 class="v3dl-sr">Everyday washes from ' + inr(ev[0].p) + '</h3><div class="v3dl-rows">' + rows + '</div></article>' : '';
+    /* card 3: a big photo that slowly zooms */
+    var hero = item('Car', 'Exterior Gold (Polish)') || item('Car', 'Detail Boost');
+    var c3 = hero ? '<article class="v3dl-c v3dl-photo"><span class="v3dl-bg">' + pic(img('Car', hero.name)) + '</span><span class="v3dl-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      '<div class="v3dl-pt"><h3>Shine every ride</h3><button type="button" data-dl-book="' + esc(hero.name) + '" data-dl-v="Car">Book now <span aria-hidden="true">›</span></button></div>' +
+      '<p class="v3dl-pb"><b>' + esc(short(hero.name)) + '</b><span>from ' + inr(low(hero)) + '</span></p></article>' : '';
+    /* card 4: deals of the day, with confetti */
+    var ad = (typeof ADD_ON_CATALOG !== 'undefined' ? ADD_ON_CATALOG.Car || [] : []).slice().sort(function(a, b){ return a.price - b.price; }).filter(function(x){ return x.price <= 500 && !/drive-through only/i.test(x.note || ''); }).slice(0, 4);
+    var conf = ''; for (var k = 0; k < 16; k++) conf += '<i style="--x:' + ((k * 37) % 100) + '%;--d:' + (3 + (k % 5) * .7) + 's;--o:-' + (k * .45).toFixed(2) + 's;--r:' + (k * 47 % 360) + 'deg;--c:' + ['#ffd51b', '#ff5a5f', '#2fbf71', '#4c7dff'][k % 4] + '"></i>';
+    var c4 = ad.length ? '<article class="v3dl-c v3dl-dotd"><span class="v3dl-conf" aria-hidden="true">' + conf + '</span><div class="v3dl-dh" aria-hidden="true"><span class="v3dl-dw">' +
+      'DEALS'.split('').map(function(ch, k){ return '<i style="--k:' + k + '">' + ch + '</i>'; }).join('') + '<em>%</em></span><small>OF THE DAY</small></div><h3 class="v3dl-sr">Deals of the day: extras with any wash</h3>' +
+      '<div class="v3dl-rows">' + ad.map(function(x){
+        return '<div class="v3dl-row"><span class="v3dl-th art">' + (window.v3AddonArt ? '<img src="' + v3AddonArt(x.name) + '" alt="">' : '') + '</span><span class="v3dl-rt"><b>' + esc(x.name) + '</b><small>With any car wash</small></span>' +
+          '<span class="v3dl-pr"><b>' + inr(x.price) + '</b></span><button type="button" class="v3dl-add" data-dl-addon="' + esc(x.name) + '">ADD</button></div>';
+      }).join('') + '</div></article>' : '';
+    sec.innerHTML = '<div class="wrap"><div class="v3dl-hd"><h2 id="v3dlH">Deals for you</h2><span class="v3dl-dots" aria-hidden="true"></span></div><div class="v3dl-strip" tabindex="0" aria-label="Deals, scroll sideways">' + c1 + c2 + c3 + c4 + '</div></div>';
+    return sec;
+  }
+
+  var sec = build(); home.parentNode.insertBefore(sec, home);
+  var strip = sec.querySelector('.v3dl-strip'), cards = [].slice.call(strip.children), dots = sec.querySelector('.v3dl-dots');
+  dots.innerHTML = cards.map(function(){ return '<i></i>'; }).join('');
+  /* taps: book a package, or start a wash with an extra already ticked */
+  sec.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-dl-book],[data-dl-addon]'); if (!b || typeof pick !== 'function') return;
+    try { if (typeof haptic === 'function') haptic('select'); } catch(_){}
+    if (b.dataset.dlAddon) { window.v3PendingAddon = b.dataset.dlAddon; pick('Basic Wash', 'Car'); try { toast(b.dataset.dlAddon + ' is ticked for you on the Extras step'); } catch(_){} }
+    else pick(b.dataset.dlBook, b.dataset.dlV || 'Car');
+  });
+  /* the extra chosen from "Deals of the day" is ticked when the Extras step draws */
+  if (typeof window.renderAddOns === 'function') {
+    var ra = window.renderAddOns;
+    window.renderAddOns = function(){
+      var r = ra.apply(this, arguments), n = window.v3PendingAddon;
+      if (n) { var i = document.querySelector('#addonList input[name="addOns"][value="' + n.replace(/"/g, '') + '"]'); if (i && !i.disabled && !i.checked) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles:true })); } if (i) window.v3PendingAddon = null; }
+      return r;
+    };
+  }
+  /* motion: one shared beat flips headlines, rolls the price and moves the tabs; the strip glides to the next card */
+  var odoEl = sec.querySelector('.v3dl-odo'), tabs = [].slice.call(sec.querySelectorAll('.v3dl-tabs span')), flips = [].slice.call(sec.querySelectorAll('.v3dl-s'));
+  var prices = tabs.map(function(t){ return +t.querySelector('i').textContent.replace(/\D/g, ''); });
+  if (odoEl && prices.length) setOdo(odoEl, prices[0]);
+  var beat = 0, seen = false, held = 0, cur = 0;
+  var tick = function(){
+    if (!seen || document.hidden) return;
+    beat++;
+    if (flips.length) flips.forEach(function(f, k){ f.classList.toggle('on', k === beat % flips.length); });
+    if (prices.length) { var j = beat % prices.length; setOdo(odoEl, prices[j]); tabs.forEach(function(t, k){ t.classList.toggle('on', k === j); }); }
+    if (beat % 2 === 0 && Date.now() > held && strip.scrollWidth > strip.clientWidth + 8) {
+      var next = (cur + 1) % cards.length, x = cards[next].offsetLeft - cards[0].offsetLeft;
+      if (next === 0 || x <= strip.scrollWidth - strip.clientWidth + 4) strip.scrollTo({ left:x, behavior:'smooth' }); else strip.scrollTo({ left:0, behavior:'smooth' });
+    }
+  };
+  var paintDots = function(){
+    var w = strip.scrollLeft, best = 0, bd = 1e9;
+    cards.forEach(function(c, k){ var d = Math.abs(c.offsetLeft - cards[0].offsetLeft - w); if (d < bd) { bd = d; best = k; } });
+    cur = best; [].forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === best); });
+  };
+  strip.addEventListener('scroll', function(){ requestAnimationFrame(paintDots); }, { passive:true });
+  ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach(function(n){ strip.addEventListener(n, function(){ held = Date.now() + 9000; }, { passive:true }); });
+  paintDots();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; sec.classList.toggle('live', seen); }, { threshold:.25 }).observe(sec);
+  else { seen = true; sec.classList.add('live'); }
+  if (!reduce) setInterval(tick, 2600);
+  /* prices can change from the admin app: draw again when they arrive */
+  document.addEventListener('v3rush', function(){
+    var fresh = build(); sec.querySelector('.v3dl-strip').innerHTML = fresh.querySelector('.v3dl-strip').innerHTML;
+    cards = [].slice.call(strip.children); odoEl = sec.querySelector('.v3dl-odo'); tabs = [].slice.call(sec.querySelectorAll('.v3dl-tabs span')); flips = [].slice.call(sec.querySelectorAll('.v3dl-s'));
+    prices = tabs.map(function(t){ return +t.querySelector('i').textContent.replace(/\D/g, ''); }); if (odoEl && prices.length) setOdo(odoEl, prices[beat % prices.length]);
   });
 })();
 
