@@ -3743,6 +3743,39 @@ button,a,label,summary{touch-action:manipulation}
 .v3ch>*{min-width:0}
 .v3ch-plate input,.v3ch-ph input{width:100%}
 
+/* ---------- v3.66 location panel: only location ---------- */
+@media(min-width:761px){ html .nearby{position:relative} html .nb-panel{left:auto!important;right:0!important;width:360px!important} }
+.nb-panel{max-height:none!important;overflow:visible!important}
+.nb-body{display:flex;flex-direction:column;gap:12px;padding:6px 16px 16px!important}
+.nb-where{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--fill);border:1px solid var(--line)}
+.nb-pin{flex:none;width:42px;height:42px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.nb-wt{display:flex;flex-direction:column;min-width:0}
+.nb-wt small{font-size:12px;color:var(--muted)}
+.nb-wt b{font-size:16px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-wt .nb-full{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-body .nb-line{margin:0!important;font-size:14px;line-height:1.45}
+.nb-body .nb-foot{display:flex;flex-wrap:wrap;gap:8px;margin:0!important}
+.nb-body .nb-foot>*{flex:1 1 140px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:800;font-size:14px}
+.nb-body .nb-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.nb-body .nb-line{display:flex!important;align-items:flex-start;gap:9px;white-space:normal!important;padding:0 2px}
+.nb-body .nb-line i{flex:none;margin-top:6px}
+.nb-body .nb-line span{min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* ---------- v3.68 two-step lead form (vehicle number, then WhatsApp number) ---------- */
+.v3ch-stp{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.v3ch-stp i{width:26px;height:5px;border-radius:99px;background:var(--line2)}
+.v3ch-stp i.on{background:var(--y)}
+.v3ch-stp span{margin-left:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.v3ch-got{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 0}
+.v3ch-mini{display:inline-flex;align-items:stretch;height:36px;border-radius:8px;background:#fff;border:2px solid #111;color:#111;font:900 17px/32px "Arial Narrow",Arial,sans-serif;letter-spacing:.06em;overflow:hidden;padding-right:10px}
+.v3ch-mini i{font-style:normal;display:flex;align-items:flex-end;padding:0 5px 3px;margin-right:8px;background:#1f4fbf;color:#fff;font:800 9px/1 var(--body)}
+.v3ch-chg{background:none;border:0;color:var(--y);font:800 14px/1 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+html[data-theme="light"] .v3ch-chg{color:#a77a00}
+.v3v .v3ch-form{padding:0;border:0;background:none;box-shadow:none;margin-top:6px}
+.v3v .v3ch-done{margin:4px 0 14px}
+.v3v-self{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.v3v-self button{background:none;border:0;padding:0;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -5777,12 +5810,14 @@ function nbRender(o){
   } else if (o.status === 'ready') {
     const door = o.mode === 'Doorstep';
     title.textContent = o.failed ? "Services near you" : nbTitle(o.slot); sub.textContent = (o.loc.short || "Your location") + (door ? "" : " · Studio drive-through");
-    const line = nbEl('div', 'nb-line' + (o.slot && !o.failed ? '' : ' warn')); line.appendChild(nbEl('i'));
-    line.appendChild(nbEl('span', '', (door ? "Doorstep service reaches you." : "Doorstep isn't in your area yet, but drive-through at our Newtown studio is open to you.")
-      + (o.failed ? " Live slot times are unavailable right now, but you can still book below." : o.slot ? " Earliest slot: " + o.slot.time + " " + nbDay(o.slot) + "." : " No open slots in the next 3 days. Please call us.")));
+    const where = nbEl('div', 'nb-where'); where.appendChild(nbEl('i', 'nb-pin'));
+    const wt = nbEl('span', 'nb-wt'); wt.appendChild(nbEl('small', '', 'Your location')); wt.appendChild(nbEl('b', '', o.loc.short || 'Your location'));
+    if (o.loc.area && o.loc.area !== o.loc.short) wt.appendChild(nbEl('small', 'nb-full', o.loc.area));
+    where.appendChild(wt); body.appendChild(where);
+    const line = nbEl('div', 'nb-line' + (door ? '' : ' warn')); line.appendChild(nbEl('i'));
+    line.appendChild(nbEl('span', '', door ? "Doorstep service reaches you here." : "Doorstep isn't in this area yet. Drive-through at our Newtown studio is open to you."));
     body.appendChild(line);
-    if (o.slot || o.failed) body.appendChild(nbServiceList(o.mode, o.slot));
-    const chg = nbEl('button', '', 'Change location'); chg.type = 'button'; chg.addEventListener('click', () => { nbSetOpen(false); openLoc(); }); foot.appendChild(chg);
+    const chg = nbEl('button', 'main', 'Change location'); chg.type = 'button'; chg.addEventListener('click', () => { nbSetOpen(false); openLoc(); }); foot.appendChild(chg);
     if (!door) { const a = nbEl('a', '', 'Directions to studio'); a.href = NB_STUDIO_MAP; a.target = '_blank'; a.rel = 'noopener'; foot.appendChild(a); }
     body.appendChild(foot);
   }
@@ -6930,6 +6965,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   function paintFastag(){
     if (kind !== 'fastag') return;
     var id = upiId(), box = el.querySelector('.v3v-upi'), go = el.querySelector('[data-a="payfastag"] span');
+    if (!box || !go) return;   // v3.68: still on the vehicle/WhatsApp step
     box.hidden = !id; if (id) box.querySelector('b').textContent = id;
     go.textContent = amt > 0 ? 'Pay ₹' + Number(amt).toLocaleString('en-IN') + ' with UPI app' : 'Pay with UPI app';
     var qr = el.querySelector('.v3v-qr');
@@ -6963,12 +6999,35 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       if (mobile()) location.href = upiLink(); else { paintFastag(); say('Scan the QR code with any UPI app on your phone.'); }
     }
     else if (a === 'copyupi') { var id = upiId(); if (id) copy(id).then(function(ok){ say(ok ? 'UPI ID copied' : id); }); }
+    else if (a === 'self') { el.querySelector('.v3v-body').innerHTML = challanHtml(); kind = 'self'; }
     else if (a === 'book') { close(); setTimeout(function(){ var t = document.getElementById('booking'); if (t) t.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); }
   }
   function open(k){
     if (!el) build();
     kind = k; el.dataset.k = k;
-    el.querySelector('.v3v-body').innerHTML = k === 'fastag' ? fastagHtml() : k === 'desk' ? deskHtml() : challanHtml();
+    var body = el.querySelector('.v3v-body');
+    body.innerHTML = k === 'fastag' ? fastagHtml() : k === 'desk' ? deskHtml() : k === 'self' ? challanHtml() : challanHtml();
+    /* v3.68: challan check and FASTag start with vehicle number, then WhatsApp number (like the free challan check) */
+    var LF = window.v3LeadForm, had = null; try { had = JSON.parse(localStorage.getItem('mypod_lead_fastag') || 'null'); } catch(_){}
+    if (LF && k === 'challan') {
+      body.innerHTML = '<h3 id="v3vT">Free challan check</h3><p class="v3v-sub">Enter your vehicle number, then your WhatsApp number. We check for pending challans and WhatsApp you the result, free.</p><form class="v3v-lf"></form>' +
+        '<p class="v3v-self">Prefer to check yourself? <button type="button" data-a="self">Open the official sites</button></p>';
+      LF.mount(body.querySelector('.v3v-lf'), { type:'challan', cta:'Get my free check', focus:true, source:'Website (challan sheet)', onDone:function(v, ph){
+        put(KEY_NO, v);
+        body.innerHTML = '<div class="v3ch-done"><span class="v3ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 id="v3vT">Request received</h3>' +
+          '<p>We will WhatsApp the challan result for <b>' + esc(pretty(v)) + '</b> to <b>+91 ' + ph.slice(0, 5) + ' ' + ph.slice(5) + '</b>, usually within a few hours (9 AM to 9 PM).</p></div>' +
+          '<input type="hidden" id="v3vNo" value="' + esc(v) + '"><p class="v3v-sub">Want to see or pay it now? Your number is copied for you.</p>' +
+          '<button type="button" class="v3v-go" data-a="parivahan">' + I('copy') + 'Open Parivahan e-Challan</button>' +
+          '<button type="button" class="v3v-b2" data-a="ktp">' + I('ext') + 'Kolkata Traffic Police site</button>' +
+          '<p class="v3v-note">These are official government sites. MyPod never collects challan money.</p>';
+      } });
+    }
+    else if (LF && k === 'fastag' && !(had && had.v)) {
+      body.innerHTML = '<h3 id="v3vT">Recharge FASTag</h3><p class="v3v-sub">Enter your vehicle number, then your WhatsApp number. Then pay straight into your FASTag from any UPI app.</p><form class="v3v-lf"></form>';
+      LF.mount(body.querySelector('.v3v-lf'), { type:'fastag', cta:'Continue to recharge', focus:true, source:'Website (FASTag sheet)', onDone:function(v){
+        put(KEY_NO, v); body.innerHTML = fastagHtml(); el.classList.toggle('v3v-okno', true); paintFastag();
+      } });
+    }
     el.classList.toggle('v3v-okno', valid(clean(get(KEY_NO))));
     el.hidden = false; document.body.style.overflow = 'hidden';
     requestAnimationFrame(function(){ el.classList.add('in'); });
@@ -8957,6 +9016,12 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
         keep(r.phone, r.token); phone.value = r.phone; conf = null; s2.hidden = true; clearInterval(timer);
         /* v3.54 verifying the mobile also signs the customer in (their profile is made on the server) */
         try { if (typeof acct !== 'undefined' && acct.useSession && !(acct.info && acct.info().sess)) acct.useSession({ token:r.token, email:r.label, phone:r.phone }, true); } catch(_){}
+        /* v3.67 already signed in with email: add this verified mobile to the same profile (it used to stay only on this device) */
+        try {
+          var es = typeof acct !== 'undefined' && acct.info && acct.info().sess;
+          if (es && es.token && String(es.email || '').indexOf('@') > 0 && !(window.v3Prof && window.v3Prof.phone === r.phone && window.v3Prof.phoneVerified))
+            api('profileAddPhone', { token:es.token, phoneToken:r.token }).then(function(x){ if (x && x.profile && window.v3Account && v3Account.setProfile) v3Account.setProfile(x.profile); }, function(){});
+        } catch(_){}
         say('Mobile verified.', 'ok'); buzz('success');
         busy = false; paint();
         /* straight on: a returning customer whose name is already filled goes to payment; otherwise the name box opens */
@@ -9011,6 +9076,8 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   var apiBefore = window.api;
   if (typeof apiBefore === 'function') window.api = function(action, payload){
     if (action === 'createBooking' && payload) payload.phoneToken = proofFor(payload.customerPhone);
+    /* v3.68: signed in with email: the server adds this verified mobile to the same account (one mobile, one account) */
+    if (action === 'createBooking' && payload && !payload.token) { try { var se = acct.info().sess; if (se && se.token && String(se.email || '').indexOf('@') > 0) payload.token = se.token; } catch(_){} }
     return apiBefore.apply(this, arguments);
   };
   /* each time the Details step opens: pick up a number verified earlier on this phone */
@@ -9085,7 +9152,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261203170540";
+  window.MYPOD_BUILD = "20261203174541";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -9313,6 +9380,13 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   }
   function closeEd(){ if (!ed) return; ed.hidden = true; document.body.style.overflow = ''; if (window.v3Profile) try { v3Profile.open(); } catch(_){} }
   function badge(ok){ return ok ? '<em class="v3ac-ok">Verified</em>' : '<em class="v3ac-no">Not verified</em>'; }
+  function devPhoneOf(){
+    try {
+      var c = JSON.parse(localStorage.getItem('mypod_customer') || 'null') || {}, d = String(c.phone || '').replace(/\D/g, '').slice(-10);
+      if (!/^[6-9]\d{9}$/.test(d)) { var v = window.v3Phone && v3Phone.kept && v3Phone.kept(); d = String((v && (v.p || v.phone)) || '').replace(/\D/g, '').slice(-10); }
+      return /^[6-9]\d{9}$/.test(d) ? d : '';
+    } catch(_){ return ''; }
+  }
   function paintEd(){
     var p = window.v3Prof || {}, s = sess(), body = ed.querySelector('.v3ac-body');
     if (!s) { closeEd(); acct.open(); return; }
@@ -9342,16 +9416,26 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     if (edView === 'phone') {
       body.innerHTML = '<h2 id="v3acH">' + (p.phone ? 'Change mobile' : 'Add mobile') + '</h2><p class="sub">We send an SMS code to confirm the number. Then you can also sign in with it.</p><div id="v3acS"></div><button class="lsec" type="button" data-v="main">Back</button>';
       smsWidget($('v3acS'), function(r, say){
-        return api('profileAddPhone', { token:s.token, phoneToken:r.token }).then(function(){ toast('Mobile added to your profile'); edView = 'main'; paintEd(); },
+        return api('profileAddPhone', { token:s.token, phoneToken:r.token }).then(function(x){ if (x && x.profile) setProf(x.profile); toast('Mobile added to your profile'); edView = 'main'; paintEd(); },
           function(x){ say(x.message, 'bad'); });
       }, { cta:'Send code', verifyCta:'Confirm mobile' }).focus();
+      var pre = !p.phone && devPhoneOf(), ni = $('v3acS') && $('v3acS').querySelector('input[aria-label="Mobile number"]');   // v3.67: start with the number used on this phone
+      if (pre && ni && !ni.value) ni.value = pre.slice(0, 5) + ' ' + pre.slice(5);
       return;
     }
     var withPhone = p.signedInWith === 'phone';
+    var devPhone = devPhoneOf();   // v3.67: a mobile used on this device (booking form) that the profile does not have yet
+    /* this device still holds a fresh SMS proof for that mobile: add it to the profile straight away, no new code needed */
+    var kp = window.v3Phone && v3Phone.kept && v3Phone.kept();
+    if (!p.phone && kp && kp.t && !paintEd.linking && paintEd.tried !== kp.t && String(s.email || '').indexOf('@') > 0) {
+      paintEd.linking = 1; paintEd.tried = kp.t;
+      api('profileAddPhone', { token:s.token, phoneToken:kp.t }).then(function(x){ if (x && x.profile) { setProf(x.profile); toast('Mobile ' + fmtPhone(kp.p) + ' added to your profile'); if (!ed.hidden && edView === 'main') paintEd(); } }, function(){}).then(function(){ paintEd.linking = 0; });
+    }
     body.innerHTML = '<h2 id="v3acH">Edit profile</h2><p class="sub">Sign in with your mobile or email. Both open this profile once verified.</p>' +
       '<label class="v3ac-l" for="v3acN">Name</label><input class="field" id="v3acN" autocomplete="name" maxlength="80" value="' + esc(p.name || '') + '" placeholder="Your name">' +
-      '<div class="v3ac-row"><span><small>Mobile</small><b>' + (p.phone ? fmtPhone(p.phone) : 'Not added') + '</b></span>' + (p.phone ? badge(p.phoneVerified) : '') +
-        (withPhone ? '' : '<button type="button" class="v3ac-link" data-v="phone">' + (p.phone ? 'Change' : 'Add') + '</button>') + '</div>' +
+      '<div class="v3ac-row"><span><small>Mobile</small><b>' + (p.phone ? fmtPhone(p.phone) : devPhone ? fmtPhone(devPhone) : 'Not added') + '</b>' +
+        (!p.phone && devPhone ? '<small class="v3ac-dev">Used on this phone. Verify it to add it to your profile.</small>' : '') + '</span>' + (p.phone ? badge(p.phoneVerified) : '') +
+        (withPhone ? '' : '<button type="button" class="v3ac-link" data-v="phone">' + (p.phone ? 'Change' : devPhone ? 'Verify' : 'Add') + '</button>') + '</div>' +
       '<div class="v3ac-row"><span><small>Email</small><b>' + (p.email ? esc(p.email) : 'Not added') + '</b></span>' + (p.email ? badge(p.emailVerified) : '') +
         (!withPhone && p.emailVerified ? '' : '<button type="button" class="v3ac-link" data-v="email">' + (!p.email ? 'Add' : p.emailVerified ? 'Change' : 'Verify') + '</button>') + '</div>' +
       (p.email && !p.emailVerified ? '<p class="v3ac-hint">Verify your email to sign in with it and get booking emails.</p>' : '') +
@@ -9378,7 +9462,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     api('getProfile', { token:sess().token }).then(function(){ if (!ed.hidden && edView === 'main') paintEd(); }, function(x){ if (/sign in/i.test(x.message)) { closeEd(); acct.open(); } });
   }
   document.addEventListener('click', function(e){ var b = e.target.closest('.v3ac-ed [data-v]'); if (b) { edView = b.dataset.v; paintEd(); } });
-  window.v3Account = { edit:openEd, profile:function(){ return window.v3Prof; } };
+  window.v3Account = { edit:openEd, profile:function(){ return window.v3Prof; }, setProfile:function(p){ setProf(p); if (ed && !ed.hidden && edView === 'main') paintEd(); } };
 
   /* ---- signed in: fetch the profile once, and fill the booking form from it ---- */
   if (sess()) setTimeout(function(){ api('getProfile', { token:sess().token }).catch(function(){}); }, 2500);
@@ -9620,48 +9704,94 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   }
 })();
 
-/* ---------- v3.65 Free challan check: vehicle number + WhatsApp number (with consent) become a lead for a WhatsApp follow-up ---------- */
+/* ---------- v3.68 Free challan check / FASTag help: vehicle number first, then WhatsApp number (with consent) ----------
+   One small two-step form, used in the "Free challan check" section and in the Check challan / Pay challan / FASTag sheets. */
 (function(){
-  var f = document.getElementById('v3chF'); if (!f) return;
-  var v = document.getElementById('v3chV'), p = document.getElementById('v3chP'), c = document.getElementById('v3chC'), m = document.getElementById('v3chM'), go = f.querySelector('.v3ch-go');
-  var say = function(t, k){ m.textContent = t || ''; m.className = 'v3ch-msg' + (k ? ' ' + k : ''); };
   var plate = function(x){ return String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
   var okPlate = function(x){ return /^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{1,4}|\d{2}BH\d{4}[A-Z]{1,2})$/.test(x); };
   var pretty = function(x){
     var b = /^(\d{2})(BH)(\d{4})([A-Z]{1,2})$/.exec(x); if (b) return b.slice(1).join(' ');
     var g = /^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{0,4})$/.exec(x); return g ? g.slice(1).filter(Boolean).join(' ') : x;
   };
-  /* tidy the plate as it is typed: "wb02ab1234" shows as "WB 02 AB 1234" */
-  v.addEventListener('input', function(){ var raw = plate(v.value), s = pretty(raw); if (s !== v.value) v.value = s; v.closest('.v3ch-plate').classList.toggle('bad', false); });
-  p.addEventListener('input', function(){ p.value = p.value.replace(/[^\d ]/g, ''); });
-  /* prefill from the signed-in profile or the last booking */
-  try {
-    var pr = JSON.parse(localStorage.getItem('mypod_profile') || 'null') || JSON.parse(localStorage.getItem('mypod_customer') || 'null') || {};
-    var ph = String(pr.phone || '').replace(/\D/g, '').slice(-10); if (ph.length === 10) p.value = ph;
-  } catch(_){}
-  var sending = false;
-  f.addEventListener('submit', function(e){
-    e.preventDefault(); if (sending) return;
-    var veh = plate(v.value), num = p.value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
-    if (!okPlate(veh)) { say('Enter your vehicle number like WB 02 AB 1234.', 'bad'); v.closest('.v3ch-plate').classList.add('bad'); v.focus(); return; }
-    if (!/^[6-9]\d{9}$/.test(num)) { say('Enter your 10-digit WhatsApp number.', 'bad'); p.focus(); return; }
-    if (!c.checked) { say('Tick the box so we can WhatsApp you the result.', 'bad'); c.closest('.v3ch-ok').classList.add('shake'); setTimeout(function(){ c.closest('.v3ch-ok').classList.remove('shake'); }, 500); return; }
-    sending = true; go.disabled = true; go.textContent = 'Sending…'; say('');
-    var name = ''; try { name = (JSON.parse(localStorage.getItem('mypod_profile') || 'null') || {}).name || ''; } catch(_){}
-    Promise.resolve().then(function(){ return api('challanLead', { vehicle:veh, phone:num, consent:true, name:name, source:'Website' }); })
-      .then(function(){
-        try { localStorage.setItem('mypod_consent', String(Date.now())); } catch(_){}
-        if (typeof haptic === 'function') haptic('success');
-        f.innerHTML = '<div class="v3ch-done"><span class="v3ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
-          '<h3>Request received</h3><p>We will WhatsApp the result for <b>' + pretty(veh) + '</b> to <b>+91 ' + num.slice(0, 5) + ' ' + num.slice(5) + '</b>, usually within a few hours (9 AM to 9 PM).</p>' +
-          '<div class="v3ch-acts"><a class="btn v3ch-go" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener">Check on e-Challan now</a><button type="button" class="v3ch-book" data-v3ch="book">Book a wash</button></div></div>';
-      }, function(err){
-        sending = false; go.disabled = false; go.textContent = 'Get my free check';
-        say((err && err.message) || 'Could not send. Please try again.', 'bad');
-      });
-  });
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var J = function(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(_){ return null; } };
+  var knownPhone = function(){ var pr = J('mypod_profile') || J('mypod_customer') || {}, d = String(pr.phone || '').replace(/\D/g, '').slice(-10); return /^[6-9]\d{9}$/.test(d) ? d : ''; };
+  var knownPlate = function(){ try { return plate(localStorage.getItem('mypod_vehicle_no') || ''); } catch(_){ return ''; } };
+  var n = 0;
+
+  /* opts: { type:'challan'|'fastag', cta, onDone(vehicle, phone, host) } */
+  function mount(host, opts){
+    opts = opts || {}; var id = 'v3lf' + (++n), type = opts.type === 'fastag' ? 'fastag' : 'challan';
+    var veh = knownPlate(), sending = false;
+    host.classList.add('v3ch-form'); host.setAttribute('novalidate', '');
+    function step1(){
+      host.innerHTML = '<div class="v3ch-stp" aria-hidden="true"><i class="on"></i><i></i><span>Step 1 of 2</span></div>' +
+        '<label class="v3ch-l" for="' + id + 'v">Vehicle number</label>' +
+        '<div class="v3ch-plate"><span class="v3ch-ind" aria-hidden="true"><i></i>IND</span><input id="' + id + 'v" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="14" placeholder="WB 02 AB 1234" value="' + esc(veh ? pretty(veh) : '') + '"></div>' +
+        '<button class="btn v3ch-go" type="submit">Continue</button><p class="v3ch-msg" role="status" aria-live="polite"></p>' +
+        (opts.foot || '');
+      var v = host.querySelector('#' + id + 'v');
+      v.addEventListener('input', function(){ var s = pretty(plate(v.value)); if (s !== v.value) v.value = s; host.querySelector('.v3ch-plate').classList.remove('bad'); say(''); });
+      host.dataset.step = '1';
+      if (opts.focus) setTimeout(function(){ try { v.focus({ preventScroll:true }); } catch(_){} }, 60);
+    }
+    function step2(){
+      var ph = knownPhone();
+      host.innerHTML = '<div class="v3ch-stp" aria-hidden="true"><i class="on"></i><i class="on"></i><span>Step 2 of 2</span></div>' +
+        '<div class="v3ch-got"><span class="v3ch-mini"><i>IND</i>' + esc(pretty(veh)) + '</span><button type="button" class="v3ch-chg" data-lf="back">Change</button></div>' +
+        '<label class="v3ch-l" for="' + id + 'p">WhatsApp number</label>' +
+        '<div class="v3ch-ph"><span aria-hidden="true">+91</span><input id="' + id + 'p" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="10-digit mobile number" value="' + esc(ph) + '"></div>' +
+        '<label class="v3ch-ok"><input type="checkbox" id="' + id + 'c"><span>WhatsApp me ' + (type === 'fastag' ? 'FASTag help' : 'the result') + ' and MyPod offers. I agree to the <a href="#privacy" data-privacy>Privacy Notice</a>.</span></label>' +
+        '<button class="btn v3ch-go" type="submit">' + esc(opts.cta || 'Get my free check') + '</button><p class="v3ch-msg" role="status" aria-live="polite"></p>' +
+        (opts.foot || '');
+      var p = host.querySelector('#' + id + 'p');
+      p.addEventListener('input', function(){ p.value = p.value.replace(/[^\d ]/g, ''); say(''); });
+      host.dataset.step = '2';
+      setTimeout(function(){ try { (p.value ? host.querySelector('#' + id + 'c') : p).focus({ preventScroll:true }); } catch(_){} }, 60);
+    }
+    function say(t, k){ var m = host.querySelector('.v3ch-msg'); if (m) { m.textContent = t || ''; m.className = 'v3ch-msg' + (k ? ' ' + k : ''); } }
+    host.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-lf="back"]'); if (b) { e.preventDefault(); step1(); var v = host.querySelector('input'); if (v) v.focus(); } });
+    host.addEventListener('submit', function(e){
+      e.preventDefault(); if (sending) return;
+      if (host.dataset.step === '1') {
+        var x = plate(host.querySelector('#' + id + 'v').value);
+        if (!okPlate(x)) { say('Enter your vehicle number like WB 02 AB 1234.', 'bad'); host.querySelector('.v3ch-plate').classList.add('bad'); host.querySelector('#' + id + 'v').focus(); return; }
+        veh = x; try { localStorage.setItem('mypod_vehicle_no', x); } catch(_){}
+        if (typeof haptic === 'function') haptic('select');
+        return step2();
+      }
+      var num = host.querySelector('#' + id + 'p').value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, ''), c = host.querySelector('#' + id + 'c');
+      if (!/^[6-9]\d{9}$/.test(num)) { say('Enter your 10-digit WhatsApp number.', 'bad'); host.querySelector('#' + id + 'p').focus(); return; }
+      if (!c.checked) { say('Tick the box so we can WhatsApp you.', 'bad'); var o = c.closest('.v3ch-ok'); o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); return; }
+      var go = host.querySelector('.v3ch-go'); sending = true; go.disabled = true; go.textContent = 'Sending…'; say('');
+      var name = (J('mypod_profile') || {}).name || '';
+      Promise.resolve().then(function(){ return api('challanLead', { vehicle:veh, phone:num, consent:true, name:name, type:type, source:opts.source || 'Website' }); })
+        .then(function(){
+          try { localStorage.setItem('mypod_consent', String(Date.now())); localStorage.setItem('mypod_lead_' + type, JSON.stringify({ v:veh, p:num, at:Date.now() })); } catch(_){}
+          if (typeof haptic === 'function') haptic('success');
+          sending = false;
+          if (opts.onDone) opts.onDone(veh, num, host); else done(host, veh, num, type);
+        }, function(err){
+          sending = false; go.disabled = false; go.textContent = opts.cta || 'Get my free check';
+          say((err && err.message) || 'Could not send. Please try again.', 'bad');
+        });
+    });
+    step1();
+  }
+  function done(host, veh, num, type){
+    host.innerHTML = '<div class="v3ch-done"><span class="v3ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+      '<h3>Request received</h3><p>We will WhatsApp ' + (type === 'fastag' ? 'FASTag help' : 'the challan result') + ' for <b>' + esc(pretty(veh)) + '</b> to <b>+91 ' + num.slice(0, 5) + ' ' + num.slice(5) + '</b>, usually within a few hours (9 AM to 9 PM).</p>' +
+      '<div class="v3ch-acts"><a class="btn v3ch-go" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener">Check on e-Challan now</a><button type="button" class="v3ch-book" data-v3ch="book">Book a wash</button></div></div>';
+  }
+  window.v3LeadForm = { mount:mount, pretty:pretty, plate:plate };
+
+  /* the "Free challan check" section */
+  var f = document.getElementById('v3chF');
+  if (f) mount(f, { type:'challan', cta:'Get my free check',
+    foot:'<p class="v3ch-self">Can\'t wait? <a href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener">Check it yourself on the official e-Challan site</a></p>' });
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-v3ch="book"]'); if (!b) return;
+    if (window.v3Veh) try { v3Veh.close(); } catch(_){}
     var s = document.getElementById('services'); if (s) s.scrollIntoView({ behavior:'smooth', block:'start' });
   });
 })();
