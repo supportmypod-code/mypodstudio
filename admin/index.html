@@ -641,6 +641,13 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
 .sv-prev{align-self:start}
 @media(max-width:480px){ .top .mplogo{width:76px;height:24px} .top h1{font-size:17px;min-width:0;overflow:visible;white-space:nowrap} .sync span:last-child{display:none} }
 
+/* v2.45 sheets on iPhone: keep the yellow header and its close button below the status bar and on screen while scrolling */
+.scrim{padding-top:calc(env(safe-area-inset-top,0px) + 10px);box-sizing:border-box}
+.sheet{max-height:calc(100vh - env(safe-area-inset-top,0px) - 10px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);overscroll-behavior:contain}
+.sheet.v3sheet>h2{position:sticky;top:0;z-index:5}
+.sheet.v3sheet>h2>.sh-x{top:50%;right:12px;transform:translateY(-50%)}
+@media(min-width:700px){.scrim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}.sheet{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px)}}
+
 /* v2.27 insights charts. Series colours were checked for colour-blind separation and contrast. */
 :root{--vz1:#d28e05;--vz2:#338ced;--vz3:#00a888;--vz-grid:#262a31;--vz-axis:#474747;--vz-surface:var(--panel)}
 :root[data-theme="light"]{--vz1:#d28e05;--vz2:#257de0;--vz3:#00b894;--vz-grid:#e7e7e7;--vz-axis:#c2c2c2}
@@ -2674,12 +2681,12 @@ function vMore2(){
 /* every sheet gets the website's yellow header with a round close button */
 const sheetObs = new MutationObserver(() => {
   document.querySelectorAll("#modal .sheet").forEach(sh => {
-    if(sh.querySelector(":scope > .sh-x")) return;
+    if(sh.querySelector(":scope > h2 > .sh-x")) return;
     const h = sh.querySelector(":scope > h2"); if(!h) return;
     sh.classList.add("v3sheet");
     const x = document.createElement("button"); x.type = "button"; x.className = "sh-x"; x.dataset.act = "close"; x.setAttribute("aria-label", "Close");
     x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-    sh.insertBefore(x, sh.firstChild);
+    h.appendChild(x); /* inside the sticky header, so it stays on screen while the sheet scrolls */
   });
 });
 function sheetStart(){ const m = $("#modal"); if(m) sheetObs.observe(m, { childList:true, subtree:true }); }
