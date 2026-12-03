@@ -859,6 +859,36 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .pu-li span{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;font-weight:800;color:#25d366;white-space:nowrap}
 .linkbtn{border:0;background:none;color:var(--y);font:inherit;font-weight:700;cursor:pointer;padding:0}
 
+/* v2.42 Challan check leads */
+.ld-sh{display:flex;flex-direction:column;gap:12px}
+.ld-lead{margin:-6px 0 0;font-size:13px}
+.ld-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ld-tabs .fchip small{opacity:.7;font-weight:700;margin-left:4px}
+.ld-empty{padding:22px 14px;border-radius:16px;border:1px dashed var(--line);color:var(--muted);text-align:center;font-size:13.5px}
+.ld-c{display:flex;flex-direction:column;gap:10px;padding:14px}
+.ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ld-plate{display:inline-flex;align-items:stretch;height:34px;border-radius:7px;background:#fff;border:2px solid #111;color:#111;font:900 17px/30px "Arial Narrow",Arial,sans-serif;letter-spacing:.06em;overflow:hidden;padding-right:10px}
+.ld-plate i{font-style:normal;display:flex;align-items:flex-end;padding:0 5px 3px;margin-right:8px;background:#1f4fbf;color:#fff;font:800 9px/1 sans-serif;letter-spacing:.03em}
+.ld-st{font-size:11.5px}
+.ld-new{background:rgba(255,213,27,.18);color:var(--y,#ffd51b)}
+.ld-offer-sent{background:rgba(37,211,102,.15);color:#25d366}
+.ld-booked{background:rgba(37,211,102,.25);color:#25d366}
+.ld-not-interested{opacity:.6}
+.ld-meta{font-size:13px;color:var(--muted)}
+.ld-meta a{color:var(--text);font-weight:700;text-decoration:none}
+.ld-res{font-size:12.5px}
+.ld-step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ld-k{font-size:13px;font-weight:700}
+.ld-rs{display:flex;gap:6px;flex-wrap:wrap}
+.ld-det{width:100%;box-sizing:border-box}
+.ld-acts{display:flex;gap:8px;align-items:stretch}
+.ld-wa{flex:1;background:#25d366!important;color:#05301a!important;border-color:#25d366!important}
+.ld-wa:disabled{opacity:.45}
+.ld-sel{flex:0 0 124px;width:124px;min-width:0;box-sizing:border-box}
+.ld-wa{min-width:0}
+.ld-off summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0}
+.ld-off textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;margin:6px 0 4px}
+
 </style>
 </head>
 <body>
@@ -1980,13 +2010,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services","push"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","attendance","attfix","announce","services","push","leads"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -2585,6 +2615,7 @@ const MORE_ICON = {
   quotes:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
   notice:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
   push:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M13.5 6.5 10 12h3l-1.5 5 4-6.5h-3l1-4z"/>',
+  leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2608,6 +2639,7 @@ function vMore2(){
       moreTile("team","tmopen","Team","People and permissions")+
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
+      (can("leads") ? moreTile("leads","ldopen","Challan check leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Free challan checks to follow up on WhatsApp") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
       moreTile("theme","theme","Theme",th)+
@@ -3199,6 +3231,108 @@ function demoPush(action, p){
   return { ok:true, sent:n, failed:0, skipped:0 };
 }
 
+/* ============ v2.42 Free challan check leads: follow up on WhatsApp with the result and a wash offer (More > Challan check leads) ============ */
+const LD_OFFER_KEY = "mypod_lead_offer";
+const LD_OFFER_DEF = "As a thank-you, get 15% off your next wash with code CHALLAN15. Book at mypodstudio.in or just reply here.";
+const LD_TABS = [["New","New"],["Offer sent","Offer sent"],["Booked","Booked"],["all","All"]];
+function ldOffer(){ try { return localStorage.getItem(LD_OFFER_KEY) || LD_OFFER_DEF; } catch(_){ return LD_OFFER_DEF; } }
+function ldPlate(v){ const x = String(v||""), b = /^(\d{2})(BH)(\d{4})([A-Z]{1,2})$/.exec(x); if (b) return b.slice(1).join(" "); const g = /^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/.exec(x); return g ? g.slice(1).filter(Boolean).join(" ") : x; }
+function ldAgo(at){
+  const t = new Date(String(at).replace(" ", "T") + "+05:30").getTime(); if (!t) return at;
+  const m = Math.round((Date.now() - t) / 6e4);
+  return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
+}
+function ldMsg(l, found, detail){
+  const hi = "Hi" + (l.name ? " " + String(l.name).split(" ")[0] : "") + "! This is MyPod Detailing Studio with your free challan check for " + ldPlate(l.vehicle) + ".";
+  const res = found
+    ? "We found pending traffic challans" + (detail ? ": " + detail : "") + ". You can see and pay them on the official site: https://echallan.parivahan.gov.in/"
+    : "Good news: there are no pending challans on it today. 🎉";
+  return hi + "\n\n" + res + "\n\n" + ldOffer();
+}
+async function ldLoad(){
+  try { const d = await api("adminLeads", {}); S.ld = Object.assign(S.ld || {}, { data:d, err:null }); }
+  catch(err){ S.ld = Object.assign(S.ld || {}, { err:err.message }); }
+}
+async function ldOpen(){ S.ld = S.ld || { tab:"New", res:{} }; ldPaint(true); await ldLoad(); ldPaint(); }
+function ldPaint(loading){
+  const L = S.ld || {}, d = L.data;
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet ld-sh"><h2>Challan check leads</h2>'+
+    '<p class="muted ld-lead">People who asked for the free challan check on the website. Check the number on e-Challan, then send the result and your offer on WhatsApp.</p>';
+  if (loading && !d) h += '<p class="muted">Loading…</p>';
+  else if (!d) h += '<p class="muted">'+esc(L.err || "Could not load.")+'</p>';
+  else {
+    const c = d.count || {}, n = k => k === "all" ? d.leads.length : (c[k] || 0);
+    h += '<div class="ld-tabs">'+LD_TABS.map(t => '<button type="button" class="fchip" data-act="ldtab" data-v="'+t[0]+'" aria-pressed="'+(L.tab===t[0])+'">'+t[1]+' <small>'+n(t[0])+'</small></button>').join("")+'</div>';
+    const list = d.leads.filter(l => L.tab === "all" || l.status === L.tab);
+    if (!list.length) h += '<div class="ld-empty">'+(L.tab === "New" ? "No new requests. New challan checks from the website appear here." : "Nothing here yet.")+'</div>';
+    list.forEach(l => {
+      const r = L.res[l.id] || (l.result ? (/no pending/i.test(l.result) ? "none" : "found") : "");
+      h += '<div class="card ld-c" data-id="'+esc(l.id)+'">'+
+        '<div class="ld-top"><span class="ld-plate"><i>IND</i>'+esc(ldPlate(l.vehicle))+'</span><span class="chip ld-st ld-'+esc(l.status.replace(/\s+/g,"-").toLowerCase())+'">'+esc(l.status)+'</span></div>'+
+        '<div class="ld-meta"><a href="tel:+91'+esc(l.phone)+'">+91 '+esc(l.phone.slice(0,5))+' '+esc(l.phone.slice(5))+'</a>'+(l.name ? ' · '+esc(l.name) : '')+' · '+esc(ldAgo(l.at))+'</div>'+
+        (l.result ? '<div class="ld-res">Result: '+esc(l.result)+'</div>' : '')+
+        (l.offerAt ? '<div class="ld-res muted">Offer sent '+esc(l.offerAt)+'</div>' : '')+
+        '<div class="ld-step"><a class="btn sm" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener">1. Check on e-Challan</a></div>'+
+        '<div class="ld-step"><span class="ld-k">2. Result</span><div class="ld-rs">'+
+          '<button type="button" class="fchip" data-act="ldres" data-v="none" aria-pressed="'+(r==="none")+'">No challans</button>'+
+          '<button type="button" class="fchip" data-act="ldres" data-v="found" aria-pressed="'+(r==="found")+'">Challans found</button></div></div>'+
+        (r === "found" ? '<input class="field ld-det" maxlength="120" placeholder="Details, e.g. 2 challans, ₹1,000" value="'+esc((L.det||{})[l.id] || "")+'">' : '')+
+        '<div class="ld-acts"><button type="button" class="btn pri ld-wa" data-act="ldwa"'+(r ? '' : ' disabled')+'>3. WhatsApp result + offer</button>'+
+          '<select class="field ld-sel" data-ldst aria-label="Status">'+(d.statuses||[]).map(s => '<option'+(s===l.status?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></div>'+
+      '</div>';
+    });
+    h += '<details class="ld-off"><summary>Offer in the message</summary><textarea class="field" id="ld_offer" rows="3" maxlength="300">'+esc(ldOffer())+'</textarea>'+
+      '<small class="muted">Saved on this phone. Make sure the code exists in your Coupons sheet.</small></details>';
+  }
+  h += '</div></div>';
+  $("#modal").innerHTML = h;
+}
+async function ldAct(t, a){
+  if (a === "ldopen") { ldOpen(); return true; }
+  const L = S.ld; if (!L) return false;
+  const card = t.closest(".ld-c"), id = card && card.dataset.id, lead = id && L.data ? L.data.leads.filter(x => x.id === id)[0] : null;
+  if (a === "ldtab") { L.tab = t.dataset.v; ldPaint(); return true; }
+  if (a === "ldres" && lead) { const det = card.querySelector(".ld-det"); if (det) (L.det = L.det || {})[id] = det.value; L.res[id] = t.dataset.v; ldPaint(); const n = document.querySelector('.ld-c[data-id="'+id+'"] .ld-det'); if (n) n.focus(); return true; }
+  if (a === "ldwa" && lead) {
+    const found = L.res[id] === "found" || (!L.res[id] && lead.result && !/no pending/i.test(lead.result));
+    const detEl = card.querySelector(".ld-det"), detail = detEl ? detEl.value.trim() : "";
+    const msg = ldMsg(lead, found, detail);
+    window.open("https://wa.me/91" + lead.phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    try {
+      const r = await api("adminLeadUpdate", { id:id, result: found ? "Challans found" + (detail ? ": " + detail : "") : "No pending challans", offerSent:true });
+      Object.assign(lead, r.lead); await ldLoad(); ldPaint(); toast("Marked as offer sent");
+    } catch(err){ toast(err.message, true); }
+    return true;
+  }
+  return false;
+}
+document.addEventListener("change", async e => {
+  const s = e.target.closest && e.target.closest("[data-ldst]"); if (!s) return;
+  const card = s.closest(".ld-c"); if (!card) return;
+  try { await api("adminLeadUpdate", { id:card.dataset.id, status:s.value }); await ldLoad(); ldPaint(); toast("Status: " + s.value); }
+  catch(err){ toast(err.message, true); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "ld_offer") { try { localStorage.setItem(LD_OFFER_KEY, e.target.value.trim() || LD_OFFER_DEF); } catch(_){} }
+  if (e.target.classList && e.target.classList.contains("ld-det")) { const c = e.target.closest(".ld-c"); if (c && S.ld) (S.ld.det = S.ld.det || {})[c.dataset.id] = e.target.value; }
+});
+/* demo */
+function demoLeads(action, p){
+  if (["adminLeads","adminLeadUpdate"].indexOf(action) < 0) return null;
+  const D = S.demoLd = S.demoLd || { leads:[
+    { id:"CH-261203-A1B2", at:new Date(Date.now()-25*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB02AB1234", phone:"9876543210", name:"Ravi Kumar", status:"New", result:"", offerAt:"", notes:"" },
+    { id:"CH-261203-C3D4", at:new Date(Date.now()-3*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB26K4521", phone:"9830012345", name:"", status:"New", result:"", offerAt:"", notes:"" },
+    { id:"CH-261202-E5F6", at:new Date(Date.now()-26*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"22BH1234AA", phone:"9007000001", name:"Priya", status:"Offer sent", result:"No pending challans", offerAt:"2026-12-02 18:10:04 by demo@example.com", notes:"" }
+  ]};
+  const ST = ["New","Checked","Offer sent","Booked","Not interested"];
+  const out = () => { const count = {}; ST.forEach(k => count[k] = 0); D.leads.forEach(l => count[l.status]++); return { ok:true, leads:D.leads, count:count, statuses:ST }; };
+  if (action === "adminLeads") return out();
+  const l = D.leads.filter(x => x.id === p.id)[0]; if (!l) return { ok:false, message:"That lead was not found." };
+  if (p.status) l.status = p.status; if (p.result !== undefined) l.result = p.result;
+  if (p.offerSent) { l.offerAt = new Date(Date.now()+19800000).toISOString().replace("T"," ").slice(0,19) + " by demo@example.com"; if (l.status === "New" || l.status === "Checked") l.status = "Offer sent"; }
+  return { ok:true, lead:l };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3212,6 +3346,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("qt")===0 && qtAct(t, a)) return;
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
+  if(a.indexOf("ld")===0){ ldAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
@@ -3325,7 +3460,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
