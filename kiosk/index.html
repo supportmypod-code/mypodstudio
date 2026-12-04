@@ -502,6 +502,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="staffgrid" id="aStaff"></div>
         <p class="note" id="aStaffMsg" role="status" aria-live="polite"></p>
         <p class="note" id="aSyncMsg" role="status" aria-live="polite"></p>
+        <p class="note"><button class="btn" type="button" id="aDiag" style="min-height:40px;padding:8px 14px;font-size:14px">Test connection</button></p>
+        <div class="note" id="aDiagOut" style="font-family:'JetBrains Mono',Menlo,Courier,monospace;font-size:12px;word-wrap:break-word"></div>
         <form class="addrow" id="aAdd" novalidate>
           <input id="aName" placeholder="Add staff name" autocomplete="off" aria-label="New staff name" maxlength="28">
           <input id="aRole" placeholder="Role (optional)" autocomplete="off" aria-label="New staff role" maxlength="20">
@@ -1053,6 +1055,7 @@ function jsonp(rec,ms,cb){
   }
   window[name]=function(d){fin(classify(d),d)};
   s.onerror=function(){fin('retry',null)};
+  s.onload=function(){setTimeout(function(){fin('retry',{ok:false,message:'the reply reached this iPad but could not be read'})},300)};   /* callback runs before onload; if it did not, the reply was unreadable */
   t=setTimeout(function(){fin('retry',null)},ms);
   try{
     s.src=SHEET_URL+'?callback='+name+'&payload='+encodeURIComponent(JSON.stringify(rec));
@@ -1074,6 +1077,37 @@ function send(rec,ms,cb){
 }
 function postJson(rec,ms,cb){send(rec,ms,function(st,d){cb(st==='ok',d)})}
 window.MPSEND=send;window.MPKEY=KIOSK_KEY; /* shared with the Staff attendance tab */
+/* Connection test (Staff attendance tab): tries each route separately and reports exactly what happened on this device. */
+window.MPDIAG=function(done){
+  var lines=[],errs=[],oldErr=window.onerror,i=0;
+  window.onerror=function(m,u){errs.push(String(m).slice(0,80));return false};
+  lines.push('Device: '+String(navigator.userAgent).replace(/^Mozilla\/5\.0 /,'').slice(0,110));
+  var tests=[['jsonp','getKioskSlots'],['jsonp','getStaff'],['jsonp','getOpenAttendance'],['xhr','getKioskSlots'],['xhr','getStaff']];
+  function next(){
+    if(i>=tests.length){window.onerror=oldErr;done(lines);return}
+    var t=tests[i++],rec={action:t[1],kioskKey:KIOSK_KEY,website:''},t0=new Date().getTime(),e0=errs.length;
+    var fin=function(r){lines.push((t[0]==='xhr'?'Normal':'Old-iPad')+' route · '+t[1]+': '+r+' ('+Math.round((new Date().getTime()-t0)/100)/10+' s)'+(errs.length>e0?' · page error: '+errs.slice(e0).join(' | '):''));next()};
+    var good=function(d){return d&&d.ok?'OK'+(d.staff?' · '+d.staff.length+' staff':d.shifts?' · '+d.shifts.length+' clocked in':d.busy?' · slots loaded':''):'answer: '+String((d&&d.message)||JSON.stringify(d)).slice(0,80)};
+    if(t[0]==='xhr'){
+      var f=false;
+      try{var x=new XMLHttpRequest();x.open('POST',SHEET_URL,true);x.timeout=20000;
+        x.onload=function(){if(f)return;f=true;var d=null;try{d=JSON.parse(x.responseText)}catch(e){}fin(d?good(d):'HTTP '+x.status+' · '+String(x.responseText||'').slice(0,60))};
+        x.onerror=function(){if(f)return;f=true;fin('blocked or no connection')};
+        x.ontimeout=function(){if(f)return;f=true;fin('no reply in 20 s')};
+        x.send(JSON.stringify(rec))}catch(ex){if(!f){f=true;fin('error: '+ex.message)}}
+    }else{
+      var name='mpdg'+i+'_'+t0,s=document.createElement('script'),f2=false,tm=null;
+      var end=function(r){if(f2)return;f2=true;clearTimeout(tm);window[name]=function(){};if(s.parentNode)s.parentNode.removeChild(s);fin(r)};
+      window[name]=function(d){end(good(d))};
+      s.onload=function(){setTimeout(function(){end('reply arrived but could not be read')},300)};
+      s.onerror=function(){end('could not load')};
+      tm=setTimeout(function(){end('no reply in 25 s')},25000);
+      s.src=SHEET_URL+'?callback='+name+'&payload='+encodeURIComponent(JSON.stringify(rec));
+      document.getElementsByTagName('head')[0].appendChild(s);
+    }
+  }
+  next();
+};
 function postOne(rec,cb){send(rec,25000,cb)}
 function syncQueue(){
   if(syncing)return;
@@ -1185,14 +1219,14 @@ function persist(){
 
 /* what happened on the last staff-list load, shown on screen so a problem can be seen on the iPad itself */
 var staffState='idle',staffErr='',staffAt=0;
-var quickTry=0,quickT=null;
+var quickTry=0,quickT=null,lastReason='';
 function staffMsg(){
   var m=$('aStaffMsg');if(!m)return;
   var retry=' <button class="btn" type="button" id="aRetry" style="min-height:40px;padding:8px 14px;font-size:14px;margin-left:6px">Retry</button>';
   if(staffState==='loading'){m.className='note';m.innerHTML='Loading the staff list from the Google Sheet…';return}
   if(staffState==='nosend'){m.className='note bad';m.innerHTML='The sync script did not start on this iPad, so the staff list cannot load. Reload the page.'+retry;return}
   if(staffState==='reject'){m.className='note bad';m.innerHTML='The Google Sheet refused the staff list: '+esc(staffErr||'no reason given')+'. Check that KIOSK_KEY in this page matches the Apps Script, and that the script has a getStaff action.'+retry;return}
-  if(staffState==='fail'){m.className='note bad';m.innerHTML=(staffErr?'The Google Sheet is busy and did not send the staff list ('+esc(staffErr)+').':'No reply from the Google Sheet for the staff list (the request timed out or was blocked).')+' Trying again '+(quickTry<4?'in 15 seconds':'every minute')+'.'+(staff.length?' Showing the names saved on this iPad.':'')+retry;return}
+  if(staffState==='fail'){m.className='note bad';m.innerHTML=(staffErr?'The staff list did not load: '+esc(staffErr)+'.':'No reply from the Google Sheet for the staff list (the request timed out or was blocked).')+' Trying again '+(quickTry<4?'in 15 seconds':'every minute')+'.'+(staff.length?' Showing the names saved on this iPad.':'')+retry;return}
   if(staffState==='empty'){m.className='note bad';m.innerHTML='The Google Sheet answered, but its Staff tab has no names. Add a row there (or add a name below).'+retry;return}
   m.className='note';m.innerHTML=staffState==='ok'?'Staff list updated '+esc(tm(staffAt))+'.':'';
 }
@@ -1349,9 +1383,9 @@ function loadStaff(){
     }
     else if(st==='ok'){staffState='reject';staffErr='the reply had no staff list in it'}
     else if(st==='reject'){staffState='reject';staffErr=(d&&d.message)||''}
-    else{staffState='fail';staffErr=(d&&d.message)?String(d.message):'';
+    else{if(d&&d.message)lastReason=String(d.message);staffErr=lastReason;staffState='fail';   /* keep the last real reason across tries */
       if(quickTry<4){quickTry++;clearTimeout(quickT);quickT=setTimeout(loadStaff,15000)}}   /* a busy sheet usually answers a few seconds later */
-    if(staffState!=='fail')quickTry=0;
+    if(staffState!=='fail'){quickTry=0;lastReason=''}
     renderStaff();
     loadOpenAttendance();
   });
@@ -1428,6 +1462,8 @@ $('att').addEventListener('click',function(e){
   var t=e.target,b=t.closest('.stf');
   if(b){openCam(b.dataset.id);return}
   if(t.closest('#aRetry')){quickTry=0;loadStaff();return}
+  if(t.closest('#aDiag')){var o=$('aDiagOut');if(!window.MPDIAG||o.getAttribute('data-run'))return;o.setAttribute('data-run','1');o.innerHTML='Testing… this takes up to 2 minutes.';
+    window.MPDIAG(function(lines){o.removeAttribute('data-run');o.innerHTML=lines.map(esc).join('<br>')+'<br><b>Take a screenshot of this and send it.</b>'});return}
   if(t.closest('#aSnap')){snap();return}
   if(t.closest('#aCbX')){closeCam();return}
 });
