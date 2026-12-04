@@ -4138,6 +4138,81 @@ html.dw-lock .dw-gm{z-index:9500}
 .dw-spd{white-space:nowrap}
 .dw-pedal b{white-space:nowrap}
 
+/* ---------- v3.80 Now / Later (on-demand wash within 40 minutes) ---------- */
+.v3nl{--nl-ink:#111;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:5px;margin:2px 0 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.v3nl[hidden]{display:none}
+.v3nl-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;min-width:0;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--text,#f2f2f3);font:700 19px var(--disp,inherit);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .22s ease,color .22s ease,transform .12s ease}
+.v3nl-b svg{width:22px;height:22px;flex:none}
+.v3nl-b[data-w="later"] svg{--nl-ink:#1b1c20}
+.v3nl-b b{font:inherit}
+.v3nl-t{font:800 11px/1 var(--body,inherit);letter-spacing:.04em;color:var(--muted,#9a9ca3);white-space:nowrap;align-self:flex-start;margin-top:15px}
+.v3nl-b[aria-checked="true"]{background:var(--y,#ffd51b);color:#111;box-shadow:0 8px 22px -12px rgba(255,213,27,.9)}
+.v3nl-b[aria-checked="true"] .v3nl-t{color:rgba(17,17,17,.72)}
+.v3nl-b[data-w="later"][aria-checked="true"] svg{--nl-ink:var(--y,#ffd51b)}
+.v3nl-b[data-w="later"][aria-checked="true"] svg circle{fill:#111}
+.v3nl-b:active{transform:scale(.97)}
+.v3nl-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.v3nl-b.na{color:var(--muted,#8b8d94)}
+.v3nl-b.na .v3nl-t{color:#ff8a80}
+.v3nc{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 12px;border-radius:20px;background:radial-gradient(120% 120% at 0% 0%,rgba(255,213,27,.16),transparent 60%),var(--panel2,#1d1e22);border:1px solid rgba(255,213,27,.35)}
+.v3nc[hidden]{display:none}
+.v3nc-n{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:var(--y,#ffd51b);color:#111;line-height:1}
+.v3nc-n b{font:900 26px var(--disp,inherit);letter-spacing:-.03em}
+.v3nc-n span{font:800 11px var(--body,inherit);margin-top:2px}
+.v3nc-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.v3nc-t b{font:800 17px/1.25 var(--body,inherit);color:var(--text,#fff)}
+.v3nc-t small{font-size:13px;line-height:1.45;color:var(--muted,#a3a5ab)}
+.v3nl-hide,#book .v3nl-hide,#book #quickDates.v3nl-hide,#book #date.v3nl-hide,#book #slots.v3nl-hide,html.v3now-on #book .v3st-bar,html.v3now-on #book .v3st-rbar,html.v3now-on #booking .v3st-bar,html.v3now-on #booking .v3st-rbar{display:none!important}
+@media(max-width:380px){.v3nl-b{font-size:17px;gap:6px;padding:0 8px}.v3nl-t{font-size:10px;margin-top:13px}.v3nl-b svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.v3nl-b{transition:none}}
+
+/* ---------- v3.82 Celebrating Christmas card (first card of Deals for you), with 3D motion ---------- */
+.v3dl-c.xm{flex-basis:min(340px,88vw);display:flex;flex-direction:column;background:linear-gradient(180deg,#d41a41,#b5102f 70%,#a10c2a);color:#fff;overflow:hidden}
+.xm-top{position:relative;flex:none;perspective:700px;perspective-origin:50% 40%;--lx:0;--ly:0}
+.xm-3d{position:relative;aspect-ratio:600/200;transform-style:preserve-3d;transform:rotateY(calc(var(--lx) * 9deg)) rotateX(calc(var(--ly) * -7deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xm-l{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden}
+.xm-back{transform:translateZ(-60px) scale(1.09)}
+.xm-mid{transform:translateZ(-10px) scale(1.015)}
+.xm-front{transform:translateZ(26px) scale(.96)}
+.xm-h{position:absolute;left:50%;top:24%;margin:0;display:flex;flex-direction:column;align-items:center;font-family:'Cinzel Decorative',Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(17px,5.4vw,24px);line-height:.95;letter-spacing:.01em;color:#ffd84d;text-shadow:0 1px 0 #b98200,0 2px 0 #8a5a00,0 3px 0 #6a4300,0 8px 14px rgba(0,0,0,.45),0 0 16px rgba(255,216,77,.5);white-space:nowrap;pointer-events:none;transform:translateX(-50%) translateZ(70px) scale(.9)}
+.xm-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 10px 2px;perspective:600px}
+.xm-t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;min-width:0;padding:8px 4px 7px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:linear-gradient(180deg,#8f0b26,#c51539 80%);color:#fff;font:inherit;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;transition:transform .25s ease,box-shadow .25s ease}
+.xm-t b{font:800 11.5px/1.15 var(--body,inherit);letter-spacing:-.01em;min-height:2.3em;display:flex;align-items:center;text-align:center}
+.xm-art{display:block;width:100%;max-width:96px;transform-style:preserve-3d}
+.xm-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(60,0,15,.45))}
+.xm-tag{font:800 9.5px/1 var(--body,inherit);letter-spacing:.03em;padding:4px 7px;border-radius:99px;background:#ffd51b;color:#111;white-space:nowrap;transform:translateZ(18px);box-shadow:0 4px 8px -4px rgba(0,0,0,.6)}
+.xm-t:hover{transform:translateY(-3px) rotateX(8deg);box-shadow:0 16px 22px -14px #000}
+.xm-t:active{transform:scale(.96)}
+.xm-t:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.xm-rib{position:relative;flex:none;height:26px;margin-top:4px}
+.xm-rib i{position:absolute;left:0;right:0;top:10px;height:6px;background:linear-gradient(90deg,transparent,#ffd51b 6%,#ffd51b 94%,transparent)}
+.xm-holly{position:absolute;left:50%;top:-5px;width:76px;transform:translateX(-50%)}
+/* 3D motion while on screen */
+.xm-on .xm-3d{animation:xmSway 7s ease-in-out infinite}
+.xm-top:hover .xm-3d{animation-play-state:paused}
+.xm-on .xm-h{animation:xmFloat 4s ease-in-out infinite}
+.xm-on .xm-art{animation:xmTurn 4.8s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.8s)}
+.xm-in .xm-t{animation:xmFlip .8s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i,0) * .09s + .15s)}
+.xm-on .xm-tw{animation:xmTw 2.6s ease-in-out infinite}
+.xm-on .xm-bl{animation:xmTw 1.8s ease-in-out infinite}
+.xm-on .xm-sw{animation:xmSw 3.2s ease-in-out infinite}
+.xm-on .xm-sn{animation:xmSn linear infinite}
+.xm-arm{transform-box:fill-box;transform-origin:0% 100%}
+.xm-on .xm-arm{animation:xmWave 1.6s ease-in-out infinite}
+.xm-on .xm-shoot{animation:xmShoot 5s ease-in infinite}
+.xm-on .xm-star{animation:xmTw 2.2s ease-in-out infinite}
+@keyframes xmSway{0%,100%{transform:rotateY(calc(var(--lx) * 9deg - 7deg)) rotateX(calc(var(--ly) * -7deg + 2deg))}50%{transform:rotateY(calc(var(--lx) * 9deg + 7deg)) rotateX(calc(var(--ly) * -7deg - 2deg))}}
+@keyframes xmFloat{0%,100%{transform:translateX(-50%) translateZ(70px) scale(.9) translateY(0)}50%{transform:translateX(-50%) translateZ(90px) scale(.9) translateY(-3px)}}
+@keyframes xmTurn{0%,100%{transform:rotateY(-24deg) translateZ(8px)}50%{transform:rotateY(24deg) translateZ(16px)}}
+@keyframes xmFlip{0%{opacity:0;transform:rotateX(-95deg) translateZ(-30px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes xmSw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes xmSn{0%{transform:translateY(0)}100%{transform:translateY(150px)}}
+@keyframes xmWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes xmShoot{0%,70%{opacity:0;transform:translate(0,0)}75%{opacity:.9}100%{opacity:0;transform:translate(70px,-18px)}}
+@media(min-width:900px){.v3dl-c.xm{flex:1.25 1 0;min-width:320px}.xm-t b{font-size:12.5px}.xm-art{max-width:104px}}
+@media(prefers-reduced-motion:reduce){.xm *,.xm{animation:none!important}.xm-3d{transition:none}}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -7854,6 +7929,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
   function total(){ return safe(function(){ var t = payTotal(); return t == null ? t : t + (state.step === 7 && typeof cashFee === 'function' ? cashFee() : 0); }, null); }
   function when(){
     var d = val('date'); if (!d || !state.slot) return '';
+    if (state.asap) return 'Now, by ' + state.slot;   /* v3.80 on-demand */
     var t = safe(function(){ return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'}); }, d);
     return t + ', ' + state.slot;
   }
@@ -9737,7 +9813,7 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261204001328";
+  window.MYPOD_BUILD = "20261205005848";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -10381,6 +10457,143 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   });
 })();
 
+/* ---------- v3.82 "Celebrating Christmas" card, the first card of "Deals for you" (1 Dec to 1 Jan, India time; ?xmas=1 previews) ----------
+   A festive house in 3D layers (sky, scene, roof frame and title at different depths) that sways and follows the
+   finger or mouse, then six MyPod picks that flip in and turn like little 3D models. Tiles book their package.
+   All art is drawn here (no photos, no brands). v3_deals.js asks window.v3Xmas for the card. */
+(function(){
+  if (typeof CATALOG === 'undefined') return;
+  var ist = new Date(Date.now() + 330 * 60000), md = (ist.getUTCMonth() + 1) * 100 + ist.getUTCDate();
+  var preview = /[?&]xmas=1\b/.test(location.search);
+  if (!preview && !(md >= 1201 || md <= 101)) return;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var inr = function(n){ return '₹' + Number(n).toLocaleString('en-IN'); };
+  var item = function(v, n){ return (CATALOG[v] || []).filter(function(x){ return x.name === n; })[0]; };
+  var on = function(v, n){ try { return !window.v3ServiceStatus || v3ServiceStatus(v, n) === 'on'; } catch(_){ return true; } };
+  var low = function(it){ var p = Object.keys(it.prices || {}).map(function(k){ return it.prices[k]; }).filter(function(x){ return x != null; }); return p.length ? Math.min.apply(null, p) : null; };
+
+  /* ---- art ---- */
+  var CAR = function(body, x, y, s){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<ellipse cx="60" cy="58" rx="54" ry="5" fill="#000" opacity=".25"/>' +
+    '<path d="M6 48v-8c0-4 2.5-6.5 6.5-7.5l14-3.5 12-12c3-3 6.5-4.5 11-4.5h18c4.5 0 8 1.5 11 4.5l11 11 10 2.5c4 1 6.5 4.5 6.5 8.5v9z" fill="' + body + '" stroke="#3a0d16" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M40 30l8-8c2-2 4-3 7-3h7v11zM67 19h3c3 0 5 1 7 3l8 8H67z" fill="#bfe6ff" stroke="#3a0d16" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M14 40h10M96 41h8" stroke="#fff6c8" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="30" cy="50" r="9" fill="#232327" stroke="#3a0d16" stroke-width="2"/><circle cx="30" cy="50" r="3.5" fill="#c9cbd1"/>' +
+    '<circle cx="92" cy="50" r="9" fill="#232327" stroke="#3a0d16" stroke-width="2"/><circle cx="92" cy="50" r="3.5" fill="#c9cbd1"/></g>'; };
+  var SPARK = function(x, y, r, c){ return '<path class="xm-tw" d="M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'z" fill="' + (c || '#ffe27a') + '"/>'; };
+  var ART = {
+    shine: '<svg viewBox="0 0 140 100" aria-hidden="true">' + CAR('#ffd51b', 10, 28, 1) +
+      '<g transform="translate(64 58)"><circle r="8" fill="none" stroke="#1f7a3a" stroke-width="5"/><circle cx="-5" cy="-5" r="1.8" fill="#ff3b4f"/><circle cx="6" cy="-3" r="1.8" fill="#ff3b4f"/><circle cx="0" cy="7" r="1.8" fill="#ff3b4f"/><path d="M-3 7l-4 7M3 7l4 7" stroke="#e01b3c" stroke-width="2.4" stroke-linecap="round"/></g>' +
+      SPARK(22, 22, 7) + SPARK(118, 18, 9) + SPARK(126, 46, 5, '#fff') + '</svg>',
+    trip: '<svg viewBox="0 0 140 100" aria-hidden="true">' + CAR('#3aa0ff', 10, 34, 1) +
+      '<g transform="translate(40 18)"><rect x="0" y="12" width="26" height="22" rx="2" fill="#e01b3c" stroke="#3a0d16" stroke-width="2"/><rect x="11" y="12" width="4" height="22" fill="#ffd51b"/><path d="M13 12c-6-10-14-4-8 0zM13 12c6-10 14-4 8 0z" fill="#ffd51b" stroke="#3a0d16" stroke-width="1.6"/>' +
+      '<rect x="30" y="18" width="22" height="16" rx="2" fill="#1f9d55" stroke="#3a0d16" stroke-width="2"/><rect x="39" y="18" width="4" height="16" fill="#fff"/></g>' + SPARK(118, 20, 8) + '</svg>',
+    inside: '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="92" rx="44" ry="5" fill="#000" opacity=".25"/>' +
+      '<path d="M50 14c0-5 4-8 9-8h16c5 0 8 3 8 8l-2 44H52z" fill="#f2efe8" stroke="#3a0d16" stroke-width="2.4" stroke-linejoin="round"/><path d="M58 18h18M58 30h18M58 42h18" stroke="#d6d0c4" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M40 60c0-4 3-6 7-6h44c4 0 7 2 7 6v16c0 4-3 6-7 6H47c-4 0-7-2-7-6z" fill="#f2efe8" stroke="#3a0d16" stroke-width="2.4"/>' +
+      '<path d="M92 34c6-10 18-10 22 0-4 3-8 5-11 5" fill="none" stroke="#ff3b4f" stroke-width="4" stroke-linecap="round"/>' + SPARK(30, 28, 9) + SPARK(112, 58, 7, '#fff') + SPARK(24, 64, 5) + '</svg>',
+    glow: '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="92" rx="46" ry="5" fill="#000" opacity=".25"/>' +
+      '<rect x="34" y="34" width="30" height="54" rx="7" fill="#ffd51b" stroke="#3a0d16" stroke-width="2.4"/><rect x="42" y="20" width="14" height="16" rx="3" fill="#3a0d16"/><rect x="38" y="50" width="22" height="22" rx="3" fill="#fff" opacity=".9"/><path d="M43 61h12M49 55v12" stroke="#e01b3c" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="96" cy="78" rx="24" ry="9" fill="#e9e4da" stroke="#3a0d16" stroke-width="2.4"/><path d="M96 69V52" stroke="#3a0d16" stroke-width="6" stroke-linecap="round"/>' +
+      '<path class="xm-star" d="M104 14l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z" fill="#ffd51b" stroke="#3a0d16" stroke-width="1.8" stroke-linejoin="round"/>' + SPARK(24, 26, 7, '#fff') + '</svg>',
+    gift: '<svg viewBox="0 0 140 100" aria-hidden="true">' + CAR('#e9ecf2', 10, 32, 1) +
+      '<path d="M70 32v58" stroke="#e01b3c" stroke-width="7"/><path d="M16 66h112" stroke="#e01b3c" stroke-width="7" opacity=".95"/>' +
+      '<g transform="translate(70 30)"><path d="M0 0C-14-16-30-6-14 2zM0 0C14-16 30-6 14 2z" fill="#ff3b4f" stroke="#3a0d16" stroke-width="2"/><circle r="5" fill="#e01b3c" stroke="#3a0d16" stroke-width="2"/></g>' + SPARK(120, 20, 8) + SPARK(20, 22, 6, '#fff') + '</svg>',
+    bike: '<svg viewBox="0 0 140 100" aria-hidden="true"><ellipse cx="70" cy="90" rx="50" ry="5" fill="#000" opacity=".25"/>' +
+      '<circle cx="36" cy="74" r="14" fill="#232327" stroke="#3a0d16" stroke-width="2.4"/><circle cx="36" cy="74" r="5" fill="#c9cbd1"/><circle cx="104" cy="74" r="14" fill="#232327" stroke="#3a0d16" stroke-width="2.4"/><circle cx="104" cy="74" r="5" fill="#c9cbd1"/>' +
+      '<path d="M36 74l22-26h30l16 26M58 48l-8-14h-12M88 48l10-22h10" fill="none" stroke="#3a0d16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M56 46h34c6 0 10 4 10 8H56z" fill="#1f9d55" stroke="#3a0d16" stroke-width="2"/>' +
+      '<g transform="translate(108 22)"><path d="M-10 6L2-12 10 6z" fill="#e01b3c" stroke="#3a0d16" stroke-width="2" stroke-linejoin="round"/><rect x="-12" y="4" width="24" height="6" rx="3" fill="#fff" stroke="#3a0d16" stroke-width="1.6"/><circle cx="2" cy="-13" r="3.4" fill="#fff" stroke="#3a0d16" stroke-width="1.4"/></g>' +
+      SPARK(24, 26, 7) + '</svg>'
+  };
+  var TREE = function(x, y, s){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<rect x="-5" y="70" width="10" height="12" fill="#6b3b1f"/>' +
+    '<path d="M0 0L-26 30h12L-34 52h14L-42 74h84L20 52h14L14 30h12z" fill="#1f9d55" stroke="#0f5a2f" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M-18 40q18 8 34-4M-30 62q30 10 58-6" fill="none" stroke="#ffd51b" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<circle class="xm-bl" cx="-10" cy="30" r="4" fill="#ff3b4f"/><circle class="xm-bl" cx="12" cy="48" r="4" fill="#b98cff" style="animation-delay:.6s"/><circle class="xm-bl" cx="-22" cy="58" r="4" fill="#ffd51b" style="animation-delay:1.2s"/><circle class="xm-bl" cx="24" cy="68" r="4" fill="#ff3b4f" style="animation-delay:.3s"/>' +
+    '<path class="xm-star" d="M0-14l3.8 7.6 8.4 1.2-6.1 5.9 1.4 8.4L0 5.2l-7.5 3.9 1.4-8.4-6.1-5.9 8.4-1.2z" fill="#ffd51b" stroke="#a87400" stroke-width="1.2"/></g>'; };
+  var LANTERN = function(x, len, c, d){ return '<g class="xm-sw" style="transform-origin:' + x + 'px 40px;animation-delay:' + d + 's"><path d="M' + x + ' 40v' + len + '" stroke="#ffd51b" stroke-width="1.4"/>' +
+    '<g transform="translate(' + x + ' ' + (40 + len) + ')"><rect x="-4" y="0" width="8" height="4" fill="#ffd51b"/><path d="M-10 12c0-6 4-8 10-8s10 2 10 8-4 9-10 9-10-3-10-9z" fill="' + c + '" stroke="#3a0d16" stroke-width="1.4"/><path d="M-4 21l4 7 4-7" fill="#ffd51b"/></g></g>'; };
+  var DEER = '<g transform="translate(92 118)"><path d="M0 46l4-20c-8-2-12-8-10-16l10 2 14 6 26 0c8 0 12 6 12 12v4l4 12h-6l-3-10-4 10h-6l2-10H14l-4 10H4l2-10z" fill="#d98b4c" stroke="#5a2c10" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<path d="M-2 12c-6-2-8-6-6-10l6 4 4-2" fill="#d98b4c" stroke="#5a2c10" stroke-width="1.6"/><circle cx="-8" cy="12" r="2.4" fill="#e01b3c"/>' +
+    '<path d="M2 6C-2-6-8-10-14-14M-4-2l-8 2M2 6C6-6 4-14 10-20M6-6l8-4" fill="none" stroke="#7a4420" stroke-width="2.2" stroke-linecap="round"/></g>';
+  var SANTA = '<g class="xm-wave" transform="translate(492 112)"><circle cx="0" cy="0" r="13" fill="#ffd9b8" stroke="#3a0d16" stroke-width="1.6"/>' +
+    '<path d="M-14-4C-12-24 10-28 20-12l6 10" fill="#e01b3c" stroke="#3a0d16" stroke-width="1.6" stroke-linejoin="round"/><circle cx="27" cy="0" r="4" fill="#fff" stroke="#3a0d16" stroke-width="1.2"/><rect x="-16" y="-8" width="32" height="7" rx="3.5" fill="#fff" stroke="#3a0d16" stroke-width="1.4"/>' +
+    '<path d="M-12 4c0 14 8 22 12 22s12-8 12-22c-4 4-8 5-12 5s-8-1-12-5z" fill="#fff" stroke="#3a0d16" stroke-width="1.4"/><circle cx="-4" cy="0" r="1.6" fill="#3a0d16"/><circle cx="5" cy="0" r="1.6" fill="#3a0d16"/>' +
+    '<path d="M-20 30c0-8 8-12 20-12s20 4 20 12v36h-40z" fill="#e01b3c" stroke="#3a0d16" stroke-width="1.6"/><rect x="-20" y="46" width="40" height="7" fill="#232327"/><rect x="-4" y="45" width="8" height="9" rx="1" fill="#ffd51b"/>' +
+    '<g class="xm-arm"><path d="M16 28l20-22" stroke="#e01b3c" stroke-width="9" stroke-linecap="round"/><circle cx="37" cy="5" r="5" fill="#fff" stroke="#3a0d16" stroke-width="1.4"/></g></g>';
+  var stars = ''; for (var k = 0; k < 26; k++) stars += '<circle class="xm-tw" cx="' + (60 + (k * 97) % 480) + '" cy="' + (52 + (k * 53) % 70) + '" r="' + (k % 3 ? 1.2 : 1.9) + '" fill="#fff" style="animation-delay:' + (k % 7) * .4 + 's"/>';
+  var SNOW = ''; for (var j = 0; j < 18; j++) SNOW += '<circle class="xm-sn" cx="' + (70 + (j * 61) % 460) + '" cy="40" r="' + (j % 2 ? 1.6 : 2.4) + '" fill="#fff" style="animation-delay:-' + (j * .7) % 6 + 's;animation-duration:' + (5 + j % 4) + 's"/>';
+  var DEFS = '<defs><linearGradient id="xmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b145c"/><stop offset=".7" stop-color="#5a1f78"/><stop offset="1" stop-color="#8a2a6b"/></linearGradient>' +
+    '<linearGradient id="xmRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3264b"/><stop offset="1" stop-color="#a80f30"/></linearGradient>' +
+    '<clipPath id="xmWin"><path d="M40 40H560V200H40z"/></clipPath><clipPath id="xmWin2"><path d="M40 40H560V200H40z"/></clipPath></defs>';
+  var SV = function(cls, inner){ return '<svg class="xm-l ' + cls + '" viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + inner + '</svg>'; };
+  /* three depth layers: sky at the back, the scene in the middle, the roof frame and lanterns in front */
+  var BACK = SV('xm-back', DEFS + '<g clip-path="url(#xmWin)"><rect x="20" y="20" width="560" height="190" fill="url(#xmSky)"/>' + stars +
+    '<path class="xm-shoot" d="M370 64l60-16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+    '<circle cx="520" cy="66" r="11" fill="#fff6c8"/><circle cx="525" cy="62" r="10" fill="#4a1a72"/>' +
+    '<path d="M40 162l40-22 30 18 40-26 34 22 46-14 50 20 46-24 40 22 40-16 40 20 40-18 36 16 38-12v54H40z" fill="#3c1a5e" opacity=".85"/></g>');
+  var MID = SV('xm-mid', '<g clip-path="url(#xmWin2)"><path d="M40 176c80-14 150-10 240 2s180 8 280-6v28H40z" fill="#f4f2ff"/>' + SNOW +
+    TREE(98, 96, .95) + TREE(462, 100, .9) + DEER + SANTA +
+    '<g transform="translate(250 150)"><path d="M0 18V6l14-10 14 10v12z" fill="#2f6bff"/><path d="M-3 7l17-12 17 12" fill="none" stroke="#fff" stroke-width="3"/><rect x="10" y="9" width="7" height="9" fill="#ffd51b"/><path class="xm-smoke" d="M22-6c-4-6 4-8 0-14" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></g>' +
+    '<g transform="translate(58 170)"><rect width="22" height="16" rx="2" fill="#ff8a1a"/><rect x="9" width="4" height="16" fill="#ffd51b"/></g><g transform="translate(520 172)"><rect width="24" height="16" rx="2" fill="#ffd51b"/><rect x="10" width="4" height="16" fill="#e01b3c"/></g></g>');
+  var FRONT = SV('xm-front', '<path fill-rule="evenodd" d="M0 54L120 18h360l120 36v146H0zM40 40H560V200H40z" fill="url(#xmRoof)"/>' +
+    '<path d="M0 54L120 18h360l120 36" fill="none" stroke="#ffc5e6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g transform="translate(486 2)"><rect x="0" y="6" width="44" height="30" fill="#b3122f" stroke="#7a0b22" stroke-width="2"/><rect x="-5" y="0" width="54" height="10" rx="5" fill="#ffc5e6"/></g>' +
+    '<path d="M40 40V200M560 40V200M300 40V60" stroke="#c4173b" stroke-width="10"/>' +
+    LANTERN(70, 28, '#1f9d55', 0) + LANTERN(160, 40, '#e01b3c', .8) + LANTERN(440, 34, '#e01b3c', .4) + LANTERN(540, 26, '#1f9d55', 1.2));
+  var HOLLY = '<svg class="xm-holly" viewBox="0 0 120 50" aria-hidden="true"><path d="M60 22C46 6 26 8 14 18c8 0 12 6 10 12 6-4 14-2 16 4 2-6 10-10 20-12z" fill="#1f9d55" stroke="#0f5a2f" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M60 22c14-16 34-14 46-4-8 0-12 6-10 12-6-4-14-2-16 4-2-6-10-10-20-12z" fill="#2bb565" stroke="#0f5a2f" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="54" cy="18" r="6" fill="#e01b3c" stroke="#7a0b22" stroke-width="1.6"/><circle cx="66" cy="16" r="6" fill="#ff3b4f" stroke="#7a0b22" stroke-width="1.6"/><circle cx="60" cy="8" r="6" fill="#e01b3c" stroke="#7a0b22" stroke-width="1.6"/></svg>';
+
+  /* ---- six MyPod picks ---- */
+  var PICKS = [
+    ['Christmas shine', 'Car', 'Basic Wash', 'shine'],
+    ['Road-trip ready', 'Car', 'Express Plus', 'trip'],
+    ['Party-ready interiors', 'Car', 'Interior Gold (Deep Cleaning)', 'inside'],
+    ['Festive glow', 'Car', 'Exterior Gold (Polish)', 'glow'],
+    ['Gift it a makeover', 'Car', 'Ultimate Revival Detail', 'gift'],
+    ['Bike joy ride', 'Bike', 'Go Premium', 'bike']
+  ];
+  function card(){
+    var tiles = PICKS.map(function(p){
+      var it = item(p[1], p[2]); if (!it || !on(p[1], p[2])) return '';
+      var d = null; try { d = window.v3Deal ? v3Deal.best([it]) : null; } catch(_){}
+      var from = low(it), tag = d && d.pct >= 5 ? d.pct + '% OFF' : from != null ? 'FROM ' + inr(from) : '';
+      return '<button type="button" class="xm-t" data-dl-book="' + esc(p[2]) + '" data-dl-v="' + p[1] + '" aria-label="' + esc(p[0] + ': book ' + p[2] + (tag ? ', ' + tag.toLowerCase() : '')) + '">' +
+        '<b>' + esc(p[0]) + '</b><span class="xm-art">' + ART[p[3]] + '</span>' + (tag ? '<span class="xm-tag">' + tag + '</span>' : '') + '</button>';
+    }).filter(Boolean);
+    if (tiles.length < 3) return '';
+    if (tiles.length % 3) tiles = tiles.slice(0, tiles.length - tiles.length % 3);
+    return '<article class="v3dl-c xm" id="christmas" aria-labelledby="xmH">' +
+      '<div class="xm-top"><div class="xm-3d">' + BACK + MID + FRONT +
+      '<h3 id="xmH" class="xm-h"><span>Celebrating</span><span>Christmas</span></h3></div></div>' +
+      '<div class="xm-grid">' + tiles.map(function(t, k){ return t.replace('class="xm-t"', 'class="xm-t" style="--i:' + k + '"'); }).join('') + '</div>' +
+      '<div class="xm-rib" aria-hidden="true"><i></i>' + HOLLY + '</div></article>';
+  }
+  /* 3D: the house sways on its own and leans towards the finger or mouse; animations run only while it is on screen */
+  function mount(root){
+    var c = root && root.querySelector('#christmas'); if (!c || c._xm) return; c._xm = 1;
+    if (!document.getElementById('xmFont')) {
+      var l = document.createElement('link'); l.id = 'xmFont'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap'; document.head.appendChild(l);
+    }
+    var top = c.querySelector('.xm-top'), raf = 0, tx = 0, ty = 0;
+    var lean = function(e){
+      var r = top.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width - .5) * 2, y = ((e.clientY - r.top) / r.height - .5) * 2;
+      tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y));
+      if (!raf) raf = requestAnimationFrame(function(){ raf = 0; top.style.setProperty('--lx', tx.toFixed(3)); top.style.setProperty('--ly', ty.toFixed(3)); });
+    };
+    c.addEventListener('pointermove', lean, { passive:true });
+    c.addEventListener('pointerleave', function(){ top.style.setProperty('--lx', 0); top.style.setProperty('--ly', 0); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      var v = es[0].isIntersecting; c.classList.toggle('xm-on', v); if (v) c.classList.add('xm-in');
+    }, { threshold:.35 }).observe(c);
+    else c.classList.add('xm-on', 'xm-in');
+  }
+  window.v3Xmas = { card:card, mount:mount };
+})();
+
 /* ---------- v3.69 Website colours from the admin app (banner, offer cards, rush hour) ---------- */
 (function(){
   var root = document.documentElement, KEY = 'mypod_colors';
@@ -10479,11 +10692,12 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
         return '<div class="v3dl-row"><span class="v3dl-th art">' + (window.v3AddonArt ? '<img src="' + v3AddonArt(x.name) + '" alt="">' : '') + '</span><span class="v3dl-rt"><b>' + esc(x.name) + '</b><small>With any car wash</small></span>' +
           '<span class="v3dl-pr"><b>' + inr(x.price) + '</b></span><button type="button" class="v3dl-add" data-dl-addon="' + esc(x.name) + '">ADD</button></div>';
       }).join('') + '</div></article>' : '';
-    sec.innerHTML = '<div class="wrap"><div class="v3dl-hd"><h2 id="v3dlH">Deals for you</h2><span class="v3dl-dots" aria-hidden="true"></span></div><div class="v3dl-strip" tabindex="0" aria-label="Deals, scroll sideways">' + c1 + c2 + c3 + c4 + '</div></div>';
+    sec.innerHTML = '<div class="wrap"><div class="v3dl-hd"><h2 id="v3dlH">Deals for you</h2><span class="v3dl-dots" aria-hidden="true"></span></div><div class="v3dl-strip" tabindex="0" aria-label="Deals, scroll sideways">' + (window.v3Xmas ? v3Xmas.card() : '') + c1 + c2 + c3 + c4 + '</div></div>';
     return sec;
   }
 
   var sec = build(); home.parentNode.insertBefore(sec, home);
+  if (window.v3Xmas) v3Xmas.mount(sec);   /* v3.82 Christmas card (first in the strip, in season) */
   var strip = sec.querySelector('.v3dl-strip'), cards = [].slice.call(strip.children), dots = sec.querySelector('.v3dl-dots');
   dots.innerHTML = cards.map(function(){ return '<i></i>'; }).join('');
   /* taps: book a package, or start a wash with an extra already ticked */
@@ -10531,6 +10745,7 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   /* prices can change from the admin app: draw again when they arrive */
   document.addEventListener('v3rush', function(){
     var fresh = build(); sec.querySelector('.v3dl-strip').innerHTML = fresh.querySelector('.v3dl-strip').innerHTML;
+    if (window.v3Xmas) v3Xmas.mount(sec);
     cards = [].slice.call(strip.children); odoEl = sec.querySelector('.v3dl-odo'); tabs = [].slice.call(sec.querySelectorAll('.v3dl-tabs span')); flips = [].slice.call(sec.querySelectorAll('.v3dl-s'));
     prices = tabs.map(function(t){ return +t.querySelector('i').textContent.replace(/\D/g, ''); }); if (odoEl && prices.length) setOdo(odoEl, prices[beat % prices.length]);
   });
@@ -10668,6 +10883,124 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
     ['book', 'acctModal'].forEach(function(id){ var el = document.getElementById(id); if (el) mo.observe(el, { attributes:true, attributeFilter:['hidden', 'class'] }); });
   } catch(_){}
   window.v3Bars = { show:function(){ set(false); }, hide:function(){ set(true); } };
+})();
+
+/* ---------- v3.80 Now / Later: on-demand wash, first service within 40 minutes ----------
+   A Now | Later switch above the dates. Now books today at the time the server works out (now + 40 min),
+   only while a bay or the doorstep crew is free (getNow). Later is the usual date and time list.
+   If the server does not know getNow yet (older backend), the switch stays hidden and nothing changes. */
+(function(){
+  var dates = document.getElementById('quickDates'), slots = document.getElementById('slots');
+  if (!dates || !slots || typeof state === 'undefined') return;
+  var dateIn = document.getElementById('date'), pane = dates.closest('.pane');
+  var lbl = dates.previousElementSibling && dates.previousElementSibling.classList.contains('lbl') ? dates.previousElementSibling : null;
+  var info = null, seq = 0, timer = 0, chosen = '', off = false;
+  state.asap = false;
+
+  var BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2.2 5.2 13.1c-.4.5 0 1.2.6 1.2h5l-1.3 7.2c-.1.7.8 1.1 1.2.5l8.4-10.9c.4-.5 0-1.2-.6-1.2h-5l1.3-7.2c.1-.7-.8-1.1-1.2-.5Z" fill="currentColor"/></svg>';
+  var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 6.8V12l3.2 2.2" fill="none" stroke="var(--nl-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var sw = document.createElement('div');
+  sw.className = 'v3nl'; sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'When do you need it?'); sw.hidden = true;
+  sw.innerHTML = '<button type="button" role="radio" class="v3nl-b" data-w="now" aria-checked="false">' + BOLT + '<b>Now</b><small class="v3nl-t" id="v3NowTag">40 MINS</small></button>' +
+    '<button type="button" role="radio" class="v3nl-b" data-w="later" aria-checked="true">' + CLOCK + '<b>Later</b><small class="v3nl-t" id="v3LaterTag"></small></button>';
+  var card = document.createElement('div');
+  card.className = 'v3nc'; card.hidden = true; card.setAttribute('aria-live', 'polite');
+  card.innerHTML = '<div class="v3nc-n"><b id="v3NowMin">40</b><span>min</span></div><div class="v3nc-t"><b id="v3NowHead"></b><small id="v3NowSub"></small></div>';
+  dates.parentNode.insertBefore(sw, dates);
+  dates.parentNode.insertBefore(card, dates);
+  var $ = function(id){ return document.getElementById(id); };
+  var door = function(){ try { return mode() === 'Doorstep'; } catch(_){ return false; } };
+  var svc = function(){ try { return service(); } catch(_){ return null; } };
+  var veh = function(){ try { return vehicle(); } catch(_){ return 'Car'; } };
+
+  function laterTag(){
+    var L = info && info.later; if (!L) return 'PICK A TIME';
+    var m = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(L.time); if (!m) return 'PICK A TIME';
+    var h = (+m[1] % 12) + (m[3] === 'PM' ? 12 : 0), at = Date.parse(L.date + 'T' + String(h).padStart(2, '0') + ':' + m[2] + ':00+05:30');
+    var mins = Math.max(0, Math.round((at - Date.now()) / 60000));
+    if (mins < 60) return Math.max(mins, 1) + ' MINS';
+    return Math.round(mins / 60) + ' HRS';
+  }
+  function paint(){
+    var now = state.asap, ok = info && info.available;
+    sw.querySelector('[data-w="now"]').setAttribute('aria-checked', String(now));
+    sw.querySelector('[data-w="later"]').setAttribute('aria-checked', String(!now));
+    sw.querySelector('[data-w="now"]').classList.toggle('na', !ok);
+    $('v3NowTag').textContent = ok ? (info.minutes || 40) + ' MINS' : info && /closed for today|opens at/i.test(info.reason || '') ? 'OPENS ' + String(info.opensAt || '9').replace(/:00| ?[AP]M/g, '') : 'BUSY';
+    $('v3LaterTag').textContent = laterTag();
+    document.documentElement.classList.toggle('v3now-on', now);
+    [dates, dateIn, slots].forEach(function(el){ if (el) el.classList.toggle('v3nl-hide', now); });
+    card.hidden = !now; dates.hidden = now; if (dateIn) dateIn.hidden = now; slots.hidden = now;
+    if (lbl) lbl.textContent = info ? 'When do you need it?' : 'Choose a day and time';
+    if (now && info) {
+      $('v3NowMin').textContent = String(Math.max(1, info.wait || info.minutes || 40));
+      $('v3NowHead').textContent = door() ? 'Our crew reaches you by ' + info.time : 'Drive in by ' + info.time;
+      $('v3NowSub').textContent = door() ? 'On-demand wash today. Keep the car where we can reach it, we call when we are on the way.'
+                                         : 'On-demand wash today. A bay is held for you, your wash starts as soon as you arrive.';
+    }
+  }
+  function pickNow(){
+    if (!info || !info.available) return false;
+    state.asap = true; chosen = 'now';
+    if (dateIn && dateIn.value !== info.date) { dateIn.value = info.date; try { syncQuick(); } catch(_){} }
+    state.slot = info.time;
+    try { renderSummary(); } catch(_){}
+    paint(); return true;
+  }
+  function pickLater(reload){
+    var was = state.asap; state.asap = false; chosen = 'later'; paint();
+    if (was) { state.slot = ''; if (reload !== false) try { loadSlots(); } catch(_){} }
+    try { renderSummary(); } catch(_){}
+  }
+  sw.addEventListener('click', function(e){
+    var b = e.target.closest('[data-w]'); if (!b) return;
+    try { haptic('select'); } catch(_){}
+    if (b.dataset.w === 'later') return pickLater();
+    if (!pickNow()) { var why = info && info.reason ? info.reason : 'Now is not available right now.'; try { toast(why + ' Pick a time under Later.'); } catch(_){} }
+  });
+  sw.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); var n = sw.querySelector('[data-w="' + (e.key === 'ArrowLeft' ? 'now' : 'later') + '"]'); n.focus(); n.click();
+  });
+
+  function refresh(){
+    if (off) return;
+    var s = svc(), my = ++seq;
+    api('getNow', { serviceMode: door() ? 'Doorstep' : 'Drive-through', vehicleType: veh(), serviceName: s ? s.name : '' }).then(function(r){
+      if (my !== seq) return;
+      info = r; sw.hidden = false;
+      if (state.asap && !r.available) { pickLater(); try { toast((r.reason || 'Now is no longer available.') + ' Pick a time under Later.'); } catch(_){} }
+      else if (state.asap) pickNow();
+      else if (!chosen && r.available) pickNow();
+      else paint();
+    }, function(err){
+      if (my !== seq) return;
+      if (/unsupported/i.test(String(err && err.message))) off = true;   // backend without Now: keep the old form
+      info = null; sw.hidden = true; if (state.asap) pickLater(); else paint();
+    });
+  }
+  /* loadSlots clears the chosen time; keep the Now time, and ask the server again when the mode or day view reloads */
+  if (typeof window.loadSlots === 'function') {
+    var ls = window.loadSlots;
+    window.loadSlots = function(){
+      var out = ls.apply(this, arguments);
+      if (state.asap && info) { state.slot = info.time; try { renderSummary(); } catch(_){} }
+      clearTimeout(timer); timer = setTimeout(refresh, 120);
+      return out;
+    };
+  }
+  /* the booking is saved as Now: the server sets today's date and the time */
+  if (typeof window.api === 'function') {
+    var apiBefore = window.api;
+    window.api = function(action, payload){
+      if (action === 'createBooking' && state.asap && payload) payload.asap = true;
+      return apiBefore.apply(this, arguments);
+    };
+  }
+  /* while the date step is open, keep the minutes fresh */
+  setInterval(function(){ if (!off && pane && !pane.hidden && !document.hidden) refresh(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && pane && !pane.hidden) refresh(); });
+  window.v3Now = { refresh: refresh, info: function(){ return info; } };
 })();
 
 </script></body></html>
