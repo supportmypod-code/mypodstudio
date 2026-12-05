@@ -4985,6 +4985,42 @@ html[data-theme="light"] .v3-promo .v3vo-more{color:#8a6d00}
 .pl-wa{font-size:13px;font-weight:700;color:var(--y-ink)}
 @media(prefers-reduced-motion:reduce){.pl-ty-art *{animation:none!important;opacity:1;stroke-dashoffset:0}}
 
+/* ---------- v3.101 Invoice on screen (same layout as the admin app) ---------- */
+.inv-v{position:fixed;inset:0;z-index:139;overflow-y:auto;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
+.inv-v.in{opacity:1}
+.inv-v:focus{outline:none}
+.inv-v-in{width:min(520px,100%);margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.inv-v-top{display:flex;align-items:center;gap:10px}
+.inv-v-top b{font:800 17px var(--body);color:#fff}
+.inv-p{background:#fff;color:#14161a;border-radius:18px;overflow:hidden;font-size:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.inv-v.in .inv-p{transform:none}
+.inv-p .inv-h{display:flex;justify-content:space-between;gap:12px;padding:16px;background:#ffd51b;color:#07080a}
+.inv-p .inv-h b{display:block;font-size:18px;font-weight:900}
+.inv-p .inv-h small{display:block;font-size:11.5px;opacity:.82;line-height:1.45}
+.inv-p .inv-no{text-align:right;flex:none}.inv-p .inv-no b{font-size:14.5px;letter-spacing:.02em}
+.inv-p .inv-to{display:grid;gap:2px;padding:14px 16px;border-bottom:1px solid #e9ebee}
+.inv-p .inv-to small{font-size:11px;font-weight:700;letter-spacing:.06em;color:#6b7078;text-transform:uppercase}
+.inv-p .inv-to b{font-size:16px}.inv-p .inv-to span{color:#3a3f48;font-size:13px}
+.inv-p .inv-t{width:100%;border-collapse:collapse}
+.inv-p .inv-t td{padding:9px 16px;border-bottom:1px solid #f0f1f3;vertical-align:top;color:#14161a}
+.inv-p .inv-t td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-p .inv-t tfoot td{font-size:18px;font-weight:900;border-bottom:0;padding-top:12px}
+.inv-p .inv-paid,.inv-p .inv-due{display:flex;align-items:center;gap:12px;margin:6px 16px 12px;padding:10px 12px;border-radius:12px;border:2px solid #1fae5b;color:#1a7d44}
+.inv-p .inv-due{border-color:#e0b300;color:#8a6d00}
+.inv-p .inv-paid b,.inv-p .inv-due b{font-size:18px;font-weight:900;letter-spacing:.06em}
+.inv-p .inv-paid span,.inv-p .inv-due span{font-size:13px}
+.inv-p .inv-f{margin:0;padding:10px 16px 14px;font-size:11.5px;color:#6b7078}
+.inv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media print{
+  body.mb-inv-print *{visibility:hidden!important}
+  body.mb-inv-print #mbInvPaper,body.mb-inv-print #mbInvPaper *{visibility:visible!important}
+  body.mb-inv-print #mbInvPaper{position:fixed;left:0;top:0;width:100%;border-radius:0;box-shadow:none;transform:none}
+  body.mb-inv-print .inv-v{background:none;backdrop-filter:none;position:static}
+}
+body:has(.inv-v,.mb-sheet,.mb-rs,.mb-done,.wl,.wl-sheet,.v3t,.v3pl) .nbar{display:none!important}   /* v3.101 the notification bar never covers these screens */
+.inv-p .inv-h{background:#fedf06}
+.inv-p .inv-logo{display:block;height:46px;width:auto;margin:-4px 0 8px -8px;image-rendering:auto}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -10659,7 +10695,7 @@ window.v3OtpSkin = function(inp, opts){
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261206034937";
+  window.MYPOD_BUILD = "20261206042601";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -12530,44 +12566,85 @@ window.v3OtpSkin = function(inp, opts){
     });
   }
 
-  /* ---------------- invoice: a clean page that prints or saves as PDF ---------------- */
+  /* invoice: shown on screen like the admin app's, then saved as an image or printed / saved as PDF */
+  var BIZ = { brand:'MyPod Detailing Studio', legal:'MPOD DETAILING STUDIO LLP', addr:'Newtown, Action Area I, Kolkata, West Bengal 700160', phone:'+91 98869 50617', email:'supportmypod@gmail.com' };
+  function logoSrc(){ try { var i = document.querySelector('header .brand img') || document.querySelector('.brand img'); return i && i.src ? i.src : ''; } catch(_){ return ''; } }
+  function invNo(b){ return 'INV-' + String(b.bookingId || '').replace(/^MP-?/i, ''); }
+  function billLines(b){
+    var L = [], door = b.serviceMode !== 'Drive-through', extras = Array.isArray(b.addOns) ? b.addOns : String(b.addOns || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    var tot = Number(b.price || 0), disc = Number(b.discount || 0), ad = Number(b.addOnTotal || 0), fee = Number(b.handlingFee || 0), tip = Number(b.tip || 0);
+    var pkg = b.listPrice != null ? Number(b.listPrice) : Math.max(0, tot + disc - ad - fee - tip);
+    L.push([b.serviceName + (b.vehicleSize ? ' (' + b.vehicleSize + ')' : ''), pkg]);
+    if (ad || extras.length) L.push(['Add-ons' + (extras.length ? ': ' + extras.map(function(x){ return typeof x === 'string' ? x : x.name; }).join(', ') : ''), ad]);
+    if (disc) L.push(['Discount' + (b.couponCode ? ' (' + b.couponCode + ')' : ''), -disc]);
+    if (fee) L.push(['Cash handling fee', fee]);
+    if (tip) L.push(['Tip for the crew', tip]);
+    var sum = L.reduce(function(s, l){ return s + l[1]; }, 0), extra = Math.round(tot - sum);
+    if (b.price != null && Math.abs(extra) >= 1) L.push([extra > 0 ? 'Extra charges' : 'Adjustment', extra]);
+    L.push([door ? 'Doorstep visit' : 'Studio drive-through', 0]);
+    return L;
+  }
+  function money(v){ return v === 0 ? 'Free' : (v < 0 ? '− ' : '') + RS(Math.abs(v)); }
+  function isPaid(b){ var s = String(b.paymentStatus || ''); return /paid/i.test(s) && !/not|unpaid/i.test(s); }
+  function payText(b){ var pm = String(b.paymentMethod || ''); return /balance/i.test(pm) ? 'MyPod Balance' : /upi/i.test(pm) ? 'UPI' + (b.paymentRef ? ' · ref ••' + b.paymentRef : '') : pm || 'After service'; }
+  function invDate(b){ return day(b, true).replace(/^\w+,\s*/, ''); }
   function invoice(b){
-    var door = b.serviceMode !== 'Drive-through', extras = Array.isArray(b.addOns) ? b.addOns : [];
-    var lines = '';
-    function L(k, v){ lines += '<tr><td>' + k + '</td><td class="r">' + v + '</td></tr>'; }
-    if (b.listPrice != null) L(ESC(b.serviceName) + '<br><small>' + ESC((b.vehicleType || '') + (b.vehicleSize ? ' · ' + b.vehicleSize : '')) + '</small>', RS(b.listPrice));
-    if (b.discount > 0) L('Coupon ' + ESC(b.couponCode || ''), '− ' + RS(b.discount));
-    if (extras.length) L('Extras: ' + ESC(extras.map(function(x){ return typeof x === 'string' ? x : x.name; }).join(', ')), RS(b.addOnTotal || 0));
-    L(door ? 'Doorstep visit' : 'Studio drive-through', 'Free');
-    if (b.handlingFee > 0) L('Cash handling fee', RS(b.handlingFee));
-    if (b.tip > 0) L('Tip for the crew', RS(b.tip));
-    var logo = ''; try { var im = document.querySelector('header .brand img'); if (im) logo = im.src; } catch(_){}
-    var html = '<!doctype html><html><head><meta charset="utf-8"><title>Invoice ' + ESC(b.bookingId) + '</title><style>' +
-      '*{box-sizing:border-box}body{margin:0;padding:40px;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#15171a}' +
-      '.h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #ffd51b;padding-bottom:18px}' +
-      '.h img{height:42px}.h h1{margin:0;font-size:26px;letter-spacing:-.02em}.mut{color:#666;font-size:12.5px}' +
-      '.g{display:flex;gap:40px;margin:22px 0}.g div{flex:1}.g b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#888;margin-bottom:4px}' +
-      'table{width:100%;border-collapse:collapse;margin-top:8px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#888;border-bottom:1px solid #ddd;padding:8px 0}' +
-      'td{padding:10px 0;border-bottom:1px solid #eee;vertical-align:top}td small{color:#777}.r{text-align:right;white-space:nowrap}' +
-      '.t td{border:0;font-size:17px;font-weight:800;padding-top:14px}.pay{margin-top:18px;padding:12px 14px;background:#f6f6f4;border-radius:8px}' +
-      '.f{margin-top:36px;color:#888;font-size:11.5px;text-align:center}@media print{body{padding:24px}}</style></head><body>' +
-      '<div class="h"><div>' + (logo ? '<img src="' + logo + '" alt="MyPod">' : '<h1>MyPod</h1>') + '<div class="mut" style="margin-top:8px">' + CO.name + '<br>' + CO.addr + '<br>' + CO.tel + ' · ' + CO.mail + '</div></div>' +
-      '<div style="text-align:right"><h1>Invoice</h1><div class="mut">No. ' + ESC(b.bookingId) + '<br>Service date ' + ESC(day(b, true)) + '</div></div></div>' +
-      '<div class="g"><div><b>Billed to</b>' + ESC(b.customerName || 'Customer') + (door && b.address ? '<br><span class="mut">' + ESC(b.address) + '</span>' : '') + '</div>' +
-      '<div><b>Service</b>' + ESC(b.serviceName) + '<br><span class="mut">' + ESC((door ? 'Doorstep' : 'Studio drive-through') + ' · ' + day(b) + ', ' + b.time) + '</span></div></div>' +
-      '<table><thead><tr><th>Item</th><th class="r">Amount</th></tr></thead><tbody>' + lines +
-      '<tr class="t"><td>Total</td><td class="r">' + (b.price == null ? '—' : RS(b.price)) + '</td></tr></tbody></table>' +
-      '<div class="pay">Payment: <b>' + ESC(/upi/i.test(b.paymentMethod || '') ? 'UPI' : (b.paymentMethod || 'After service')) + '</b>' + (b.paymentStatus ? ' · ' + ESC(b.paymentStatus) : '') + '</div>' +
-      '<p class="f">This is a computer-generated invoice. Thank you for choosing MyPod.</p></body></html>';
-    var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-    document.body.appendChild(f);
-    var d = f.contentWindow.document; d.open(); d.write(html); d.close();
-    setTimeout(function(){
-      try { f.contentWindow.focus(); f.contentWindow.print(); }
-      catch(_){ var url = URL.createObjectURL(new Blob([html], { type:'text/html' })), a = document.createElement('a'); a.href = url; a.download = 'MyPod-invoice-' + b.bookingId + '.html'; document.body.appendChild(a); a.click(); a.remove(); }
-      setTimeout(function(){ f.remove(); }, 60000);
-    }, 400);
-    toast('Choose "Save as PDF" to download your invoice');
+    var old = document.querySelector('.inv-v'); if (old) old.remove();
+    var door = b.serviceMode !== 'Drive-through', paid = isPaid(b), L = billLines(b);
+    var v = document.createElement('div'); v.className = 'inv-v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Invoice ' + invNo(b));
+    v.innerHTML = '<div class="inv-v-in"><div class="inv-v-top"><button type="button" class="mb-back" data-i="close" aria-label="Close invoice">' + IC.back + '</button><b>Invoice</b></div>' +
+      '<div class="inv-p" id="mbInvPaper">' +
+        '<div class="inv-h"><div>' + (logoSrc() ? '<img class="inv-logo" src="' + logoSrc() + '" alt="' + BIZ.brand + '">' : '<b>' + BIZ.brand + '</b>') + '<small>' + BIZ.legal + '</small><small>' + BIZ.addr + '</small><small>' + BIZ.phone + ' · ' + BIZ.email + '</small></div>' +
+          '<div class="inv-no"><small>Invoice</small><b>' + ESC(invNo(b)) + '</b><small>' + ESC(invDate(b)) + '</small></div></div>' +
+        '<div class="inv-to"><small>Bill to</small><b>' + ESC(b.customerName || 'Customer') + '</b>' +
+          '<span>' + ESC(door ? (b.address || 'Doorstep') : 'Drive-through at the studio') + '</span>' +
+          '<span>' + ESC([b.vehicleType, b.vehicleSize].filter(Boolean).join(' · ') + ' · ' + day(b) + ', ' + b.time + ' · Booking ' + b.bookingId) + '</span></div>' +
+        '<table class="inv-t"><tbody>' + L.map(function(l){ return '<tr><td>' + ESC(l[0]) + '</td><td>' + money(l[1]) + '</td></tr>'; }).join('') + '</tbody>' +
+          '<tfoot><tr><td>Total</td><td>' + (b.price == null ? '—' : RS(b.price)) + '</td></tr></tfoot></table>' +
+        (paid ? '<div class="inv-paid"><b>PAID</b><span>' + ESC(payText(b)) + '</span></div>'
+              : '<div class="inv-due"><b>Amount due ' + (b.price == null ? '' : RS(b.price)) + '</b><span>' + ESC(payText(b)) + '</span></div>') +
+        '<p class="inv-f">Thank you for choosing MyPod. This is a computer-generated invoice.</p></div>' +
+      '<div class="inv-acts"><button type="button" class="mb-act primary" data-i="img">' + IC.doc + '<span>Save invoice</span></button><button type="button" class="mb-act" data-i="print">' + IC.doc + '<span>Print or PDF</span></button></div></div>';
+    document.body.appendChild(v); requestAnimationFrame(function(){ v.classList.add('in'); });
+    function shut(){ v.classList.remove('in'); setTimeout(function(){ v.remove(); }, 250); }
+    v.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.stopPropagation(); shut(); } });
+    v.addEventListener('click', function(e){
+      var t = e.target.closest('[data-i]'); if (!t) return;
+      if (t.dataset.i === 'close') shut();
+      else if (t.dataset.i === 'print') { document.body.classList.add('mb-inv-print'); setTimeout(function(){ try { window.print(); } catch(_){} setTimeout(function(){ document.body.classList.remove('mb-inv-print'); }, 600); }, 60); }
+      else if (t.dataset.i === 'img') saveImage(b, paid, L);
+    });
+    v.tabIndex = -1; try { v.focus({ preventScroll:true }); } catch(_){}
+  }
+  /* the same invoice drawn as a PNG: shared to WhatsApp / Files on phones, downloaded on computers */
+  function saveImage(b, paid, L){
+    var src = logoSrc();
+    if (src && !saveImage.logo) { var im = new Image(); im.onload = function(){ saveImage.logo = im; saveImage(b, paid, L); }; im.onerror = function(){ saveImage.logo = false; saveImage(b, paid, L); }; im.src = src; return; }
+    var W = 1080, H = 900 + L.length * 64, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'), F = function(w, s){ return w + ' ' + s + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif'; };
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#fedf06'; x.fillRect(0, 0, W, 250);
+    x.fillStyle = '#07080a';
+    if (saveImage.logo) x.drawImage(saveImage.logo, 44, 28, 360, 93); else { x.font = F(900, 44); x.fillText(BIZ.brand, 60, 84); }
+    x.font = F(600, 23); x.fillText(BIZ.legal, 60, 150); x.fillText(BIZ.addr, 60, 184); x.fillText(BIZ.phone + ' · ' + BIZ.email, 60, 218);
+    x.textAlign = 'right'; x.font = F(700, 22); x.fillText('INVOICE', W - 60, 64); x.font = F(900, 28); x.fillText(invNo(b), W - 60, 104); x.font = F(600, 22); x.fillText(invDate(b), W - 60, 140); x.textAlign = 'left';
+    var y = 320; x.fillStyle = '#6b7078'; x.font = F(700, 24); x.fillText('BILL TO', 60, y); y += 44;
+    x.fillStyle = '#07080a'; x.font = F(800, 36); x.fillText(String(b.customerName || 'Customer'), 60, y); y += 42; x.font = F(500, 26); x.fillStyle = '#3a3f48';
+    [b.serviceMode !== 'Drive-through' ? String(b.address || 'Doorstep').slice(0, 70) : 'Drive-through at the studio', [b.vehicleType, b.vehicleSize].filter(Boolean).join(' · ') + ' · ' + day(b) + ', ' + b.time, 'Booking ' + b.bookingId].forEach(function(t){ x.fillText(t, 60, y); y += 36; });
+    y += 24; x.strokeStyle = '#e3e5e8'; x.lineWidth = 2; x.beginPath(); x.moveTo(60, y); x.lineTo(W - 60, y); x.stroke(); y += 56;
+    L.forEach(function(l){ x.fillStyle = '#07080a'; x.font = F(500, 30); x.fillText(String(l[0]).slice(0, 46), 60, y); x.textAlign = 'right'; x.fillStyle = l[1] < 0 ? '#1a7d44' : '#07080a'; x.fillText(money(l[1]), W - 60, y); x.textAlign = 'left'; y += 64; });
+    x.beginPath(); x.moveTo(60, y - 30); x.lineTo(W - 60, y - 30); x.stroke(); y += 22;
+    x.fillStyle = '#07080a'; x.font = F(900, 44); x.fillText('Total', 60, y); x.textAlign = 'right'; x.fillText(b.price == null ? '—' : RS(b.price), W - 60, y); x.textAlign = 'left'; y += 80;
+    x.fillStyle = paid ? '#1fae5b' : '#b98d00'; x.font = F(900, 44); x.fillText(paid ? 'PAID' : 'DUE', 60, y); x.font = F(600, 26); x.fillText(payText(b), paid ? 200 : 180, y - 4); y += 70;
+    x.fillStyle = '#6b7078'; x.font = F(500, 23); x.fillText('Thank you for choosing MyPod. This is a computer-generated invoice.', 60, y);
+    var out = document.createElement('canvas'); out.width = W; out.height = y + 50; out.getContext('2d').drawImage(c, 0, 0);
+    var name = invNo(b) + '.png';
+    out.toBlob(function(blob){
+      var file = null; try { file = new File([blob], name, { type:'image/png' }); } catch(_){}
+      if (file && navigator.canShare && navigator.canShare({ files:[file] })) {
+        navigator.share({ files:[file], title:'MyPod invoice ' + invNo(b) }).catch(function(e){ if (!e || e.name !== 'AbortError') dl(); });
+      } else dl();
+      function dl(){ var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); try { toast('Invoice saved'); } catch(_){} }
+    }, 'image/png');
   }
 
   /* ---------------- "Your car is ready" + rating, once per completed booking ---------------- */
