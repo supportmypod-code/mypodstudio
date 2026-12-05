@@ -896,6 +896,7 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .ld-off summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0}
 .ld-off textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;margin:6px 0 4px}
 .ld-type{margin-left:auto;margin-right:6px;background:rgba(80,140,255,.16);color:#7fb0ff;font-size:11.5px}
+.ld-plus{font-weight:800;font-size:15px}.ld-plus b{color:#d4a800}
 
 /* v2.44 Website colours */
 .co-sh{display:flex;flex-direction:column;gap:12px}
@@ -998,6 +999,23 @@ div>.pr-tg{margin-top:10px}
 .cu-empty{padding:24px 8px;text-align:center;color:var(--muted)}
 .cu-note{font-size:12px;margin:4px 0 0}
 .cu-sh>*{flex-shrink:0}
+
+/* v2.53 MyPod Balance */
+.wl-sh{display:flex;flex-direction:column;gap:10px}
+.wl-tx{padding:12px;display:flex;flex-direction:column;gap:8px}
+.wl-tx-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.wl-tx-t>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wl-tx-t b{font-size:14.5px}
+.wl-tx-t small{font-size:12px;color:var(--muted)}
+.wl-amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.wl-amt b{font-size:16px;font-weight:800}
+.wl-pos{color:#1f9d4a}
+.wl-acts{display:flex;gap:8px}
+.wl-hint{margin:0;font-size:12.5px}
+.wl-form{padding:14px;display:flex;flex-direction:column;gap:8px}
+.wl-form p{margin:0;font-size:12.5px}
+.wl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wl-form .field{width:100%;box-sizing:border-box}
 
 </style>
 </head>
@@ -2122,13 +2140,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["customers","See all customers","The customer list with mobile numbers, emails and booking history"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["customers","See all customers","The customer list with mobile numbers, emails and booking history"],["wallet","MyPod Balance","Approve UPI top-ups, add or take back money, gift cards"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads","customers"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads","customers","wallet"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -2729,6 +2747,7 @@ const MORE_ICON = {
   push:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M13.5 6.5 10 12h3l-1.5 5 4-6.5h-3l1-4z"/>',
   colors:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2a2 2 0 0 0 2-2"/>',
   customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.7.9 2.8 2.9 3 5.5"/>',
+  wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><path d="M16 14h.01"/>',
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
@@ -2755,7 +2774,8 @@ function vMore2(){
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
       (can("customers") ? moreTile("customers","cuopen","Customers", S.cu && S.cu.data ? S.cu.data.total+" customers, "+S.cu.data.repeat+" booked again" : "Everyone who booked, with history and contacts") : "")+
-      (can("leads") ? moreTile("leads","ldopen","Challan and FASTag leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan checks and FASTag help to follow up on WhatsApp") : "")+
+      (can("wallet") ? moreTile("wallet","wlopen","MyPod Balance", S.wl && S.wl.data ? (S.wl.data.pending.length ? S.wl.data.pending.length+" top-ups to approve" : inr(S.wl.data.totals.held)+" held for customers") : "Approve top-ups, gift cards, credits") : "")+
+      (can("leads") ? moreTile("leads","ldopen","Leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan, FASTag and Podify PLUS waitlist") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
       moreTile("theme","theme","Theme",th)+
@@ -3377,8 +3397,8 @@ async function ldLoad(){
 async function ldOpen(){ S.ld = S.ld || { tab:"New", res:{} }; ldPaint(true); await ldLoad(); ldPaint(); }
 function ldPaint(loading){
   const L = S.ld || {}, d = L.data;
-  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet ld-sh"><h2>Challan and FASTag leads</h2>'+
-    '<p class="muted ld-lead">People who asked for the free challan check on the website. Check the number on e-Challan, then send the result and your offer on WhatsApp.</p>';
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet ld-sh"><h2>Leads</h2>'+
+    '<p class="muted ld-lead">Challan checks, FASTag help and the Podify PLUS waitlist from the website. Follow up on WhatsApp or call.</p>';
   if (loading && !d) h += '<p class="muted">Loading…</p>';
   else if (!d) h += '<p class="muted">'+esc(L.err || "Could not load.")+'</p>';
   else {
@@ -3387,6 +3407,17 @@ function ldPaint(loading){
     const list = d.leads.filter(l => L.tab === "all" || l.status === L.tab);
     if (!list.length) h += '<div class="ld-empty">'+(L.tab === "New" ? "No new requests. New challan checks from the website appear here." : "Nothing here yet.")+'</div>';
     list.forEach(l => {
+      if (l.type === "Podify PLUS waitlist") {   /* v2.54 club membership waitlist: call them */
+        const first = String(l.name || "").split(" ")[0];
+        const wa = "https://wa.me/91" + l.phone + "?text=" + encodeURIComponent("Hi" + (first ? " " + first : "") + "! This is MyPod Detailing Studio. Thank you for joining the Podify PLUS waitlist. ");
+        h += '<div class="card ld-c" data-id="'+esc(l.id)+'"><div class="ld-top"><span class="ld-plus">Podify <b>PLUS</b></span><span class="chip ld-type">Waitlist</span><span class="chip ld-st ld-'+esc(l.status.replace(/\s+/g,"-").toLowerCase())+'">'+esc(l.status)+'</span></div>'+
+          '<div class="ld-meta"><b>'+esc(l.name || "No name")+'</b> · +91 '+esc(l.phone.slice(0,5))+' '+esc(l.phone.slice(5))+' · '+esc(ldAgo(l.at))+'</div>'+
+          (l.notes ? '<div class="ld-res muted">'+esc(l.notes)+'</div>' : '')+
+          '<div class="ld-res muted">Wants Podify PLUS. Call them, then set the status to Checked once you have spoken.</div>'+
+          '<div class="ld-acts"><a class="btn pri" href="tel:+91'+esc(l.phone)+'">Call</a><a class="btn" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+          '<select class="field ld-sel" data-ldst aria-label="Status">'+(d.statuses||[]).map(s => '<option'+(s===l.status?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></div></div>';
+        return;
+      }
       const fast = l.type === "FASTag help";
       const r = fast ? "fastag" : L.res[l.id] || (l.result ? (/no pending/i.test(l.result) ? "none" : "found") : "");
       h += '<div class="card ld-c" data-id="'+esc(l.id)+'">'+
@@ -3445,6 +3476,7 @@ function demoLeads(action, p){
   if (["adminLeads","adminLeadUpdate"].indexOf(action) < 0) return null;
   const D = S.demoLd = S.demoLd || { leads:[
     { id:"CH-261203-A1B2", at:new Date(Date.now()-25*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB02AB1234", phone:"9876543210", name:"Ravi Kumar", status:"New", result:"", offerAt:"", notes:"" },
+    { id:"PL-261206-P1Q2", type:"Podify PLUS waitlist", at:new Date(Date.now()-20*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"", phone:"9876512345", name:"Raj Das", status:"New", result:"", offerAt:"", notes:"Email: raj@example.com" },
     { id:"CH-261203-F7G8", type:"FASTag help", at:new Date(Date.now()-50*6e4+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB06D4567", phone:"9831100002", name:"Amit", status:"New", result:"", offerAt:"", notes:"" },
     { id:"CH-261203-C3D4", at:new Date(Date.now()-3*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"WB26K4521", phone:"9830012345", name:"", status:"New", result:"", offerAt:"", notes:"" },
     { id:"CH-261202-E5F6", at:new Date(Date.now()-26*36e5+19800000).toISOString().replace("T"," ").slice(0,19), vehicle:"22BH1234AA", phone:"9007000001", name:"Priya", status:"Offer sent", result:"No pending challans", offerAt:"2026-12-02 18:10:04 by demo@example.com", notes:"" }
@@ -3764,6 +3796,75 @@ function demoCustomers(action, p){
   return { ok:true, customers:list, total:list.length, segments:seg, spent:list.reduce((t,c) => t + c.spent, 0), repeat:list.filter(c => c.bookings >= 2).length };
 }
 
+/* ============ v2.53 MyPod Balance (More > MyPod Balance): approve UPI top-ups, credits, gift cards ============ */
+function wlWhen(at){ const d = new Date(String(at).replace(" ", "T") + "+05:30"); return isNaN(d) ? at : d.toLocaleString("en-IN", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" }); }
+function wlPh(p){ p = String(p || ""); return p.length === 10 ? "+91 " + p.slice(0,5) + " " + p.slice(5) : p; }
+async function wlOpen(){
+  S.wl = S.wl || { tab:"pending" };
+  wlPaint(true);
+  try { S.wl.data = await api("adminWallet", {}); S.wl.err = null; } catch(err){ S.wl.err = err.message; }
+  wlPaint();
+}
+function wlTx(x, act){
+  const sign = x.amount > 0 ? "+" : "−", cls = x.status === "Pending" ? "s-warn" : x.status === "Rejected" ? "s-bad" : x.amount > 0 ? "s-ok" : "";
+  return '<div class="card wl-tx"><div class="wl-tx-t"><span><b>' + esc(x.name || wlPh(x.phone) || "Customer") + '</b><small>' + esc(wlPh(x.phone)) + ' · ' + esc(wlWhen(x.at)) + '</small>' +
+    '<small>' + esc(x.type) + (x.ref ? ' · <span class="mono">' + esc(x.ref) + '</span>' : '') + (x.note ? ' · ' + esc(x.note) : '') + '</small></span>' +
+    '<span class="wl-amt"><b class="' + (x.amount > 0 ? 'wl-pos' : '') + '">' + sign + inr(Math.abs(x.amount)) + '</b><span class="chip ' + cls + '">' + esc(x.status) + '</span></span></div>' +
+    (act && x.status === "Pending" ? '<p class="muted wl-hint">Find UTR ' + esc(x.ref) + ' for ' + inr(x.amount) + ' in the PNB app, then approve.</p><div class="wl-acts"><button type="button" class="btn sm" data-act="wlok" data-id="' + esc(x.id) + '">Approve ' + inr(x.amount) + '</button><button type="button" class="btn sm ghost" data-act="wlno" data-id="' + esc(x.id) + '">Reject</button></div>' : '') + '</div>';
+}
+function wlPaint(loading){
+  const W = S.wl || {}, d = W.data;
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet wl-sh"><h2>MyPod Balance</h2>';
+  if (!d) { $("#modal").innerHTML = h + '<p class="muted">' + esc(loading ? "Loading…" : (W.err || "Could not load.")) + '</p></div></div>'; return; }
+  h += '<div class="cu-kpi"><div><b>' + inr(d.totals.held) + '</b><span>Held for customers</span></div><div><b>' + d.pending.length + '</b><span>Top-ups to check</span></div><div><b>' + d.totals.customers + '</b><span>With a balance</span></div></div>';
+  const tabs = [["pending","To approve" + (d.pending.length ? " (" + d.pending.length + ")" : "")],["recent","History"],["people","Balances"],["gifts","Gift cards"],["adjust","Add or take back"]];
+  h += '<div class="cu-segs">' + tabs.map(t => '<button type="button" class="fchip" data-act="wltab" data-v="' + t[0] + '" aria-pressed="' + (W.tab === t[0]) + '">' + t[1] + '</button>').join("") + '</div>';
+  if (W.tab === "pending") h += d.pending.length ? d.pending.map(x => wlTx(x, true)).join("") : '<div class="cu-empty">No top-ups waiting. New ones also arrive by email.</div>';
+  else if (W.tab === "recent") h += d.recent.length ? d.recent.map(x => wlTx(x, false)).join("") : '<div class="cu-empty">No movements yet.</div>';
+  else if (W.tab === "people") h += d.customers.length ? d.customers.map(c => '<div class="card wl-tx"><div class="wl-tx-t"><span><b>' + esc(c.name || "No name") + '</b><small>' + esc(wlPh(c.phone)) + ' · last ' + esc(wlWhen(c.last)) + '</small></span><span class="wl-amt"><b>' + inr(c.balance) + '</b>' + (c.pending ? '<span class="chip s-warn">+' + inr(c.pending) + ' pending</span>' : '') + '</span></div></div>').join("") : '<div class="cu-empty">Nobody has a balance yet.</div>';
+  else if (W.tab === "gifts") {
+    h += '<div class="card wl-form"><b>New gift card</b><div class="wl-row"><input class="field" id="wl_gc" placeholder="Code, e.g. GIFT500" maxlength="16" autocapitalize="characters"><input class="field" id="wl_gv" type="number" inputmode="numeric" placeholder="Value ₹"></div>' +
+      '<div class="wl-row"><input class="field" id="wl_gl" type="number" inputmode="numeric" placeholder="Max customers (0 = no limit)"><input class="field" id="wl_ge" type="date" aria-label="Ends on"></div>' +
+      '<input class="field" id="wl_gn" placeholder="Note the customer sees (optional)" maxlength="60"><button type="button" class="btn" data-act="wlgift">Create gift card</button></div>';
+    h += d.gifts.length ? d.gifts.map(g => '<div class="card wl-tx"><div class="wl-tx-t"><span><b class="mono">' + esc(g.code) + '</b><small>' + inr(g.value) + ' · claimed ' + g.used + (g.limit ? ' of ' + g.limit : '') + (g.end ? ' · ends ' + esc(String(g.end).slice(0,10)) : '') + (g.note ? ' · ' + esc(g.note) : '') + '</small></span>' +
+      '<span class="wl-amt"><span class="chip ' + (g.live ? 's-ok' : '') + '">' + (g.live ? 'Live' : 'Off') + '</span><button type="button" class="btn sm ghost" data-act="wlgdel" data-id="' + esc(g.code) + '">Delete</button></span></div></div>').join("") : '<div class="cu-empty">No gift cards yet.</div>';
+  } else {
+    h += '<div class="card wl-form"><b>Add money or take it back</b><p class="muted">For refunds, goodwill or corrections. Use a minus sign to take money back. The customer sees the note in their history.</p>' +
+      '<input class="field" id="wl_ap" type="tel" inputmode="numeric" placeholder="Customer mobile (10 digits)" maxlength="14"><input class="field" id="wl_aa" type="number" inputmode="numeric" placeholder="Amount ₹ (e.g. 200 or -200)"><input class="field" id="wl_an" placeholder="Note, e.g. Refund for late arrival" maxlength="120">' +
+      '<button type="button" class="btn" data-act="wladj">Save</button></div>';
+  }
+  h += '<p class="muted cu-note">MyPod Balance can only be spent on MyPod services. It cannot be paid out as cash.</p>';
+  const sc = document.querySelector("#modal .sheet"), top = sc ? sc.scrollTop : 0;
+  $("#modal").innerHTML = h + '</div></div>';
+  const ns = document.querySelector("#modal .sheet"); if (ns) ns.scrollTop = top;
+}
+async function wlAct(t, a){
+  if (a === "wlopen") { wlOpen(); return true; }
+  const W = S.wl; if (!W || !W.data) return false;
+  const run = async (action, p, msg) => { t.disabled = true; try { W.data = await api(action, p); toast(msg); } catch(err){ toast(err.message); } wlPaint(); };
+  if (a === "wltab") { W.tab = t.dataset.v; wlPaint(); return true; }
+  if (a === "wlok") { if (!confirm("Approve this top-up? Only if you found the payment in the PNB app.")) return true; await run("adminWalletAct", { id:t.dataset.id, approve:true }, "Top-up approved"); return true; }
+  if (a === "wlno") { const why = prompt("Why is it rejected? The customer sees this.", "Payment not found"); if (!why) return true; await run("adminWalletAct", { id:t.dataset.id, approve:false, reason:why }, "Top-up rejected"); return true; }
+  if (a === "wlgift") { await run("adminGiftSave", { gift:{ code:$("#wl_gc").value, value:$("#wl_gv").value, limit:$("#wl_gl").value, end:$("#wl_ge").value, note:$("#wl_gn").value } }, "Gift card created"); return true; }
+  if (a === "wlgdel") { if (!confirm("Delete gift card " + t.dataset.id + "? Money already claimed stays with customers.")) return true; await run("adminGiftDelete", { code:t.dataset.id }, "Gift card deleted"); return true; }
+  if (a === "wladj") { await run("adminWalletAdjust", { phone:$("#wl_ap").value, amount:$("#wl_aa").value, note:$("#wl_an").value }, "Saved"); return true; }
+  return false;
+}
+function demoWallet(action, p){
+  if (["adminWallet","adminWalletAct","adminWalletAdjust","adminGiftSave","adminGiftDelete"].indexOf(action) < 0) return null;
+  const D = window.__wlDemo = window.__wlDemo || { tx:[
+    { id:"W-261206-A1B2C3", at:"2026-12-06 09:12:00", cid:"C-1", name:"Jewel Ahamed", phone:"9876543210", type:"Top-up", amount:1000, status:"Pending", ref:"412345678901", note:"UPI, check in PNB app", by:"" },
+    { id:"W-261205-D4E5F6", at:"2026-12-05 18:40:00", cid:"C-2", name:"Priya Sen", phone:"9830012345", type:"Payment", amount:-650, status:"Done", ref:"MP-20261205-AB12CD", note:"Booking", by:"" },
+    { id:"W-261205-G7H8I9", at:"2026-12-05 11:02:00", cid:"C-2", name:"Priya Sen", phone:"9830012345", type:"Top-up", amount:2000, status:"Done", ref:"398765432109", note:"", by:"owner" } ], gifts:[{ code:"WELCOME100", value:100, limit:0, end:"", on:true, note:"Welcome gift", used:3 }] };
+  if (action === "adminWalletAct") { const x = D.tx.find(y => y.id === p.id); if (x) { x.status = p.approve ? "Done" : "Rejected"; if (!p.approve) x.note = p.reason; } }
+  if (action === "adminGiftSave") { const c = String(p.gift.code||"").toUpperCase().replace(/[^A-Z0-9]/g,""); if (c.length < 4) return { ok:false, code:"bad", message:"The code needs 4 to 16 letters or numbers, for example GIFT500." }; D.gifts.unshift({ code:c, value:+p.gift.value||0, limit:+p.gift.limit||0, end:p.gift.end||"", on:true, note:p.gift.note||"", used:0 }); }
+  if (action === "adminGiftDelete") D.gifts = D.gifts.filter(g => g.code !== p.code);
+  if (action === "adminWalletAdjust") { const a = Math.round(+p.amount); if (!/^\d{10}$/.test(String(p.phone).replace(/\D/g,"").slice(-10)) || !a) return { ok:false, code:"bad", message:"Enter a mobile number and an amount." }; D.tx.push({ id:"W-DEMO-" + D.tx.length, at:new Date().toISOString().slice(0,19).replace("T"," "), cid:"C-9", name:"", phone:String(p.phone).slice(-10), type:a > 0 ? "Credit" : "Debit", amount:a, status:"Done", ref:"", note:p.note, by:"you" }); }
+  const by = {}; D.tx.forEach(x => { const c = by[x.cid] = by[x.cid] || { id:x.cid, name:x.name, phone:x.phone, balance:0, pending:0, last:x.at }; if (x.status === "Done") c.balance += x.amount; if (x.status === "Pending") c.pending += x.amount; c.last = x.at; });
+  const cs = Object.values(by);
+  return { ok:true, pending:D.tx.filter(x => x.status === "Pending").reverse(), recent:D.tx.slice().reverse(), customers:cs, totals:{ held:cs.reduce((s,c) => s + c.balance, 0), pending:cs.reduce((s,c) => s + c.pending, 0), customers:cs.filter(c => c.balance > 0).length }, gifts:D.gifts.map(g => Object.assign({ live:true }, g)) };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3778,6 +3879,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
+  if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
   if(["coopen","copick","codef","cooff","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
@@ -3894,7 +3996,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoWallet(action, p) || demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
