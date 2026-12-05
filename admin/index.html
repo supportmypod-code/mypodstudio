@@ -959,6 +959,46 @@ div>.pr-tg{margin-top:10px}
 .pr-del{width:100%}
 @media(max-width:380px){.pr-two{grid-template-columns:1fr}}
 
+/* v2.50 Customers */
+.cu-sh{display:flex;flex-direction:column;gap:12px}
+.cu-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cu-kpi>div{padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.cu-kpi b{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-kpi span{font-size:12px;color:var(--muted)}
+.cu-q{width:100%;box-sizing:border-box}
+.cu-segs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+.cu-segs .fchip{flex:none}
+.cu-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cu-bar-r{display:flex;align-items:center;gap:6px}
+.cu-sort{height:36px;padding:0 10px;width:auto}
+.cu-list{display:flex;flex-direction:column;gap:8px}
+.cu-c{padding:0;overflow:hidden}
+.cu-top{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cu-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffd51b;color:#111;font-weight:800;font-size:14px}
+.cu-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cu-mid b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-mid small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-st{color:var(--text)!important;opacity:.8}
+.cu-ok{font-style:normal;color:#1fae5b;font-size:12px}
+.cu-tags{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cu-tags .chip{font-size:11px;white-space:nowrap}
+.cu-wa{background:rgba(31,174,91,.15)!important;color:#1fae5b!important}
+.cu-more-in{padding:0 12px 12px;border-top:1px solid var(--line)}
+.cu-acts{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 6px}
+.cu-kv{margin:6px 0 0}
+.cu-hist{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.cu-hh{font-size:13px;margin-bottom:2px}
+.cu-bk{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:12px;background:var(--panel2,rgba(127,127,127,.08))}
+.cu-bk span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cu-bk b{font-size:13.5px}
+.cu-bk small{font-size:11.5px;color:var(--muted)}
+.cu-bk-r{align-items:flex-end;flex:none}
+.cu-bk-r .chip{font-size:10.5px}
+.cu-more{width:100%}
+.cu-empty{padding:24px 8px;text-align:center;color:var(--muted)}
+.cu-note{font-size:12px;margin:4px 0 0}
+.cu-sh>*{flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -2082,13 +2122,13 @@ const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
   ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
-  ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
+  ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["customers","See all customers","The customer list with mobile numbers, emails and booking history"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
 const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads","customers"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -2688,6 +2728,7 @@ const MORE_ICON = {
   notice:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
   push:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M13.5 6.5 10 12h3l-1.5 5 4-6.5h-3l1-4z"/>',
   colors:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2a2 2 0 0 0 2-2"/>',
+  customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.7.9 2.8 2.9 3 5.5"/>',
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
@@ -2713,6 +2754,7 @@ function vMore2(){
       moreTile("team","tmopen","Team","People and permissions")+
       moreTile("closeday","closeday","Close day","Count the cash")+
       moreTile("alerts","alertset","Alerts","Sound and notifications")+
+      (can("customers") ? moreTile("customers","cuopen","Customers", S.cu && S.cu.data ? S.cu.data.total+" customers, "+S.cu.data.repeat+" booked again" : "Everyone who booked, with history and contacts") : "")+
       (can("leads") ? moreTile("leads","ldopen","Challan and FASTag leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan checks and FASTag help to follow up on WhatsApp") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
@@ -3610,6 +3652,118 @@ function demoPromos(action, p){
   return JSON.parse(JSON.stringify({ ok:true, promos:D.promos, banner:D.banner, services:D.services }));
 }
 
+/* ============ v2.50 Customers (More > Customers): everyone who booked or made an account ============ */
+const CU_SEGS = [["all","All"],["upcoming","Upcoming"],["new","New"],["loyal","Loyal"],["active","Active"],["lapsed","Not seen 45+ days"],["account","Account only"]];
+const CU_SORTS = [["recent","Recent"],["spent","Most spent"],["visits","Most bookings"],["name","Name A to Z"]];
+function cuDate(d){ if (!d) return ""; const x = new Date(String(d).slice(0,10) + "T12:00:00+05:30"); return isNaN(x) ? d : x.toLocaleDateString("en-IN", { day:"numeric", month:"short", year: String(d).slice(0,4) === String(new Date().getFullYear()) ? undefined : "numeric" }); }
+function cuAgo(days){ return days == null ? "" : days <= 0 ? "today" : days === 1 ? "yesterday" : days < 30 ? days + " days ago" : days < 365 ? Math.round(days / 30) + " months ago" : Math.round(days / 365) + " years ago"; }
+function cuPh(p){ return p ? "+91 " + p.slice(0,5) + " " + p.slice(5) : ""; }
+function cuIni(c){ return String(c.name || c.email || c.phone || "?").trim().split(/\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase(); }
+async function cuOpen(){
+  S.cu = S.cu || { seg:"all", sort:"recent", q:"", open:"", hist:{}, show:60 };
+  cuPaint(true);
+  try { S.cu.data = await api("adminCustomers", {}); S.cu.err = null; } catch(err){ S.cu.err = err.message; }
+  cuPaint();
+}
+function cuList(){
+  const C = S.cu, q = C.q.trim().toLowerCase(), qd = q.replace(/\D/g, "");
+  let l = (C.data.customers || []).filter(c => C.seg === "all" || c.seg === C.seg);
+  if (q) l = l.filter(c => (c.name + " " + c.email + " " + c.vehicles.join(" ") + " " + c.id).toLowerCase().includes(q) || (qd.length >= 3 && c.phone.includes(qd)));
+  const by = { recent: (a,b) => String(b.next||b.last||b.lastSignIn||b.createdAt).localeCompare(String(a.next||a.last||a.lastSignIn||a.createdAt)),
+    spent: (a,b) => b.spent - a.spent, visits: (a,b) => b.bookings - a.bookings, name: (a,b) => String(a.name||"~").localeCompare(String(b.name||"~")) };
+  return l.slice().sort(by[C.sort] || by.recent);
+}
+function cuPaint(loading){
+  const C = S.cu || {}, d = C.data;
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet cu-sh"><h2>Customers</h2>';
+  if (!d) { $("#modal").innerHTML = h + '<p class="muted">' + esc(loading ? "Loading customers…" : (C.err || "Could not load.")) + '</p></div></div>'; return; }
+  const seg = d.segments || {}, list = cuList();
+  h += '<div class="cu-kpi"><div><b>' + d.total + '</b><span>Customers</span></div><div><b>' + d.repeat + '</b><span>Booked 2+ times</span></div><div><b>' + inr(d.spent) + '</b><span>Spent (completed)</span></div></div>' +
+    '<input class="field cu-q" id="cu_q" type="search" placeholder="Search name, mobile, email, car no." value="' + esc(C.q) + '" autocomplete="off">' +
+    '<div class="cu-segs">' + CU_SEGS.map(s => '<button type="button" class="fchip" data-act="cuseg" data-v="' + s[0] + '" aria-pressed="' + (C.seg === s[0]) + '">' + s[1] + ' <small>' + (s[0] === "all" ? d.total : (seg[s[0]] || 0)) + '</small></button>').join("") + '</div>' +
+    '<div class="cu-bar"><span class="muted">' + list.length + (list.length === 1 ? ' customer' : ' customers') + '</span>' +
+    '<span class="cu-bar-r"><select class="field cu-sort" data-cusort aria-label="Sort">' + CU_SORTS.map(s => '<option value="' + s[0] + '"' + (C.sort === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join("") + '</select>' +
+    '<button type="button" class="btn sm ghost" data-act="cucsv">Export</button></span></div>';
+  if (!list.length) h += '<div class="cu-empty">' + (C.q ? 'Nobody matches “' + esc(C.q) + '”.' : 'No customers here yet.') + '</div>';
+  h += '<div class="cu-list">' + list.slice(0, C.show).map(cuRow).join("") + '</div>';
+  if (list.length > C.show) h += '<button type="button" class="btn ghost cu-more" data-act="cumore">Show ' + Math.min(60, list.length - C.show) + ' more</button>';
+  h += '<p class="muted cu-note">Customer details are private. Use them only to serve these customers, and message on WhatsApp only those marked WhatsApp yes.</p>';
+  const sc = document.querySelector("#modal .sheet"), top = sc ? sc.scrollTop : 0, focused = document.activeElement && document.activeElement.id === "cu_q";
+  $("#modal").innerHTML = h + '</div></div>';
+  const ns = document.querySelector("#modal .sheet"); if (ns) ns.scrollTop = top;
+  if (focused) { const i = $("#cu_q"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
+const CU_SEG_LABEL = { upcoming:["Upcoming","s-ok"], new:["New","s-warn"], loyal:["Loyal","s-ok"], active:["Active",""], lapsed:["Not seen","s-bad"], account:["Account only",""] };
+function cuRow(c){
+  const C = S.cu, open = C.open === c.key, sl = CU_SEG_LABEL[c.seg] || ["",""];
+  let h = '<div class="card cu-c' + (open ? ' open' : '') + '" data-key="' + esc(c.key) + '"><button type="button" class="cu-top" data-act="cutoggle" aria-expanded="' + open + '">' +
+    '<span class="cu-av">' + esc(cuIni(c)) + '</span><span class="cu-mid"><b>' + esc(c.name || "No name") + (c.phoneVerified ? ' <i class="cu-ok" title="Mobile verified">✓</i>' : '') + '</b>' +
+    '<small>' + esc(c.phone ? cuPh(c.phone) : c.email) + '</small>' +
+    '<small class="cu-st">' + (c.bookings ? c.bookings + (c.bookings === 1 ? ' booking' : ' bookings') + (c.spent ? ' · ' + inr(c.spent) : '') + (c.next ? ' · next ' + cuDate(c.next) : c.last ? ' · last ' + cuAgo(c.days) : '') : 'Signed up ' + cuDate(c.createdAt)) + '</small></span>' +
+    '<span class="cu-tags"><span class="chip ' + sl[1] + '">' + sl[0] + '</span>' + (c.whatsapp ? '<span class="chip cu-wa">WhatsApp</span>' : '') + '</span></button>';
+  if (open) {
+    const dl = (k, v) => v ? '<dt>' + k + '</dt><dd>' + v + '</dd>' : '';
+    const wa = c.phone ? 'https://wa.me/91' + c.phone + '?text=' + encodeURIComponent('Hi ' + String(c.name || '').split(' ')[0] + ', this is MyPod Detailing Studio.') : '';
+    h += '<div class="cu-more-in"><div class="cu-acts">' +
+      (c.phone ? '<a class="btn sm" href="tel:+91' + esc(c.phone) + '">Call</a><a class="btn sm" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+      (c.email ? '<a class="btn sm ghost" href="mailto:' + esc(c.email) + '">Email</a>' : '') + '</div>' +
+      '<dl class="kv cu-kv">' +
+        dl('Mobile', c.phone ? esc(cuPh(c.phone)) + (c.phoneVerified ? ' (verified)' : '') : '') +
+        dl('Email', c.email ? esc(c.email) + (c.emailVerified ? ' (verified)' : '') : '') +
+        dl('Vehicles', esc(c.vehicles.join(', '))) +
+        dl('Usually books', esc(c.top) + (Object.keys(c.modes || {}).length ? ' · ' + esc(Object.keys(c.modes).join(', ')) : '')) +
+        dl('Bookings', c.bookings ? c.bookings + ' (' + c.completed + ' completed' + (c.upcoming ? ', ' + c.upcoming + ' upcoming' : '') + (c.cancelled ? ', ' + c.cancelled + ' cancelled' : '') + ')' : '') +
+        dl('Spent', c.spent ? inr(c.spent) : '') + dl('Saved with offers', c.saved ? inr(c.saved) : '') + dl('Tips given', c.tips ? inr(c.tips) : '') +
+        dl('First visit', cuDate(c.first)) + dl('Last visit', c.last ? cuDate(c.last) + ' (' + cuAgo(c.days) + ')' : '') + dl('Next booking', cuDate(c.next)) +
+        dl('WhatsApp updates', c.whatsapp ? 'Yes' : 'No') + dl('Account', c.id ? esc(c.id) + (c.lastSignIn ? ' · last sign-in ' + cuDate(c.lastSignIn) : '') : 'No account') +
+        dl('Consent', c.consentAt ? 'Agreed ' + cuDate(c.consentAt) : '') + dl('Came from', esc((c.sources || []).join(', '))) +
+      '</dl><div class="cu-hist">';
+    const hs = C.hist[c.key];
+    if (!hs) h += '<p class="muted">Loading bookings…</p>';
+    else if (hs.err) h += '<p class="muted">' + esc(hs.err) + '</p>';
+    else if (!hs.list.length) h += '<p class="muted">No bookings yet.</p>';
+    else h += '<b class="cu-hh">Booking history</b>' + hs.list.map(x => '<div class="cu-bk"><span><b>' + esc(x.service) + '</b><small>' + esc(cuDate(x.date) + ' · ' + x.time + ' · ' + x.mode + (x.vehicle ? ' · ' + x.vehicle : '') + (x.plate ? ' · ' + x.plate : '')) + '</small>' +
+      '<small class="mono">' + esc(x.id) + (x.coupon ? ' · ' + esc(x.coupon) : '') + (x.review ? ' · ' + '★'.repeat(x.review) : '') + '</small></span><span class="cu-bk-r"><b>' + inr(x.total) + '</b><span class="chip ' + (x.status === "Completed" ? "s-ok" : x.status === "Cancelled" ? "s-bad" : "") + '">' + esc(x.status) + '</span></span></div>').join("");
+    h += '</div></div>';
+  }
+  return h + '</div>';
+}
+async function cuHist(key){
+  const C = S.cu; if (C.hist[key]) return;
+  C.hist[key] = null;
+  try { const r = await api("adminCustomer", { key:key }); C.hist[key] = { list:r.bookings || [] }; }
+  catch(err){ C.hist[key] = { err:err.message, list:[] }; }
+  if (S.cu && S.cu.open === key) cuPaint();
+}
+function cuCsv(){
+  const rows = [["Name","Mobile","Email","Bookings","Completed","Upcoming","Cancelled","Spent (INR)","Saved (INR)","Tips (INR)","First visit","Last visit","Next booking","Usually books","Vehicles","WhatsApp updates","Mobile verified","Email verified","Account ID","Group"]];
+  cuList().forEach(c => rows.push([c.name, c.phone, c.email, c.bookings, c.completed, c.upcoming, c.cancelled, c.spent, c.saved, c.tips, c.first, c.last, c.next, c.top, c.vehicles.join("; "), c.whatsapp ? "Yes" : "No", c.phoneVerified ? "Yes" : "No", c.emailVerified ? "Yes" : "No", c.id, (CU_SEG_LABEL[c.seg] || [c.seg])[0]]));
+  const csv = rows.map(r => r.map(v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type:"text/csv" })); a.download = "mypod-customers-" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast("Exported " + (rows.length - 1) + " customers");
+}
+async function cuAct(t, a){
+  if (a === "cuopen") { cuOpen(); return true; }
+  const C = S.cu; if (!C || !C.data) return false;
+  if (a === "cuseg") { C.seg = t.dataset.v; C.show = 60; cuPaint(); return true; }
+  if (a === "cumore") { C.show += 60; cuPaint(); return true; }
+  if (a === "cucsv") { cuCsv(); return true; }
+  if (a === "cutoggle") { const k = t.closest(".cu-c").dataset.key; C.open = C.open === k ? "" : k; cuPaint(); if (C.open) cuHist(C.open); return true; }
+  return false;
+}
+let cuTimer = 0;
+document.addEventListener("input", e => { if (e.target && e.target.id === "cu_q" && S.cu) { S.cu.q = e.target.value; S.cu.show = 60; clearTimeout(cuTimer); cuTimer = setTimeout(cuPaint, 180); } });
+document.addEventListener("change", e => { if (e.target && e.target.matches && e.target.matches("[data-cusort]") && S.cu) { S.cu.sort = e.target.value; cuPaint(); } });
+function demoCustomers(action, p){
+  if (action !== "adminCustomers" && action !== "adminCustomer") return null;
+  const mk = (n, ph, em, b, sp, seg, last, days, nx) => ({ key:ph, phone:ph, name:n, email:em, bookings:b, completed:Math.max(0,b-(nx?1:0)), cancelled:0, upcoming:nx?1:0, spent:sp, tips:b>2?50:0, saved:Math.round(sp*.15), first:"2026-08-14", last:last, next:nx||"", days:days, top:"Basic Wash", vehicles:["Car Sedan WB02AB1234"], modes:{ Doorstep:b }, whatsapp:b>1, id:"C-" + ph.slice(-6), phoneVerified:true, emailVerified:!!em, consentAt:"2026-10-02 10:12:00", createdAt:"2026-08-14 09:00:00", lastSignIn:"2026-12-01 18:20:00", sources:["Website","Account"], seg:seg });
+  if (action === "adminCustomer") return { ok:true, bookings:[{ id:"MP-20261201-AB12CD", date:"2026-12-01", time:"10:40 AM", status:"Completed", service:"Basic Wash", mode:"Doorstep", vehicle:"Car Sedan", plate:"WB02AB1234", total:600, tip:50, coupon:"MEGA20", address:"Action Area II", review:5 }, { id:"MP-20261110-9XK2", date:"2026-11-10", time:"5:00 PM", status:"Completed", service:"Express Plus", mode:"Drive-through", vehicle:"Car Sedan", plate:"", total:750, tip:0, coupon:"", address:"", review:0 }] };
+  const list = [mk("Jewel Ahamed","9876543210","jewel@example.com",5,4200,"upcoming","2026-12-01",4,"2026-12-08"), mk("Priya Sen","9830012345","",3,2100,"loyal","2026-11-20",15), mk("Rahul Das","9007152385","rahul@example.com",1,600,"new","2026-11-30",5), mk("Ankit Roy","9123456780","",2,1300,"lapsed","2026-09-02",94), mk("Sneha Paul","9988776655","sneha@example.com",0,0,"account","",null)];
+  const seg = {}; list.forEach(c => seg[c.seg] = (seg[c.seg] || 0) + 1);
+  return { ok:true, customers:list, total:list.length, segments:seg, spent:list.reduce((t,c) => t + c.spent, 0), repeat:list.filter(c => c.bookings >= 2).length };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3624,6 +3778,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
+  if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
   if(["coopen","copick","codef","cooff","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
@@ -3739,7 +3894,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
