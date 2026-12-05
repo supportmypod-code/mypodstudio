@@ -1036,7 +1036,7 @@ function toast(msg, bad){
 /* ============ data model ============ */
 const A = { id:["bookingid","id"], name:["customername","name","customer"], phone:["customerphone","phone","mobile"], email:["customeremail","email"], mode:["servicemode","mode"],
   address:["address"], landmark:["landmark"], map:["maplink"], veh:["vehicletype"], size:["vehiclesize"], plate:["vehiclenumber","plate"], svc:["servicename","service"], addons:["addons"],
-  coupon:["couponcode","coupon"], disc:["discount","discountinr"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], asg:["assignedto"], rr:["reviewrating"], rt:["reviewtext"], rat:["reviewedat"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
+  coupon:["couponcode","coupon"], disc:["discount","discountinr"], tip:["tipinr","tip"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], asg:["assignedto"], rr:["reviewrating"], rt:["reviewtext"], rat:["reviewedat"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
   created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"] };
 function normB(r){
   const o = { _row:r._row };
@@ -1224,6 +1224,7 @@ function ticket(b, showDate){
     kv("Moved from", b.rsfrom ? esc(rsWas(b))+(num(b.rscount)>1?" ("+num(b.rscount)+" times)":"") : "");
     kv("Add-ons", esc(b.addons)); kv("Coupon", esc(b.coupon), true);
     kv("Discount", num(b.disc) ? inr(b.disc) : "");
+    kv("Tip for crew", num(b.tip) ? inr(b.tip) + " (100% to the crew)" : "");
     if(b.status==="Cancelled") kv("Cancel reason", b.creason ? esc(b.creason) : '<span class="flag">No reason saved</span>');
     kv("Payment", esc([b.ps||"Unpaid", b.pm].filter(Boolean).join(" · ")));
     kv("UTR / ref", b.ref ? esc(b.ref)+' <button class="cpy" data-act="copy" data-v="'+esc(b.ref)+'">Copy</button>' : "", true); kv("Booking ID", esc(b.id), true);
