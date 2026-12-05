@@ -4583,6 +4583,109 @@ html[data-theme="light"] .v3-promo .v3vo-more{color:#8a6d00}
   .v3-foot .v3-fsvc nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .v3-bar .v3-legal{flex-direction:column}
 }
+/* v3.97 the booking sheet never pans sideways */
+.v3bm-p{overflow-x:hidden!important;overflow-y:auto}
+#book #booking .quick{margin:0 -16px!important;padding:2px 16px 4px!important;max-width:none}
+#book #booking{max-width:100%;overflow-x:clip}
+
+/* ---------- v3.97 Tracking page redesign ---------- */
+.v3tr .v3t-in{width:min(560px,100%);padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.v3tr-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:8px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.v3tr .v3t-x{position:static;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:var(--fill);color:var(--text);cursor:pointer}
+.v3tr .v3t-x svg{width:20px;height:20px}
+.v3tr-tt{flex:1;min-width:0;display:grid;gap:1px}
+.v3tr-tt b{font:800 17px/1.2 var(--body);color:var(--text)}
+.v3tr-id{justify-self:start;display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--muted);font:600 12px var(--body);cursor:pointer}
+.v3tr-id svg{width:13px;height:13px}
+.v3tr .v3t-chip{flex:none}
+/* hero */
+.v3tr-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;padding:18px 16px 14px;border-radius:24px;border:1px solid rgba(255,213,27,.28);background:radial-gradient(120% 90% at 0% 0%,rgba(255,213,27,.16),transparent 60%),var(--panel)}
+.v3tr-ring{position:relative;width:118px;height:118px}
+.v3tr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.v3tr-tr{fill:none;stroke:var(--fill2);stroke-width:9}
+.v3tr-arc{fill:none;stroke:var(--y);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,213,27,.45))}
+.v3tr-rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.v3tr-k{font:700 10.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.v3tr-big{font:900 34px/1 var(--disp,var(--body));color:var(--text);letter-spacing:-.02em}
+.v3tr-big small{display:block;margin-top:3px;font:700 12px var(--body);letter-spacing:0;color:var(--y-ink)}
+.v3tr-head{margin:0;font:800 19px/1.2 var(--body);color:var(--text);letter-spacing:-.01em}
+.v3tr-sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.v3tr-hero.live .v3tr-arc{animation:v3trSpin 1.6s linear infinite;stroke-dasharray:110 217}
+@keyframes v3trSpin{to{transform:rotate(360deg)}}
+.v3tr-hero.live .v3tr-arc{transform-origin:60px 60px}
+.v3tr-hero.ok{border-color:rgba(48,209,88,.35);background:radial-gradient(120% 90% at 0% 0%,rgba(48,209,88,.16),transparent 60%),var(--panel)}
+.v3tr-hero.ok .v3tr-arc{stroke:var(--green);filter:none}.v3tr-hero.ok .v3tr-big{color:var(--green)}
+.v3tr-hero.x{border-color:rgba(255,69,58,.35)}.v3tr-hero.x .v3tr-big{color:var(--red)}
+.v3tr-hero.go .v3tr-ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,213,27,.35);animation:v3trPulse 1.8s ease-out infinite}
+@keyframes v3trPulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.12);opacity:0}}
+.v3tr-drops{display:flex;gap:5px;justify-content:center}
+.v3tr-drops i{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fd3ff;animation:v3trDrop 1.2s ease-in-out infinite}
+.v3tr-drops i:nth-child(2){animation-delay:.2s}.v3tr-drops i:nth-child(3){animation-delay:.4s}
+@keyframes v3trDrop{0%,100%{transform:translateY(-4px);opacity:.5}50%{transform:translateY(4px);opacity:1}}
+/* 5-step bar */
+.v3tr-steps{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:4px 0 0;padding:0;list-style:none}
+.v3tr-steps::before,.v3tr-steps::after{content:"";position:absolute;top:15px;left:10%;height:3px;border-radius:3px}
+.v3tr-steps::before{right:10%;background:var(--fill2)}
+.v3tr-steps::after{width:calc(80% * var(--p,0));background:var(--y);transition:width .8s}
+.v3tr-steps li{position:relative;z-index:1;display:grid;justify-items:center;gap:5px;text-align:center}
+.v3tr-steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--raise);border:1.5px solid var(--line2);color:var(--muted)}
+.v3tr-steps i svg{width:16px;height:16px}
+.v3tr-steps span{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.v3tr-steps li.done i{background:var(--y);border-color:var(--y);color:#07080a}
+.v3tr-steps li.now i{background:#07080a;border-color:var(--y);color:var(--y);box-shadow:0 0 0 4px rgba(255,213,27,.18)}
+.v3tr-steps li.done span,.v3tr-steps li.now span{color:var(--text)}
+.v3tr-now{grid-column:1/-1;padding:10px 12px;border-radius:14px;background:var(--fill);display:grid;gap:2px}
+.v3tr-now:empty{display:none}
+.v3tr-now b{font-size:13.5px;color:var(--text)}.v3tr-now small{font-size:12px;color:var(--muted)}
+/* map */
+.v3tr .v3tr-map{margin:0;border-radius:22px}
+.v3tr .v3m-bar{display:none}
+.v3tr .v3m{max-height:210px}
+/* cards */
+.v3tr-card{border-radius:20px;border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.v3tr-bk{display:grid;gap:10px}
+.v3tr-svc{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.v3tr-svc>div{flex:1;min-width:0}
+.v3tr-svc b{display:block;font-size:15px;color:var(--text)}.v3tr-svc small{font-size:12px;color:var(--muted)}
+.v3tr-svc strong{font:800 16px var(--body);color:var(--text)}
+.v3tr-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--y-soft);color:var(--y-ink)}
+.v3tr-ico svg{width:22px;height:22px}
+.v3tr-row{display:flex;align-items:center;gap:12px}
+.v3tr-row>div{flex:1;min-width:0}
+.v3tr-row small{display:block;font-size:11.5px;color:var(--muted)}
+.v3tr-row b{display:block;font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35}
+.v3tr-ri{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--fill2);color:var(--muted)}
+.v3tr-ri svg{width:17px;height:17px}
+.v3tr-go{flex:none;padding:7px 12px;border-radius:99px;background:var(--y-soft);color:var(--y-ink);font:700 12.5px var(--body);text-decoration:none}
+.v3tr-pay{padding:8px 10px;border-radius:12px;background:var(--fill);font-size:12.5px;font-weight:600;color:var(--muted);text-align:center}
+.v3tr-mgr{display:flex;align-items:center;gap:12px}
+.v3tr-mgr>div{flex:1;min-width:0}
+.v3tr-mgr b{display:block;font-size:14.5px;color:var(--text)}.v3tr-mgr small{font-size:12px;color:var(--muted)}
+.v3tr-av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--y);color:#07080a;font:800 14px var(--body)}
+.v3tr-btn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--fill2);border:1px solid var(--line2);color:var(--text)}
+.v3tr-btn.wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.35);color:#25d366}
+.v3tr-btn svg{width:19px;height:19px}
+.v3tr-all summary,.v3tr-quiz summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:700 14px var(--body);color:var(--text)}
+.v3tr-all summary::-webkit-details-marker,.v3tr-quiz summary::-webkit-details-marker{display:none}
+.v3tr-all summary::after,.v3tr-quiz summary::after{content:"›";font-size:22px;line-height:1;color:var(--muted);transition:transform .2s}
+.v3tr-all[open] summary::after,.v3tr-quiz[open] summary::after{transform:rotate(90deg)}
+.v3tr-log{list-style:none;margin:12px 0 2px;padding:0;display:grid;gap:12px}
+.v3tr-log li{display:flex;gap:12px;align-items:flex-start;position:relative}
+.v3tr-log li i{flex:none;width:12px;height:12px;margin-top:4px;border-radius:50%;border:2px solid var(--line2);background:var(--bg)}
+.v3tr-log li.done i{background:var(--y);border-color:var(--y)}
+.v3tr-log li.now i{border-color:var(--y);box-shadow:0 0 0 4px rgba(255,213,27,.18)}
+.v3tr-log li:not(:last-child)::before{content:"";position:absolute;left:5px;top:18px;bottom:-12px;width:2px;background:var(--line)}
+.v3tr-log b{display:block;font-size:13.5px;color:var(--text)}.v3tr-log small{font-size:12px;color:var(--muted)}
+.v3tr-log li:not(.done):not(.now) b{color:var(--muted)}
+.v3tr-quiz .v3q{margin:12px 0 0;padding:0;border:0;background:none}
+.v3tr-quiz .v3q-h{display:none}
+.v3tr .v3t-note{margin:2px 4px 0;font-size:11.5px;line-height:1.5;color:var(--muted);text-align:center}
+@media(max-width:360px){.v3tr-ring{width:100px;height:100px}.v3tr-big{font-size:28px}.v3tr-head{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.v3tr *{animation:none!important}}
+.v3tr .v3m-tag{display:none}
+.v3tr .v3t-x:focus-visible,.v3tr-id:focus-visible,.v3tr-btn:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.v3tr .v3t-x:focus:not(:focus-visible){outline:none}
+.v3tr:focus{outline:none}
 
 </style>
 </head><body>
@@ -7373,56 +7476,94 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
     clearInterval(trkTimer); clearInterval(trkSync);
     var t = trk; setTimeout(function(){ t.remove(); }, 320); trk = null;
   }
+  /* ---------------- v3.97 tracking page: status hero with a ring, 5-step bar, map, booking card, manager, quiz ---------------- */
+  var ST_IC = [
+    SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+    SV('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+    SV('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
+    SV('<path d="M12 3.5s5.5 6.2 5.5 10a5.5 5.5 0 0 1-11 0c0-3.8 5.5-10 5.5-10z"/>'),
+    SV('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>')
+  ];
+  var IC_PHONE = SV('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
+  var IC_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Z"/></svg>';
+  var IC_PIN = SV('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
+  var IC_CLOCK = SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
+  var IC_COPY = SV('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>');
+  var RING = 2 * Math.PI * 52;
   function paintTrack(){
     if (!trk || !trkData) return;
     var b = trkData, now = Date.now(), st = stagesOf(b, now), door = st.door;
     var cx = /cancel/i.test(b.status || '');
     var veh = String(b.vehicleType || '').toLowerCase() === 'bike' ? 'bike' : 'car';
     var m = trk.querySelector('.v3m'); m.dataset.s = cx ? 'x' : String(st.cur);
-    /* where the moving marker is: before the last 30 minutes it waits at the start, then moves with the clock */
     var p = cx ? 0 : st.cur >= 3 ? 1 : st.cur === 2 ? Math.min(1, Math.max(0, 1 - st.left / (30 * 60000))) : 0;
     moveOnRoute(trk, p);
-    var t, sub = dayText(b) + ', ' + b.time, etaK, etaV, mins = Math.max(1, Math.ceil(st.left / 60000));
-    if (cx){ t = 'Booking cancelled'; sub = b.cancelReason ? 'Reason: ' + b.cancelReason : sub; etaK = 'Status'; etaV = 'Cancelled'; }
-    else if (st.done){ t = 'Your ' + veh + ' is ready'; sub = 'Thank you for choosing MyPod'; etaK = 'Status'; etaV = 'Ready'; }
-    else if (st.cur === 3){ t = 'Your ' + veh + ' is getting foamed and rinsed'; sub = b.serviceName; etaK = 'Status'; etaV = 'Washing'; }
-    else if (st.cur === 2){ t = door ? 'Our crew is on the way' : 'Time to head to the studio'; etaK = door ? 'Arriving in' : 'Slot in'; etaV = st.left > 0 ? mins + (mins === 1 ? ' min' : ' mins') : 'Now'; }
-    else { t = st.cur === 1 ? 'Your slot is coming up' : 'Your slot is booked'; etaK = 'Starts in'; etaV = left(st.left) || 'Now'; }
-    trk.querySelector('.v3m-st b').textContent = t; trk.querySelector('.v3m-st small').textContent = sub;
-    trk.querySelector('.v3m-eta small').textContent = etaK; trk.querySelector('.v3m-eta b').textContent = etaV;
-    trk.querySelector('.v3m-eta').className = 'v3m-eta' + (cx ? ' x' : st.done ? ' ok' : st.cur === 3 ? ' live' : '');
+    var mins = Math.max(1, Math.ceil(st.left / 60000)), kicker, big, unit = '', head, sub = dayText(b) + ', ' + b.time, ring;
+    if (cx){ kicker = 'Booking'; big = '✕'; head = 'Booking cancelled'; sub = b.cancelReason ? 'Reason: ' + b.cancelReason : sub; ring = 0; }
+    else if (st.done){ kicker = 'All done'; big = '✓'; head = 'Your ' + veh + ' is ready'; sub = 'Thank you for choosing MyPod'; ring = 1; }
+    else if (st.cur === 3){ kicker = 'Washing'; big = ''; head = 'Your ' + veh + ' is getting foamed and rinsed'; sub = b.serviceName + ' · started ' + b.time; ring = .7; }
+    else if (st.cur === 2){ kicker = door ? 'Arriving in' : 'Slot in'; big = st.left > 0 ? String(mins) : 'Now'; unit = st.left > 0 ? (mins === 1 ? 'min' : 'mins') : ''; head = door ? 'Our crew is on the way' : 'Time to head to the studio'; ring = p; }
+    else { kicker = 'Starts in'; var lf = left(st.left) || 'Now', mm = /^(\d+)\s*(min)$/.exec(lf); big = mm ? mm[1] : lf.replace(/\s.*$/, ''); unit = mm ? 'mins' : lf.indexOf(' ') > 0 ? lf.slice(lf.indexOf(' ') + 1) : ''; head = st.cur === 1 ? 'Your slot is coming up' : 'Your slot is booked'; ring = st.cur === 1 ? .25 : .08; }
+    var hero = trk.querySelector('.v3tr-hero');
+    hero.className = 'v3tr-hero' + (cx ? ' x' : st.done ? ' ok' : st.cur === 3 ? ' live' : st.cur === 2 ? ' go' : '');
+    hero.querySelector('.v3tr-k').textContent = kicker;
+    hero.querySelector('.v3tr-big').innerHTML = big ? esc(big) + (unit ? '<small>' + esc(unit) + '</small>' : '') : '<span class="v3tr-drops" aria-hidden="true"><i></i><i></i><i></i></span>';
+    hero.querySelector('.v3tr-head').textContent = head;
+    hero.querySelector('.v3tr-sub').textContent = sub;
+    hero.querySelector('.v3tr-arc').style.strokeDashoffset = String(RING * (1 - ring));
     var chip = trk.querySelector('.v3t-chip');
     chip.textContent = cx ? 'Cancelled' : st.done ? 'Ready' : st.cur === 3 ? 'In progress' : st.cur === 2 ? 'On the way' : 'Upcoming';
     chip.className = 'v3t-chip' + (cx ? ' x' : st.done ? ' ok' : st.cur >= 2 ? ' live' : '');
-    var ol = trk.querySelector('.v3t-steps');
-    ol.hidden = cx;
-    ol.style.setProperty('--p', (st.done ? 4 : st.cur) / 4);
-    ol.innerHTML = st.list.map(function(x, i){
+    /* the 5-step bar */
+    var bar = trk.querySelector('.v3tr-steps'); bar.hidden = cx;
+    bar.style.setProperty('--p', ((st.done ? 4 : st.cur) / 4).toFixed(3));
+    bar.innerHTML = st.list.map(function(x, i){
       var c = x.done ? 'done' : i === st.cur ? 'now' : '';
-      return '<li class="' + c + '"><i>' + (c === 'done' ? '' : i + 1) + '</i><div><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div></li>';
+      return '<li class="' + c + '"><i>' + ST_IC[i] + '</i><span>' + esc(['Confirmed', 'Reminder', door ? 'On the way' : 'Head out', 'Washing', 'Ready'][i]) + '</span></li>';
+    }).join('');
+    var now1 = st.list[Math.min(st.cur, 4)];
+    trk.querySelector('.v3tr-now').innerHTML = cx ? '' : '<b>' + esc(now1.t) + '</b><small>' + esc(now1.s) + '</small>';
+    trk.querySelector('.v3tr-log').innerHTML = st.list.map(function(x, i){
+      var c = x.done ? 'done' : i === st.cur ? 'now' : '';
+      return '<li class="' + c + '"><i></i><div><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div></li>';
     }).join('');
     clearInterval(trkTimer); trkTimer = setInterval(paintTrack, !cx && st.cur === 2 ? 5000 : 15000);
   }
   function openTrack(b){
     if (!b || !b.bookingId) return;
     closeTrack(); trkData = Object.assign({}, b);
-    trk = document.createElement('div'); trk.className = 'v3t'; trk.setAttribute('role', 'dialog'); trk.setAttribute('aria-modal', 'true'); trk.setAttribute('aria-label', 'Live tracking');
-    var door = b.serviceMode !== 'Drive-through';
+    trk = document.createElement('div'); trk.className = 'v3t v3tr'; trk.setAttribute('role', 'dialog'); trk.setAttribute('aria-modal', 'true'); trk.setAttribute('aria-label', 'Live tracking');
+    var door = b.serviceMode !== 'Drive-through', bike = /bike/i.test(b.vehicleType || '');
+    var where = door ? (b.address || 'Your doorstep') : 'MyPod Detailing Studio, ' + STUDIO;
+    var pay = String(b.paymentMethod || '');
     trk.innerHTML = '<div class="v3t-in">' +
-      '<header class="v3t-h"><button type="button" class="v3t-x" aria-label="Close tracking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-      '<div><b>Live tracking</b><small>' + esc(b.serviceName) + ' · ' + esc(b.bookingId) + '</small></div><span class="v3t-chip">Upcoming</span></header>' +
-      '<section class="v3m-card">' + mapHtml(b, door) + '</section>' +
-      '<ol class="v3t-steps"></ol>' +
-      '<div class="v3q"></div>' +
-      '<div class="v3t-det"><dl><dt>When</dt><dd>' + esc(dayText(b) + ', ' + b.time) + '</dd><dt>Where</dt><dd>' + esc(door ? (b.address || 'Your doorstep') : 'Drive-through at MyPod Detailing Studio, ' + STUDIO) + '</dd><dt>Amount</dt><dd>' + (b.price == null ? 'Final quote by MyPod' : rupee(b.price)) + '</dd></dl>' +
-      '<div class="v3t-mgr"><span>C</span><div><b>' + MGR.name + '</b><small>Service manager · ' + MGR.show + '</small></div><a href="tel:' + MGR.tel + '">Call</a><a href="https://wa.me/' + MGR.wa + '?text=' + encodeURIComponent('Hi Chanchal, about my MyPod booking ' + b.bookingId) + '" target="_blank" rel="noopener">WhatsApp</a></div>' +
-      (door ? '' : '<a class="v3t-map" href="' + STUDIO_MAP + '" target="_blank" rel="noopener">Get directions to the studio</a>') +
-      '</div><p class="v3t-note">For the crew’s exact location, call the service manager.</p></div>';
+      '<div class="v3tr-top"><button type="button" class="v3t-x" aria-label="Close tracking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="v3tr-tt"><b>Track your wash</b><button type="button" class="v3tr-id" aria-label="Copy booking ID">' + esc(b.bookingId) + IC_COPY + '</button></div><span class="v3t-chip">Upcoming</span></div>' +
+      '<section class="v3tr-hero"><div class="v3tr-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="v3tr-tr" cx="60" cy="60" r="52"/><circle class="v3tr-arc" cx="60" cy="60" r="52" stroke-dasharray="' + RING.toFixed(1) + '" stroke-dashoffset="' + RING.toFixed(1) + '"/></svg>' +
+        '<div class="v3tr-rc"><small class="v3tr-k"></small><b class="v3tr-big"></b></div></div>' +
+        '<div class="v3tr-ht"><h2 class="v3tr-head"></h2><p class="v3tr-sub"></p></div>' +
+        '<ol class="v3tr-steps"></ol><div class="v3tr-now"></div></section>' +
+      '<section class="v3m-card v3tr-map">' + mapHtml(b, door) + '</section>' +
+      '<section class="v3tr-card v3tr-bk">' +
+        '<div class="v3tr-svc"><span class="v3tr-ico">' + (bike ? IC_BIKE : IC_CAR) + '</span><div><b>' + esc(b.serviceName) + '</b><small>' + esc((b.vehicleType || 'Car') + (b.vehicleSize ? ' · ' + b.vehicleSize : '') + ' · ' + (door ? 'Doorstep' : 'Drive-through')) + '</small></div><strong>' + (b.price == null ? 'Quote' : rupee(b.price)) + '</strong></div>' +
+        '<div class="v3tr-row"><span class="v3tr-ri">' + IC_CLOCK + '</span><div><small>When</small><b>' + esc(dayText(b) + ', ' + b.time) + '</b></div></div>' +
+        '<div class="v3tr-row"><span class="v3tr-ri">' + IC_PIN + '</span><div><small>' + (door ? 'Doorstep address' : 'Studio') + '</small><b>' + esc(where) + '</b></div>' + (door ? '' : '<a class="v3tr-go" href="' + STUDIO_MAP + '" target="_blank" rel="noopener">Directions</a>') + '</div>' +
+        (pay ? '<div class="v3tr-pay">' + esc(/upi/i.test(pay) ? 'Paid by UPI' : 'Pay after the service') + (b.price != null ? ' · ' + rupee(b.price) : '') + '</div>' : '') +
+      '</section>' +
+      '<section class="v3tr-card v3tr-mgr"><span class="v3tr-av">CH</span><div><b>' + MGR.name + '</b><small>Your service manager</small></div>' +
+        '<a class="v3tr-btn" href="tel:' + MGR.tel + '" aria-label="Call ' + MGR.name + '">' + IC_PHONE + '</a>' +
+        '<a class="v3tr-btn wa" href="https://wa.me/' + MGR.wa + '?text=' + encodeURIComponent('Hi Chanchal, about my MyPod booking ' + b.bookingId) + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + MGR.name + '">' + IC_WA + '</a></section>' +
+      '<details class="v3tr-card v3tr-all"><summary>All updates</summary><ol class="v3tr-log"></ol></details>' +
+      '<details class="v3tr-card v3tr-quiz"><summary>Play the car quiz while you wait</summary><div class="v3q"></div></details>' +
+      '<p class="v3t-note">The map is illustrative. Progress follows your slot time and our team’s updates. For the crew’s exact location, call your service manager.</p></div>';
     document.body.appendChild(trk); document.body.classList.add('v3-lock');
     requestAnimationFrame(function(){ trk.classList.add('in'); });
     trk.querySelector('.v3t-x').addEventListener('click', closeTrack);
     trk.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeTrack(); });
-    trk.querySelector('.v3t-x').focus();
+    trk.querySelector('.v3tr-id').addEventListener('click', function(){
+      var id = b.bookingId; try { navigator.clipboard.writeText(id).then(function(){ if (typeof toast === 'function') toast('Booking ID copied'); }); } catch(_){}
+    });
+    trk.tabIndex = -1; try { trk.focus({ preventScroll:true }); } catch(_){}
     quizCard(trk); paintTrack();
     trkSync = setInterval(function(){ try { if (typeof livePill !== 'undefined' && livePill.sync) livePill.sync(); } catch(_){} }, 60000);
     try { if (typeof livePill !== 'undefined' && livePill.sync) livePill.sync(); } catch(_){}
@@ -10217,7 +10358,7 @@ window.v3OtpSkin = function(inp, opts){
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261206025330";
+  window.MYPOD_BUILD = "20261206030917";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
