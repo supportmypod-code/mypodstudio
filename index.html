@@ -4313,6 +4313,40 @@ html.hero-off .v3hb-host .v3-tiles{opacity:1}
 @media(min-width:900px){.v3sg-c.big .v3sg-art{width:34%!important;max-width:170px!important}.v3sg-c:not(.big) .v3sg-art{max-width:70px!important}}
 @media(min-width:900px){#showcase .ws-stage,#showcase .dw-promo{max-width:880px;margin-left:auto;margin-right:auto}#showcase .sec-head{text-align:left}}
 
+/* ---------- v3.88 Live dispatch card (replaces the hero status pill) ---------- */
+.v3eta{display:flex;align-items:center;gap:12px;width:min(100%,420px);margin:0 0 4px;padding:8px 8px 8px 8px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(120deg,rgba(10,11,14,.72),rgba(10,11,14,.45));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 14px 30px -18px rgba(0,0,0,.8);transition:transform .15s}
+.v3eta[hidden]{display:none}
+.v3eta:active{transform:scale(.98)}
+.v3eta:focus-visible{outline:2px solid #ffd51b;outline-offset:3px}
+.v3eta-ring{position:relative;flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:#111;line-height:1}
+.v3eta-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.v3eta-ring .t{fill:none;stroke:rgba(255,255,255,.12);stroke-width:3.5}
+.v3eta-ring .s{fill:none;stroke:#ffd51b;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 4px rgba(255,213,27,.7))}
+.v3eta.live .v3eta-ring .s{animation:v3etaSweep 4s cubic-bezier(.4,0,.2,1) infinite}
+.v3eta-ring b{position:relative;font:900 17px/1 var(--disp,var(--body,inherit));color:#ffd51b;letter-spacing:-.02em;margin-top:2px}
+.v3eta-ring small{position:absolute;bottom:9px;font:800 7.5px/1 var(--body,inherit);letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.v3eta-clk{display:none;position:relative}
+.v3eta-clk svg{width:22px;height:22px;fill:none;stroke:#ffd51b;stroke-width:2;stroke-linecap:round;position:static;transform:none}
+.v3eta:not(.live) .v3eta-ring b,.v3eta:not(.live) .v3eta-ring small{display:none}
+.v3eta:not(.live) .v3eta-clk{display:block}
+.v3eta:not(.live) .v3eta-ring .s{stroke-dashoffset:70}
+.v3eta-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.v3eta-tx b{font:800 15px/1.15 var(--body,inherit);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3eta-tx small{font:600 11.5px/1.2 var(--body,inherit);color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3eta-road{position:relative;display:block;height:14px;margin-right:18px}
+.v3eta-road::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed rgba(255,255,255,.28)}
+.v3eta:not(.live) .v3eta-road{display:none}
+.v3eta-van{position:absolute;left:0;top:0;width:26px;height:14px;animation:v3etaDrive 4s cubic-bezier(.4,0,.2,1) infinite}
+.v3eta-van svg{width:100%;height:100%;display:block}
+.v3eta-home{position:absolute;right:-18px;top:-1px;width:15px;height:15px;border-radius:4px;animation:v3etaPing 4s ease-out infinite}
+.v3eta-home svg{width:100%;height:100%;display:block}
+.v3eta-go{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 13px;border-radius:16px;background:#ffd51b;color:#111;font:800 13.5px/1 var(--body,inherit);white-space:nowrap}
+@keyframes v3etaSweep{0%{stroke-dashoffset:100}80%,100%{stroke-dashoffset:0}}
+@keyframes v3etaDrive{0%{left:0;opacity:0}8%{opacity:1}80%{left:calc(100% - 26px);opacity:1}92%,100%{left:calc(100% - 26px);opacity:0}}
+@keyframes v3etaPing{0%,72%{box-shadow:0 0 0 0 rgba(52,210,122,0)}80%{box-shadow:0 0 0 0 rgba(52,210,122,.8)}100%{box-shadow:0 0 0 10px rgba(52,210,122,0)}}
+html.hero-light .v3eta{background:linear-gradient(120deg,rgba(10,11,14,.86),rgba(10,11,14,.7))}
+@media(prefers-reduced-motion:reduce){.v3eta *{animation:none!important}.v3eta.live .v3eta-ring .s{stroke-dashoffset:0}.v3eta-van{left:calc(100% - 26px)}}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -9917,7 +9951,7 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261205160941";
+  window.MYPOD_BUILD = "20261205163140";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -11064,13 +11098,36 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
     var nbd = window.nbDay;
     window.nbDay = function(s){ return s && s.now ? 'today (on demand, book Now)' : nbd.apply(this, arguments); };
   }
-  if (typeof window.loadNextSlot === 'function') {
+  /* v3.88 the hero status pill becomes a live "dispatch" card: a sweeping 40-min ring, the crew van driving to a
+     house on a little road, and a Book button. When Now is closed it shows the next Later slot instead. */
+  var stat = document.querySelector('#home .status'), ns = document.getElementById('nextSlot');
+  if (stat && ns && typeof window.loadNextSlot === 'function') {
     var lns = window.loadNextSlot;
+    var eta = document.createElement('button');
+    eta.type = 'button'; eta.className = 'v3eta'; eta.hidden = true;
+    eta.innerHTML = '<span class="v3eta-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="t"/><circle cx="22" cy="22" r="19" class="s" pathLength="100"/></svg><b id="v3etaN">40</b><small>MIN</small><i class="v3eta-clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i></span>' +
+      '<span class="v3eta-tx"><b id="v3etaH">Doorstep wash in 40 min</b><span class="v3eta-road" aria-hidden="true"><i class="v3eta-van"><svg viewBox="0 0 30 16"><path d="M2 12V5.5C2 4.7 2.7 4 3.5 4H18l5 4h3.5c.8 0 1.5.7 1.5 1.5V12z" fill="#ffd51b" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M18.5 5l3.6 3H18.5z" fill="#9fd4ff"/><circle cx="8" cy="12.5" r="2.4" fill="#111"/><circle cx="22" cy="12.5" r="2.4" fill="#111"/></svg></i><i class="v3eta-home"><svg viewBox="0 0 16 16"><path d="M2 8l6-5 6 5v6H2z" fill="#fff"/><rect x="6.5" y="9.5" width="3" height="4.5" fill="#1fae5b"/></svg></i></span>' +
+      '<small id="v3etaS">Crew on standby near you</small></span><span class="v3eta-go" id="v3etaG">Book</span>';
+    stat.parentNode.insertBefore(eta, stat.nextSibling);
+    eta.addEventListener('click', function(){
+      try { haptic('select'); } catch(_){}
+      var door = document.querySelector('#booking input[name="serviceMode"][value="Doorstep"]');
+      try { pick('Basic Wash', 'Car'); } catch(_){}
+      setTimeout(function(){ if (door && !door.checked) { var o = door.closest('.opt'); if (o) o.click(); else door.click(); } }, 300);
+    });
+    var paint = function(now, r){
+      eta.classList.toggle('live', now); eta.hidden = false; stat.hidden = true; stat.style.display = 'none';
+      document.getElementById('v3etaN').textContent = now ? String(r.minutes || 40) : '';
+      document.getElementById('v3etaH').textContent = now ? 'Wash at your door' : (ns.textContent || 'Booking open').replace(/^Next open slot · /, 'Next slot · ');
+      document.getElementById('v3etaS').textContent = now ? 'Crew on standby nearby' : r && r.reason && /opens at|closed for today/i.test(r.reason) ? '40-min washes from ' + (r.opensAt || '8:20 AM') : 'Pick a time that suits you';
+      document.getElementById('v3etaG').textContent = now ? 'Book Now' : 'Book';
+      eta.setAttribute('aria-label', (now ? 'Within ' + (r.minutes || 40) + ' minutes: ' : '') + document.getElementById('v3etaH').textContent + '. ' + document.getElementById('v3etaS').textContent);
+    };
     window.loadNextSlot = async function(){
-      var el = document.getElementById('nextSlot');
       var r = await ask('Doorstep');
-      if (el && r && r.available) { el.textContent = 'Doorstep wash within ' + (r.minutes || 40) + ' min · book Now'; return; }
-      return lns.apply(this, arguments);
+      if (r && r.available) { paint(true, r); return; }
+      await lns.apply(this, arguments);
+      paint(false, r);
     };
     window.loadNextSlot();                                   /* it already ran once at load with the Later times */
   }
