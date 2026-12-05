@@ -914,6 +914,8 @@ html[data-theme="light"] .tn-alert .tn-ic,html[data-theme="light"] .tn-alert .tn
 .co-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
 .co-hex{font-size:12.5px;font-variant-numeric:tabular-nums}
 .co-save{height:50px}
+.co-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.co-prev.co-none{background:repeating-linear-gradient(45deg,#2a2b30 0 6px,#1d1e22 6px 12px)!important;color:#9a9ca3!important}
 
 /* v2.45 banner promo codes */
 .pr-box{margin-bottom:14px;padding:16px}
@@ -2703,7 +2705,7 @@ function vMore2(){
     '<div class="mgrid">'+
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
       moreTile("services","svopen","Services","Prices, details, on or off")+
-      (can("services") ? moreTile("colors","coopen","Website colours","Sale banner, offer cards and rush hour") : "")+
+      (can("services") ? moreTile("colors","coopen","Website colours","Header backdrop, sale banner, offer cards and rush hour") : "")+
       moreTile("quotes","qtopenTab","PPF quotes", (S.qt && S.qt.list) ? (qtNewCount() ? qtNewCount()+" new to answer" : "Quote, then book") : "Quote, then book")+
       moreTile("announce","tab","Announcement","Sale banner or closed notice"," data-t=\"announce\"")+
       moreTile("coupons","tab","Coupons","Flyer codes and how they are used"," data-t=\"coupons\"")+
@@ -3415,6 +3417,7 @@ function demoLeads(action, p){
 
 /* ============ v2.44 Website colours: sale banner, offer cards, rush hour (More > Website colours) ============ */
 const CO_PARTS = [
+  ["hero", "Header backdrop", "The coloured area behind the top of the homepage: menu bar, headline and sale banner", "MYPOD"],
   ["banner", "Sale banner", "The announcement banner at the top of the website", "SALE LIVE NOW"],
   ["offer", "Offer cards", "Deals for you cards and the “Up to % off” tags", "UP TO 20% OFF"],
   ["rush", "Rush hour", "Rush hour deals, slot tags and the countdown", "RUSH HOUR"]
@@ -3427,7 +3430,7 @@ function coInk(h){
 }
 async function coOpen(){
   S.co = { c:null, err:null, dirty:false }; coPaint();
-  try { const r = await api("adminColors", {}); S.co.c = Object.assign({ banner:"", offer:"", rush:"" }, r.colors || {}); }
+  try { const r = await api("adminColors", {}); S.co.c = Object.assign({ hero:"", banner:"", offer:"", rush:"" }, r.colors || {}); }
   catch(err){ S.co.err = err.message; }
   coPaint();
 }
@@ -3437,12 +3440,14 @@ function coPaint(){
   if (!c) h += '<p class="muted">' + esc(C.err || "Loading…") + '</p>';
   else {
     CO_PARTS.forEach(p => {
-      const v = c[p[0]], ink = coInk(v);
+      const raw = c[p[0]], off = raw === "none", v = off ? "" : raw, ink = coInk(v);
       h += '<div class="card co-c" data-k="' + p[0] + '"><div class="co-top"><span><b>' + esc(p[1]) + '</b><small class="muted">' + esc(p[2]) + '</small></span>' +
-        '<span class="co-prev" style="' + (v ? 'background:' + v + ';color:' + ink : '') + '">' + esc(p[3]) + '</span></div>' +
+        '<span class="co-prev' + (off ? ' co-none' : '') + '" style="' + (v ? 'background:' + v + ';color:' + ink : p[0] === "hero" && !off ? 'background:#2445c8;color:#fff' : '') + '">' + esc(off ? "OFF" : p[3]) + '</span></div>' +
         '<div class="co-sw">' + CO_PRESETS.map(x => '<button type="button" class="co-dot' + (x === v ? ' on' : '') + '" style="background:' + x + '" data-act="copick" data-v="' + x + '" aria-label="' + x + '"></button>').join("") +
         '<label class="co-own" title="Your own colour"><input type="color" value="' + (v || "#ffd51b") + '" data-co-in aria-label="Your own colour for ' + esc(p[1]) + '"><span>+</span></label></div>' +
-        '<div class="co-foot"><span class="muted co-hex">' + (v ? v.toUpperCase() : 'Default colour') + '</span>' + (v ? '<button type="button" class="btn sm ghost" data-act="codef">Use default</button>' : '') + '</div></div>';
+        '<div class="co-foot"><span class="muted co-hex">' + (off ? 'No backdrop' : v ? v.toUpperCase() : 'Default colour') + '</span><span class="co-btns">' +
+        (p[0] === "hero" && !off ? '<button type="button" class="btn sm ghost" data-act="cooff">No backdrop</button>' : '') +
+        (v || off ? '<button type="button" class="btn sm ghost" data-act="codef">Use default</button>' : '') + '</span></div></div>';
     });
     h += '<button type="button" class="btn pri co-save" data-act="cosave"' + (C.dirty ? '' : ' disabled') + '>Save colours</button>';
   }
@@ -3454,6 +3459,7 @@ async function coAct(t, a){
   const card = t.closest && t.closest(".co-c");
   if (a === "copick") { coSet(card, t.dataset.v); return true; }
   if (a === "codef") { coSet(card, ""); return true; }
+  if (a === "cooff") { coSet(card, "none"); return true; }
   if (a === "cosave") {
     t.disabled = true; t.textContent = "Saving…";
     try { const r = await api("adminColorsSave", { colors:S.co.c }); S.co.c = r.colors; S.co.dirty = false; coPaint(); toast("Colours saved. The website shows them on the next visit."); }
@@ -3465,7 +3471,7 @@ async function coAct(t, a){
 document.addEventListener("change", e => { if (e.target.matches && e.target.matches("[data-co-in]")) coSet(e.target.closest(".co-c"), e.target.value.toLowerCase()); });
 function demoColors(action, p){
   if (action !== "adminColors" && action !== "adminColorsSave") return null;
-  S.demoCo = S.demoCo || { banner:"", offer:"", rush:"" };
+  S.demoCo = S.demoCo || { hero:"", banner:"", offer:"", rush:"" };
   if (action === "adminColorsSave") S.demoCo = Object.assign({}, p.colors);
   return { ok:true, colors:S.demoCo };
 }
@@ -3618,7 +3624,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
-  if(["coopen","copick","codef","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
+  if(["coopen","copick","codef","cooff","cosave"].indexOf(a)>=0){ coAct(t, a); return; }
   if(a.indexOf("sv")===0 && svAct(t, a)) return;
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
