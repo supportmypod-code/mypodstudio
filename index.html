@@ -4218,6 +4218,101 @@ html.hero-light #home .hero-copy>.status{color:#111;border-color:rgba(0,0,0,.25)
 .v3hb-host .v3-tiles{opacity:.35}
 html.hero-off .v3hb-host .v3-tiles{opacity:1}
 
+/* ---------- v3.85 Congrats strip and "Reward your servicing hero" tip ---------- */
+.v3-congrats{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(31,174,91,.18),rgba(31,174,91,.1));border:1px solid rgba(31,174,91,.35);font:700 15px/1.3 var(--body,inherit);color:var(--text,#fff)}
+.v3-congrats[hidden]{display:none}
+.v3-congrats svg{width:24px;height:24px;flex:none}
+.v3-congrats b{color:#34d27a;font-weight:800;font-variant-numeric:tabular-nums}
+.v3-cg-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:v3cgSh 3.6s ease-in-out 1s infinite}
+.v3-congrats.pop{animation:v3cgPop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes v3cgSh{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes v3cgPop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:none}}
+.v3tp{margin:12px 0;border-radius:18px;overflow:hidden;background:var(--panel2,#1b1c20);border:1px solid rgba(255,255,255,.08)}
+.v3tp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px;background:linear-gradient(100deg,rgba(255,213,27,.22),rgba(255,213,27,.05) 70%)}
+.v3tp-hd b{display:block;font:800 17px/1.2 var(--body,inherit);color:var(--text,#fff);letter-spacing:-.01em}
+.v3tp-hd small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--muted,#a3a5ab)}
+.v3tp-hero{flex:none;width:72px;height:72px;margin:-6px -4px -10px 0}
+.v3tp-h1,.v3tp-h2{animation:v3tpBeat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.v3tp-h2{animation-delay:.5s}
+.v3tp-sp{animation:v3tpScrub 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes v3tpBeat{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}}
+@keyframes v3tpScrub{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-4px) rotate(-8deg)}}
+.v3tp-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px}
+.v3tp-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:74px;min-width:0;padding:14px 2px 8px;border-radius:14px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text,#fff);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .15s,background .15s}
+.v3tp-c svg{width:24px;height:24px;fill:none;stroke:#ffd51b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.v3tp-c b{font:800 15px/1 var(--body,inherit)}
+.v3tp-c em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font:800 9px/1 var(--body,inherit);font-style:normal;letter-spacing:.04em;padding:4px 6px;border-radius:99px;background:#ff5a6e;color:#fff;white-space:nowrap}
+.v3tp-c.own span{font:700 13px/1.2 var(--body,inherit);text-align:center}
+.v3tp-c.own small{font-size:11px;color:var(--muted,#a3a5ab)}
+.v3tp-c.on{border-color:#ffd51b;background:rgba(255,213,27,.14)}
+.v3tp-c.on svg{stroke:#ffd51b;fill:rgba(255,213,27,.25)}
+.v3tp-c:active{transform:scale(.95)}
+.v3tp-c:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.v3tp-own{display:flex;align-items:center;gap:8px;padding:0 12px 12px}
+.v3tp-own span{font:800 18px var(--body,inherit);color:var(--text,#fff)}
+.v3tp-own .field{flex:1;min-width:0;height:44px}
+.v3tp-ty{margin:0;padding:0 14px 12px;font-size:13px;color:#34d27a}
+.v3tp-ty button{margin-left:6px;border:0;background:none;color:var(--muted,#a3a5ab);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media(max-width:380px){.v3tp-row{gap:6px;padding:10px}.v3tp-c b{font-size:13.5px}.v3tp-c svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.v3-cg-shine,.v3tp-h1,.v3tp-h2,.v3tp-sp,.v3-congrats.pop{animation:none}}
+
+/* ---------- v3.86 Compact pass: tighter sections, headings, cards and stats on every screen size ---------- */
+.sec{padding:52px 0!important}
+.sec h2{font-size:clamp(27px,6.6vw,46px)!important;line-height:1.06!important;letter-spacing:-.03em}
+.sec .lead{font-size:clamp(15.5px,1.5vw,17.5px)!important;line-height:1.55!important;margin-top:12px}
+#why h3{font-size:clamp(20px,2.6vw,30px)!important;line-height:1.1!important}
+#why p{font-size:15.5px;line-height:1.55}
+.faq summary{padding:16px 0!important;font-size:clamp(16.5px,1.9vw,21px)!important;gap:14px!important}
+.faq summary::after{width:36px!important;height:36px!important}
+.steps li{padding:18px 18px 16px!important}
+.steps li h3{font-size:18px!important}
+.steps li p{font-size:14.5px!important;line-height:1.5!important}
+#contact .wcard{padding:18px!important}
+#contact .wcard h3{font-size:clamp(20px,2.2vw,26px)!important}
+#contact .wcard p{font-size:14.5px!important;line-height:1.5!important}
+/* homepage service tiles */
+.v3sg-grid{gap:10px!important}
+.v3sg-c.big .v3sg-b{min-height:0!important}
+/* the four numbers under the hero: never cut off */
+.v3-facts span{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* service price cards */
+#services .scard h3{font-size:clamp(18px,1.8vw,22px)!important;min-height:0!important}
+#services .scard .pxbadge{font-size:26px!important}
+@media(max-width:600px){
+  .v3-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .v3-facts>div{padding:12px 10px!important;border-left:0!important;border-top:1px solid var(--line,rgba(255,255,255,.08))}
+  .v3-facts>div:nth-child(2n){border-left:1px solid var(--line,rgba(255,255,255,.08))!important}
+  .v3-facts span{font-size:12px!important;line-height:1.35!important}
+  .v3-facts b{font-size:24px!important}
+  .sec h2+.lead,.sec .lead{margin-top:10px}
+  #services .scard{padding:14px!important}
+  #services .scard .inc li{font-size:13px!important}
+}
+@media(min-width:900px){
+  .sec{padding:76px 0!important}
+  .v3-facts b{font-size:28px!important}
+  #services .scard{padding:24px 22px 22px!important}
+}
+/* v3.86 (cont.) hero tiles and section heads */
+.v3sg-b{aspect-ratio:auto!important;min-height:112px}
+.v3sg-c.big .v3sg-b{min-height:116px!important}
+.v3sg-art{max-width:70px}
+.v3sg-c.big .v3sg-art{max-width:112px!important}
+.sec-head{margin-bottom:26px!important}
+.roads .road{padding:18px 0!important}
+.roads .road p{font-size:15px;line-height:1.55}
+@media(min-width:900px){.v3sg-b{min-height:150px}.v3sg-c.big .v3sg-b{min-height:170px!important}.sec-head{margin-bottom:34px!important}}
+/* v3.86 (cont.) hero tiles: price chip carries the offer, arrow moves to the top corner */
+.v3sg-b{min-height:0!important}
+.v3sg-was{display:none!important}
+.v3sg-go{position:absolute!important;top:10px;right:10px;margin:0!important}
+.v3sg-c:not(.big) .v3sg-art{bottom:6px!important}
+@media(max-width:600px){.v3sg-c .v3sg-b{padding:11px 11px 12px!important}.v3sg-c:not(.big) .v3sg-b{min-height:104px!important}.v3sg-c.big .v3sg-b{min-height:112px!important}}
+.v3sg-t{padding-right:34px}
+.v3sg-c:not(.big) .v3sg-art{width:40%!important;max-width:60px!important}
+@media(min-width:900px){.v3sg-c.big .v3sg-art{width:34%!important;max-width:170px!important}.v3sg-c:not(.big) .v3sg-art{max-width:70px!important}}
+@media(min-width:900px){#showcase .ws-stage,#showcase .dw-promo{max-width:880px;margin-left:auto;margin-right:auto}#showcase .sec-head{text-align:left}}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -6463,7 +6558,8 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       if (d && slot){ var q = d.split('-'); when = new Date(+q[0], q[1] - 1, +q[2]).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'}) + ' at ' + slot; }
       var where = door ? 'Doorstep at ' + (state.loc && state.loc.ok ? state.loc.short : 'your location') : 'Drive-through at MyPod studio';
       var fee = typeof cashFee === 'function' ? cashFee() : 0;   // v3.65: doorstep cash handling fee
-      var total = p == null ? null : Math.max(0, p - cpn) + extraTotal + fee;
+      var tip = p == null ? 0 : (state.tip || 0);   // v3.85: tip for the crew
+      var total = p == null ? null : Math.max(0, p - cpn) + extraTotal + fee + tip;
       var save = (mrp ? mrp - p : 0) + cpn;
       var h = '';
       h += '<div class="v3-bill-when"><i>' + ICON.clock + '</i><div><b>' + esc(when) + '</b><small>' + esc(where) + '</small></div></div>';
@@ -6472,6 +6568,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
            (p == null ? '<em>Pick a size</em>' : (mrp ? '<s>' + inr(mrp) + '</s>' : '') + '<b>' + inr(p) + '</b>') + '</span></div>';
       extras.forEach(function(x){ h += '<div class="v3-bill-item addon"><i>' + ICON.plus + '</i><div><b>' + esc(x.name) + '</b><small>Add-on</small></div><span><b>' + inr(x.price) + '</b></span></div>'; });
       h += '</div>';
+      if (p != null && window.v3Tip) h += v3Tip.html(door);   /* v3.85 Reward your servicing hero */
       h += '<div class="v3-bill-det"><h4>Bill details</h4>';
       var row = function(a, b, cls){ h += '<div class="v3-row ' + (cls || '') + '"><span>' + a + '</span><span>' + b + '</span></div>'; };
       if (p == null) row('Package', 'Pick your vehicle size');
@@ -6482,6 +6579,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
         if (extras.length) row('Add-ons (' + extras.length + ')', inr(extraTotal));
         row(door ? 'Doorstep visit' : 'Studio drive-through', '<b class="free">Free</b>');
         if (fee) row('Cash handling fee <small class="v3-fee-n">doorstep, pay after service</small>', inr(fee));
+        if (tip) row('Tip for your crew <small class="v3-fee-n">100% goes to them</small>', inr(tip));
       }
       h += '<div class="v3-row total"><span>To pay</span><span>' + (total == null ? '&mdash;' : inr(total)) + '</span></div>';
       if (save > 0) h += '<div class="v3-save-bar">You save ' + inr(save) + ' on this booking</div>';
@@ -6501,6 +6599,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
       }
       h += '</div>';
       box.innerHTML = h; box.classList.add('v3-bill');
+      if (window.v3Tip) v3Tip.congrats(save);   /* v3.85 "Congrats! You're saving" strip */
       box.querySelectorAll('[data-pc]').forEach(function(btn){ btn.addEventListener('click', function(){ promoAction(btn.dataset.pc); }); });
       var pin = document.getElementById('v3Promo');
       if (pin){ pin.addEventListener('input', function(){ state.v3PromoDraft = pin.value; }); pin.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); promoAction('typed'); } }); }
@@ -8176,7 +8275,7 @@ document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("c
 (function(){
   var stage=document.getElementById('wsStage');if(!stage)return;
   var sec=stage.closest('section'),wrap=document.createElement('div');
-  wrap.innerHTML="<div class=\"dw-promo\"><svg class=\"dw-toy\" viewBox=\"0 0 130 92\" aria-hidden=\"true\"><ellipse cx=\"66\" cy=\"84\" rx=\"56\" ry=\"5\" fill=\"#000\" opacity=\".3\"/><path d=\"M10 70v-9c0-4 3-7 7-8l15-4 13-13c3-3 7-5 12-5h16c5 0 9 2 12 5l12 13 11 3c4 1 7 5 7 9v9z\" fill=\"#ffd51b\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M42 48l9-9c2-2 4-3 7-3h7v12zM73 36h3c3 0 5 1 7 3l9 9H73z\" fill=\"#9fd4ff\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"28\" cy=\"58\" r=\"4\" fill=\"#7a5a32\"/><circle cx=\"60\" cy=\"62\" r=\"5\" fill=\"#7a5a32\"/><circle cx=\"88\" cy=\"56\" r=\"3.5\" fill=\"#7a5a32\"/></svg>\n<div class=\"dw-pt\"><span class=\"dw-tag\">New \u00b7 Drive and Wash</span><h3>Drive it dirty. We make it shine.</h3><p>A 2-minute 3D game on a map of Newtown. Pick your car, drive past Eco Park and Biswa Bangla Gate, then get it washed at our studio, or by our doorstep van at home or office.</p></div>\n<button type=\"button\" class=\"dw-go\" data-dw-open>Play now</button></div>";stage.parentNode.insertBefore(wrap.firstChild,stage.nextSibling);
+  wrap.innerHTML="<div class=\"dw-promo\"><svg class=\"dw-toy\" viewBox=\"0 0 130 92\" aria-hidden=\"true\"><ellipse cx=\"66\" cy=\"84\" rx=\"56\" ry=\"5\" fill=\"#000\" opacity=\".3\"/><path d=\"M10 70v-9c0-4 3-7 7-8l15-4 13-13c3-3 7-5 12-5h16c5 0 9 2 12 5l12 13 11 3c4 1 7 5 7 9v9z\" fill=\"#ffd51b\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M42 48l9-9c2-2 4-3 7-3h7v12zM73 36h3c3 0 5 1 7 3l9 9H73z\" fill=\"#9fd4ff\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"72\" r=\"11\" fill=\"#2a2b30\" stroke=\"#111\" stroke-width=\"2.4\"/><circle cx=\"28\" cy=\"58\" r=\"4\" fill=\"#7a5a32\"/><circle cx=\"60\" cy=\"62\" r=\"5\" fill=\"#7a5a32\"/><circle cx=\"88\" cy=\"56\" r=\"3.5\" fill=\"#7a5a32\"/></svg>\n<div class=\"dw-pt\"><span class=\"dw-tag\">New \u00b7 Drive and Wash</span><h3>Drive it dirty. We make it shine.</h3><p>A 2-minute 3D drive around Newtown. Get it dirty, then wash it at our studio or with our doorstep van.</p></div>\n<button type=\"button\" class=\"dw-go\" data-dw-open>Play now</button></div>";stage.parentNode.insertBefore(wrap.firstChild,stage.nextSibling);
   var lead=sec.querySelector('.lead');if(lead)lead.textContent='See how your ride gets its shine back, or play it yourself in 3D.';
   var host=document.createElement('div');host.innerHTML="<div class=\"dw-gm\" id=\"dwGm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Drive and Wash game\" tabindex=\"-1\">\n<div class=\"dw-gbox\" id=\"dwGbox\">\n<canvas id=\"dwCv\"></canvas>\n<div class=\"dw-top\">\n<div class=\"dw-meter\"><span id=\"dwDirtTxt\">Car is clean</span><div class=\"dw-bar\"><i id=\"dwDirtBar\"></i></div></div>\n<span class=\"dw-sp\"></span>\n<button class=\"dw-ib\" id=\"dwMute\" aria-label=\"Sound off\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"/><path id=\"dwWave\" d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/></svg></button>\n<button class=\"dw-ib\" id=\"dwCloseGame\" aria-label=\"Close the game\">\u00d7</button>\n</div>\n<div class=\"dw-nav\" id=\"dwNav\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20V5M6 11l6-6 6 6\"/></svg></i><span><b id=\"dwNavT\">Go straight</b><small id=\"dwNavS\">to MyPod studio</small></span></div>\n<canvas class=\"dw-mini\" id=\"dwMini\" width=\"232\" height=\"232\" aria-label=\"Map\"></canvas>\n<div class=\"dw-msg\" id=\"dwMsg\"></div>\n<div class=\"dw-ctl\" id=\"dwCtl\"><div class=\"dw-pedals\"><button class=\"dw-pedal dw-brk\" id=\"dwBrake\" data-k=\"brake\" aria-label=\"Brake (hold to reverse)\"><b>Brake</b><small>hold to reverse</small></button><button class=\"dw-pedal dw-gas\" id=\"dwGas\" data-k=\"gas\" aria-label=\"Accelerator\"><b>Gas</b><small>hold to go</small></button></div><div class=\"dw-mid\"><span class=\"dw-spd\" id=\"dwSpd\">0 km/h</span><button class=\"dw-pill dw-wash\" id=\"dwWashNow\" hidden>Wash now</button></div><div class=\"dw-steer\"><button class=\"dw-tb\" data-k=\"left\" aria-label=\"Steer left\">\u25c0</button><button class=\"dw-tb\" data-k=\"right\" aria-label=\"Steer right\">\u25b6</button></div></div>\n<div class=\"dw-choose\" id=\"dwChoose\" role=\"dialog\" aria-label=\"Where should we wash it\">\n<h4>Your car needs a wash</h4><p>Where should we clean it?</p>\n<div class=\"dw-dest\">\n<button data-d=\"studio\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 9l9-5 9 5v11H3z\"/><path d=\"M8 20v-6h8v6\"/></svg>MyPod studio<small>Drive in, Action Area I</small></button>\n<button data-d=\"home\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/></svg>Home<small>Doorstep van comes</small></button>\n<button data-d=\"office\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4\"/></svg>Office<small>Doorstep van comes</small></button>\n</div>\n</div>\n<div class=\"dw-steps3\" id=\"dwSteps3\"><span>Foam</span><span>Rinse</span><span>Shine</span></div>\n<div class=\"dw-ov\" id=\"dwOvStart\"><div>\n<span class=\"dw-tag\">MyPod Drive and Wash</span><h3>Pick your ride</h3>\n<p>Hold the accelerator on the left to drive and Brake to slow down. Steer with the arrows on the right.</p>\n<div class=\"dw-lbl\">Car</div><div class=\"dw-opts\" id=\"dwModels\"><button class=\"dw-opt\" data-m=\"hatch\" aria-pressed=\"false\">Hatchback</button><button class=\"dw-opt\" data-m=\"sedan\" aria-pressed=\"true\">Sedan</button><button class=\"dw-opt\" data-m=\"suv\" aria-pressed=\"false\">SUV</button></div>\n<div class=\"dw-lbl\">Colour</div><div class=\"dw-opts\" id=\"dwColors\"><button class=\"dw-opt\" data-c=\"#ffd51b\" aria-pressed=\"true\"><i style=\"background:#ffd51b\"></i>Yellow</button><button class=\"dw-opt\" data-c=\"#e23b3b\" aria-pressed=\"false\"><i style=\"background:#e23b3b\"></i>Red</button><button class=\"dw-opt\" data-c=\"#f2f3f5\" aria-pressed=\"false\"><i style=\"background:#f2f3f5\"></i>White</button><button class=\"dw-opt\" data-c=\"#2f6bff\" aria-pressed=\"false\"><i style=\"background:#2f6bff\"></i>Blue</button></div>\n<div class=\"dw-row\" style=\"margin-top:18px\"><button class=\"dw-go\" id=\"dwStartBtn\">Start driving</button></div>\n<p style=\"margin-top:12px;font-size:13px;color:#8d9098\">Keyboard: \u2191 accelerate, \u2193 brake, \u2190 \u2192 steer.</p>\n</div></div>\n<div class=\"dw-ov\" id=\"dwOvDone\" hidden><div>\n<span class=\"dw-tag\">Washed in <b id=\"dwTime\">0:00</b></span><h3>MyPod Clean!</h3>\n<p id=\"dwDoneP\">That was the game version.</p>\n<div class=\"dw-row\"><button class=\"dw-go\" id=\"dwBookBtn\">Book a real wash</button><button class=\"dw-ghost\" id=\"dwAgainBtn\">Drive again</button></div>\n</div></div>\n</div>\n</div>\n";while(host.firstChild)document.body.appendChild(host.firstChild);
   var $=function(id){return document.getElementById(id)};
@@ -9818,7 +9917,7 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261205144739";
+  window.MYPOD_BUILD = "20261205154725";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -10988,6 +11087,100 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   window.addEventListener('load', later);
   place();
   window.v3Hero = { place:place };
+})();
+
+/* ---------- v3.85 Payment step: "Congrats! You're saving" strip and "Reward your servicing hero" tip ----------
+   The strip sits at the top of the payment step whenever the booking saves money (package offer + code).
+   The tip card sits above Bill details: Rs 20 / 30 / 50 (popular) / 100 or your own amount (up to Rs 2,000).
+   The tip is added to the total, the UPI amount and the booking (the server checks it again and saves it). */
+(function(){
+  if (typeof state === 'undefined' || typeof renderSummary !== 'function') return;
+  state.tip = 0; state.tipOwn = false;
+  var MAX = 2000, inrF = function(n){ return typeof inr === 'function' ? inr(n) : '₹' + n; };
+  var pane = document.querySelector('.pane[data-pane="7"]');
+
+  /* the strip */
+  var strip = document.createElement('div');
+  strip.className = 'v3-congrats'; strip.id = 'v3Congrats'; strip.hidden = true; strip.setAttribute('role', 'status');
+  strip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5.5-14 8.5 8.5z" fill="#ffd51b" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.2 13.5l3.3 3.3M8.6 9.8l5.6 5.6" stroke="#111" stroke-width="1.2"/><path d="M14 3.5c1 1.6.4 3-.8 3.8M19.5 9.5c-1.4-.4-2.7.2-3.2 1.4M17 3l.4 1.6M21 6l-1.6.5M20.5 14l-1.2-.8" stroke="#1fae5b" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="2.6" r="1" fill="#ff5a6e"/><circle cx="21" cy="12" r="1" fill="#2f6bff"/></svg>' +
+    '<span>Congrats! You’re saving <b id="v3CgAmt">₹0</b></span><i class="v3-cg-shine" aria-hidden="true"></i>';
+  if (pane) pane.insertBefore(strip, pane.firstChild);
+  var shown = -1;
+  function count(el, to){
+    var from = Math.max(0, shown), t0 = 0, dur = 700;
+    if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = inrF(to); return; }
+    requestAnimationFrame(function f(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = inrF(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); });
+  }
+  function congrats(save){
+    save = Math.max(0, Math.round(save || 0));
+    strip.hidden = !(save > 0);
+    if (save > 0 && save !== shown) { count(document.getElementById('v3CgAmt'), save); if (shown >= 0) { strip.classList.remove('pop'); void strip.offsetWidth; strip.classList.add('pop'); } }
+    shown = save;
+  }
+
+  /* the tip card */
+  var CHIPS = [
+    [20, 'Chai', '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 1.8 0 3M11.5 3.5c-.8 1 .8 1.8 0 3"/>'],
+    [30, 'Snack', '<path d="M4 18L12 5l8 13z"/><path d="M8.5 13.5h7M10 10.5h4"/>'],
+    [50, 'Lunch', '<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M12 13V7M9 9.5c0-2 1.3-3.5 3-3.5s3 1.5 3 3.5"/>', true],
+    [100, 'Big thanks', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>']
+  ];
+  var HERO = '<svg class="v3tp-hero" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<path class="v3tp-h1" d="M16 22c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z" fill="#ff5a6e"/><path class="v3tp-h2" d="M82 34c-1.6-2.4-5.6-.8-4 2.4l4 4 4-4c1.6-3.2-2.4-4.8-4-2.4z" fill="#ff5a6e"/>' +
+    '<path d="M22 90c0-14 11.6-24 26-24s26 10 26 24z" fill="#1d1e22"/><path d="M38 68l10 10 10-10" fill="none" stroke="#ffd51b" stroke-width="3" stroke-linejoin="round"/><rect x="42" y="78" width="12" height="6" rx="2" fill="#ffd51b"/>' +
+    '<circle cx="48" cy="44" r="17" fill="#f2c29b"/><path d="M40 50q8 6 16 0" fill="none" stroke="#5a3218" stroke-width="2.4" stroke-linecap="round"/><circle cx="42" cy="42" r="2.2" fill="#2a1a10"/><circle cx="54" cy="42" r="2.2" fill="#2a1a10"/>' +
+    '<path d="M29 38c0-11 8.4-18 19-18s19 7 19 18z" fill="#ffd51b"/><path d="M60 36c6 0 11 1.4 13 3.4-3 1.4-8 1.8-13 1.2z" fill="#e6bd00"/><rect x="43" y="25" width="10" height="8" rx="2" fill="#111"/><path d="M45.5 31v-4l2.5 2.5 2.5-2.5v4" fill="none" stroke="#ffd51b" stroke-width="1.3"/>' +
+    '<g class="v3tp-sp"><rect x="66" y="58" width="18" height="12" rx="4" fill="#ffd51b" stroke="#111" stroke-width="1.6"/><circle cx="70" cy="56" r="2.6" fill="#fff" stroke="#9adcff"/><circle cx="76" cy="54" r="3.2" fill="#fff" stroke="#9adcff"/><circle cx="82" cy="56.5" r="2.2" fill="#fff" stroke="#9adcff"/></g></svg>';
+  function html(door){
+    var t = state.tip || 0, own = state.tipOwn || (t && !CHIPS.some(function(c){ return c[0] === t; }));
+    var h = '<div class="v3tp" id="v3Tip"><div class="v3tp-hd"><div><b>Reward your servicing hero</b>' +
+      '<small>100% of the tip goes to the crew who ' + (door ? 'comes to your door' : 'washes your car') + '</small></div>' + HERO + '</div><div class="v3tp-row" role="group" aria-label="Tip amount">';
+    CHIPS.forEach(function(c){
+      h += '<button type="button" class="v3tp-c' + (t === c[0] && !own ? ' on' : '') + '" data-tip="' + c[0] + '" aria-pressed="' + (t === c[0] && !own) + '">' + (c[3] ? '<em>POPULAR</em>' : '') +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + c[2] + '</svg><b>' + inrF(c[0]) + '</b></button>';
+    });
+    h += '<button type="button" class="v3tp-c own' + (own ? ' on' : '') + '" data-tip="own" aria-pressed="' + !!own + '">' + (own && t ? '<b>' + inrF(t) + '</b><small>Change</small>' : '<span>I’ll choose</span>') + '</button></div>';
+    if (state.tipOwn) h += '<div class="v3tp-own"><span>₹</span><input class="field" id="v3TipIn" type="number" inputmode="numeric" min="1" max="' + MAX + '" step="1" placeholder="Amount" value="' + (own && t ? t : '') + '" aria-label="Your tip in rupees">' +
+      '<button type="button" class="btn sm" data-tip="set">Add tip</button></div>';
+    h += t ? '<p class="v3tp-ty">Thank you! ' + inrF(t) + ' is added to your bill. <button type="button" data-tip="0">Remove tip</button></p>' : '';
+    return h + '</div>';
+  }
+  function refresh(){
+    try { renderSummary(); } catch(_){}
+    try { if (typeof renderPay === 'function' && state.step === 7) renderPay(); } catch(_){}
+    try { document.dispatchEvent(new Event('v3total')); } catch(_){}
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#v3Tip [data-tip]'); if (!b) return;
+    var v = b.dataset.tip;
+    try { haptic('select'); } catch(_){}
+    if (v === 'own') { state.tipOwn = true; refresh(); setTimeout(function(){ var i = document.getElementById('v3TipIn'); if (i) i.focus(); }, 30); return; }
+    if (v === 'set') {
+      var n = Math.round(Number((document.getElementById('v3TipIn') || {}).value));
+      if (!(n >= 1 && n <= MAX)) { try { toast('Enter a tip from ₹1 to ₹' + MAX.toLocaleString('en-IN') + '.'); } catch(_){} return; }
+      state.tip = n; state.tipOwn = false; refresh(); return;
+    }
+    v = +v; state.tipOwn = false;
+    state.tip = (v && state.tip === v) ? 0 : v;   // tap the same amount again to remove it
+    refresh();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target && e.target.id === 'v3TipIn') { e.preventDefault(); var s = document.querySelector('#v3Tip [data-tip="set"]'); if (s) s.click(); } });
+
+  /* the UPI amount and the booking include the tip */
+  if (typeof window.payTotal === 'function') {
+    var pt = window.payTotal;
+    window.payTotal = function(){ var t = pt.apply(this, arguments); return t == null ? t : t + (state.tip || 0); };
+  }
+  if (typeof window.api === 'function') {
+    var apiTip = window.api;
+    window.api = function(action, payload){
+      if (action === 'createBooking' && payload) payload.tip = state.tip || 0;
+      var r = apiTip.apply(this, arguments);
+      if (action === 'createBooking' && r && r.then) r.then(function(x){ if (x && x.ok) { state.tip = 0; state.tipOwn = false; } }, function(){});
+      return r;
+    };
+  }
+  window.v3Tip = { html:html, congrats:congrats };
 })();
 
 </script></body></html>
