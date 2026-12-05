@@ -9917,7 +9917,7 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261205154725";
+  window.MYPOD_BUILD = "20261205160941";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -11036,6 +11036,46 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   setInterval(function(){ if (!off && pane && !pane.hidden && !document.hidden) refresh(); }, 60000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && pane && !pane.hidden) refresh(); });
   window.v3Now = { refresh: refresh, info: function(){ return info; } };
+})();
+
+/* ---------- v3.87 the homepage says "40 minutes" too: the location pill in the menu bar and the green status pill
+   ask the server for Now first, and fall back to the next Later slot only when Now is not possible ---------- */
+(function(){
+  if (typeof window.api !== 'function') return;
+  var cache = {}, ask = function(m){
+    var k = m, c = cache[k];
+    if (c && Date.now() - c.at < 60000) return c.p;
+    var p = api('getNow', { serviceMode:m, vehicleType:'Car', serviceName:'' }).then(function(r){ return r && r.ok ? r : null; }, function(){ return null; });
+    cache[k] = { at:Date.now(), p:p }; return p;
+  };
+  if (typeof window.nbNextSlot === 'function') {
+    var nbs = window.nbNextSlot;
+    window.nbNextSlot = async function(m){
+      var r = await ask(m);
+      if (r && r.available) return { day:0, date:new Date(), time:r.time, mins:r.minutes || 40, now:true };
+      return nbs.apply(this, arguments);
+    };
+  }
+  if (typeof window.nbTitle === 'function') {
+    var nbt = window.nbTitle;
+    window.nbTitle = function(s){ return s && s.now ? 'Within ' + (s.mins || 40) + ' minutes' : nbt.apply(this, arguments); };
+  }
+  if (typeof window.nbDay === 'function') {
+    var nbd = window.nbDay;
+    window.nbDay = function(s){ return s && s.now ? 'today (on demand, book Now)' : nbd.apply(this, arguments); };
+  }
+  if (typeof window.loadNextSlot === 'function') {
+    var lns = window.loadNextSlot;
+    window.loadNextSlot = async function(){
+      var el = document.getElementById('nextSlot');
+      var r = await ask('Doorstep');
+      if (el && r && r.available) { el.textContent = 'Doorstep wash within ' + (r.minutes || 40) + ' min · book Now'; return; }
+      return lns.apply(this, arguments);
+    };
+    window.loadNextSlot();                                   /* it already ran once at load with the Later times */
+  }
+  if (typeof window.nbRefresh === 'function' && typeof state !== 'undefined' && state.loc) window.nbRefresh();
+  setInterval(function(){ if (document.hidden) return; try { window.loadNextSlot(); if (state.loc && window.nbRefresh) window.nbRefresh(); } catch(_){} }, 120000);
 })();
 
 /* ---------- v3.83 Header backdrop (Blinkit style) ----------
