@@ -4391,27 +4391,18 @@ html.v3sp-on body{opacity:1!important;transform:none!important}
 .booking #svcList .svcrow:has(input:checked) .svcbook *{color:#07080a!important}
 html[data-theme="light"] .booking #svcList .svcrow:has(input:checked){background:#fffbe6!important;color:#07080a!important}
 html[data-theme="light"] .booking #svcList .svcrow:has(input:checked) :is(.t,.t b,b,li,.p,.pxw,.pxrow,.inc,.inc-in,ul){color:#07080a!important}
-/* v3.90 extras on the payment page: a row of small cards */
-.v3pa{margin:14px 0 4px}
-.v3pa[hidden],.v3pa .addon-list[hidden]{display:none!important}
+/* v3.91 extras on the payment page: the same cards as before, first 3 shown, the rest behind "Show more" */
+.v3pa{margin:16px 0 4px}
+.v3pa[hidden]{display:none!important}
 .v3pa-hd{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
 .v3pa-hd b{font:800 17px/1.2 var(--body,inherit);color:var(--text,#fff)}
 .v3pa-hd small{font-size:12.5px;color:var(--muted,#a3a5ab)}
-.v3pa-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
-.v3pa-row::-webkit-scrollbar{display:none}
-.v3pa-c{position:relative;flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:7px;padding:8px;border-radius:16px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text,#fff);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,transform .12s}
-.v3pa-c:active{transform:scale(.97)}
-.v3pa-c:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.v3pa-c.on{border-color:#ffd51b;background:rgba(255,213,27,.1)}
-.v3pa-ph{display:block;height:76px;border-radius:12px;overflow:hidden;background:#141518}
-.v3pa-ph>*{display:block;width:100%;height:100%;object-fit:cover}
-.v3pa-ph svg{width:100%;height:100%}
-.v3pa-c em{position:absolute;top:12px;left:12px;font:800 9.5px/1 var(--body,inherit);font-style:normal;padding:4px 6px;border-radius:99px;background:#ffd51b;color:#111}
-.v3pa-c b{font:700 13px/1.25 var(--body,inherit);min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.v3pa-f{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
-.v3pa-p{font:800 14px/1 var(--body,inherit)}
-.v3pa-b{font:800 11.5px/1 var(--body,inherit);padding:7px 9px;border-radius:99px;border:1.5px solid #ffd51b;color:#ffd51b;white-space:nowrap}
-.v3pa-c.on .v3pa-b{background:#ffd51b;color:#111}
+#v3PayAdd .v3pa-x,#v3PayAdd label.v3pa-x,#v3PayAdd .addon-list .v3pa-x{display:none!important}
+.v3pa-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1.5px dashed rgba(255,213,27,.45);background:rgba(255,213,27,.06);color:#ffd51b;font:800 14px/1 var(--body,inherit);cursor:pointer}
+.v3pa-more[hidden]{display:none}
+.v3pa-more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.v3pa-more:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
 
 </style>
 </head><body>
@@ -10046,7 +10037,7 @@ window.v3OtpSkin = function(inp, opts){
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261206013405";
+  window.MYPOD_BUILD = "20261206015005";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -11376,54 +11367,57 @@ window.v3OtpSkin = function(inp, opts){
   window.v3Tip = { html:html, congrats:congrats };
 })();
 
-/* ---------- v3.90 Extras on the payment page ----------
-   After "Choose this" the form goes straight to Where and when. The extras list moves to the payment page as a
-   row of small cards ("Add to your wash"), under the booking summary; adding one updates the bill and the UPI amount. */
+/* ---------- v3.90/v3.91 Extras on the payment page ----------
+   After "Choose this" the form goes straight to Where and when. The extras list (the same cards as before, with the
+   Recommended tag, the description and why it suits this package) sits on the payment page under the booking summary.
+   The first 3 show (recommended first); "Show N more extras" opens the rest. Adding one updates the bill and UPI amount. */
 (function(){
   var list = document.getElementById('addonList'), pay = document.querySelector('.pane[data-pane="7"]'), sum = document.getElementById('summary');
   if (!list || !pay || !sum) return;
+  var FIRST = 3, open = false;
   var box = document.createElement('div'); box.className = 'v3pa'; box.id = 'v3PayAdd';
   box.innerHTML = '<div class="v3pa-hd"><b>Add to your wash</b><small>Optional extras, done in the same visit</small></div>';
   box.appendChild(list);
+  var more = document.createElement('button'); more.type = 'button'; more.className = 'v3pa-more';
+  box.appendChild(more);
   var sm = document.getElementById('addonSum'); if (sm) sm.hidden = true;
   sum.parentNode.insertBefore(box, sum.nextSibling);
-  list.setAttribute('aria-label', 'Optional extras');
-  /* our own small cards; each one ticks the real checkbox in the (hidden) extras list */
-  list.hidden = true;
-  var row = document.createElement('div'); row.className = 'v3pa-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Optional extras');
-  box.appendChild(row);
   function refresh(){
-    var ins = [].slice.call(list.querySelectorAll('input[name="addOns"]')).filter(function(i){ return !i.disabled; });
-    box.hidden = !ins.length;
-    row.innerHTML = '';
-    ins.sort(function(a, b){ return (b.closest('.v3ad-rec') ? 1 : 0) - (a.closest('.v3ad-rec') ? 1 : 0); }).forEach(function(i){
-      var lab = i.closest('label'), nm = i.value, pr = (lab.querySelector('.addon-price') || {}).textContent || '';
-      var c = document.createElement('button'); c.type = 'button'; c.className = 'v3pa-c' + (i.checked ? ' on' : '') + (lab.classList.contains('v3ad-rec') ? ' rec' : '');
-      c.setAttribute('aria-pressed', String(i.checked)); c.setAttribute('aria-label', (i.checked ? 'Remove ' : 'Add ') + nm + ', ' + pr);
-      var ph = document.createElement('span'); ph.className = 'v3pa-ph';
-      try { if (window.v3AddonPhoto) ph.appendChild(v3AddonPhoto(nm)); } catch(_){}
-      c.appendChild(ph);
-      c.insertAdjacentHTML('beforeend', (lab.classList.contains('v3ad-rec') ? '<em>Pairs well</em>' : '') + '<b></b><span class="v3pa-f"><span class="v3pa-p"></span><span class="v3pa-b">' + (i.checked ? '\u2713 Added' : '+ Add') + '</span></span>');
-      c.querySelector('b').textContent = nm; c.querySelector('.v3pa-p').textContent = pr;
-      c.addEventListener('click', function(){ i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles:true })); });
-      row.appendChild(c);
+    var cards = [].slice.call(list.querySelectorAll('label.addon-option'));
+    var usable = cards.filter(function(c){ var i = c.querySelector('input'); return i && !i.disabled; });
+    box.hidden = !usable.length;
+    var extra = 0;
+    cards.forEach(function(c, k){
+      var i = c.querySelector('input'), keep = k < FIRST || (i && i.checked);
+      c.classList.toggle('v3pa-x', !open && !keep);
+      if (!open && !keep) extra++;
     });
+    /* section titles follow their cards */
+    [].slice.call(list.querySelectorAll('.v3ad-h')).forEach(function(h){
+      var n = h.nextElementSibling, vis = false;
+      while (n && !n.classList.contains('v3ad-h')) { if (!n.classList.contains('v3pa-x')) vis = true; n = n.nextElementSibling; }
+      h.classList.toggle('v3pa-x', !vis);
+    });
+    var hiddenN = cards.length - FIRST;
+    more.hidden = hiddenN <= 0;
+    more.setAttribute('aria-expanded', String(open));
+    more.innerHTML = open ? 'Show fewer extras <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>'
+                          : 'Show ' + extra + ' more extra' + (extra === 1 ? '' : 's') + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    if (!open && extra === 0) more.hidden = true;
   }
+  more.addEventListener('click', function(){ open = !open; try { haptic('select'); } catch(_){} refresh(); if (!open) box.scrollIntoView({ block:'nearest', behavior:'smooth' }); });
   list.addEventListener('change', function(e){
     var t = e.target; if (!t || t.name !== 'addOns') return;
-    refresh();
     try { if (typeof renderPay === 'function' && state.step === 7) renderPay(); } catch(_){}
     try { document.dispatchEvent(new Event('v3total')); } catch(_){}
-    try { haptic(t.checked ? 'success' : 'select'); } catch(_){}
     var nm = t.value, pr = (t.closest('label').querySelector('.addon-price') || {}).textContent || '';
     try { toast(t.checked ? nm + ' added, ' + pr : nm + ' removed'); } catch(_){}
   });
-  /* the extras for this package are drawn whenever the package or mode changes; re-check if any are left */
-  if (typeof window.renderAddOns === 'function') { var ra = window.renderAddOns; window.renderAddOns = function(){ var r = ra.apply(this, arguments); refresh(); return r; }; }
-  /* step 4 (extras) is no longer a stop: going forward from packages lands on Where and when, back from there lands on packages */
+  if (typeof window.renderAddOns === 'function') { var ra = window.renderAddOns; window.renderAddOns = function(){ var r = ra.apply(this, arguments); open = false; refresh(); return r; }; }
+  /* step 4 (extras) is no longer a stop */
   if (typeof window.go === 'function') {
     var g = window.go;
-    window.go = function(n){ var a = [].slice.call(arguments); if (n === 4 && state.step === 5 && document.querySelector('form.v3-xv')) document.querySelector('form.v3-xv').classList.remove('v3-xv'); return g.apply(this, a); };
+    window.go = function(n){ var a = [].slice.call(arguments); var f = document.querySelector('form.v3-xv'); if (n === 4 && f) f.classList.remove('v3-xv'); var r = g.apply(this, a); if (state.step === 7) refresh(); return r; };
   }
   refresh();
 })();
