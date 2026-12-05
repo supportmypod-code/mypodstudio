@@ -4380,6 +4380,39 @@ html.v3sp-on body{opacity:1!important;transform:none!important}
 @keyframes v3tileIn{0%{opacity:0;transform:translateY(14px) rotateX(-60deg)}100%{opacity:1;transform:none}}
 .v3-otp.ok:not([hidden]) .v3-otp-c{animation:v3okpulse .6s var(--ease) both;animation-delay:calc(var(--i) * 50ms)}
 
+/* ---------- v3.90 Selected package card: stays dark with a yellow frame, text readable ---------- */
+.booking #svcList .svcrow:has(input:checked){background:linear-gradient(180deg,rgba(255,213,27,.12),rgba(255,213,27,.03) 60%),#1c1d21!important;border-color:#ffd51b!important;box-shadow:inset 0 0 0 1px #ffd51b,0 16px 32px -20px rgba(255,213,27,.55)!important;color:#f5f5f6!important}
+.booking #svcList .svcrow:has(input:checked) :is(.t,.t b,b,li,.p,.pxw,.pxrow,.inc,.inc-in,ul){color:#f5f5f6!important}
+.booking #svcList .svcrow:has(input:checked) :is(small,.pxfrom,.pxmrp,.inc-toggle,.inc-toggle *,.inc-note){color:#a3a8b0!important}
+.booking #svcList .svcrow:has(input:checked) :is(.pxoff,.pxoff span){color:#30d158!important}
+.booking #svcList .svcrow:has(input:checked) :is(.pxbadge,.pxbadge *){color:#07080a!important;-webkit-text-fill-color:#07080a}
+.booking #svcList .svcrow:has(input:checked) li::before,.booking #svcList .svcrow:has(input:checked) li::marker{color:#ffd51b!important;background-color:#ffd51b!important}
+.booking #svcList .svcrow:has(input:checked) .svcbook{background:#ffd51b!important;color:#07080a!important}
+.booking #svcList .svcrow:has(input:checked) .svcbook *{color:#07080a!important}
+html[data-theme="light"] .booking #svcList .svcrow:has(input:checked){background:#fffbe6!important;color:#07080a!important}
+html[data-theme="light"] .booking #svcList .svcrow:has(input:checked) :is(.t,.t b,b,li,.p,.pxw,.pxrow,.inc,.inc-in,ul){color:#07080a!important}
+/* v3.90 extras on the payment page: a row of small cards */
+.v3pa{margin:14px 0 4px}
+.v3pa[hidden],.v3pa .addon-list[hidden]{display:none!important}
+.v3pa-hd{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.v3pa-hd b{font:800 17px/1.2 var(--body,inherit);color:var(--text,#fff)}
+.v3pa-hd small{font-size:12.5px;color:var(--muted,#a3a5ab)}
+.v3pa-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.v3pa-row::-webkit-scrollbar{display:none}
+.v3pa-c{position:relative;flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:7px;padding:8px;border-radius:16px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text,#fff);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,transform .12s}
+.v3pa-c:active{transform:scale(.97)}
+.v3pa-c:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.v3pa-c.on{border-color:#ffd51b;background:rgba(255,213,27,.1)}
+.v3pa-ph{display:block;height:76px;border-radius:12px;overflow:hidden;background:#141518}
+.v3pa-ph>*{display:block;width:100%;height:100%;object-fit:cover}
+.v3pa-ph svg{width:100%;height:100%}
+.v3pa-c em{position:absolute;top:12px;left:12px;font:800 9.5px/1 var(--body,inherit);font-style:normal;padding:4px 6px;border-radius:99px;background:#ffd51b;color:#111}
+.v3pa-c b{font:700 13px/1.25 var(--body,inherit);min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3pa-f{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.v3pa-p{font:800 14px/1 var(--body,inherit)}
+.v3pa-b{font:800 11.5px/1 var(--body,inherit);padding:7px 9px;border-radius:99px;border:1.5px solid #ffd51b;color:#ffd51b;white-space:nowrap}
+.v3pa-c.on .v3pa-b{background:#ffd51b;color:#111}
+
 </style>
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -8827,7 +8860,10 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   var baseGo = window.go;
   window.go = function(n, quiet){
     var from = state.step, r = baseGo.apply(this, arguments), to = state.step;
-    if (to === 4 && state.svcPicked && from !== 4) xv(true); else if (to !== 4) xv(false);
+    /* v3.90 extras live on the payment page: with a package already chosen, moving forward skips straight to Where and when */
+    xv(false);
+    if (to === 4 && state.svcPicked && from < 4 && !state.pkgEdit) setTimeout(function(){ if (state.step === 4) window.go(5); }, 0);
+    state.pkgEdit = false;
     if (to !== from) {
       if (to > from && !quietHap && !quiet) hap('medium');
       animate(to > from ? 'f' : 'b');
@@ -8870,8 +8906,8 @@ document.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   }
   form.addEventListener('click', function(e){
     if (e.target.closest('.v3xv-back')) { xv(false); hap('select'); animate('b'); form.scrollIntoView(); return; }
-    if (e.target.closest('.svcbook') && state.step === 4) {
-      setTimeout(function(){ if (!state.svcPicked) return; hap('medium'); xv(true); animate('f'); form.scrollIntoView({behavior:'smooth'}); }, 0);
+    if (e.target.closest('.svcbook') && (state.step === 4 || state.step === 3)) {
+      setTimeout(function(){ if (!state.svcPicked) return; hap('medium'); if (typeof nextStep === 'function') nextStep(); }, 0);   /* v3.90 straight to Where and when; extras are on the payment page */
     }
   });
   form.addEventListener('change', function(e){ if (e.target && e.target.closest && e.target.closest('#addonList')) setTimeout(label, 0); });
@@ -10010,7 +10046,7 @@ window.v3OtpSkin = function(inp, opts){
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261205172340";
+  window.MYPOD_BUILD = "20261206013405";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -11338,6 +11374,58 @@ window.v3OtpSkin = function(inp, opts){
     };
   }
   window.v3Tip = { html:html, congrats:congrats };
+})();
+
+/* ---------- v3.90 Extras on the payment page ----------
+   After "Choose this" the form goes straight to Where and when. The extras list moves to the payment page as a
+   row of small cards ("Add to your wash"), under the booking summary; adding one updates the bill and the UPI amount. */
+(function(){
+  var list = document.getElementById('addonList'), pay = document.querySelector('.pane[data-pane="7"]'), sum = document.getElementById('summary');
+  if (!list || !pay || !sum) return;
+  var box = document.createElement('div'); box.className = 'v3pa'; box.id = 'v3PayAdd';
+  box.innerHTML = '<div class="v3pa-hd"><b>Add to your wash</b><small>Optional extras, done in the same visit</small></div>';
+  box.appendChild(list);
+  var sm = document.getElementById('addonSum'); if (sm) sm.hidden = true;
+  sum.parentNode.insertBefore(box, sum.nextSibling);
+  list.setAttribute('aria-label', 'Optional extras');
+  /* our own small cards; each one ticks the real checkbox in the (hidden) extras list */
+  list.hidden = true;
+  var row = document.createElement('div'); row.className = 'v3pa-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Optional extras');
+  box.appendChild(row);
+  function refresh(){
+    var ins = [].slice.call(list.querySelectorAll('input[name="addOns"]')).filter(function(i){ return !i.disabled; });
+    box.hidden = !ins.length;
+    row.innerHTML = '';
+    ins.sort(function(a, b){ return (b.closest('.v3ad-rec') ? 1 : 0) - (a.closest('.v3ad-rec') ? 1 : 0); }).forEach(function(i){
+      var lab = i.closest('label'), nm = i.value, pr = (lab.querySelector('.addon-price') || {}).textContent || '';
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'v3pa-c' + (i.checked ? ' on' : '') + (lab.classList.contains('v3ad-rec') ? ' rec' : '');
+      c.setAttribute('aria-pressed', String(i.checked)); c.setAttribute('aria-label', (i.checked ? 'Remove ' : 'Add ') + nm + ', ' + pr);
+      var ph = document.createElement('span'); ph.className = 'v3pa-ph';
+      try { if (window.v3AddonPhoto) ph.appendChild(v3AddonPhoto(nm)); } catch(_){}
+      c.appendChild(ph);
+      c.insertAdjacentHTML('beforeend', (lab.classList.contains('v3ad-rec') ? '<em>Pairs well</em>' : '') + '<b></b><span class="v3pa-f"><span class="v3pa-p"></span><span class="v3pa-b">' + (i.checked ? '\u2713 Added' : '+ Add') + '</span></span>');
+      c.querySelector('b').textContent = nm; c.querySelector('.v3pa-p').textContent = pr;
+      c.addEventListener('click', function(){ i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles:true })); });
+      row.appendChild(c);
+    });
+  }
+  list.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.name !== 'addOns') return;
+    refresh();
+    try { if (typeof renderPay === 'function' && state.step === 7) renderPay(); } catch(_){}
+    try { document.dispatchEvent(new Event('v3total')); } catch(_){}
+    try { haptic(t.checked ? 'success' : 'select'); } catch(_){}
+    var nm = t.value, pr = (t.closest('label').querySelector('.addon-price') || {}).textContent || '';
+    try { toast(t.checked ? nm + ' added, ' + pr : nm + ' removed'); } catch(_){}
+  });
+  /* the extras for this package are drawn whenever the package or mode changes; re-check if any are left */
+  if (typeof window.renderAddOns === 'function') { var ra = window.renderAddOns; window.renderAddOns = function(){ var r = ra.apply(this, arguments); refresh(); return r; }; }
+  /* step 4 (extras) is no longer a stop: going forward from packages lands on Where and when, back from there lands on packages */
+  if (typeof window.go === 'function') {
+    var g = window.go;
+    window.go = function(n){ var a = [].slice.call(arguments); if (n === 4 && state.step === 5 && document.querySelector('form.v3-xv')) document.querySelector('form.v3-xv').classList.remove('v3-xv'); return g.apply(this, a); };
+  }
+  refresh();
 })();
 
 </script></body></html>
