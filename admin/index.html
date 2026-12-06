@@ -3297,7 +3297,7 @@ function puPaint(loading){
       '<h3 class="pu-h">Automatic</h3><div class="pu-auto">'+
         sw("rush", "Rush hour alert", "When a Rush hour deal starts, everyone gets the deal (once per Rush hour).")+
         sw("winback", "Miss you", "Customers who have not booked for 21 days get a nudge around 11 AM (at most every 21 days).")+
-        sw("ready", "Wash started / car ready", "Sent when you mark a job In Progress or Completed on the Board.")+'</div>'+
+        sw("ready", "Live booking updates", "One notification per booking that updates itself: booked, 1 hour to go, crew on the way, washing, ready (and moved or cancelled).")+'</div>'+
       '<h3 class="pu-h">Sent</h3><div class="pu-log">'+(d.log && d.log.length ? d.log.map(l => '<div class="pu-li"><b>'+esc(l.title)+'</b><small>'+esc(l.type)+' · '+esc(l.audience)+' · '+esc(String(l.at).slice(5,16))+'</small><span>'+(+l.sent||0)+' sent'+(+l.skipped ? ' · '+l.skipped+' skipped' : '')+(+l.failed ? ' · '+l.failed+' failed' : '')+'</span></div>').join("") : '<p class="muted">Nothing sent yet.</p>')+'</div>'+
       (d.connected && own ? '<p class="muted pu-tip">Connected to Firebase as '+esc(d.account)+'. <button type="button" class="linkbtn" data-act="pudisconnect">Disconnect</button></p>' : '');
   }
