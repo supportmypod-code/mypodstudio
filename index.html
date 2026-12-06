@@ -10695,7 +10695,7 @@ window.v3OtpSkin = function(inp, opts){
    comes back to the front (and every 20 minutes while it is open) we check whether a newer website is published.
    If it is, the page reloads, but never in the middle of a booking or while the customer is typing. */
 (function(){
-  window.MYPOD_BUILD = "20261206042601";
+  window.MYPOD_BUILD = "20261206235827";
   if (!/^https?:$/.test(location.protocol)) return;
   /* a reload that asked for a fresh copy carries ?v=; tidy the address bar */
   try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(_){}
@@ -12689,6 +12689,7 @@ window.v3OtpSkin = function(inp, opts){
     el.tabIndex = -1; try { el.focus({ preventScroll:true }); } catch(_){}
   }
   window.v3RateAsk = maybeAsk;
+  window.v3RateNow = function(b){ if (b && !showing) doneScreen(b); };
   /* watch the booking list and single-booking lookups (the live pill checks these every few minutes) */
   if (typeof window.api === 'function') {
     var apiBefore = window.api;
@@ -13037,6 +13038,37 @@ window.v3OtpSkin = function(inp, opts){
     var j = joined(); if (j) thanks(j, true); else paintIntro();
   }).observe(modal, { attributes:true, attributeFilter:['hidden'] });
   paintIntro();
+})();
+
+/* ---------- v3.102 Live booking notifications: open the right screen from a notification ----------
+   The notification for a booking updates itself on the phone (server v2.55, sw.js v17). Tapping it opens
+   #track=<booking ID> (live tracking) or #rate=<booking ID> (the "your car is ready" rating screen). */
+(function(){
+  'use strict';
+  function sess(){ try { return acct.info().sess; } catch(_){ return null; } }
+  function findIn(list, id){ return (list || []).filter(function(b){ return String(b.bookingId).toUpperCase() === id; })[0] || null; }
+  function find(id){
+    try { var cur = (typeof livePill !== 'undefined' && livePill.current) ? livePill.current() : null; if (cur && String(cur.bookingId).toUpperCase() === id) return Promise.resolve(cur); } catch(_){}
+    if (sess()) {
+      var hit = findIn(acct.info().list, id); if (hit) return Promise.resolve(hit);
+      return Promise.resolve(acct.load(true)).then(function(){ return findIn(acct.info().list, id); });
+    }
+    var phone = ''; try { phone = (JSON.parse(localStorage.getItem('mypod_customer') || '{}') || {}).phone || ''; } catch(_){}
+    if (!/^\d{10}$/.test(String(phone))) return Promise.resolve(null);
+    return api('lookupBooking', { bookingId:id, customerPhone:phone }).then(function(r){ return r && r.booking; }, function(){ return null; });
+  }
+  function route(){
+    var m = /^#(track|rate)=([\w-]+)/i.exec(location.hash || ''); if (!m) return;
+    var kind = m[1].toLowerCase(), id = decodeURIComponent(m[2]).toUpperCase();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(_){}
+    find(id).then(function(b){
+      if (!b) { try { acct.open('up'); } catch(_){} return; }
+      if (kind === 'rate' || b.status === 'Completed') { if (window.v3RateNow && !(b.review && b.review.rating)) v3RateNow(b); else try { acct.open('past'); } catch(_){} }
+      else if (window.v3OpenTrack) v3OpenTrack(b);
+    });
+  }
+  addEventListener('hashchange', route);
+  setTimeout(route, 900);
 })();
 
 </script></body></html>
