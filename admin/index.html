@@ -1028,6 +1028,28 @@ div>.pr-tg{margin-top:10px}
 .wl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wl-form .field{width:100%;box-sizing:border-box}
 
+/* v2.59 work timer */
+.wk-btn{display:inline-flex;align-items:center;gap:6px}
+.wk-btn svg{width:16px;height:16px}
+.wk-btn.on{border-color:#ffd51b;color:inherit;box-shadow:inset 0 0 0 1px #ffd51b}
+.wk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wk-top h2{margin:0}
+.wk-top p{margin:2px 0 0;font-size:13px}
+.wk-ring{position:relative;width:200px;height:200px;margin:14px auto 18px}
+.wk-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wk-ring circle{fill:none;stroke-width:12}
+.wk-ring .t{stroke:rgba(255,213,27,.16)}
+.wk-ring .a{stroke:#ffd51b;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.wk-ring.over .a{stroke:#2fd27a}
+.wk-rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px}
+.wk-rc b{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wk-rc small{font-size:13px;opacity:.7}
+.wk-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.wk-own{gap:8px;margin-bottom:12px}
+.wk-own .field{flex:1}
+.wk-go,.wk-stop{width:100%;margin-top:4px}
+.wk-note{font-size:12px;margin:10px 0 0}
+
 </style>
 </head>
 <body>
@@ -1106,7 +1128,7 @@ function toast(msg, bad){
 const A = { id:["bookingid","id"], name:["customername","name","customer"], phone:["customerphone","phone","mobile"], email:["customeremail","email"], mode:["servicemode","mode"],
   address:["address"], landmark:["landmark"], map:["maplink"], veh:["vehicletype"], size:["vehiclesize"], plate:["vehiclenumber","plate"], svc:["servicename","service"], addons:["addons"],
   coupon:["couponcode","coupon"], disc:["discount","discountinr"], tip:["tipinr","tip"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], asg:["assignedto"], rr:["reviewrating"], rt:["reviewtext"], rat:["reviewedat"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
-  created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"], preq:["payrequestat"], preqamt:["payrequestamount"], ttip:["afterservicetipinr"] };
+  created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"], preq:["payrequestat"], preqamt:["payrequestamount"], ttip:["afterservicetipinr"], wstart:["workstartms"], wend:["workendms"] };
 function normB(r){
   const o = { _row:r._row };
   for(const k in A){ for(const a of A[k]){ if(r[a]!==undefined && r[a]!==null && r[a]!==""){ o[k]=r[a]; break; } } }
@@ -1308,7 +1330,7 @@ function ticket(b, showDate){
       (ns ? '<div class="grp"><button class="btn pri" data-act="status" data-id="'+esc(b.id)+'" data-v="'+ns[0]+'">'+ns[1]+'</button>'+
               (live(b)&&!isPaid(b) ? '<button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button><button class="btn" data-act="bill" data-id="'+esc(b.id)+'">'+(b.preq ? "Payment requested" : "Request payment")+'</button>' : "")+'</div>' :
          (live(b)&&!isPaid(b) ? '<div class="grp"><button class="btn pri" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button><button class="btn" data-act="bill" data-id="'+esc(b.id)+'">'+(b.preq ? "Payment requested" : "Request payment")+'</button></div>' : ""))+
-      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+asgBtn(b)+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
+      '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+wtBtn(b)+asgBtn(b)+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
         (live(b) ? '<button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="No-show" data-confirm="Mark as no-show?">No-show</button><button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="Cancelled" data-confirm="Cancel this booking?">Cancel</button>'
                  : '<button class="btn sm" data-act="status" data-id="'+esc(b.id)+'" data-v="Confirmed">Reopen</button>')+'</div>'+
       '</div></div>';
@@ -3909,6 +3931,86 @@ function demoWallet(action, p){
   return { ok:true, pending:D.tx.filter(x => x.status === "Pending").reverse(), recent:D.tx.slice().reverse(), customers:cs, totals:{ held:cs.reduce((s,c) => s + c.balance, 0), pending:cs.reduce((s,c) => s + c.pending, 0), customers:cs.filter(c => c.balance > 0).length }, gifts:D.gifts.map(g => Object.assign({ live:true }, g)) };
 }
 
+/* ============ v2.59 work timer: how long the work will take, shown live to the customer ============ */
+const WK_PRESETS = [20, 30, 45, 60, 90, 120];
+const wkRing = 2 * Math.PI * 70;
+function wkLeft(b){ const e = num(b.wend); return e > 0 ? e - Date.now() : 0; }
+function wkOn(b){ return num(b.wend) > num(b.wstart) && num(b.wstart) > 0; }
+function wkHms(ms){ const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60, p = n => (n < 10 ? "0" : "") + n; return h ? h + ":" + p(m) + ":" + p(s) : p(m) + ":" + p(s); }
+function wkClock(ms){ try{ return new Date(ms).toLocaleTimeString("en-IN", { hour:"numeric", minute:"2-digit", hour12:true, timeZone:"Asia/Kolkata" }).toUpperCase(); }catch(e){ return ""; } }
+function wtBtn(b){
+  if(!live(b) || b.status === "Completed") return "";
+  const on = wkOn(b), l = wkLeft(b);
+  return '<button class="btn sm wk-btn'+(on ? ' on' : '')+'" data-act="wkopen" data-id="'+esc(b.id)+'">'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+
+    (on ? (l > 0 ? Math.ceil(l / 60000) + " min left" : "Time up") : "Work timer")+'</button>';
+}
+let wkT = null, wkPick = 45;
+function wkOpen(id){
+  const b = S.bookings.find(x => x.id === id); if(!b) return;
+  S.wkId = id; clearInterval(wkT);
+  const on = wkOn(b);
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet wk" role="dialog" aria-modal="true" aria-labelledby="wkT">'+
+    '<div class="wk-top"><div><h2 id="wkT">Work timer</h2><p class="muted">'+esc(b.name)+' · '+esc(b.svc)+'</p></div><button type="button" class="btn sm" data-act="close">Close</button></div>'+
+    '<div class="wk-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="t" cx="80" cy="80" r="70"/><circle class="a" cx="80" cy="80" r="70" stroke-dasharray="'+wkRing.toFixed(1)+'" stroke-dashoffset="'+wkRing.toFixed(1)+'"/></svg>'+
+      '<div class="wk-rc"><b id="wkBig">'+(on ? wkHms(wkLeft(b)) : wkHms(wkPick * 60000))+'</b><small id="wkSub">'+(on ? "Ready by " + wkClock(num(b.wend)) : "Not started")+'</small></div></div>'+
+    (on
+      ? '<label class="lb">Change the time</label><div class="wk-chips">'+
+          [[-5,"− 5 min"],[5,"+ 5 min"],[10,"+ 10 min"],[15,"+ 15 min"],[30,"+ 30 min"]].map(x => '<button type="button" class="btn" data-act="wkadd" data-v="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>'+
+        '<button type="button" class="btn bad wk-stop" data-act="wkstop">Stop timer</button>'
+      : '<label class="lb">How long will the work take?</label><div class="wk-chips">'+
+          WK_PRESETS.map(m => '<button type="button" class="btn'+(m===wkPick?' pri':'')+'" data-act="wkset" data-v="'+m+'">'+(m >= 60 ? (m/60)+(m===60?" hr":" hrs") : m+" min")+'</button>').join("")+'</div>'+
+        '<div class="row wk-own"><input class="field" id="wkMin" inputmode="numeric" maxlength="3" placeholder="Other: minutes"><button type="button" class="btn" data-act="wkset" data-v="own">Set</button></div>'+
+        '<button type="button" class="btn pri wk-go" data-act="wkstart">Start the timer</button>'+
+        (b.status === "Confirmed" ? '<p class="muted wk-note">Starting it also marks the booking In progress.</p>' : ''))+
+    '<p class="muted wk-note">The customer sees this countdown live on their tracking page, with "Ready by" the end time.</p>'+
+  '</div></div>';
+  const tick = () => {
+    const x = S.bookings.find(y => y.id === S.wkId), big = $("#wkBig"), arc = $(".wk-ring .a");
+    if(!x || !big){ clearInterval(wkT); return; }
+    if(!wkOn(x)){ arc.style.strokeDashoffset = "0"; return; }
+    const l = wkLeft(x), tot = num(x.wend) - num(x.wstart), f = Math.min(1, Math.max(0, 1 - l / tot));
+    big.textContent = l > 0 ? wkHms(l) : "Time up"; arc.style.strokeDashoffset = String(l > 0 ? wkRing * f : 0);   /* the ring empties as time runs out */
+    $(".wk-ring").classList.toggle("over", l <= 0);
+  };
+  tick(); if(on) wkT = setInterval(tick, 1000);
+}
+async function wkSend(act, minutes){
+  const b = S.bookings.find(x => x.id === S.wkId); if(!b) return;
+  try{
+    const r = await api("adminWorkTimer", { bookingId:b.id, act, minutes });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not save the timer.");
+    const skew = r.now ? r.now - Date.now() : 0;
+    b.wstart = r.start ? r.start - skew : ""; b.wend = r.end ? r.end - skew : "";
+    if(r.status) b.status = r.status;
+    toast(act === "stop" ? "Timer stopped" : act === "start" ? "Timer started. The customer can see it now." : "Timer updated. Ready by " + wkClock(num(b.wend)));
+    wkOpen(b.id); try{ render(); }catch(e){}
+    try{ loadData({ quiet:true }); }catch(e){}
+  }catch(e){ toast(e.message || "Could not save the timer.", true); }
+}
+function wkAct(t, a){
+  if(a === "wkopen"){ wkOpen(t.dataset.id); return true; }
+  if(a === "wkset"){
+    let v = t.dataset.v === "own" ? Math.round(num($("#wkMin").value)) : Math.round(num(t.dataset.v));
+    if(!(v >= 5 && v <= 600)){ toast("Enter 5 to 600 minutes.", true); return true; }
+    wkPick = v; wkOpen(S.wkId); return true;
+  }
+  if(a === "wkstart"){ wkSend("start", wkPick); return true; }
+  if(a === "wkadd"){ wkSend("add", Math.round(num(t.dataset.v))); return true; }
+  if(a === "wkstop"){ if(confirm("Stop the timer? The customer will no longer see a countdown.")) wkSend("stop", 0); return true; }
+  return false;
+}
+function demoWork(action, p){
+  if(action !== "adminWorkTimer") return null;
+  const r = S.demo.find(x => x.bookingid === p.bookingId); const now = Date.now();
+  let st = num(r && r.workstartms), en = num(r && r.workendms);
+  if(p.act === "start"){ st = now; en = now + p.minutes * 60000; }
+  else if(p.act === "add"){ en = Math.max(now + 60000, en + p.minutes * 60000); }
+  else { st = 0; en = 0; }
+  if(r){ r.workstartms = st || ""; r.workendms = en || ""; if(p.act === "start" && r.status === "Confirmed") r.status = "In Progress"; }
+  return { ok:true, start:st, end:en, now, status: r ? r.status : "In Progress" };
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -3923,6 +4025,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("tn")===0 && tnAct(t, a)) return;
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
+  if(a.indexOf("wk")===0 && wkAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
@@ -4040,7 +4143,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPayReq(action, p) || demoWallet(action, p) || demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoWork(action, p) || demoPayReq(action, p) || demoWallet(action, p) || demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
