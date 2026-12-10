@@ -413,6 +413,17 @@ h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em}
   body.inv-print .inv-h,body.inv-print .inv-qr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* v2.57 request payment */
+.preq{margin-top:14px;padding:12px;border-radius:16px;border:1px dashed rgba(255,213,27,.5);background:rgba(255,213,27,.06)}
+.preq-b{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.preq-b svg{width:20px;height:20px}
+.preq-s{display:block;margin-top:8px;font-size:13px;font-weight:600;color:#ffd51b}
+.preq-s.ok{color:#2fd27a}
+[data-theme="light"] .preq-s{color:#8a6200}
+[data-theme="light"] .preq-s.ok{color:#137a3e}
+[data-theme="light"] .preq{border-color:#d9a800;background:#fffaf0}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .preq-s{color:#8a6200}:root:not([data-theme="dark"]) .preq-s.ok{color:#137a3e}}
+
 /* v2.24 reschedule */
 .rs-now{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--panel2);margin:-4px 0 14px}
 .rs-now span{font-size:13px;color:var(--muted)}
@@ -1095,7 +1106,7 @@ function toast(msg, bad){
 const A = { id:["bookingid","id"], name:["customername","name","customer"], phone:["customerphone","phone","mobile"], email:["customeremail","email"], mode:["servicemode","mode"],
   address:["address"], landmark:["landmark"], map:["maplink"], veh:["vehicletype"], size:["vehiclesize"], plate:["vehiclenumber","plate"], svc:["servicename","service"], addons:["addons"],
   coupon:["couponcode","coupon"], disc:["discount","discountinr"], tip:["tipinr","tip"], lp:["listpriceinr","listprice"], rsfrom:["rescheduledfrom"], rscount:["reschedulecount"], asg:["assignedto"], rr:["reviewrating"], rt:["reviewtext"], rat:["reviewedat"], addt:["addonstotalinr","addonstotal"], price:["price","total","totalprice","amount","totalinr","finalprice","totalamount","grandtotal","netprice","bookingamount","payable"], date:["date","bookingdate"], time:["time","slot","timeslot"], dur:["durationmins","durationmin"],
-  created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"] };
+  created:["createdat","timestamp","createdon","bookedat"], src:["source"], pm:["paymentmethod"], ps:["paymentstatus"], status:["status"], note:["adminnote","notes","note"], ref:["paymentref","utr"], creason:["cancelreason"], preq:["payrequestat"], preqamt:["payrequestamount"], ttip:["afterservicetipinr"] };
 function normB(r){
   const o = { _row:r._row };
   for(const k in A){ for(const a of A[k]){ if(r[a]!==undefined && r[a]!==null && r[a]!==""){ o[k]=r[a]; break; } } }
@@ -1283,6 +1294,7 @@ function ticket(b, showDate){
     kv("Add-ons", esc(b.addons)); kv("Coupon", esc(b.coupon), true);
     kv("Discount", num(b.disc) ? inr(b.disc) : "");
     kv("Tip for crew", num(b.tip) ? inr(b.tip) + " (100% to the crew)" : "");
+    kv("Tip after service", num(b.ttip) ? inr(b.ttip) + " by UPI (check the PNB app, 100% to the crew)" : "");
     if(b.status==="Cancelled") kv("Cancel reason", b.creason ? esc(b.creason) : '<span class="flag">No reason saved</span>');
     kv("Payment", esc([b.ps||"Unpaid", b.pm].filter(Boolean).join(" · ")));
     kv("UTR / ref", b.ref ? esc(b.ref)+' <button class="cpy" data-act="copy" data-v="'+esc(b.ref)+'">Copy</button>' : "", true); kv("Booking ID", esc(b.id), true);
@@ -1294,8 +1306,8 @@ function ticket(b, showDate){
         (b.ref ? '<button class="btn" data-act="copy" data-v="'+esc(b.ref)+'">Copy UTR</button>' : '')+'</div></div>' : '')+
       '<div class="acts" style="margin-top:12px">'+
       (ns ? '<div class="grp"><button class="btn pri" data-act="status" data-id="'+esc(b.id)+'" data-v="'+ns[0]+'">'+ns[1]+'</button>'+
-              (live(b)&&!isPaid(b) ? '<button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button>' : "")+'</div>' :
-         (live(b)&&!isPaid(b) ? '<div class="grp"><button class="btn pri" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button></div>' : ""))+
+              (live(b)&&!isPaid(b) ? '<button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button><button class="btn" data-act="bill" data-id="'+esc(b.id)+'">'+(b.preq ? "Payment requested" : "Request payment")+'</button>' : "")+'</div>' :
+         (live(b)&&!isPaid(b) ? '<div class="grp"><button class="btn pri" data-act="pay" data-id="'+esc(b.id)+'" data-v="Cash">Paid cash</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="UPI">Paid UPI</button><button class="btn" data-act="pay" data-id="'+esc(b.id)+'" data-v="Card">Paid card</button><button class="btn" data-act="bill" data-id="'+esc(b.id)+'">'+(b.preq ? "Payment requested" : "Request payment")+'</button></div>' : ""))+
       '<div class="grp"><button class="btn sm'+(isPaid(b)?'':' pri')+'" data-act="bill" data-id="'+esc(b.id)+'">'+(isPaid(b)?'Invoice':'Bill and QR')+'</button>'+asgBtn(b)+rsBtn(b)+(ph ? '<a class="btn sm" href="tel:+91'+ph+'">Call</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/91'+ph+'">WhatsApp</a>' : "")+
         (live(b) ? '<button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="No-show" data-confirm="Mark as no-show?">No-show</button><button class="btn sm bad" data-act="status" data-id="'+esc(b.id)+'" data-v="Cancelled" data-confirm="Cancel this booking?">Cancel</button>'
                  : '<button class="btn sm" data-act="status" data-id="'+esc(b.id)+'" data-v="Confirmed">Reopen</button>')+'</div>'+
@@ -2075,6 +2087,7 @@ function openBill(id){
     (paid ? '' :
       '<div class="bill-adj"><label class="lb" for="billAmt">Total to collect</label><div class="row" style="gap:8px"><input class="field" id="billAmt" inputmode="numeric" maxlength="6" value="'+Math.round(amt)+'"><button type="button" class="btn" data-act="billtotal">Update total</button></div>'+
       '<p class="muted" style="font-size:12px;margin:6px 0 0">Change it only if you added extra work at the doorstep. The QR code and invoice update.</p></div>'+
+      preqHtml(b)+
       '<label class="lb" style="margin-top:14px">Payment received</label>'+
       '<div class="bill-pay"><button type="button" class="btn pri" data-act="billupi">Paid by UPI</button><button type="button" class="btn" data-act="billcash">Paid cash</button><button type="button" class="btn" data-act="billcard">Paid card</button></div>')+
     '<div class="bill-share"><button type="button" class="btn" data-act="billshare">Share invoice</button><button type="button" class="btn" data-act="billprint">Print or save PDF</button>'+
@@ -2115,6 +2128,7 @@ function billAct(t, a){
   if(!b) return false;
   if(a==="billcash" || a==="billcard"){ $("#modal").innerHTML = ""; patch(b.id, { ps:"Paid", pm: a==="billcash" ? "Cash" : "Card" }); setTimeout(() => openBill(b.id), 350); return true; }
   if(a==="billupi"){ openRef(b.id, "UPI"); return true; }
+  if(a==="billreq"){ payRequest(b, $("#billAmt") ? Math.round(num($("#billAmt").value)) : b.price); return true; }
   if(a==="billtotal"){
     const v = Math.round(num($("#billAmt").value));
     if(!(v > 0) || v > 200000){ toast("Enter the total in rupees.", true); return true; }
@@ -2133,6 +2147,36 @@ function billAct(t, a){
     return true;
   }
   return false;
+}
+
+
+/* ---------- v2.57 request payment in the customer's app ---------- */
+function preqHtml(b){
+  const at = parseTs ? parseTs(b.preq) : Date.parse(b.preq), claimed = /verify/i.test(b.ps||"");
+  const note = claimed ? '<span class="preq-s ok">Customer says paid · check the PNB app, then mark Paid</span>'
+    : b.preq ? '<span class="preq-s">Sent '+(at ? ago(at) : "")+(num(b.preqamt) ? " · "+inr(num(b.preqamt)) : "")+' · waiting for the customer</span>' : '';
+  return '<div class="preq"><button type="button" class="btn pri preq-b" data-act="billreq"'+(claimed?" disabled":"")+'>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 6.5v6M9.5 10l2.5 2.5 2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+    (b.preq ? "Send the request again" : "Request payment in customer's app")+'</button>'+note+
+    '<p class="muted" style="font-size:12px;margin:6px 0 0">The customer gets a notification and a pay screen on the MyPod site. They tap once to pay by UPI.</p></div>';
+}
+async function payRequest(b, amt){
+  if(!(amt > 0)){ toast("Enter the total in rupees.", true); return; }
+  if(!confirm("Send a payment request of "+inr(amt)+" to "+b.name+"?")) return;
+  try{
+    const r = await api("adminPayRequest", { bookingId:b.id, amount:amt });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not send the request.");
+    b.preq = r.at || new Date().toISOString(); b.preqamt = r.amount; b.ps = "Payment requested";
+    toast(r.devices ? "Payment request sent to "+b.name+"'s phone" : "Request saved. "+b.name+" sees it next time they open the MyPod site (notifications are off on their phone).");
+    if(S.billId===b.id) openBill(b.id);
+    try{ loadData({ quiet:true }); }catch(e){}
+  }catch(e){ toast(e.message || "Could not send the request.", true); }
+}
+function demoPayReq(action, p){
+  if(action!=="adminPayRequest") return null;
+  const r = S.demo.find(x => x.bookingid===p.bookingId);
+  if(r){ r.payrequestat = new Date().toISOString(); r.payrequestamount = p.amount; r.paymentstatus = "Payment requested"; }
+  return { ok:true, at:new Date().toISOString(), amount:p.amount, devices:1 };
 }
 
 /* ============ v2.24 team, permissions and reschedule ============ */
@@ -3996,7 +4040,7 @@ function demoApi(action, p){
           address: modes[mi]==="Doorstep" ? "Action Area I, Newtown, Kolkata" : "MYPOD DETAILING STUDIO, Newtown", couponcode: rnd()<.15 ? "MYPOD-"+Math.floor(1000+rnd()*8999) : "", discount:0 }); } }
     }
     if(!S.demoAtt) demoAttendance();
-    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoWallet(action, p) || demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
+    { let tdm = null; try{ tdm = action==="adminVisits" ? demoVisits(p) : (demoPayReq(action, p) || demoWallet(action, p) || demoCustomers(action, p) || demoPromos(action, p) || demoColors(action, p) || demoLeads(action, p) || demoPush(action, p) || demoNotice(action, p) || demoQuotes(action, p) || demoSvc(action, p) || demoAssign(action, p) || demoTeam(action, p)); }catch(e){ tdm = { ok:false, code:e.code||"bad", message:e.message }; } if(tdm) return res(tdm); }
     if(action==="adminAttendance"){ const m = p.month, sh = S.demoAtt.shifts.filter(x => x.date.slice(0,7)===m);
       return res({ ok:true, shifts:sh, staff:S.demoAtt.roster, pay:S.demoAtt.pay, photos:sh.reduce((a,x) => a.concat(["PH-"+x.id+"-IN"], x.outIso?["PH-"+x.id+"-OUT"]:[]), []) }); }
     if(action==="adminPhotos"){ const o = {}; (p.ids||[]).forEach(id => { o[id] = demoPhoto(id); }); return res({ ok:true, photos:o }); }
