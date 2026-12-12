@@ -1050,6 +1050,20 @@ div>.pr-tg{margin-top:10px}
 .wk-go,.wk-stop{width:100%;margin-top:4px}
 .wk-note{font-size:12px;margin:10px 0 0}
 
+/* v2.61 MyPod Crew app */
+.cr-link{display:flex;align-items:center;gap:8px;margin:14px 0 10px;padding:12px;border-radius:14px;background:rgba(255,213,27,.08);border:1px solid rgba(255,213,27,.35)}
+.cr-link span{flex:1;min-width:0;display:grid;gap:2px}
+.cr-link small{font-size:12.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-how{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:1.55;opacity:.85}
+.cr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.25))}
+.cr-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffd51b;color:#07080a;font-weight:900}
+.cr-who{flex:1;min-width:140px;display:grid;gap:1px}
+.cr-who small{font-size:12.5px;opacity:.7}
+.cr-on{font-size:12px;font-weight:700;color:#2fd27a}
+.cr-off{font-size:12px;opacity:.6}
+[data-theme="light"] .cr-on{color:#137a3e}
+
 </style>
 </head>
 <body>
@@ -2817,6 +2831,7 @@ const MORE_ICON = {
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
+MORE_ICON.crew = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14.8c1.7.7 2.7 2.4 3 5.2"/>';
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
 const ARROW = '<span class="mt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function moreTile(k, act, title, sub, extra){
@@ -2844,6 +2859,7 @@ function vMore2(){
       (can("leads") ? moreTile("leads","ldopen","Leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan, FASTag and Podify PLUS waitlist") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
+      (can("users") ? moreTile("crew","cropen","MyPod Crew app","Doorstep crew sign-in and PINs") : "")+
       moreTile("theme","theme","Theme",th)+
       moreTile("refresh","refresh","Refresh","Get the latest bookings")+
       moreTile("install","install","Install app","Add MyPod Admin to this phone"," id=\"inst\" hidden")+
@@ -4011,6 +4027,59 @@ function demoWork(action, p){
   return { ok:true, start:st, end:en, now, status: r ? r.status : "In Progress" };
 }
 
+/* ============ v2.61 MyPod Crew app: who can sign in, and their PINs ============ */
+const CREW_URL = "https://mypodstudio.in/crew/";
+async function crOpen(){
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet cr" role="dialog" aria-modal="true" aria-labelledby="crT"><h2 id="crT">MyPod Crew app</h2><p class="muted">Loading the crew…</p></div></div>';
+  let list = [];
+  try{
+    const r = DEMO ? { ok:true, crew:[{ name:"Amit Das", role:"Washer", phone:"9876511111", hasPin:true }, { name:"Rakesh Paul", role:"Detailer", phone:"9876522222", hasPin:false }, { name:"Suman Roy", role:"Washer", phone:"", hasPin:false }] } : await api("adminCrewList", {});
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not load the crew.");
+    list = r.crew || [];
+  }catch(e){ toast(e.message, true); $("#modal").innerHTML = ""; return; }
+  S.crew = list;
+  const row = c => '<li class="cr-row"><span class="cr-av">'+esc((c.name||"?").trim().charAt(0).toUpperCase())+'</span>'+
+    '<span class="cr-who"><b>'+esc(c.name)+'</b><small>'+esc([c.role, c.phone ? "+91 "+c.phone : "No phone in the Staff sheet"].filter(Boolean).join(" · "))+'</small></span>'+
+    (c.phone ? (c.hasPin ? '<span class="cr-on">Can sign in</span><button type="button" class="btn sm" data-act="crpin" data-v="'+esc(c.phone)+'">New PIN</button><button type="button" class="btn sm bad" data-act="croff" data-v="'+esc(c.phone)+'">Remove</button>'
+                         : '<button type="button" class="btn sm pri" data-act="crpin" data-v="'+esc(c.phone)+'">Set PIN</button>')
+             : '<span class="cr-off">Add a phone first</span>')+'</li>';
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet cr" role="dialog" aria-modal="true" aria-labelledby="crT">'+
+    '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="crT" style="margin:0">MyPod Crew app</h2><p class="muted" style="margin:4px 0 0">For the doorstep crew: their jobs, steps, photos and payment.</p></div><button type="button" class="btn sm" data-act="close">Close</button></div>'+
+    '<div class="cr-link"><span><b>App link for the crew</b><small>'+esc(CREW_URL)+'</small></span><button type="button" class="btn sm" data-act="crcopy">Copy</button><button type="button" class="btn sm" data-act="crshare">WhatsApp</button></div>'+
+    '<ol class="cr-how"><li>Put the person\'s phone number on their row in the Staff sheet.</li><li>Tap <b>Set PIN</b> and give them the 4-digit PIN.</li><li>They open the link, sign in with phone + PIN, and tap Install.</li><li>Assign them jobs as usual. They see only their own jobs.</li></ol>'+
+    (list.length ? '<ul class="cr-list">'+list.map(row).join("")+'</ul>' : '<p class="muted">No one is in the Staff sheet yet.</p>')+
+  '</div></div>';
+}
+async function crPin(phone){
+  const c = (S.crew || []).find(x => x.phone === phone) || { name:"this person" };
+  const pin = String(prompt("Set a 4-digit PIN for "+c.name+".\nGive it to them in person. It signs them out of any old session.", String(Math.floor(1000 + Math.random() * 9000))) || "").trim();
+  if(!pin) return;
+  if(!/^\d{4}$/.test(pin)){ toast("The PIN must be 4 digits.", true); return; }
+  try{
+    const r = DEMO ? { ok:true } : await api("adminCrewPin", { phone, pin });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not save the PIN.");
+    toast("PIN saved. "+c.name+" can sign in with +91 "+phone+" and PIN "+pin+".");
+    crOpen();
+  }catch(e){ toast(e.message, true); }
+}
+async function crOff(phone){
+  const c = (S.crew || []).find(x => x.phone === phone) || { name:"this person" };
+  if(!confirm("Remove "+c.name+" from the crew app? They are signed out straight away.")) return;
+  try{
+    const r = DEMO ? { ok:true } : await api("adminCrewPin", { phone, pin:"" });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not remove.");
+    toast(c.name+" can no longer sign in."); crOpen();
+  }catch(e){ toast(e.message, true); }
+}
+function crAct(t, a){
+  if(a === "cropen"){ crOpen(); return true; }
+  if(a === "crpin"){ crPin(t.dataset.v); return true; }
+  if(a === "croff"){ crOff(t.dataset.v); return true; }
+  if(a === "crcopy"){ try{ navigator.clipboard.writeText(CREW_URL); toast("Link copied"); }catch(e){ toast(CREW_URL); } return true; }
+  if(a === "crshare"){ window.open("https://wa.me/?text="+encodeURIComponent("MyPod Crew app: "+CREW_URL+"\nSign in with your phone number and the PIN I gave you, then tap Install."), "_blank", "noopener"); return true; }
+  return false;
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -4026,6 +4095,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("pu")===0){ puAct(t, a); return; }
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
   if(a.indexOf("wk")===0 && wkAct(t, a)) return;
+  if(a.indexOf("cr")===0 && crAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
