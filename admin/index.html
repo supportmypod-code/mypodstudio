@@ -4042,11 +4042,12 @@ async function crOpen(){
     '<span class="cr-who"><b>'+esc(c.name)+'</b><small>'+esc([c.role, c.phone ? "+91 "+c.phone : "No phone in the Staff sheet"].filter(Boolean).join(" · "))+'</small></span>'+
     (c.phone ? (c.hasPin ? '<span class="cr-on">Can sign in</span><button type="button" class="btn sm" data-act="crpin" data-v="'+esc(c.phone)+'">New PIN</button><button type="button" class="btn sm bad" data-act="croff" data-v="'+esc(c.phone)+'">Remove</button>'
                          : '<button type="button" class="btn sm pri" data-act="crpin" data-v="'+esc(c.phone)+'">Set PIN</button>')
-             : '<span class="cr-off">Add a phone first</span>')+'</li>';
+             : '<button type="button" class="btn sm pri" data-act="crphone" data-v="'+esc(c.name)+'">Add phone</button>')+
+    (c.phone ? '<button type="button" class="btn sm ghost" data-act="crphone" data-v="'+esc(c.name)+'">Edit phone</button>' : '')+'</li>';
   $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet cr" role="dialog" aria-modal="true" aria-labelledby="crT">'+
     '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="crT" style="margin:0">MyPod Crew app</h2><p class="muted" style="margin:4px 0 0">For the doorstep crew: their jobs, steps, photos and payment.</p></div><button type="button" class="btn sm" data-act="close">Close</button></div>'+
     '<div class="cr-link"><span><b>App link for the crew</b><small>'+esc(CREW_URL)+'</small></span><button type="button" class="btn sm" data-act="crcopy">Copy</button><button type="button" class="btn sm" data-act="crshare">WhatsApp</button></div>'+
-    '<ol class="cr-how"><li>Put the person\'s phone number on their row in the Staff sheet.</li><li>Tap <b>Set PIN</b> and give them the 4-digit PIN.</li><li>They open the link, sign in with phone + PIN, and tap Install.</li><li>Assign them jobs as usual. They see only their own jobs.</li></ol>'+
+    '<ol class="cr-how"><li>Tap <b>Add phone</b> next to the person (or type it in the Phone column of the Staff sheet).</li><li>Tap <b>Set PIN</b> and give them the 4-digit PIN.</li><li>They open the link, sign in with phone + PIN, and tap Install.</li><li>Assign them jobs as usual. They see only their own jobs.</li></ol>'+
     (list.length ? '<ul class="cr-list">'+list.map(row).join("")+'</ul>' : '<p class="muted">No one is in the Staff sheet yet.</p>')+
   '</div></div>';
 }
@@ -4071,7 +4072,21 @@ async function crOff(phone){
     toast(c.name+" can no longer sign in."); crOpen();
   }catch(e){ toast(e.message, true); }
 }
+async function crPhone(name){
+  const c = (S.crew || []).find(x => x.name === name) || { name, phone:"" };
+  const ph = String(prompt("Mobile number for "+name+" (10 digits). They sign in to the crew app with it.", c.phone || "") || "").replace(/\D/g, "").slice(-10);
+  if(!ph) return;
+  if(ph.length !== 10){ toast("Enter a 10-digit mobile number.", true); return; }
+  try{
+    const r = DEMO ? { ok:true } : await api("adminCrewPhone", { name, phone:ph });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not save the number.");
+    toast("Saved +91 "+ph+" for "+name+(r.pinCleared ? ". Set a new PIN for the new number." : ". Now tap Set PIN."));
+    if(DEMO){ c.phone = ph; }
+    crOpen();
+  }catch(e){ toast(e.message, true); }
+}
 function crAct(t, a){
+  if(a === "crphone"){ crPhone(t.dataset.v); return true; }
   if(a === "cropen"){ crOpen(); return true; }
   if(a === "crpin"){ crPin(t.dataset.v); return true; }
   if(a === "croff"){ crOff(t.dataset.v); return true; }
