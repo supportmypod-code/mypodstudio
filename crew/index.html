@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MyPod Crew</title>
+<meta name="theme-color" content="#0b0c0f">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--card:#15171c;--card2:#1c1f26;--line:#2a2e37;--text:#f5f6f8;--muted:#9aa0aa;--y:#ffd51b;--ink:#07080a;--green:#2fd27a;--red:#ff5a4f;--blue:#5aa8ff;
+  --r:20px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Google Sans Flex","Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(28px + var(--safe-b))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;text-decoration:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--y);border-color:var(--y);color:var(--ink)}
+.btn.ok{background:var(--green);border-color:var(--green);color:#04210f}
+.btn.big{min-height:62px;font-size:18px;font-weight:900;border-radius:20px;width:100%}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.98)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,30px);opacity:0;z-index:99;max-width:calc(100% - 32px);padding:13px 18px;border-radius:16px;background:#f5f6f8;color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:0 12px 34px rgba(0,0,0,.4);transition:.3s;pointer-events:none;text-align:center}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--red);color:#fff}
+
+/* sign in */
+.login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.login-logo{width:210px;height:auto;display:block;margin:0 auto 6px}
+.login h1{margin:18px 0 4px;font-size:28px;font-weight:900;text-align:center}
+.login p.sub{margin:0 0 26px;text-align:center;color:var(--muted)}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.phone{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);margin-bottom:20px}
+.phone:focus-within{border-color:var(--y)}
+.phone span{font-weight:800;color:var(--muted)}
+.phone input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:20px;font-weight:800;letter-spacing:.04em}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.pins i{height:62px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:28px;font-weight:900}
+.pins i.on{border-color:var(--y)}
+.pins i.f::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--text)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pad button{height:58px;border-radius:18px;border:0;background:var(--card2);font-size:24px;font-weight:800}
+.pad button:active{background:var(--line)}
+.pad button.fn{background:transparent;font-size:15px;color:var(--muted)}
+.login-err{min-height:22px;margin:0 0 10px;text-align:center;color:var(--red);font-weight:700;font-size:14px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top .who{flex:1;min-width:0}
+.top h1{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.top small{color:var(--muted);font-size:13.5px}
+.round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);flex:none}
+.round svg{width:22px;height:22px}
+.round.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.stat{padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-size:22px;font-weight:900}
+.stat small{font-size:12px;color:var(--muted);font-weight:600}
+.day{margin:20px 0 10px;font-size:14px;font-weight:800;color:var(--muted)}
+.empty{padding:36px 18px;border-radius:var(--r);border:1.5px dashed var(--line);text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+
+/* job card */
+.job{display:block;width:100%;text-align:left;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.job.next{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
+.job-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.job-t{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--card2);color:var(--muted);white-space:nowrap}
+.chip.y{background:rgba(255,213,27,.14);color:var(--y)}
+.chip.g{background:rgba(47,210,122,.14);color:var(--green)}
+.chip.b{background:rgba(90,168,255,.14);color:var(--blue)}
+.chip.r{background:rgba(255,90,79,.14);color:var(--red)}
+.job-h .chip{margin-left:auto}
+.job-n{font-size:17px;font-weight:800}
+.job-a{font-size:14px;color:var(--muted);margin:2px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.job-s{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.job-s svg{width:18px;height:18px;color:var(--y)}
+.job-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+
+/* job detail */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;overscroll-behavior:contain;animation:up .3s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0 16px}
+.steps li{list-style:none;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.steps li::before{content:"";display:block;height:6px;border-radius:6px;background:var(--line);margin-bottom:6px}
+.steps li.done::before{background:var(--green)}
+.steps li.cur::before{background:var(--y)}
+.steps li.cur{color:var(--text)}
+.card{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--muted)}
+.kv{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.kv+.kv{border-top:1px solid var(--line)}
+.kv svg{width:20px;height:20px;color:var(--y);flex:none;margin-top:2px}
+.kv b{display:block;font-size:16px}
+.kv span{font-size:14px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.act{padding:16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,213,27,.10),rgba(255,213,27,.02));border:1px solid rgba(255,213,27,.4);margin-bottom:12px}
+.act h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.act p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.mins button{min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:15px}
+.mins button.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.ring{position:relative;width:210px;height:210px;margin:6px auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13}
+.ring .t{stroke:rgba(255,213,27,.14)}
+.ring .a{stroke:var(--y);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring.over .a{stroke:var(--red)}
+.ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-c b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ring-c small{font-size:13px;color:var(--muted)}
+.add{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.pay-amt{font-size:40px;font-weight:900;letter-spacing:-.02em;margin:0}
+.pay-ok{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(47,210,122,.12);color:var(--green);font-weight:800}
+.pay-ok svg{width:22px;height:22px}
+.pay-wait{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,213,27,.10);color:var(--y);font-weight:700;font-size:14px;margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;animation:pulse 1.2s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{opacity:.25}}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph figure{position:relative;margin:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figure button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
+.ph figure button svg{width:14px;height:14px}
+.ph label{aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--line);display:grid;place-content:center;justify-items:center;gap:4px;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center}
+.ph label svg{width:26px;height:26px;color:var(--y)}
+.ph label.busy{pointer-events:none;opacity:.6}
+.ph input{position:absolute;width:1px;height:1px;opacity:0}
+.donebox{text-align:center;padding:26px 16px}
+.donebox .tick{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#04210f}
+.donebox .tick svg{width:44px;height:44px;stroke-width:3}
+.donebox h2{margin:0 0 4px;font-size:24px;font-weight:900}
+.inst{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.inst span{flex:1;font-size:14px}
+.foot{margin-top:24px;text-align:center}
+.foot button{background:none;border:0;color:var(--muted);font-weight:700;padding:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbx74xNj_y54Q5fY8HT2veK_EkzL0Q_fm3L86R-Miei4qGZtbMZDH-YIIn9AwYNta8m9tA/exec";
+const KEY = "mypod_crew";
+const DEMO = /[?&]demo\b/.test(location.search);
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const RS = n => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+const I = {
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  nav:'<path d="M3 11l18-8-8 18-2-8z"/>',
+  wa:'<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c.3 1.8 2.6 4.1 4.5 4.5l1.2-1.2 1.8.9c-.3 1-1.3 1.6-2.3 1.4-2.6-.5-5.4-3.3-5.9-5.9-.2-1 .4-2 1.4-2.3l.9 1.8z"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  car:'<path d="M5 16.5h14M6.5 16.5V18M17.5 16.5V18M4.5 16.5v-3.6l1.8-4.4A2 2 0 0 1 8.2 7.2h7.6a2 2 0 0 1 1.9 1.3l1.8 4.4v3.6"/><circle cx="8" cy="13.6" r="1"/><circle cx="16" cy="13.6" r="1"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6 8-6s7 1.8 8 6"/>',
+  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  ref:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  upi:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18h4"/>',
+  time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',
+  out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
+};
+const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
+let S = { sess:null, jobs:[], today:"", open:null, busy:false, pick:45, skew:0, loading:false };
+try { S.sess = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+
+function toast(msg, bad){ const t = $("#toast"); t.textContent = msg; t.className = "toast in" + (bad ? " bad" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", 3600); }
+function vib(ms){ try { navigator.vibrate && navigator.vibrate(ms || 15); } catch(e){} }
+
+/* ---------------- API ---------------- */
+async function api(action, payload){
+  if (DEMO) return demo(action, payload || {});
+  let res;
+  try { res = await fetch(API_URL, { method:"POST", body:JSON.stringify(Object.assign({ action, website:"" }, payload)), redirect:"follow" }); }
+  catch(e){ throw new Error(navigator.onLine === false ? "You are offline. Check your internet." : "Could not reach MyPod. Try again."); }
+  if (!res.ok) throw new Error("Could not reach MyPod. Try again.");
+  const d = await res.json();
+  if (!d || d.ok === false) {
+    const m = (d && (d.message || d.error)) || "Something went wrong.";
+    if (/sign in again|session expired|no longer on the crew/i.test(m)) signOut(true, m);
+    throw new Error(m);
+  }
+  return d;
+}
+async function call(action, payload, okMsg){
+  if (S.busy) return null; S.busy = true; document.body.classList.add("busy");
+  try { const d = await api(action, Object.assign({ token:S.sess && S.sess.token }, payload)); if (d.jobs) take(d); if (okMsg) toast(okMsg); vib(25); return d; }
+  catch(e){ toast(e.message, true); vib([40, 60, 40]); return null; }
+  finally { S.busy = false; document.body.classList.remove("busy"); }
+}
+function take(d){ S.jobs = d.jobs || []; S.today = d.today || S.today; if (d.now) S.skew = d.now - Date.now(); render(); }
+
+/* ---------------- sign in ---------------- */
+function vLogin(){
+  let pin = "";
+  $("#app").innerHTML = '<main class="wrap login">' +
+    '<img class="login-logo" src="logo.webp" alt="MyPod Detailing Studio" width="210" height="62">' +
+    '<h1>Crew app</h1><p class="sub">Sign in with your phone number and the PIN from the owner.</p>' +
+    '<label class="lbl" for="ph">Phone number</label><div class="phone"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210"></div>' +
+    '<span class="lbl">4-digit PIN</span><div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+    '<p class="login-err" id="lerr" role="alert"></p>' +
+    '<div class="pad">' + [1,2,3,4,5,6,7,8,9].map(n => '<button type="button" data-k="' + n + '">' + n + '</button>').join("") +
+      '<button type="button" class="fn" data-k="c">Clear</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="b" aria-label="Delete">⌫</button></div>' +
+    '<button type="button" class="btn pri big" id="go" disabled>Sign in</button>' +
+  '</main>';
+  const ph = $("#ph"), go = $("#go");
+  const last = localStorage.getItem(KEY + "_phone"); if (last) ph.value = last;
+  const paint = () => { document.querySelectorAll(".pins i").forEach((el, i) => { el.className = (i < pin.length ? "f" : "") + (i === pin.length ? " on" : ""); }); go.disabled = !(ph.value.replace(/\D/g, "").length === 10 && pin.length === 4); };
+  ph.addEventListener("input", () => { ph.value = ph.value.replace(/\D/g, "").slice(0, 10); paint(); });
+  document.querySelector(".pad").addEventListener("click", e => {
+    const k = e.target.closest("[data-k]"); if (!k) return; vib(8); $("#lerr").textContent = "";
+    const v = k.dataset.k;
+    if (v === "c") pin = ""; else if (v === "b") pin = pin.slice(0, -1); else if (pin.length < 4) pin += v;
+    paint(); if (pin.length === 4 && !go.disabled) signIn();
+  });
+  go.addEventListener("click", signIn);
+  async function signIn(){
+    if (go.disabled) return; go.disabled = true; go.textContent = "Signing in…";
+    try {
+      const d = await api("crewLogin", { phone:ph.value, pin });
+      S.sess = { token:d.token, name:d.name, phone:d.phone };
+      localStorage.setItem(KEY, JSON.stringify(S.sess)); localStorage.setItem(KEY + "_phone", d.phone);
+      vib(30); load();
+    } catch(e){ $("#lerr").textContent = e.message; pin = ""; paint(); go.textContent = "Sign in"; vib([40, 60, 40]); }
+  }
+  paint(); if (!ph.value) ph.focus();
+}
+function signOut(silent, why){
+  S.sess = null; S.jobs = []; S.open = null; localStorage.removeItem(KEY);
+  vLogin(); if (why) setTimeout(() => toast(why, true), 50); else if (!silent) toast("Signed out");
+}
+
+/* ---------------- jobs ---------------- */
+async function load(quiet){
+  if (!S.sess) return vLogin();
+  if (S.loading) return; S.loading = true;
+  const r = $("#refresh"); if (r) r.classList.add("spin");
+  if (!quiet && !S.jobs.length) render(true);
+  try { take(await api("crewJobs", { token:S.sess.token })); }
+  catch(e){ if (S.sess) toast(e.message, true); }
+  finally { S.loading = false; const r2 = $("#refresh"); if (r2) r2.classList.remove("spin"); }
+}
+const dayName = d => { try { return new Date(d + "T12:00:00+05:30").toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short", timeZone:"Asia/Kolkata" }); } catch(e){ return d; } };
+const dayLabel = d => { if (d === S.today) return "Today · " + dayName(d); const t = new Date(S.today + "T12:00:00+05:30"); const x = new Date(d + "T12:00:00+05:30"); const diff = Math.round((x - t) / 864e5); return (diff === 1 ? "Tomorrow" : diff === -1 ? "Yesterday · not finished" : "") + (diff === 1 ? " · " + dayName(d) : diff === -1 ? "" : dayName(d)); };
+function stateOf(j){
+  if (/Cancelled/.test(j.status)) return { k:"cancel", label:"Cancelled", chip:"r" };
+  if (/No-show/.test(j.status)) return { k:"cancel", label:"No-show", chip:"r" };
+  if (j.status === "Completed") return { k:"done", label:"Done", chip:"g" };
+  if (j.status === "In Progress") return { k:"work", label:j.paid ? "Working · paid" : "Working", chip:"y" };
+  if (j.step === "Arrived") return { k:"arrived", label:"Arrived", chip:"b" };
+  if (j.step === "On the way") return { k:"way", label:"On the way", chip:"b" };
+  return { k:"new", label:"Not started", chip:"" };
+}
+function mapUrl(j){
+  const m = /[?&]q=(-?[\d.]+),(-?[\d.]+)/.exec(j.map || "");
+  if (m) return "https://www.google.com/maps/dir/?api=1&destination=" + m[1] + "," + m[2];
+  if (j.map) return j.map;
+  return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent([j.address, j.landmark, j.area, "Kolkata"].filter(Boolean).join(", "));
+}
+const isDoor = j => j.mode && !/drive|studio/i.test(j.mode);
+function render(skeleton){
+  if (!S.sess) return vLogin();
+  if (S.open) { const j = S.jobs.find(x => x.id === S.open); if (j) { vJob(j); } else S.open = null; }
+  vHome(skeleton);
+}
+function vHome(skeleton){
+  const first = (S.sess.name || "").split(/\s+/)[0];
+  const today = S.jobs.filter(j => j.date === S.today && !/Cancelled|No-show/.test(j.status));
+  const done = today.filter(j => j.status === "Completed").length;
+  const cash = S.jobs.filter(j => j.date === S.today && j.paid && /cash/i.test(j.payMethod)).reduce((a, j) => a + Number(j.total || 0), 0);
+  const nextJob = S.jobs.find(j => !/Completed|Cancelled|No-show/.test(j.status));
+  const groups = {}; S.jobs.forEach(j => (groups[j.date] = groups[j.date] || []).push(j));
+  const card = j => {
+    const st = stateOf(j);
+    return '<button type="button" class="job' + (nextJob && j.id === nextJob.id ? ' next' : '') + '" data-open="' + esc(j.id) + '">' +
+      '<div class="job-h"><span class="job-t">' + esc(j.time) + '</span><span class="chip ' + st.chip + '">' + esc(st.label) + '</span></div>' +
+      '<div class="job-n">' + esc(j.name) + '</div>' +
+      '<div class="job-a">' + esc(isDoor(j) ? [j.address, j.landmark, j.area].filter(Boolean).join(", ") || "Address not given" : "At the studio") + '</div>' +
+      '<div class="job-s">' + ic("car") + esc(j.service) + ' · ' + esc([j.vehicle, j.size].filter(Boolean).join(" ")) + '</div>' +
+      (st.k !== "done" && st.k !== "cancel" ? '<div class="job-btns"><a class="btn" href="tel:+91' + esc(j.phone) + '" data-stop>' + ic("phone") + 'Call</a>' +
+        (isDoor(j) ? '<a class="btn" href="' + esc(mapUrl(j)) + '" target="_blank" rel="noopener" data-stop>' + ic("nav") + 'Navigate</a>' : '<span></span>') + '</div>' : '') +
+    '</button>';
+  };
+  const days = Object.keys(groups).sort();
+  $("#app").innerHTML = '<main class="wrap">' +
+    '<header class="top"><div class="who"><h1>Hi ' + esc(first || "there") + '</h1><small>' + esc(dayName(S.today || new Date().toISOString().slice(0, 10))) + ' · MyPod Crew</small></div>' +
+      '<button type="button" class="round" id="refresh" aria-label="Refresh">' + ic("ref") + '</button></header>' +
+    (window.__inst ? '<div class="inst">' + ic("dl") + '<span>Install the app for quick access</span><button type="button" class="btn sm pri" id="instBtn">Install</button></div>' : '') +
+    '<div class="stats"><div class="stat"><b>' + today.length + '</b><small>Jobs today</small></div><div class="stat"><b>' + done + '</b><small>Done</small></div><div class="stat"><b>' + RS(cash) + '</b><small>Cash collected</small></div></div>' +
+    (skeleton ? '<div class="empty"><b>Loading your jobs…</b></div>'
+      : days.length ? days.map(d => '<h2 class="day">' + esc(dayLabel(d)) + '</h2>' + groups[d].map(card).join("")).join("")
+      : '<div class="empty"><b>No jobs yet</b>When the studio assigns you a booking, it shows here.</div>') +
+    '<div class="foot"><button type="button" id="out">' + 'Sign out' + '</button></div>' +
+  '</main>';
+}
+
+/* ---------------- one job ---------------- */
+let tickT = 0;
+function vJob(j){
+  clearInterval(tickT);
+  const st = stateOf(j), door = isDoor(j);
+  const started = j.status === "In Progress" || j.status === "Completed", payOk = j.paid || /verify/i.test(j.payStatus);
+  const flags = [started || /On the way|Arrived/.test(j.step), started || j.step === "Arrived", j.status === "Completed", payOk, j.status === "Completed"];
+  const cur = flags.indexOf(false);
+  const steps = [door ? "On the way" : "Ready", "Arrived", "Working", "Payment", "Done"]
+    .map((s, i) => '<li class="' + (flags[i] ? "done" : i === cur ? "cur" : "") + '">' + s + '</li>').join("");
+  const claimed = /verify/i.test(j.payStatus);
+  let action = "";
+  if (st.k === "new") action = '<section class="act"><h2>' + (door ? "Ready to go?" : "Customer coming to the studio") + '</h2><p>' + (door ? "The customer gets a notification that you are on the way." : "Tap Arrived when the car is at the studio.") + '</p>' +
+      (door ? '<button type="button" class="btn pri big" data-step="way">' + ic("nav") + 'Start trip</button><div class="row2"><button type="button" class="btn" data-step="arrived">I have arrived</button><a class="btn" href="' + esc(mapUrl(j)) + '" target="_blank" rel="noopener">Open map</a></div>'
+        : '<button type="button" class="btn pri big" data-step="arrived">Car has arrived</button>') + '</section>';
+  else if (st.k === "way") action = '<section class="act"><h2>On the way</h2><p>Tap when you reach the customer. They will be told you are there.</p><button type="button" class="btn pri big" data-step="arrived">' + ic("pin") + 'I have arrived</button><div class="row2"><a class="btn" href="' + esc(mapUrl(j)) + '" target="_blank" rel="noopener">' + ic("nav") + 'Navigate</a><a class="btn" href="tel:+91' + esc(j.phone) + '">' + ic("phone") + 'Call</a></div></section>';
+  else if (st.k === "arrived") action = '<section class="act"><h2>Start the work</h2><p>How long will it take? The customer sees a live countdown.</p><div class="mins">' +
+      [20, 30, 45, 60, 75, 90, 120, 150].map(m => '<button type="button" data-min="' + m + '" class="' + (m === S.pick ? "on" : "") + '">' + (m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + (m % 60) : "") : m + " min") + '</button>').join("") +
+      '</div><button type="button" class="btn pri big" data-step="start">' + ic("time") + 'Start work · ' + S.pick + ' min</button><p class="muted" style="margin:10px 0 0;font-size:13px">Take the before photos first (below).</p></section>';
+  else if (st.k === "work") action = '<section class="act"><h2>Working</h2>' +
+      '<div class="ring" id="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="t" cx="110" cy="110" r="96"/><circle class="a" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg><div class="ring-c"><b id="left">--:--</b><small id="ready"></small></div></div>' +
+      '<div class="add">' + [5, 10, 15, 30].map(m => '<button type="button" class="btn" data-add="' + m + '">+' + m + ' min</button>').join("") + '</div>' +
+      '<button type="button" class="btn ' + (j.paid || claimed ? "ok" : "") + ' big" data-step="done" ' + (j.paid || claimed ? "" : "disabled") + ' style="margin-top:10px">' + ic("ok") + 'Finish job</button>' +
+      (j.paid || claimed ? '' : '<p class="muted" style="margin:10px 0 0;font-size:13px;text-align:center">Collect the payment below to finish.</p>') + '</section>';
+  else if (st.k === "done") action = '<section class="card donebox"><div class="tick">' + ic("ok") + '</div><h2>Job done</h2><p class="muted" style="margin:0">The customer got "Your car is ready" and a rating request.</p></section>';
+  else action = '<section class="card donebox"><h2>' + esc(st.label) + '</h2><p class="muted" style="margin:0">Nothing to do for this booking.</p></section>';
+
+  const photoBlock = (kind, title) => {
+    const urls = j.photos[kind] || [], ids = j.photos[kind + "Ids"] || [];
+    return '<section class="card"><h3>' + title + ' (' + urls.length + '/6)</h3><div class="ph">' +
+      urls.map((u, i) => '<figure><img src="' + esc(u) + '" alt="' + title + ' ' + (i + 1) + '" loading="lazy" referrerpolicy="no-referrer">' + (st.k !== "done" ? '<button type="button" data-del="' + esc(ids[i]) + '" data-kind="' + kind + '" aria-label="Remove photo">' + ic("x") + '</button>' : '') + '</figure>').join("") +
+      (urls.length < 6 && st.k !== "cancel" ? '<label>' + ic("cam") + 'Add photo<input type="file" accept="image/*" capture="environment" data-photo="' + kind + '"></label>' : '') +
+    '</div></section>';
+  };
+  const payBlock = st.k === "cancel" ? "" : '<section class="card"><h3>Payment</h3>' +
+    '<p class="pay-amt">' + RS(j.total) + '</p><p class="muted" style="margin:0 0 12px;font-size:14px">' + esc(j.payMethod ? "Customer chose: " + j.payMethod : "Amount to collect") + (j.tip ? " · includes " + RS(j.tip) + " tip" : "") + '</p>' +
+    (j.paid ? '<div class="pay-ok">' + ic("ok") + 'Paid' + (j.payMethod ? " · " + esc(j.payMethod) : "") + '</div>'
+      : claimed ? '<div class="pay-ok" style="background:rgba(255,213,27,.10);color:var(--y)">' + ic("ok") + 'Customer says paid by UPI. The studio will check it.</div>'
+      : (j.payRequest ? '<div class="pay-wait"><span class="dot"></span>UPI request sent. Waiting for the customer to pay…</div>' : '') +
+        '<div class="row2" style="margin-top:0"><button type="button" class="btn pri" data-pay="cash">' + ic("cash") + 'Cash received</button><button type="button" class="btn" data-pay="upi">' + ic("upi") + (j.payRequest ? "Send again" : "UPI request") + '</button></div>') +
+  '</section>';
+
+  let el = $("#job");
+  const keep = el ? el.scrollTop : 0;
+  if (!el) { el = document.createElement("div"); el.id = "job"; el.className = "sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el); }
+  el.innerHTML = '<main class="wrap">' +
+    '<header class="top"><button type="button" class="round" data-close aria-label="Back">' + ic("back") + '</button><div class="who"><h1>' + esc(j.time) + ' · ' + esc(j.name.split(/\s+/)[0]) + '</h1><small>' + esc(j.id) + ' · ' + esc(dayLabel(j.date)) + '</small></div><span class="chip ' + st.chip + '">' + esc(st.label) + '</span></header>' +
+    (st.k !== "cancel" ? '<ol class="steps" style="padding:0">' + steps + '</ol>' : '') +
+    action +
+    (st.k === "arrived" || st.k === "new" || st.k === "way" ? photoBlock("before", "Before photos") : "") +
+    (st.k === "work" ? payBlock + photoBlock("after", "After photos") : "") +
+    '<section class="card"><h3>Customer</h3>' +
+      '<div class="kv">' + ic("user") + '<div><b>' + esc(j.name) + '</b><span>+91 ' + esc(j.phone.replace(/(\d{5})(\d{5})/, "$1 $2")) + '</span></div></div>' +
+      '<div class="kv">' + ic("pin") + '<div><b>' + esc(door ? j.address || "Address not given" : "At the studio") + '</b><span>' + esc([j.landmark && "Near " + j.landmark, j.area].filter(Boolean).join(" · ")) + '</span></div></div>' +
+      '<div class="row2"><a class="btn" href="tel:+91' + esc(j.phone) + '">' + ic("phone") + 'Call</a><a class="btn" href="https://wa.me/91' + esc(j.phone) + '" target="_blank" rel="noopener">' + ic("wa") + 'WhatsApp</a></div>' +
+      (door ? '<a class="btn pri" style="width:100%;margin-top:8px" href="' + esc(mapUrl(j)) + '" target="_blank" rel="noopener">' + ic("nav") + 'Navigate</a>' : '') +
+    '</section>' +
+    '<section class="card"><h3>The job</h3>' +
+      '<div class="kv">' + ic("car") + '<div><b>' + esc(j.service) + '</b><span>' + esc([j.vehicle, j.size, j.number].filter(Boolean).join(" · ")) + '</span></div></div>' +
+      (j.addOns ? '<div class="kv">' + ic("ok") + '<div><b>Add-ons</b><span>' + esc(j.addOns) + '</span></div></div>' : '') +
+      (j.notes ? '<div class="kv">' + ic("note") + '<div><b>Note from the studio</b><span>' + esc(j.notes) + '</span></div></div>' : '') +
+    '</section>' +
+    (st.k === "arrived" || st.k === "new" || st.k === "way" ? "" : photoBlock("before", "Before photos")) +
+    (st.k === "work" ? "" : photoBlock("after", "After photos") + payBlock) +
+  '</main>';
+  el.scrollTop = keep;
+  if (st.k === "work" && j.workTimer) {
+    const w = j.workTimer, tot = w.end - w.start, ring = $("#ring"), arc = ring.querySelector(".a");
+    const pad = n => (n < 10 ? "0" : "") + n;
+    $("#ready").textContent = "Ready by " + new Date(w.end - S.skew).toLocaleTimeString("en-IN", { hour:"numeric", minute:"2-digit", hour12:true, timeZone:"Asia/Kolkata" }).toUpperCase();
+    const tick = () => {
+      const now = Date.now() + S.skew, l = w.end - now, t = Math.ceil(Math.abs(l) / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+      const txt = (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s);
+      $("#left") && ($("#left").textContent = l >= 0 ? txt : "+" + txt);
+      ring.classList.toggle("over", l < 0);
+      arc.style.strokeDashoffset = String(l > 0 ? 603.2 * Math.min(1, (now - w.start) / tot) : 0);
+    };
+    tick(); tickT = setInterval(tick, 1000);
+  }
+}
+function closeJob(){ clearInterval(tickT); S.open = null; const el = $("#job"); if (el) el.remove(); vHome(); }
+
+/* ---------------- photos: shrink before upload ---------------- */
+function shrink(file){
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const M = 1400, k = Math.min(1, M / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("Could not read that photo.")); };
+    img.src = url;
+  });
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.closest("[data-stop]")) { e.stopPropagation(); return; }
+  const op = t.closest("[data-open]"); if (op) { S.open = op.dataset.open; vib(8); try { history.pushState({ job:S.open }, ""); } catch(_){} render(); return; }
+  if (t.closest("[data-close]")) { if (history.state && history.state.job) history.back(); else closeJob(); return; }
+  if (t.closest("#refresh")) { load(); return; }
+  if (t.closest("#out")) { if (confirm("Sign out of MyPod Crew?")) signOut(); return; }
+  if (t.closest("#instBtn")) { const p = window.__inst; window.__inst = null; if (p) { p.prompt(); try { await p.userChoice; } catch(_){} } vHome(); return; }
+  const mn = t.closest("[data-min]"); if (mn) { S.pick = Number(mn.dataset.min); vib(8); render(); return; }
+  const j = S.jobs.find(x => x.id === S.open); if (!j) return;
+  const sp = t.closest("[data-step]");
+  if (sp && !sp.disabled) {
+    const step = sp.dataset.step;
+    if (step === "done" && !confirm("Finish this job? The customer gets \"Your car is ready\".")) return;
+    if (step === "start" && !(j.photos.before || []).length && !confirm("No before photos yet. Start anyway?")) return;
+    await call("crewStep", { bookingId:j.id, step, minutes:S.pick }, { way:"Customer told you are on the way", arrived:"Customer told you have arrived", start:"Work started. The customer sees the timer.", done:"Job done. Great work!" }[step]);
+    return;
+  }
+  const ad = t.closest("[data-add]"); if (ad) { await call("crewStep", { bookingId:j.id, step:"add", minutes:Number(ad.dataset.add) }, "Timer updated. The customer can see it."); return; }
+  const py = t.closest("[data-pay]");
+  if (py) {
+    if (py.dataset.pay === "cash") { if (!confirm("Did you receive " + RS(j.total) + " in cash?")) return; await call("crewPay", { bookingId:j.id }, "Cash received. Marked paid."); }
+    else await call("crewPayRequest", { bookingId:j.id }, "UPI request sent to the customer's phone");
+    return;
+  }
+  const dl = t.closest("[data-del]"); if (dl) { if (!confirm("Remove this photo?")) return; await call("crewPhotoDelete", { bookingId:j.id, kind:dl.dataset.kind, fileId:dl.dataset.del }, "Photo removed"); return; }
+});
+document.addEventListener("change", async e => {
+  const inp = e.target.closest("[data-photo]"); if (!inp || !inp.files || !inp.files[0]) return;
+  const j = S.jobs.find(x => x.id === S.open); if (!j) return;
+  const lab = inp.closest("label"); lab.classList.add("busy"); lab.lastChild.previousSibling && (lab.childNodes[1].textContent = "Uploading…");
+  try { const data = await shrink(inp.files[0]); await call("crewPhoto", { bookingId:j.id, kind:inp.dataset.photo, data }, "Photo saved"); }
+  catch(err){ toast(err.message, true); }
+  finally { inp.value = ""; }
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && S.open) { if (history.state && history.state.job) history.back(); else closeJob(); } });
+addEventListener("popstate", () => { if (S.open) closeJob(); });
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.__inst = e; if (!S.open && S.sess) vHome(); });
+/* keep the list fresh: every 45 s, and every 15 s while a job is open (to see the customer's UPI payment) */
+setInterval(() => { if (!document.hidden && S.sess && !S.busy) load(true); }, 45000);
+setInterval(() => { if (!document.hidden && S.sess && S.open && !S.busy) { const j = S.jobs.find(x => x.id === S.open); if (j && j.payRequest && !j.paid) load(true); } }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.sess) load(true); });
+if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ---------------- demo (?demo) ---------------- */
+function demo(action, p){
+  const d = window.__demo || (window.__demo = (() => {
+    const t = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), tm = new Date(Date.now() + 29.5 * 3600e3).toISOString().slice(0, 10);
+    const ph = { before:[], after:[], beforeIds:[], afterIds:[] };
+    return { today:t, jobs:[
+      { id:"MP-20261212-4821", status:"Confirmed", step:"", date:t, time:"10:30 AM", name:"Rahul Ghosh", phone:"9876543210", mode:"Doorstep", area:"700156", address:"Flat 4B, Tower 2, Uniworld City, Action Area III", landmark:"Gate 3", map:"https://www.google.com/maps?q=22.5806,88.4605", vehicle:"Car", size:"Sedan", number:"WB 02 AK 4521", service:"Express Plus", addOns:"Engine bay clean", notes:"Park in visitor bay, call on arrival", total:900, tip:50, payMethod:"Cash after service", payStatus:"", paid:false, payRequest:null, workTimer:null, photos:JSON.parse(JSON.stringify(ph)) },
+      { id:"MP-20261212-4830", status:"Confirmed", step:"", date:t, time:"1:00 PM", name:"Priya Roy", phone:"9833300001", mode:"Doorstep", area:"700160", address:"CE Block, Action Area I, New Town", landmark:"", map:"", vehicle:"Car", size:"SUV", number:"", service:"Interior Gold (Deep Cleaning)", addOns:"", notes:"", total:3600, tip:0, payMethod:"Pay online", payStatus:"", paid:false, payRequest:null, workTimer:null, photos:JSON.parse(JSON.stringify(ph)) },
+      { id:"MP-20261213-4902", status:"Confirmed", step:"", date:tm, time:"9:00 AM", name:"Arjun Sen", phone:"9800011122", mode:"Doorstep", area:"700135", address:"Rajarhat Main Road, near Chinar Park", landmark:"", map:"", vehicle:"Car", size:"Hatchback", number:"", service:"Basic Wash", addOns:"", notes:"", total:550, tip:0, payMethod:"Cash after service", payStatus:"", paid:false, payRequest:null, workTimer:null, photos:JSON.parse(JSON.stringify(ph)) }
+    ] };
+  })());
+  const j = d.jobs.find(x => x.id === p.bookingId);
+  const out = () => Promise.resolve({ ok:true, name:"Amit Das", today:d.today, jobs:JSON.parse(JSON.stringify(d.jobs)), now:Date.now() });
+  if (action === "crewLogin") return /^\d{10}$/.test(String(p.phone).replace(/\D/g, "")) && p.pin === "2468" ? Promise.resolve({ ok:true, token:"demo", name:"Amit Das", phone:String(p.phone).replace(/\D/g, "") }) : Promise.reject(new Error("Wrong PIN. In the demo the PIN is 2468."));
+  if (action === "crewJobs") return out();
+  if (action === "crewStep") {
+    if (p.step === "way") j.step = "On the way";
+    if (p.step === "arrived") j.step = "Arrived";
+    if (p.step === "start") { j.status = "In Progress"; j.step = "Working"; j.workTimer = { start:Date.now(), end:Date.now() + p.minutes * 60000, now:Date.now() }; }
+    if (p.step === "add") j.workTimer.end += p.minutes * 60000;
+    if (p.step === "done") { if (!j.paid && !/verify/i.test(j.payStatus)) return Promise.reject(new Error("Collect the payment first: mark cash received, or send the UPI request.")); j.status = "Completed"; j.step = "Done"; }
+    return out();
+  }
+  if (action === "crewPay") { j.paid = true; j.payMethod = "Cash"; j.payStatus = "Paid"; return out(); }
+  if (action === "crewPayRequest") { j.payRequest = { amount:j.total, at:"now" }; setTimeout(() => { j.payRequest = null; j.payStatus = "Customer says paid, verify in PNB app"; }, 8000); return out(); }
+  if (action === "crewPhoto") { const k = p.kind; j.photos[k].push(p.data); j.photos[k + "Ids"].push("d" + Date.now()); return out(); }
+  if (action === "crewPhotoDelete") { const k = p.kind, i = j.photos[k + "Ids"].indexOf(p.fileId); j.photos[k].splice(i, 1); j.photos[k + "Ids"].splice(i, 1); return out(); }
+  return Promise.reject(new Error("Unknown"));
+}
+S.sess ? load() : vLogin();
+</script>
+</body>
+</html>
