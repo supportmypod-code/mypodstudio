@@ -1064,6 +1064,25 @@ div>.pr-tg{margin-top:10px}
 .cr-off{font-size:12px;opacity:.6}
 [data-theme="light"] .cr-on{color:#137a3e}
 
+/* v2.63 Quotes */
+.qa-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.qa-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.qa-row b,.qa-row .qa-w,.qa-row small{grid-column:1/-1}
+.qa-k{font-size:12px;font-weight:700;opacity:.7}
+.qa-w{font-size:13px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-row small{font-size:12px;opacity:.6}
+.qa-st{justify-self:end;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.qa-new{background:rgba(255,213,27,.18);color:#c99a00}
+.qa-sent{background:rgba(90,168,255,.16);color:#3d8ae0}
+.qa-ok{background:rgba(47,210,122,.16);color:#1f9d5a}
+.qa-no{background:rgba(255,90,79,.14);color:#e0483e}
+.qa-box{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.25))}
+.qa-box p{margin:4px 0 0;font-size:14px}
+.qa-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.qa-ph a{aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(127,127,127,.15)}
+.qa-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.qa-form{display:grid;gap:8px;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -2831,6 +2850,7 @@ const MORE_ICON = {
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
+MORE_ICON.quotes = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 MORE_ICON.crew = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14.8c1.7.7 2.7 2.4 3 5.2"/>';
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
 const ARROW = '<span class="mt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -2859,6 +2879,7 @@ function vMore2(){
       (can("leads") ? moreTile("leads","ldopen","Leads", S.ld && S.ld.data ? (S.ld.data.count.New||0)+" new "+((S.ld.data.count.New||0)===1?"request":"requests") : "Challan, FASTag and Podify PLUS waitlist") : "")+
       (can("push") ? moreTile("push","puopen","Flash notifications", S.pu && S.pu.info ? S.pu.info.devices+(S.pu.info.devices===1?" phone":" phones")+" can get offers" : "Deals and alerts to customers' phones") : "")+
       (can("users") ? moreTile("notice","tnedit","Team notice", S.notice && S.notice.live ? "Live: "+S.notice.title : "Message for managers and staff") : "")+
+      (can("edit") ? moreTile("quotes","qaopen","Dent & PPF quotes","Requests with photos from the website") : "")+
       (can("users") ? moreTile("crew","cropen","MyPod Crew app","Doorstep crew sign-in and PINs") : "")+
       moreTile("theme","theme","Theme",th)+
       moreTile("refresh","refresh","Refresh","Get the latest bookings")+
@@ -3231,6 +3252,7 @@ function demoQuotes(action, p){
   }
   return null;
 }
+
 
 /* ============ v2.33 Team notice: a banner on the Board for managers and staff (replaces the "Alerts on" bar) ============ */
 const TN_TONES = { praise:["Praise","Well done"], target:["Target","Goal"], info:["Update","Info"], alert:["Urgent","Important"] };
@@ -4095,6 +4117,73 @@ function crAct(t, a){
   return false;
 }
 
+/* ============ v2.63 Quotes: Denting & Painting and PPF requests from the website ============ */
+const QA_ST = { New:["New", "qa-new"], Quoted:["Quote sent", "qa-sent"], Accepted:["Accepted", "qa-ok"], Declined:["Declined", "qa-no"] };
+function qaDemo(){
+  return [
+    { id:"DP-20261214-7Q2K", kind:"dent", kindLabel:"Denting & Painting", status:"New", created:"2026-12-14 20:58:11", car:"Hyundai i20 2021", work:"Dent, Scratches. Rear right door", where:"At the studio", name:"Rahul Ghosh", phone:"9876543210", email:"", photos:[], photoIds:[], expert:{ name:"Chanchal Hazra", phone:"9876512345" }, quote:null, response:"" },
+    { id:"PF-20261213-K81A", kind:"ppf", kindLabel:"Paint Protection Film", status:"Quoted", created:"2026-12-13 11:20:05", car:"Tata Nexon 2024", work:"Areas: Full front. New car, delivery on Friday", where:"At the studio", name:"Neha Das", phone:"9811122244", email:"neha@example.com", photos:[], photoIds:[], expert:{ name:"Chanchal Hazra", phone:"9876512345" }, quote:{ amount:38000, note:"Full front PPF, 5-year warranty", days:"1 day" }, response:"" }
+  ];
+}
+async function qaOpen(focus){
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet qa" role="dialog" aria-modal="true" aria-labelledby="qaT"><h2 id="qaT">Quotes</h2><p class="muted">Loading…</p></div></div>';
+  try{
+    const r = DEMO ? { ok:true, quotes:(S.qaDemo = S.qaDemo || qaDemo()) } : await api("adminDentList", {});
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not load the quotes.");
+    S.quotes = r.quotes || [];
+  }catch(e){ toast(e.message, true); $("#modal").innerHTML = ""; return; }
+  if(focus){ const q = S.quotes.find(x => x.id === focus); if(q) return qaDetail(q); }
+  const waiting = S.quotes.filter(q => q.status === "New").length;
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet qa" role="dialog" aria-modal="true" aria-labelledby="qaT">'+
+    '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="qaT" style="margin:0">Quotes</h2><p class="muted" style="margin:4px 0 0">Denting & painting and PPF requests from the website. '+(waiting ? '<b>'+waiting+' waiting for a quote.</b>' : 'All answered.')+'</p></div><button type="button" class="btn sm" data-act="close">Close</button></div>'+
+    (S.quotes.length ? '<ul class="qa-list">'+S.quotes.map(q => { const st = QA_ST[q.status] || [q.status, ""];
+      return '<li><button type="button" class="qa-row" data-act="qaone" data-id="'+esc(q.id)+'"><span class="qa-k">'+esc(q.kindLabel)+'</span><span class="qa-st '+st[1]+'">'+esc(st[0])+'</span>'+
+        '<b>'+esc(q.name)+' · '+esc(q.car)+'</b><span class="qa-w">'+esc(q.work)+'</span>'+
+        '<small>'+esc(q.id)+' · '+esc(String(q.created).slice(0, 16))+(q.photos && q.photos.length ? ' · '+q.photos.length+' photo'+(q.photos.length>1?'s':'') : '')+(q.quote ? ' · '+inr(q.quote.amount) : '')+'</small></button></li>'; }).join("")+'</ul>'
+      : '<p class="muted">No requests yet.</p>')+
+  '</div></div>';
+}
+function qaDetail(q){
+  const st = QA_ST[q.status] || [q.status, ""], tel = String(q.phone||"").replace(/\D/g,"").slice(-10), canQuote = !/Accepted|Declined/.test(q.status);
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet qa" role="dialog" aria-modal="true" aria-labelledby="qaT">'+
+    '<h2 id="qaT">'+esc(q.car)+'</h2>'+
+    '<div class="row" style="justify-content:space-between;align-items:center;margin-top:10px"><button type="button" class="btn sm" data-act="qaback">← All quotes</button><span class="qa-st '+st[1]+'">'+esc(st[0])+'</span></div>'+
+    '<p class="muted" style="margin:8px 0 0">'+esc(q.kindLabel)+' · '+esc(q.id)+' · '+esc(q.where||"")+'</p>'+
+    '<div class="qa-box"><b>What the customer wants</b><p>'+esc(q.work)+'</p></div>'+
+    (q.photos && q.photos.length ? '<div class="qa-ph">'+q.photos.map((u, i) => '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="Photo '+(i+1)+'" loading="lazy" referrerpolicy="no-referrer"></a>').join("")+'</div>' : '<p class="muted">No photos.</p>')+
+    '<div class="qa-box"><b>'+esc(q.name)+'</b><p>+91 '+esc(tel)+(q.email ? ' · '+esc(q.email) : '')+'</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="tel:+91'+esc(tel)+'">Call</a><a class="btn sm" href="https://wa.me/91'+esc(tel)+'?text='+encodeURIComponent("Hi "+q.name.split(/\s+/)[0]+", this is "+q.expert.name+" from MyPod about your "+q.kindLabel.toLowerCase()+" request "+q.id+".")+'" target="_blank" rel="noopener">WhatsApp</a></div><p class="muted" style="margin:8px 0 0">Expert: '+esc(q.expert.name)+'</p></div>'+
+    (q.response ? '<div class="qa-box"><b>Customer answer</b><p>'+esc(q.response)+'</p></div>' : '')+
+    (canQuote ? '<form class="qa-form" data-id="'+esc(q.id)+'"><label class="lb" for="qaAmt">'+(q.quote ? "Update the quote" : "Send the quote")+'</label>'+
+      '<input class="field" id="qaAmt" inputmode="numeric" placeholder="Amount in ₹" value="'+(q.quote ? esc(q.quote.amount) : "")+'">'+
+      '<input class="field" id="qaDays" maxlength="40" placeholder="Time needed, e.g. 2 days" value="'+(q.quote ? esc(q.quote.days||"") : "")+'">'+
+      '<textarea class="field" id="qaNote" rows="3" maxlength="1200" placeholder="What the quote covers, e.g. denting and paint of the rear right door, colour matched">'+(q.quote ? esc(q.quote.note||"") : "")+'</textarea>'+
+      '<button type="button" class="btn pri" data-act="qasend" style="width:100%">'+(q.quote ? "Send the new quote" : "Send quote to the customer")+'</button>'+
+      '<p class="muted" style="font-size:12px;margin:8px 0 0">The customer gets a notification and sees the quote on the MyPod website, where they can accept or decline it.</p></form>'
+      : '<div class="qa-box"><b>Quote '+inr(q.quote ? q.quote.amount : 0)+'</b><p>'+esc(q.quote ? q.quote.note : "")+'</p></div>')+
+  '</div></div>';
+  S.qaId = q.id;
+}
+async function qaSend(){
+  const amt = Math.round(num($("#qaAmt").value)), note = $("#qaNote").value.trim(), days = $("#qaDays").value.trim();
+  if(!(amt >= 100)){ toast("Enter the quote amount in rupees.", true); return; }
+  if(note.length < 3){ toast("Add a short note: what the quote covers.", true); return; }
+  try{
+    let r;
+    if(DEMO){ const q = S.qaDemo.find(x => x.id === S.qaId); q.status = "Quoted"; q.quote = { amount:amt, note, days }; r = { ok:true, quote:q, devices:1 }; }
+    else r = await api("adminDentQuote", { id:S.qaId, amount:amt, note, days });
+    if(!r || !r.ok) throw new Error((r && r.message) || "Could not send the quote.");
+    toast(r.devices ? "Quote sent. The customer got a notification." : "Quote saved. The customer sees it next time they open the MyPod site.");
+    qaOpen(S.qaId);
+  }catch(e){ toast(e.message, true); }
+}
+function qaAct(t, a){
+  if(a === "qaopen"){ qaOpen(); return true; }
+  if(a === "qaback"){ qaOpen(); return true; }
+  if(a === "qaone"){ const q = (S.quotes||[]).find(x => x.id === t.dataset.id); if(q) qaDetail(q); return true; }
+  if(a === "qasend"){ qaSend(); return true; }
+  return false;
+}
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -4111,6 +4200,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("ld")===0){ ldAct(t, a); return; }
   if(a.indexOf("wk")===0 && wkAct(t, a)) return;
   if(a.indexOf("cr")===0 && crAct(t, a)) return;
+  if(a.indexOf("qa")===0 && qaAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
