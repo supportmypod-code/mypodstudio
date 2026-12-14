@@ -1097,6 +1097,41 @@ div>.pr-tg{margin-top:10px}
 .qa-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .qa-form{display:grid;gap:8px;margin-top:12px}
 
+/* v2.65 Website photos */
+.md-tabs{display:flex;gap:6px;margin:6px 0 12px}
+.md-tabs button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.md-tabs button[aria-selected="true"]{background:var(--y,#ffd51b);border-color:var(--y,#ffd51b);color:#07080a}
+.md-lead{margin:0 0 12px;font-size:13.5px}
+.md-list,.md-pk{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.md-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.22))}
+.md-row.off{opacity:.5}
+.md-thumb{flex:none;width:56px;height:74px;padding:0;border:3px solid var(--ring);border-radius:12px;overflow:hidden;background:#1b1d22;cursor:pointer;display:grid;place-items:center;color:#aaa;font-size:10px}
+.md-thumb img{width:100%;height:100%;object-fit:cover}
+.md-info{flex:1;min-width:0;display:grid;gap:1px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.md-info small{font-size:11.5px;font-weight:700;color:#c4162a}
+.md-info span{font-size:12.5px;opacity:.7}
+.md-ctl{display:flex;gap:4px}
+.md-add{width:100%;margin-bottom:8px}
+.md-save{width:100%}
+.md-ed{display:grid;gap:8px}
+.md-ed .lb{margin-top:4px}
+.md-prev{position:relative;justify-self:center;width:150px;aspect-ratio:3/4;margin:14px 0 6px;border:3px solid var(--ring);border-radius:22px;overflow:visible;background:#1b1d22;color:#fff;text-align:center}
+.md-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:19px}
+.md-prev i{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;padding:3px 10px;border-radius:8px;background:#fff;color:#c4162a;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap}
+.md-prev span{position:absolute;left:6px;right:6px;top:22px;z-index:1;display:grid;gap:2px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.md-prev b{font-size:15px;line-height:1.15}
+.md-prev small{font-size:11.5px;color:#ffe680;font-weight:700}
+.md-upl{justify-self:center}
+.md-rings{display:flex;gap:8px}
+.md-ring{width:34px;height:34px;border-radius:50%;border:2px solid rgba(127,127,127,.3);cursor:pointer}
+.md-ring.on{outline:3px solid var(--y,#ffd51b);outline-offset:2px}
+.md-edb{gap:8px;margin-top:8px}
+.md-edb .btn{flex:1}
+.md-pk li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.22))}
+.md-pk img{flex:none;width:72px;height:48px;object-fit:cover;border-radius:8px;background:#1b1d22}
+.md-pk span{flex:1;min-width:0;display:grid}
+.md-pk small{font-size:12px;opacity:.7}
+
 </style>
 </head>
 <body>
@@ -2864,6 +2899,7 @@ const MORE_ICON = {
   leads:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h3M11 12h7"/><path d="M5 7V5h14v2"/>',
   install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
+MORE_ICON.photos = '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>';
 MORE_ICON.quotes = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 MORE_ICON.crew = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14.8c1.7.7 2.7 2.4 3 5.2"/>';
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2882,6 +2918,7 @@ function vMore2(){
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
       moreTile("services","svopen","Services","Prices, details, on or off")+
       (can("services") ? moreTile("colors","coopen","Website colours","Header backdrop, sale banner, offer cards and rush hour") : "")+
+      (can("services") ? moreTile("photos","mdopen","Website photos","Featured this week cards and package photos") : "")+
       moreTile("quotes","qtopenTab","PPF quotes", (S.qt && S.qt.list) ? (qtNewCount() ? qtNewCount()+" new to answer" : "Quote, then book") : "Quote, then book")+
       moreTile("announce","tab","Announcement","Sale banner or closed notice"," data-t=\"announce\"")+
       moreTile("coupons","tab","Coupons","Flyer codes and how they are used"," data-t=\"coupons\"")+
@@ -4217,6 +4254,152 @@ function qaAct(t, a){
   return false;
 }
 
+/* ============ v2.65 Website photos: "Featured this week" cards and package photos (More > Website photos) ============ */
+const MD_SITE = "https://mypodstudio.in/";
+const MD_PKG = [
+  ["Car|Basic Wash", "images/01_Basic_Wash_Car_1920x1080.webp"], ["Car|Express Plus", "images/02_Express_Plus_Dashboard_Cleaning_1920x1080.webp"],
+  ["Car|Detail Boost", "images/03_Detail_Boost_Car_Polishing_1920x1080.webp"], ["Car|Interior Gold (Deep Cleaning)", "images/04_Interior_Gold_Seat_Extraction_1920x1080.webp"],
+  ["Car|Exterior Gold (Polish)", "images/05_Exterior_Gold_Paint_Polishing_1920x1080.webp"], ["Car|Ultimate Revival Detail", "images/06_Ultimate_Revival_Detail_1920x1080.webp"],
+  ["Bike|Go Premium", "images/07_Go_Premium_Bike_Wash_1920x1080.webp"], ["Bike|Detail Boost", "images/08_Detail_Boost_Bike_Polishing_1920x1080.webp"],
+  ["Bike|Ultimate Pods", "images/09_Ultimate_Pods_Bike_Detailing_1920x1080.webp"]
+];
+const MD_RINGS = [["blue","#2f6bff"],["gold","#d9a72b"],["red","#e2343f"],["green","#1fae5b"],["purple","#7b3fe4"],["white","#e9ebef"]];
+const MD_LINKS = [["pop:wash","Car wash packages"],["pop:detail","Car detailing packages"],["pop:bike","Bike wash & detailing"],["pop:dent","Denting & painting quote"],["ppf","PPF quote"],
+  ["go:plus","Podify PLUS"],["go:balance","MyPod Balance"],["go:deals","Deals for you"],["go:contact","Contact"]]
+  .concat(MD_PKG.map(p => ["svc:" + p[0], "Book: " + p[0].replace("|", " · ")]));
+const mdSrc = u => !u ? "" : /^https?:/.test(u) || /^data:/.test(u) ? u : MD_SITE + u.replace(/^\//, "");
+function mdStarter(){
+  return [
+    { id:"s1", on:true, label:"Newly launched", title:"Bike Wash & Detailing", sub:"From ₹250", img:MD_PKG[6][1], link:"pop:bike", ring:"gold" },
+    { id:"s2", on:true, label:"Festive finds", title:"Christmas Shine", sub:"From ₹550", img:MD_PKG[0][1], link:"pop:wash", ring:"red" },
+    { id:"s3", on:true, label:"Featured", title:"Interior Deep Clean", sub:"", img:MD_PKG[3][1], link:"svc:Car|Interior Gold (Deep Cleaning)", ring:"blue" },
+    { id:"s4", on:true, label:"Seasonal picks", title:"Winter Polish", sub:"", img:MD_PKG[4][1], link:"svc:Car|Exterior Gold (Polish)", ring:"blue" },
+    { id:"s5", on:true, label:"Featured", title:"Paint Protection Film", sub:"Get a quote", img:MD_PKG[5][1], link:"ppf", ring:"blue" },
+    { id:"s6", on:true, label:"New", title:"Denting & Painting", sub:"Send photos, get a quote", img:"", link:"pop:dent", ring:"green" },
+    { id:"s7", on:true, label:"Featured", title:"Detail Boost", sub:"", img:MD_PKG[2][1], link:"svc:Car|Detail Boost", ring:"blue" }
+  ];
+}
+function mdShrink(file){
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const M = 1600, k = Math.min(1, M / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82)); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("Could not read that photo.")); };
+    img.src = url;
+  });
+}
+async function mdUpload(file, name){
+  const data = await mdShrink(file);
+  if (DEMO) return data;
+  const r = await api("adminMediaUpload", { data, name:name || "photo" });
+  if (!r || !r.ok) throw new Error((r && r.message) || "Upload failed.");
+  return r.url;
+}
+async function mdOpen(){
+  S.md = { tab:(S.md && S.md.tab) || "feat", edit:null, dirty:false, busy:false };
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet md"><h2>Website photos</h2><p class="muted">Loading…</p></div></div>';
+  try {
+    const r = DEMO ? { ok:true, media:(S.mdDemo || { title:"", featured:[], custom:false }), catalog:(S.mdCat || {}) } : await api("adminMedia", {});
+    S.md.title = r.media.title || "Featured this week";
+    S.md.list = r.media.custom ? (r.media.featured || []).map(x => Object.assign({}, x)) : mdStarter();
+    S.md.cat = r.catalog || {};
+  } catch(e){ toast(e.message, true); $("#modal").innerHTML = ""; return; }
+  mdPaint();
+}
+function mdPaint(){
+  const M = S.md, keep = ($(".md") || {}).scrollTop || 0;
+  let h = '<div class="scrim" data-act="closeScrim"><div class="sheet md" role="dialog" aria-modal="true" aria-labelledby="mdT"><h2 id="mdT">Website photos</h2>' +
+    '<div class="md-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(M.tab==="feat")+'" data-act="mdtab" data-v="feat">Featured this week</button><button type="button" role="tab" aria-selected="'+(M.tab==="pkg")+'" data-act="mdtab" data-v="pkg">Package photos</button></div>';
+  if (M.tab === "feat") {
+    if (M.edit != null) h += mdEditForm(M.list[M.edit], M.edit);
+    else {
+      h += '<p class="muted md-lead">The sliding cards under the car wash animation on the homepage. Tap a card to change its photo, words and where it goes.</p>' +
+        '<label class="lb" for="mdTitle">Section title</label><input class="field" id="mdTitle" maxlength="40" value="'+esc(M.title)+'">' +
+        '<ul class="md-list">' + M.list.map((c, i) => {
+          const ring = (MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1];
+          return '<li class="md-row'+(c.on === false ? ' off' : '')+'"><button type="button" class="md-thumb" data-act="mdedit" data-v="'+i+'" style="--ring:'+ring+'">' + (c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '<span>No photo</span>') + '</button>' +
+            '<button type="button" class="md-info" data-act="mdedit" data-v="'+i+'"><small>'+esc(c.label || "No tab")+'</small><b>'+esc(c.title)+'</b><span>'+esc(c.sub || "")+'</span></button>' +
+            '<span class="md-ctl"><button type="button" class="btn sm ghost" data-act="mdup" data-v="'+i+'" aria-label="Move up"'+(i ? '' : ' disabled')+'>↑</button>' +
+            '<button type="button" class="btn sm ghost" data-act="mdon" data-v="'+i+'">'+(c.on === false ? 'Show' : 'Hide')+'</button></span></li>';
+        }).join("") + '</ul>' +
+        (M.list.length < 12 ? '<button type="button" class="btn md-add" data-act="mdadd">+ Add a card</button>' : '') +
+        '<button type="button" class="btn pri md-save" data-act="mdsave"'+(M.dirty ? '' : ' disabled')+'>Save cards</button>';
+    }
+  } else {
+    h += '<p class="muted md-lead">The photo on each package card (Car wash, Car detailing and Bike popups, deals and more). Upload a new one or go back to the original.</p><ul class="md-pk">' +
+      MD_PKG.map(p => { const cur = (M.cat[p[0]] || {}).photo || ""; return '<li><img src="'+esc(mdSrc(cur || p[1]))+'" alt="" referrerpolicy="no-referrer"><span><b>'+esc(p[0].split("|")[1])+'</b><small>'+esc(p[0].split("|")[0])+' · '+(cur ? 'Your photo' : 'Original photo')+'</small></span>' +
+        '<label class="btn sm">Change<input type="file" accept="image/*" hidden data-md-pkg="'+esc(p[0])+'"></label>' + (cur ? '<button type="button" class="btn sm ghost" data-act="mdpkgdef" data-v="'+esc(p[0])+'">Original</button>' : '') + '</li>'; }).join("") + '</ul>';
+  }
+  $("#modal").innerHTML = h + '</div></div>';
+  const sh = $(".md"); if (sh) sh.scrollTop = keep;
+}
+function mdEditForm(c, i){
+  return '<div class="md-ed"><button type="button" class="btn sm ghost" data-act="mdback">← All cards</button>' +
+    '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+(c.label ? '<i>'+esc(c.label)+'</i>' : '')+(c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '')+'<span><b>'+esc(c.title || "Title")+'</b><small>'+esc(c.sub || "")+'</small></span></div>' +
+    '<label class="btn pri md-upl">'+(c.img ? 'Change photo' : 'Upload photo')+'<input type="file" accept="image/*" hidden data-md-card="'+i+'"></label>' +
+    '<label class="lb">Or paste a photo link</label><input class="field" data-md-f="img" maxlength="500" placeholder="https://…" value="'+esc(/^data:/.test(c.img) ? "" : c.img || "")+'">' +
+    '<label class="lb">Tab on top (optional)</label><input class="field" data-md-f="label" maxlength="20" placeholder="Featured, Festive finds, Newly launched…" value="'+esc(c.label || "")+'">' +
+    '<label class="lb">Title</label><input class="field" data-md-f="title" maxlength="40" value="'+esc(c.title || "")+'">' +
+    '<label class="lb">Small line (optional)</label><input class="field" data-md-f="sub" maxlength="40" placeholder="e.g. From ₹550" value="'+esc(c.sub || "")+'">' +
+    '<label class="lb">Ring colour</label><div class="md-rings">' + MD_RINGS.map(r => '<button type="button" class="md-ring'+(r[0]===c.ring?' on':'')+'" data-act="mdring" data-v="'+r[0]+'" style="background:'+r[1]+'" aria-label="'+r[0]+'"></button>').join("") + '</div>' +
+    '<label class="lb" for="mdLink">When tapped, open</label><select class="field" id="mdLink" data-md-f="link">' + MD_LINKS.map(l => '<option value="'+esc(l[0])+'"'+(l[0]===c.link?' selected':'')+'>'+esc(l[1])+'</option>').join("") + '</select>' +
+    '<div class="row md-edb"><button type="button" class="btn pri" data-act="mddone">Done</button><button type="button" class="btn bad" data-act="mddel">Delete card</button></div></div>';
+}
+async function mdSave(){
+  const M = S.md, t = $("#mdTitle"); if (t) M.title = t.value.trim();
+  const body = { title:M.title, featured:M.list.map(c => ({ id:c.id, on:c.on !== false, label:c.label, title:c.title, sub:c.sub, img:/^data:/.test(c.img) ? "" : c.img, link:c.link, ring:c.ring })) };
+  try {
+    const r = DEMO ? { ok:true, media:(S.mdDemo = Object.assign({ custom:true }, body)) } : await api("adminMediaSave", body);
+    if (!r || !r.ok) throw new Error((r && r.message) || "Could not save.");
+    M.dirty = false; mdPaint(); toast("Saved. The website shows the new cards on the next visit.");
+  } catch(e){ toast(e.message, true); }
+}
+function mdAct(t, a){
+  const M = S.md; if (!M && a !== "mdopen") return false;
+  const i = +t.dataset.v;
+  if (a === "mdopen") { mdOpen(); return true; }
+  if (a === "mdtab") { M.tab = t.dataset.v; M.edit = null; mdPaint(); return true; }
+  if (a === "mdedit") { const tt = $("#mdTitle"); if (tt) M.title = tt.value.trim(); M.edit = i; mdPaint(); return true; }
+  if (a === "mdback" || a === "mddone") {
+    const c = M.list[M.edit]; if (c && !c.title) { toast("Add a title for the card.", true); return true; }
+    M.edit = null; mdPaint(); return true;
+  }
+  if (a === "mdadd") { M.list.push({ id:"f" + Date.now().toString(36), on:true, label:"Featured", title:"", sub:"", img:"", link:"pop:wash", ring:"blue" }); M.edit = M.list.length - 1; M.dirty = true; mdPaint(); return true; }
+  if (a === "mddel") { if (!confirm("Delete this card?")) return true; M.list.splice(M.edit, 1); M.edit = null; M.dirty = true; mdPaint(); return true; }
+  if (a === "mdup") { if (i > 0) { const x = M.list.splice(i, 1)[0]; M.list.splice(i - 1, 0, x); M.dirty = true; mdPaint(); } return true; }
+  if (a === "mdon") { M.list[i].on = M.list[i].on === false; M.dirty = true; mdPaint(); return true; }
+  if (a === "mdring") { M.list[M.edit].ring = t.dataset.v; M.dirty = true; mdPaint(); return true; }
+  if (a === "mdsave") { mdSave(); return true; }
+  if (a === "mdpkgdef") { mdPkg(t.dataset.v, ""); return true; }
+  return false;
+}
+async function mdPkg(key, url){
+  try {
+    const r = DEMO ? { ok:true } : await api("adminMediaPhoto", { key, url });
+    if (!r || !r.ok) throw new Error((r && r.message) || "Could not save the photo.");
+    S.md.cat[key] = Object.assign({}, S.md.cat[key] || {}, { photo:url }); if (!url) delete S.md.cat[key].photo;
+    if (DEMO) S.mdCat = S.md.cat;
+    mdPaint(); toast(url ? "Photo saved. The website shows it on the next visit." : "Back to the original photo.");
+  } catch(e){ toast(e.message, true); }
+}
+document.addEventListener("input", e => {
+  const f = e.target.closest && e.target.closest("[data-md-f]"); if (!f || !S.md || S.md.edit == null) return;
+  S.md.list[S.md.edit][f.dataset.mdF] = f.value.trim(); S.md.dirty = true;
+  const pv = $(".md-prev"); if (pv && (f.dataset.mdF === "title" || f.dataset.mdF === "sub")) { pv.querySelector("b").textContent = S.md.list[S.md.edit].title || "Title"; pv.querySelector("small").textContent = S.md.list[S.md.edit].sub || ""; }
+});
+document.addEventListener("change", async e => {
+  const t = e.target; if (!t || !t.files || !t.files[0] || !S.md) return;
+  if (t.dataset.mdCard != null) {
+    const lab = t.closest("label"); if (lab) lab.firstChild.textContent = "Uploading…";
+    try { S.md.list[+t.dataset.mdCard].img = await mdUpload(t.files[0], S.md.list[+t.dataset.mdCard].title); S.md.dirty = true; mdPaint(); toast("Photo uploaded. Tap Save cards when you are done."); }
+    catch(err){ toast(err.message, true); mdPaint(); }
+  } else if (t.dataset.mdPkg) {
+    const key = t.dataset.mdPkg, lab = t.closest("label"); if (lab) lab.firstChild.textContent = "Uploading…";
+    try { const url = await mdUpload(t.files[0], key.split("|")[1]); await mdPkg(key, DEMO ? MD_PKG.find(p => p[0] === key)[1] : url); }
+    catch(err){ toast(err.message, true); mdPaint(); }
+  }
+});
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -4234,6 +4417,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("wk")===0 && wkAct(t, a)) return;
   if(a.indexOf("cr")===0 && crAct(t, a)) return;
   if(a.indexOf("qa")===0 && qaAct(t, a)) return;
+  if(a.indexOf("md")===0 && mdAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
