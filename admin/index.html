@@ -4318,7 +4318,7 @@ function mdPaint(){
         '<ul class="md-list">' + M.list.map((c, i) => {
           const ring = (MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1];
           return '<li class="md-row'+(c.on === false ? ' off' : '')+'"><button type="button" class="md-thumb" data-act="mdedit" data-v="'+i+'" style="--ring:'+ring+'">' + (c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '<span>No photo</span>') + '</button>' +
-            '<button type="button" class="md-info" data-act="mdedit" data-v="'+i+'"><small>'+esc(c.label || "No tab")+'</small><b>'+esc(c.title)+'</b><span>'+esc(c.sub || "")+'</span></button>' +
+            '<button type="button" class="md-info" data-act="mdedit" data-v="'+i+'"><small>'+esc(c.label || "No tab")+'</small><b>'+esc(c.title || "Photo only")+'</b><span>'+esc(c.sub || "")+'</span></button>' +
             '<span class="md-ctl"><button type="button" class="btn sm ghost" data-act="mdup" data-v="'+i+'" aria-label="Move up"'+(i ? '' : ' disabled')+'>↑</button>' +
             '<button type="button" class="btn sm ghost" data-act="mdon" data-v="'+i+'">'+(c.on === false ? 'Show' : 'Hide')+'</button></span></li>';
         }).join("") + '</ul>' +
@@ -4335,11 +4335,11 @@ function mdPaint(){
 }
 function mdEditForm(c, i){
   return '<div class="md-ed"><button type="button" class="btn sm ghost" data-act="mdback">← All cards</button>' +
-    '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+(c.label ? '<i>'+esc(c.label)+'</i>' : '')+(c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '')+'<span><b>'+esc(c.title || "Title")+'</b><small>'+esc(c.sub || "")+'</small></span></div>' +
+    '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+(c.label ? '<i>'+esc(c.label)+'</i>' : '')+(c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '')+'<span><b>'+esc(c.title || "")+'</b><small>'+esc(c.sub || "")+'</small></span></div>' +
     '<label class="btn pri md-upl">'+(c.img ? 'Change photo' : 'Upload photo')+'<input type="file" accept="image/*" hidden data-md-card="'+i+'"></label>' +
     '<label class="lb">Or paste a photo link</label><input class="field" data-md-f="img" maxlength="500" placeholder="https://…" value="'+esc(/^data:/.test(c.img) ? "" : c.img || "")+'">' +
     '<label class="lb">Tab on top (optional)</label><input class="field" data-md-f="label" maxlength="20" placeholder="Featured, Festive finds, Newly launched…" value="'+esc(c.label || "")+'">' +
-    '<label class="lb">Title</label><input class="field" data-md-f="title" maxlength="40" value="'+esc(c.title || "")+'">' +
+    '<label class="lb">Title (optional, leave empty to show just the photo)</label><input class="field" data-md-f="title" maxlength="40" value="'+esc(c.title || "")+'">' +
     '<label class="lb">Small line (optional)</label><input class="field" data-md-f="sub" maxlength="40" placeholder="e.g. From ₹550" value="'+esc(c.sub || "")+'">' +
     '<label class="lb">Ring colour</label><div class="md-rings">' + MD_RINGS.map(r => '<button type="button" class="md-ring'+(r[0]===c.ring?' on':'')+'" data-act="mdring" data-v="'+r[0]+'" style="background:'+r[1]+'" aria-label="'+r[0]+'"></button>').join("") + '</div>' +
     '<label class="lb" for="mdLink">When tapped, open</label><select class="field" id="mdLink" data-md-f="link">' + MD_LINKS.map(l => '<option value="'+esc(l[0])+'"'+(l[0]===c.link?' selected':'')+'>'+esc(l[1])+'</option>').join("") + '</select>' +
@@ -4361,7 +4361,7 @@ function mdAct(t, a){
   if (a === "mdtab") { M.tab = t.dataset.v; M.edit = null; mdPaint(); return true; }
   if (a === "mdedit") { const tt = $("#mdTitle"); if (tt) M.title = tt.value.trim(); M.edit = i; mdPaint(); return true; }
   if (a === "mdback" || a === "mddone") {
-    const c = M.list[M.edit]; if (c && !c.title) { toast("Add a title for the card.", true); return true; }
+    const c = M.list[M.edit]; if (c && !c.title && !c.img) { toast("Add a photo or a title for the card.", true); return true; }
     M.edit = null; mdPaint(); return true;
   }
   if (a === "mdadd") { M.list.push({ id:"f" + Date.now().toString(36), on:true, label:"Featured", title:"", sub:"", img:"", link:"pop:wash", ring:"blue" }); M.edit = M.list.length - 1; M.dirty = true; mdPaint(); return true; }
@@ -4385,7 +4385,7 @@ async function mdPkg(key, url){
 document.addEventListener("input", e => {
   const f = e.target.closest && e.target.closest("[data-md-f]"); if (!f || !S.md || S.md.edit == null) return;
   S.md.list[S.md.edit][f.dataset.mdF] = f.value.trim(); S.md.dirty = true;
-  const pv = $(".md-prev"); if (pv && (f.dataset.mdF === "title" || f.dataset.mdF === "sub")) { pv.querySelector("b").textContent = S.md.list[S.md.edit].title || "Title"; pv.querySelector("small").textContent = S.md.list[S.md.edit].sub || ""; }
+  const pv = $(".md-prev"); if (pv && (f.dataset.mdF === "title" || f.dataset.mdF === "sub")) { pv.querySelector("b").textContent = S.md.list[S.md.edit].title || ""; pv.querySelector("small").textContent = S.md.list[S.md.edit].sub || ""; }
 });
 document.addEventListener("change", async e => {
   const t = e.target; if (!t || !t.files || !t.files[0] || !S.md) return;
