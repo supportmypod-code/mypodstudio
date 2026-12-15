@@ -1105,7 +1105,7 @@ div>.pr-tg{margin-top:10px}
 .md-list,.md-pk{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
 .md-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.22))}
 .md-row.off{opacity:.5}
-.md-thumb{flex:none;width:56px;height:74px;padding:0;border:3px solid var(--ring);border-radius:12px;overflow:hidden;background:#1b1d22;cursor:pointer;display:grid;place-items:center;color:#aaa;font-size:10px}
+.md-thumb{flex:none;width:88px;height:56px;padding:0;border:3px solid var(--ring);border-radius:12px;overflow:hidden;background:#1b1d22;cursor:pointer;display:grid;place-items:center;color:#aaa;font-size:10px}
 .md-thumb img{width:100%;height:100%;object-fit:cover}
 .md-info{flex:1;min-width:0;display:grid;gap:1px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .md-info small{font-size:11.5px;font-weight:700;color:#c4162a}
@@ -1115,12 +1115,16 @@ div>.pr-tg{margin-top:10px}
 .md-save{width:100%}
 .md-ed{display:grid;gap:8px}
 .md-ed .lb{margin-top:4px}
-.md-prev{position:relative;justify-self:center;width:150px;aspect-ratio:3/4;margin:14px 0 6px;border:3px solid var(--ring);border-radius:22px;overflow:visible;background:#1b1d22;color:#fff;text-align:center}
-.md-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:19px}
-.md-prev i{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;padding:3px 10px;border-radius:8px;background:#fff;color:#c4162a;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap}
-.md-prev span{position:absolute;left:6px;right:6px;top:22px;z-index:1;display:grid;gap:2px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.md-prev b{font-size:15px;line-height:1.15}
-.md-prev small{font-size:11.5px;color:#ffe680;font-weight:700}
+.md-prev{position:relative;justify-self:stretch;aspect-ratio:16/10;margin:16px 0 6px;border:2.5px solid var(--ring);border-radius:22px;overflow:visible;background:#0a0a0b;color:#fff;text-align:left;box-shadow:0 0 16px -3px var(--ring)}
+.md-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;border-radius:19px}
+.md-prev::after{content:"";position:absolute;inset:0;border-radius:19px;background:linear-gradient(90deg,#0a0a0b 0%,rgba(10,10,11,.9) 26%,rgba(10,10,11,.5) 46%,transparent 66%);pointer-events:none}
+.md-prev i{position:absolute;top:-13px;left:14px;transform:rotate(-3deg);z-index:2;padding:4px 11px;border-radius:9px;background:#fff;color:#d4111f;font-style:italic;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.md-prev span{position:absolute;left:14px;top:0;bottom:0;width:62%;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.md-prev b{font-size:22px;line-height:1.03;font-weight:900;letter-spacing:-.02em}
+.md-prev em{font-style:normal;color:#ffd21f}
+.md-prev small{font-size:11px;font-style:italic;font-weight:600;color:#eee}
+.md-prev u{display:inline-block;width:1.5px;height:10px;background:#ffd21f;vertical-align:-1px;text-decoration:none}
+.md-prev strong{align-self:flex-start;padding:5px 11px;border-radius:10px;background:#ffd21f;color:#111;font-size:14px;font-style:italic;font-weight:900;transform:rotate(-2deg)}
 .md-upl{justify-self:center}
 .md-rings{display:flex;gap:8px}
 .md-ring{width:34px;height:34px;border-radius:50%;border:2px solid rgba(127,127,127,.3);cursor:pointer}
@@ -4270,13 +4274,13 @@ const MD_LINKS = [["pop:wash","Car wash packages"],["pop:detail","Car detailing 
 const mdSrc = u => !u ? "" : /^https?:/.test(u) || /^data:/.test(u) ? u : MD_SITE + u.replace(/^\//, "");
 function mdStarter(){
   return [
-    { id:"s1", on:true, label:"Newly launched", title:"Bike Wash & Detailing", sub:"From ₹250", img:MD_PKG[6][1], link:"pop:bike", ring:"gold" },
-    { id:"s2", on:true, label:"Festive finds", title:"Christmas Shine", sub:"From ₹550", img:MD_PKG[0][1], link:"pop:wash", ring:"red" },
-    { id:"s3", on:true, label:"Featured", title:"Interior Deep Clean", sub:"", img:MD_PKG[3][1], link:"svc:Car|Interior Gold (Deep Cleaning)", ring:"blue" },
-    { id:"s4", on:true, label:"Seasonal picks", title:"Winter Polish", sub:"", img:MD_PKG[4][1], link:"svc:Car|Exterior Gold (Polish)", ring:"blue" },
-    { id:"s5", on:true, label:"Featured", title:"Paint Protection Film", sub:"Get a quote", img:MD_PKG[5][1], link:"ppf", ring:"blue" },
-    { id:"s6", on:true, label:"New", title:"Denting & Painting", sub:"Send photos, get a quote", img:"", link:"pop:dent", ring:"green" },
-    { id:"s7", on:true, label:"Featured", title:"Detail Boost", sub:"", img:MD_PKG[2][1], link:"svc:Car|Detail Boost", ring:"blue" }
+    { id:"s1", on:true, label:"Newly launched", title:"Bike Wash & Detailing", hi:"Detailing", tags:"Deep Clean | Shine | Protection", sub:"From ₹250", img:MD_PKG[6][1], link:"pop:bike", ring:"gold" },
+    { id:"s2", on:true, label:"🎁 Festive finds", title:"Christmas Shine", hi:"", tags:"Premium Wash | Polish | Gloss", sub:"From ₹550", img:MD_PKG[0][1], link:"pop:wash", ring:"red" },
+    { id:"s3", on:true, label:"Featured", title:"Interior Deep Clean", hi:"Deep Clean", tags:"Seats | Roof | Carpets", sub:"", img:MD_PKG[3][1], link:"svc:Car|Interior Gold (Deep Cleaning)", ring:"blue" },
+    { id:"s4", on:true, label:"Seasonal picks", title:"Winter Polish", hi:"Polish", tags:"Swirl removal | Gloss | Wax", sub:"", img:MD_PKG[4][1], link:"svc:Car|Exterior Gold (Polish)", ring:"blue" },
+    { id:"s5", on:true, label:"Featured", title:"Paint Protection Film", hi:"Protection", tags:"Scratch guard | Self-healing", sub:"Get a quote", img:MD_PKG[5][1], link:"ppf", ring:"purple" },
+    { id:"s6", on:true, label:"New", title:"Denting & Painting", hi:"Painting", tags:"Send photos | Get a quote", sub:"Free quote", img:"", link:"pop:dent", ring:"green" },
+    { id:"s7", on:true, label:"Featured", title:"Detail Boost", hi:"Boost", tags:"Polish | Shine | Interior", sub:"", img:MD_PKG[2][1], link:"svc:Car|Detail Boost", ring:"gold" }
   ];
 }
 function mdShrink(file){
@@ -4333,21 +4337,31 @@ function mdPaint(){
   $("#modal").innerHTML = h + '</div></div>';
   const sh = $(".md"); if (sh) sh.scrollTop = keep;
 }
+function mdPrevIn(c){
+  const t = c.title || "", h = (c.hi || "").trim(), k = h ? t.toLowerCase().indexOf(h.toLowerCase()) : -1;
+  const tt = k < 0 ? esc(t) : esc(t.slice(0, k)) + '<em>' + esc(t.slice(k, k + h.length)) + '</em>' + esc(t.slice(k + h.length));
+  const tg = (c.tags || "").split(/\s*[|,]\s*/).filter(Boolean).slice(0, 4).map(esc).join(' <u></u> ');
+  const bare = !c.title && !c.sub && !c.tags;
+  return (c.label ? '<i>'+esc(c.label)+'</i>' : '') + (c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '') +
+    (bare ? '' : '<span><b>'+tt+'</b>'+(tg ? '<small>'+tg+'</small>' : '')+(c.sub ? '<strong>'+esc(c.sub)+'</strong>' : '')+'</span>');
+}
 function mdEditForm(c, i){
   return '<div class="md-ed"><button type="button" class="btn sm ghost" data-act="mdback">← All cards</button>' +
-    '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+(c.label ? '<i>'+esc(c.label)+'</i>' : '')+(c.img ? '<img src="'+esc(mdSrc(c.img))+'" alt="" referrerpolicy="no-referrer">' : '')+'<span><b>'+esc(c.title || "")+'</b><small>'+esc(c.sub || "")+'</small></span></div>' +
+    '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+mdPrevIn(c)+'</div>' +
     '<label class="btn pri md-upl">'+(c.img ? 'Change photo' : 'Upload photo')+'<input type="file" accept="image/*" hidden data-md-card="'+i+'"></label>' +
     '<label class="lb">Or paste a photo link</label><input class="field" data-md-f="img" maxlength="500" placeholder="https://…" value="'+esc(/^data:/.test(c.img) ? "" : c.img || "")+'">' +
     '<label class="lb">Tab on top (optional)</label><input class="field" data-md-f="label" maxlength="20" placeholder="Featured, Festive finds, Newly launched…" value="'+esc(c.label || "")+'">' +
     '<label class="lb">Title (optional, leave empty to show just the photo)</label><input class="field" data-md-f="title" maxlength="40" value="'+esc(c.title || "")+'">' +
-    '<label class="lb">Small line (optional)</label><input class="field" data-md-f="sub" maxlength="40" placeholder="e.g. From ₹550" value="'+esc(c.sub || "")+'">' +
+    '<label class="lb">Yellow words in the title (optional)</label><input class="field" data-md-f="hi" maxlength="40" placeholder="e.g. Detailing" value="'+esc(c.hi || "")+'">' +
+    '<label class="lb">Feature line (optional, split with |)</label><input class="field" data-md-f="tags" maxlength="60" placeholder="Deep Clean | Shine | Protection" value="'+esc(c.tags || "")+'">' +
+    '<label class="lb">Yellow price button (optional)</label><input class="field" data-md-f="sub" maxlength="40" placeholder="e.g. From ₹550" value="'+esc(c.sub || "")+'">' +
     '<label class="lb">Ring colour</label><div class="md-rings">' + MD_RINGS.map(r => '<button type="button" class="md-ring'+(r[0]===c.ring?' on':'')+'" data-act="mdring" data-v="'+r[0]+'" style="background:'+r[1]+'" aria-label="'+r[0]+'"></button>').join("") + '</div>' +
     '<label class="lb" for="mdLink">When tapped, open</label><select class="field" id="mdLink" data-md-f="link">' + MD_LINKS.map(l => '<option value="'+esc(l[0])+'"'+(l[0]===c.link?' selected':'')+'>'+esc(l[1])+'</option>').join("") + '</select>' +
     '<div class="row md-edb"><button type="button" class="btn pri" data-act="mddone">Done</button><button type="button" class="btn bad" data-act="mddel">Delete card</button></div></div>';
 }
 async function mdSave(){
   const M = S.md, t = $("#mdTitle"); if (t) M.title = t.value.trim();
-  const body = { title:M.title, featured:M.list.map(c => ({ id:c.id, on:c.on !== false, label:c.label, title:c.title, sub:c.sub, img:/^data:/.test(c.img) ? "" : c.img, link:c.link, ring:c.ring })) };
+  const body = { title:M.title, featured:M.list.map(c => ({ id:c.id, on:c.on !== false, label:c.label, title:c.title, hi:c.hi || "", tags:c.tags || "", sub:c.sub, img:/^data:/.test(c.img) ? "" : c.img, link:c.link, ring:c.ring })) };
   try {
     const r = DEMO ? { ok:true, media:(S.mdDemo = Object.assign({ custom:true }, body)) } : await api("adminMediaSave", body);
     if (!r || !r.ok) throw new Error((r && r.message) || "Could not save.");
@@ -4385,7 +4399,7 @@ async function mdPkg(key, url){
 document.addEventListener("input", e => {
   const f = e.target.closest && e.target.closest("[data-md-f]"); if (!f || !S.md || S.md.edit == null) return;
   S.md.list[S.md.edit][f.dataset.mdF] = f.value.trim(); S.md.dirty = true;
-  const pv = $(".md-prev"); if (pv && (f.dataset.mdF === "title" || f.dataset.mdF === "sub")) { pv.querySelector("b").textContent = S.md.list[S.md.edit].title || ""; pv.querySelector("small").textContent = S.md.list[S.md.edit].sub || ""; }
+  const pv = $(".md-prev"); if (pv && f.dataset.mdF !== "link") pv.innerHTML = mdPrevIn(S.md.list[S.md.edit]);
 });
 document.addEventListener("change", async e => {
   const t = e.target; if (!t || !t.files || !t.files[0] || !S.md) return;
