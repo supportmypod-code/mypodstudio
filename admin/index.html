@@ -1136,6 +1136,15 @@ div>.pr-tg{margin-top:10px}
 .md-pk span{flex:1;min-width:0;display:grid}
 .md-pk small{font-size:12px;opacity:.7}
 
+/* v3.127 portrait preview, same shape as the website card (340 x 405) */
+.md-prev{justify-self:center;width:min(100%,240px);aspect-ratio:340/405}
+.md-prev img{object-position:center bottom}
+.md-prev::after{background:linear-gradient(180deg,#0a0a0b 0%,rgba(10,10,11,.9) 26%,rgba(10,10,11,.5) 46%,transparent 64%)}
+.md-prev span{left:12px;right:12px;width:auto;bottom:auto;top:0;justify-content:flex-start;padding-top:22px}
+.md-prev b{font-size:20px}
+.md-thumb{width:56px;height:67px}
+.md-size{margin:0;font-size:12.5px;text-align:center}
+
 </style>
 </head>
 <body>
@@ -4348,6 +4357,7 @@ function mdPrevIn(c){
 function mdEditForm(c, i){
   return '<div class="md-ed"><button type="button" class="btn sm ghost" data-act="mdback">← All cards</button>' +
     '<div class="md-prev" style="--ring:'+((MD_RINGS.find(r => r[0] === c.ring) || MD_RINGS[0])[1])+'">'+mdPrevIn(c)+'</div>' +
+    '<p class="muted md-size">Best photo size: 1020 × 1215 px (portrait, 5:6). Keep the car or bike in the lower half — the words sit on top.</p>' +
     '<label class="btn pri md-upl">'+(c.img ? 'Change photo' : 'Upload photo')+'<input type="file" accept="image/*" hidden data-md-card="'+i+'"></label>' +
     '<label class="lb">Or paste a photo link</label><input class="field" data-md-f="img" maxlength="500" placeholder="https://…" value="'+esc(/^data:/.test(c.img) ? "" : c.img || "")+'">' +
     '<label class="lb">Tab on top (optional)</label><input class="field" data-md-f="label" maxlength="20" placeholder="Featured, Festive finds, Newly launched…" value="'+esc(c.label || "")+'">' +
