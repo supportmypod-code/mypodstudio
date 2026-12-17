@@ -1097,6 +1097,8 @@ div>.pr-tg{margin-top:10px}
 .qa-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .qa-form{display:grid;gap:8px;margin-top:12px}
 
+#floatBtn.on{background:#ffd21f;color:#111214;border-color:transparent}
+
 /* v2.65 Website photos */
 .md-tabs{display:flex;gap:6px;margin:6px 0 12px}
 .md-tabs button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
@@ -1171,6 +1173,7 @@ div>.pr-tg{margin-top:10px}
   <header class="top"><span class="mplogo" role="img" aria-label="MyPod"></span>
     <h1 id="ttl">Board</h1>
     <div class="sync" id="sync"></div>
+    <button class="ibtn" id="floatBtn" data-act="float" aria-label="Float on screen" title="Float on screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><rect x="11.5" y="11.5" width="7.5" height="5.5" rx="1.4" fill="currentColor" stroke="none"/></svg></button>
     <button class="ibtn" data-act="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
   </header>
   <main id="view"></main>
@@ -1895,23 +1898,23 @@ function makeWav(){
   return URL.createObjectURL(new Blob([buf], { type:"audio/wav" }));
 }
 function sndEl(){
-  if(!snd){ try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){} sndUrl = makeWav(); snd = new Audio(sndUrl); snd.preload = "auto"; snd.setAttribute("playsinline",""); }
+  if(!snd){ try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){} sndUrl = (window.MPFloat && MPFloat.loudUrl) ? MPFloat.loudUrl(3.6) : makeWav(); snd = new Audio(sndUrl); snd.preload = "auto"; snd.loop = true; snd.volume = 1; snd.setAttribute("playsinline",""); }
   return snd;
 }
 /* Called from a real tap: lets the phone play the alert later without another tap. */
 function unlockAudio(){
   if(unlocked || ringing) return;
-  try{ const a = sndEl(), p = a.play(); if(p && p.then) p.then(() => { if(!ringing){ a.pause(); a.currentTime = 0; } unlocked = true; }).catch(() => {}); }catch(e){}
+  try{ const a = sndEl(); a.muted = true; const p = a.play(); if(p && p.then) p.then(() => { if(!ringing){ a.pause(); a.currentTime = 0; } a.muted = false; unlocked = true; }).catch(() => { a.muted = false; }); }catch(e){}   // silent unlock, so the loud tone never blips
 }
 function startRing(){
   stopRing(true);
-  try{ if(navigator.vibrate) navigator.vibrate([450,150,450,150,450,150,450]); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([600,200,600,200,600,200,600,200,600,200,600]); }catch(e){}
   if(!pref.sound) return;
   try{
-    const a = sndEl(); a.currentTime = 0; ringing = true;
+    const a = sndEl(); a.muted = false; a.currentTime = 0; ringing = true;
     const p = a.play();
     if(p && p.catch) p.catch(() => { ringing = false; soundBlocked = true; renderAlert(); });
-    clearTimeout(ringT); ringT = setTimeout(() => stopRing(), AL.SECS*1000 + 200);
+    clearTimeout(ringT); ringT = setTimeout(() => stopRing(), 45000);   // loud ring until "Got it", at most 45 s
   }catch(e){ ringing = false; soundBlocked = true; }
 }
 function stopRing(silent){
@@ -1996,7 +1999,7 @@ function panelInner(){
        p==="denied" ? row("Notifications", chip("bad","Blocked"), isIOS ? "Open Settings &gt; Notifications &gt; MyPod Admin and turn Allow Notifications on." : "Tap the lock icon by the address bar (or Settings &gt; Apps &gt; MyPod Admin &gt; Notifications) and set Notifications to Allow.") :
        p==="unsupported" ? row("Notifications", chip("warn","Not available"), isIOS ? "On iPhone, first tap Share &gt; Add to Home Screen, then open MyPod Admin from the home screen." : "This browser cannot show notifications.") :
        row("Notifications", chip("warn","Not allowed yet"), "Needed so new orders reach you when the app is not on screen.", '<button class="btn sm pri" data-act="allownotif">Allow</button>');
-  h += row("Alert sound", pref.sound ? chip("ok","On · 7 seconds") : chip("warn","Muted"), "Rings for 7 seconds with the popup. Keep the phone's volume up and silent mode off.", '<button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="snd">'+(pref.sound?"Mute":"Unmute")+'</button>');
+  h += row("Alert sound", pref.sound ? chip("ok","Loud · until Got it") : chip("warn","Muted"), "Rings loudly with the popup until you tap Got it (up to 45 seconds). Keep the phone's volume up and silent mode off.", '<button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="snd">'+(pref.sound?"Mute":"Unmute")+'</button>');
   h += row("Installed as an app", inst ? chip("ok","Installed") : chip("warn","In browser"), inst ? "" : (isIOS ? "Share &gt; Add to Home Screen. Required for alerts on iPhone." : "Use More &gt; Install app for more reliable alerts."));
   h += row("Background refresh", bgState==="on" ? chip("ok","On · about every 15 min") : bgOk() ? chip("ok","Confirmed") : chip("warn","Check phone settings"),
        bgState==="on" ? "" : (isIOS ? "Settings &gt; General &gt; Background App Refresh &gt; MyPod Admin (on)." : "Settings &gt; Apps &gt; MyPod Admin &gt; Battery &gt; Unrestricted (allow background activity)."),
@@ -2006,7 +2009,7 @@ function panelInner(){
   return h;
 }
 function alertsHtml(){
-  if(permState()==="granted" && bgOk()) return ''; if(0) return '<div class="card al-ok"><span class="chip s-ok">Alerts on</span><span class="muted" style="font-size:13px">7 s sound</span><span class="sp2"></span><button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="alertset">Settings</button></div>';
+  if(permState()==="granted" && bgOk()) return ''; if(0) return '<div class="card al-ok"><span class="chip s-ok">Alerts on</span><span class="muted" style="font-size:13px">Loud sound</span><span class="sp2"></span><button class="btn sm" data-act="testalert">Test</button><button class="btn sm" data-act="alertset">Settings</button></div>';
   return '<div class="card al-warn"><div class="ct">Turn on order alerts</div>'+panelInner()+'</div>';
 }
 function openAlertSet(){ $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet" id="alsheet"><h2>Alerts &amp; notifications</h2><div id="alp">'+panelInner()+'</div><button class="btn" style="width:100%;margin-top:14px" data-act="close">Close</button></div></div>'; }
@@ -4267,6 +4270,155 @@ function qaAct(t, a){
   return false;
 }
 
+window.MPFloatNoAutoUnlock = true;
+/* ---------- MyPod floating window (Picture-in-Picture live card) ----------
+   Draws a small live card on a canvas, streams it into a muted <video> and floats that video
+   above other apps with Picture-in-Picture (Android Chrome, desktop Chrome/Edge, Safari).
+   MPFloat.create({ title, draw(ctx, w, h, now), onTap }) → { start(), stop(), toggle(), on, supported }
+   start() must be called from a tap. */
+(function(){
+  var W = 480, H = 270;
+  function supported(){
+    var v = document.createElement('video');
+    var c = document.createElement('canvas');
+    return !!(c.captureStream && ((document.pictureInPictureEnabled && v.requestPictureInPicture) || v.webkitSupportsPresentationMode));
+  }
+  /* shared drawing helpers so both apps look the same */
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function mark(ctx, x, y, s){
+    ctx.fillStyle = '#ffd21f'; rr(ctx, x, y, s, s, s * .28); ctx.fill();
+    ctx.fillStyle = '#111214'; ctx.beginPath(); ctx.arc(x + s * .246, y + s * .63, s * .086, 0, 7); ctx.fill();
+    rr(ctx, x + s * .38, y + s * .265, s * .47, s * .47, s * .135); ctx.fill();
+    ctx.fillStyle = '#ffd21f'; rr(ctx, x + s * .51, y + s * .396, s * .207, s * .207, s * .06); ctx.fill();
+  }
+  function fit(ctx, text, max, size, weight){
+    var s = size; ctx.font = weight + ' ' + s + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    while (s > 12 && ctx.measureText(text).width > max) { s -= 2; ctx.font = weight + ' ' + s + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; }
+    return s;
+  }
+  /* standard card: label (small, coloured), big value, sub line, optional progress 0..1, alert flash */
+  function card(ctx, w, h, o){
+    var now = Date.now(), flash = o.alert && Math.floor(now / 450) % 2 === 0;
+    ctx.fillStyle = flash ? '#ffd21f' : '#111214'; ctx.fillRect(0, 0, w, h);
+    var ink = flash ? '#111214' : '#ffffff', soft = flash ? '#3a3000' : '#b9bcc4', acc = flash ? '#111214' : (o.color || '#ffd21f');
+    if (!flash) mark(ctx, 26, 26, 58); else { ctx.fillStyle = '#111214'; rr(ctx, 26, 26, 58, 58, 16); ctx.fill(); ctx.fillStyle = '#ffd21f'; ctx.font = '900 40px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', 55, 70); ctx.textAlign = 'left'; }
+    ctx.fillStyle = acc; fit(ctx, o.label || '', w - 130, 26, '800'); ctx.textBaseline = 'middle'; ctx.fillText(o.label || '', 104, 44);
+    ctx.fillStyle = soft; fit(ctx, o.corner || '', w - 130, 20, '600'); ctx.fillText(o.corner || '', 104, 72);
+    ctx.fillStyle = ink; fit(ctx, o.big || '', w - 52, 84, '900'); ctx.textBaseline = 'alphabetic'; ctx.fillText(o.big || '', 26, 182);
+    ctx.fillStyle = soft; fit(ctx, o.sub || '', w - 52, 28, '600'); ctx.fillText(o.sub || '', 26, 226);
+    if (o.progress != null) {
+      ctx.fillStyle = flash ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.12)'; rr(ctx, 26, 244, w - 52, 10, 5); ctx.fill();
+      ctx.fillStyle = acc; rr(ctx, 26, 244, Math.max(10, (w - 52) * Math.max(0, Math.min(1, o.progress))), 10, 5); ctx.fill();
+    }
+    if (o.dot) { ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(w - 28, 30, 9 + (Math.floor(now / 600) % 2) * 2, 0, 7); ctx.fill(); }
+  }
+
+  function create(opt){
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var vid = document.createElement('video');
+    vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.autoplay = true;
+    vid.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+    var self = { on: false, supported: supported() }, t = null, stream = null;
+    function paint(){ try { opt.draw(ctx, W, H, Date.now()); } catch(e){ card(ctx, W, H, { label: 'MyPod', big: '—', sub: '' }); } }
+    function loop(){ paint(); }
+    self.paint = paint;
+    self.start = function(){
+      if (!self.supported) return Promise.reject(new Error('Floating window is not available in this browser. Use Chrome on Android or a computer.'));
+      if (!vid.parentNode) document.body.appendChild(vid);
+      paint();
+      if (!stream) { stream = cv.captureStream(10); vid.srcObject = stream; }
+      clearInterval(t); t = setInterval(loop, 500);
+      var p = vid.play();
+      return Promise.resolve(p).then(function(){
+        if (vid.requestPictureInPicture && document.pictureInPictureEnabled) return vid.requestPictureInPicture();
+        if (vid.webkitSetPresentationMode) { vid.webkitSetPresentationMode('picture-in-picture'); return; }
+        throw new Error('Floating window is not available here.');
+      }).then(function(){ self.on = true; if (opt.onChange) opt.onChange(true); });
+    };
+    self.stop = function(){
+      try { if (document.pictureInPictureElement === vid) document.exitPictureInPicture(); else if (vid.webkitPresentationMode === 'picture-in-picture') vid.webkitSetPresentationMode('inline'); } catch(_){}
+      done();
+    };
+    function done(){ clearInterval(t); t = null; self.on = false; try { vid.pause(); } catch(_){} if (opt.onChange) opt.onChange(false); }
+    self.toggle = function(){ return self.on ? (self.stop(), Promise.resolve()) : self.start(); };
+    vid.addEventListener('leavepictureinpicture', function(){ done(); if (opt.onTap && document.visibilityState === 'visible') opt.onTap(); });
+    vid.addEventListener('webkitpresentationmodechanged', function(){ if (vid.webkitPresentationMode !== 'picture-in-picture') done(); });
+    /* the floating window's own play/pause button: keep the card alive instead of freezing */
+    vid.addEventListener('pause', function(){ if (self.on) setTimeout(function(){ try { vid.play(); } catch(_){} }, 50); });
+    return self;
+  }
+
+  /* ---------- loud order ringtone (generated WAV, no file needed) ----------
+     Uber/Rapido-style: fast two-tone beeps with a strong square-ish wave, near full volume.
+     A WAV through <audio> plays as media on iPhone (ignores the silent switch after one tap). */
+  function loudWav(secs){
+    var sr = 22050, n = Math.floor(sr * secs), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    var w = function(o, s){ for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) {
+      var t = i / sr, cyc = t % 1.2, x = 0;
+      /* pattern per 1.2 s: hi-lo-hi-lo beeps (0.13 s each, 0.04 s gap), then a short rest */
+      var slot = Math.floor(cyc / .17), lt = cyc - slot * .17;
+      if (slot < 4 && lt < .13) {
+        var f = slot % 2 ? 1175 : 1568;
+        var s1 = Math.sin(2 * Math.PI * f * t), s3 = Math.sin(2 * Math.PI * f * 3 * t) / 3, s5 = Math.sin(2 * Math.PI * f * 5 * t) / 5;
+        var env = Math.min(lt / .006, 1) * Math.min((.13 - lt) / .01, 1);
+        x = Math.tanh((s1 + s3 + s5) * 2.2) * env;           /* square-ish, soft-clipped: loud but not harsh */
+      }
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x * .97)) * 32767, true);
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  var ring = { a: null, t: null, on: false, unlocked: false };
+  function ringEl(){ if (!ring.a) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(_){} ring.a = new Audio(loudWav(3.6)); ring.a.loop = true; ring.a.preload = 'auto'; ring.a.volume = 1; ring.a.setAttribute('playsinline', ''); } return ring.a; }
+  function unlock(){
+    if (ring.unlocked || ring.on) return;
+    try { var a = ringEl(); a.muted = true; var p = a.play(); if (p && p.then) p.then(function(){ if (!ring.on) { a.pause(); a.currentTime = 0; } a.muted = false; ring.unlocked = true; }).catch(function(){ a.muted = false; }); } catch(_){}
+  }
+  if (!window.MPFloatNoAutoUnlock) ['pointerdown', 'keydown', 'touchend'].forEach(function(ev){ document.addEventListener(ev, unlock, { passive: true }); });
+  /* rings until stopRing() or maxSecs; returns a promise that rejects if the phone blocks the sound */
+  function startRing(maxSecs){
+    stopRing();
+    try { if (navigator.vibrate) navigator.vibrate([600, 200, 600, 200, 600, 200, 600, 200, 600]); } catch(_){}
+    var a = ringEl(); a.muted = false; a.currentTime = 0; ring.on = true;
+    clearTimeout(ring.t); ring.t = setTimeout(stopRing, (maxSecs || 45) * 1000);
+    var p = a.play();
+    return Promise.resolve(p).catch(function(e){ ring.on = false; throw e; });
+  }
+  function stopRing(){ clearTimeout(ring.t); ring.on = false; if (ring.a) { try { ring.a.pause(); ring.a.currentTime = 0; } catch(_){} } try { if (navigator.vibrate) navigator.vibrate(0); } catch(_){} }
+
+  window.MPFloat = { loudUrl: loudWav, create: create, card: card, supported: supported, startRing: startRing, stopRing: stopRing, ringing: function(){ return ring.on; }, unlockSound: unlock };
+})();
+
+/* ============ v2.67 Floating window (live board) + loud new-order sound ============ */
+let FLA = null;
+function admClock(ms){ const d = new Date(ms + 5.5*3600e3); let h = d.getUTCHours(); const m = d.getUTCMinutes(), ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + ("0"+m).slice(-2) + " " + ap; }
+function drawAdmin(ctx, w, h){
+  const now = Date.now(), corner = "MyPod Admin · " + admClock(now) + (S.offline ? " · offline" : "");
+  if(typeof pend !== "undefined" && pend.length){
+    const b = pend[0];
+    return MPFloat.card(ctx, w, h, { alert:true, label:(pend.length > 1 ? pend.length + " NEW ORDERS" : "NEW ORDER") + (b.time ? " · " + b.time : ""), corner:(b.date ? dLabel(b.date) : ""),
+      big:b.name || "New order", sub:[b.svc, b.price ? inr(b.price) : "", modeOf(b)].filter(Boolean).join(" · ") });
+  }
+  const t = today(), rows = (S.bookings || []).filter(b => b.date === t && live(b));
+  if(!S.loaded) return MPFloat.card(ctx, w, h, { label:"TODAY · LIVE", corner:corner, big:"Loading…", sub:"" });
+  const prog = rows.filter(b => b.status === "In Progress").length, done = rows.filter(b => b.status === "Completed").length;
+  const todo = rows.length - prog - done, paid = rows.filter(isPaid).reduce((a, b) => a + (Number(b.price) || 0), 0);
+  return MPFloat.card(ctx, w, h, { label:"TODAY · LIVE", corner:corner, dot:prog > 0,
+    big:rows.length + (rows.length === 1 ? " booking" : " bookings"),
+    sub:prog + " in progress · " + todo + " to do · " + inr(paid) + " paid", progress:rows.length ? done / rows.length : 0 });
+}
+async function adminFloat(){
+  if(!window.MPFloat) return;
+  if(!FLA) FLA = MPFloat.create({ draw:drawAdmin, onChange:on => { const b = $("#floatBtn"); if(b) b.classList.toggle("on", on); }, onTap:() => { if(pend.length) renderAlert(); } });
+  if(!FLA.supported) return toast("Floating needs Chrome on Android or a computer", true);
+  try{ await FLA.toggle(); if(FLA.on) toast("Floating on. New orders flash and ring"); }
+  catch(e){ toast(e.message || "Could not float", true); }
+}
+if(DEMO) window.__mpAdm = { draw:drawAdmin, ringing:() => ringing, snd:() => snd, test:() => alertAct("testalert"), fl:() => FLA };   /* demo-only test hook */
+
 /* ============ v2.65 Website photos: "Featured this week" cards and package photos (More > Website photos) ============ */
 const MD_SITE = "https://mypodstudio.in/";
 const MD_PKG = [
@@ -4450,6 +4602,7 @@ document.addEventListener("click", e => {
   if((a.indexOf("tm")===0 && tmAct(t, a)) || (a.indexOf("rs")===0 && rsAct(t, a))) return;
   if(a==="tab"){ S.tab = t.dataset.t; S.open = null; if(S.tab==="announce") S.an = null; render(); window.scrollTo(0,0); }
   else if(a==="refresh"){ loadData(); if(S.tab==="coupons") loadCoupons(); }
+  else if(a==="float"){ adminFloat(); }
   else if(a==="day"){ const n = +t.dataset.n; S.day = n===0 ? today() : addDays(S.day,n); S.open = null; render(); }
   else if(a==="toggle"){ S.open = S.open===id ? null : id; render(); }
   else if(a==="status"){ if(t.dataset.v==="Cancelled"){ openCancel(id); return; } if(t.dataset.confirm && !confirm(t.dataset.confirm)) return; const b = S.bookings.find(x => x.id===id), v = t.dataset.v, extra = {};
