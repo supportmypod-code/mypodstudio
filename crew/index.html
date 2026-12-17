@@ -150,11 +150,147 @@ a{color:inherit}
 .foot{margin-top:24px;text-align:center}
 .foot button{background:none;border:0;color:var(--muted);font-weight:700;padding:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* floating window button + loud new-job alert */
+.round.on{background:var(--y,#ffd21f);color:#111214;border-color:transparent}
+.na{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.na-card{width:min(100%,380px);background:#16181c;border:2px solid #ffd21f;border-radius:24px;padding:22px 20px 18px;display:grid;gap:8px;text-align:center;box-shadow:0 0 40px rgba(255,210,31,.35);animation:naIn .35s cubic-bezier(.32,.72,0,1)}
+.na-bell{justify-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#ffd21f;color:#111214;animation:naRing 1s ease-in-out infinite}
+.na-bell .ic{width:32px;height:32px}
+.na-card h2{margin:6px 0 0;font-size:24px;font-weight:900}
+.na-t{margin:0;color:#ffd21f;font-weight:800;font-size:16px}.na-n{margin:0;font-size:19px;font-weight:800}.na-s{margin:0 0 8px;color:var(--muted,#a8abb3);font-size:14px}
+.na-card .btn{width:100%}
+@keyframes naIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes naRing{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.na-bell,.na-card{animation:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ---------- MyPod floating window (Picture-in-Picture live card) ----------
+   Draws a small live card on a canvas, streams it into a muted <video> and floats that video
+   above other apps with Picture-in-Picture (Android Chrome, desktop Chrome/Edge, Safari).
+   MPFloat.create({ title, draw(ctx, w, h, now), onTap }) → { start(), stop(), toggle(), on, supported }
+   start() must be called from a tap. */
+(function(){
+  var W = 480, H = 270;
+  function supported(){
+    var v = document.createElement('video');
+    var c = document.createElement('canvas');
+    return !!(c.captureStream && ((document.pictureInPictureEnabled && v.requestPictureInPicture) || v.webkitSupportsPresentationMode));
+  }
+  /* shared drawing helpers so both apps look the same */
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function mark(ctx, x, y, s){
+    ctx.fillStyle = '#ffd21f'; rr(ctx, x, y, s, s, s * .28); ctx.fill();
+    ctx.fillStyle = '#111214'; ctx.beginPath(); ctx.arc(x + s * .246, y + s * .63, s * .086, 0, 7); ctx.fill();
+    rr(ctx, x + s * .38, y + s * .265, s * .47, s * .47, s * .135); ctx.fill();
+    ctx.fillStyle = '#ffd21f'; rr(ctx, x + s * .51, y + s * .396, s * .207, s * .207, s * .06); ctx.fill();
+  }
+  function fit(ctx, text, max, size, weight){
+    var s = size; ctx.font = weight + ' ' + s + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    while (s > 12 && ctx.measureText(text).width > max) { s -= 2; ctx.font = weight + ' ' + s + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; }
+    return s;
+  }
+  /* standard card: label (small, coloured), big value, sub line, optional progress 0..1, alert flash */
+  function card(ctx, w, h, o){
+    var now = Date.now(), flash = o.alert && Math.floor(now / 450) % 2 === 0;
+    ctx.fillStyle = flash ? '#ffd21f' : '#111214'; ctx.fillRect(0, 0, w, h);
+    var ink = flash ? '#111214' : '#ffffff', soft = flash ? '#3a3000' : '#b9bcc4', acc = flash ? '#111214' : (o.color || '#ffd21f');
+    if (!flash) mark(ctx, 26, 26, 58); else { ctx.fillStyle = '#111214'; rr(ctx, 26, 26, 58, 58, 16); ctx.fill(); ctx.fillStyle = '#ffd21f'; ctx.font = '900 40px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', 55, 70); ctx.textAlign = 'left'; }
+    ctx.fillStyle = acc; fit(ctx, o.label || '', w - 130, 26, '800'); ctx.textBaseline = 'middle'; ctx.fillText(o.label || '', 104, 44);
+    ctx.fillStyle = soft; fit(ctx, o.corner || '', w - 130, 20, '600'); ctx.fillText(o.corner || '', 104, 72);
+    ctx.fillStyle = ink; fit(ctx, o.big || '', w - 52, 84, '900'); ctx.textBaseline = 'alphabetic'; ctx.fillText(o.big || '', 26, 182);
+    ctx.fillStyle = soft; fit(ctx, o.sub || '', w - 52, 28, '600'); ctx.fillText(o.sub || '', 26, 226);
+    if (o.progress != null) {
+      ctx.fillStyle = flash ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.12)'; rr(ctx, 26, 244, w - 52, 10, 5); ctx.fill();
+      ctx.fillStyle = acc; rr(ctx, 26, 244, Math.max(10, (w - 52) * Math.max(0, Math.min(1, o.progress))), 10, 5); ctx.fill();
+    }
+    if (o.dot) { ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(w - 28, 30, 9 + (Math.floor(now / 600) % 2) * 2, 0, 7); ctx.fill(); }
+  }
+
+  function create(opt){
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var vid = document.createElement('video');
+    vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.autoplay = true;
+    vid.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+    var self = { on: false, supported: supported() }, t = null, stream = null;
+    function paint(){ try { opt.draw(ctx, W, H, Date.now()); } catch(e){ card(ctx, W, H, { label: 'MyPod', big: '—', sub: '' }); } }
+    function loop(){ paint(); }
+    self.paint = paint;
+    self.start = function(){
+      if (!self.supported) return Promise.reject(new Error('Floating window is not available in this browser. Use Chrome on Android or a computer.'));
+      if (!vid.parentNode) document.body.appendChild(vid);
+      paint();
+      if (!stream) { stream = cv.captureStream(10); vid.srcObject = stream; }
+      clearInterval(t); t = setInterval(loop, 500);
+      var p = vid.play();
+      return Promise.resolve(p).then(function(){
+        if (vid.requestPictureInPicture && document.pictureInPictureEnabled) return vid.requestPictureInPicture();
+        if (vid.webkitSetPresentationMode) { vid.webkitSetPresentationMode('picture-in-picture'); return; }
+        throw new Error('Floating window is not available here.');
+      }).then(function(){ self.on = true; if (opt.onChange) opt.onChange(true); });
+    };
+    self.stop = function(){
+      try { if (document.pictureInPictureElement === vid) document.exitPictureInPicture(); else if (vid.webkitPresentationMode === 'picture-in-picture') vid.webkitSetPresentationMode('inline'); } catch(_){}
+      done();
+    };
+    function done(){ clearInterval(t); t = null; self.on = false; try { vid.pause(); } catch(_){} if (opt.onChange) opt.onChange(false); }
+    self.toggle = function(){ return self.on ? (self.stop(), Promise.resolve()) : self.start(); };
+    vid.addEventListener('leavepictureinpicture', function(){ done(); if (opt.onTap && document.visibilityState === 'visible') opt.onTap(); });
+    vid.addEventListener('webkitpresentationmodechanged', function(){ if (vid.webkitPresentationMode !== 'picture-in-picture') done(); });
+    /* the floating window's own play/pause button: keep the card alive instead of freezing */
+    vid.addEventListener('pause', function(){ if (self.on) setTimeout(function(){ try { vid.play(); } catch(_){} }, 50); });
+    return self;
+  }
+
+  /* ---------- loud order ringtone (generated WAV, no file needed) ----------
+     Uber/Rapido-style: fast two-tone beeps with a strong square-ish wave, near full volume.
+     A WAV through <audio> plays as media on iPhone (ignores the silent switch after one tap). */
+  function loudWav(secs){
+    var sr = 22050, n = Math.floor(sr * secs), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    var w = function(o, s){ for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) {
+      var t = i / sr, cyc = t % 1.2, x = 0;
+      /* pattern per 1.2 s: hi-lo-hi-lo beeps (0.13 s each, 0.04 s gap), then a short rest */
+      var slot = Math.floor(cyc / .17), lt = cyc - slot * .17;
+      if (slot < 4 && lt < .13) {
+        var f = slot % 2 ? 1175 : 1568;
+        var s1 = Math.sin(2 * Math.PI * f * t), s3 = Math.sin(2 * Math.PI * f * 3 * t) / 3, s5 = Math.sin(2 * Math.PI * f * 5 * t) / 5;
+        var env = Math.min(lt / .006, 1) * Math.min((.13 - lt) / .01, 1);
+        x = Math.tanh((s1 + s3 + s5) * 2.2) * env;           /* square-ish, soft-clipped: loud but not harsh */
+      }
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x * .97)) * 32767, true);
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  var ring = { a: null, t: null, on: false, unlocked: false };
+  function ringEl(){ if (!ring.a) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(_){} ring.a = new Audio(loudWav(3.6)); ring.a.loop = true; ring.a.preload = 'auto'; ring.a.volume = 1; ring.a.setAttribute('playsinline', ''); } return ring.a; }
+  function unlock(){
+    if (ring.unlocked || ring.on) return;
+    try { var a = ringEl(); a.muted = true; var p = a.play(); if (p && p.then) p.then(function(){ if (!ring.on) { a.pause(); a.currentTime = 0; } a.muted = false; ring.unlocked = true; }).catch(function(){ a.muted = false; }); } catch(_){}
+  }
+  if (!window.MPFloatNoAutoUnlock) ['pointerdown', 'keydown', 'touchend'].forEach(function(ev){ document.addEventListener(ev, unlock, { passive: true }); });
+  /* rings until stopRing() or maxSecs; returns a promise that rejects if the phone blocks the sound */
+  function startRing(maxSecs){
+    stopRing();
+    try { if (navigator.vibrate) navigator.vibrate([600, 200, 600, 200, 600, 200, 600, 200, 600]); } catch(_){}
+    var a = ringEl(); a.muted = false; a.currentTime = 0; ring.on = true;
+    clearTimeout(ring.t); ring.t = setTimeout(stopRing, (maxSecs || 45) * 1000);
+    var p = a.play();
+    return Promise.resolve(p).catch(function(e){ ring.on = false; throw e; });
+  }
+  function stopRing(){ clearTimeout(ring.t); ring.on = false; if (ring.a) { try { ring.a.pause(); ring.a.currentTime = 0; } catch(_){} } try { if (navigator.vibrate) navigator.vibrate(0); } catch(_){} }
+
+  window.MPFloat = { loudUrl: loudWav, create: create, card: card, supported: supported, startRing: startRing, stopRing: stopRing, ringing: function(){ return ring.on; }, unlockSound: unlock };
+})();
+
+</script>
 <script>
 "use strict";
 const API_URL = "https://script.google.com/macros/s/AKfycbx74xNj_y54Q5fY8HT2veK_EkzL0Q_fm3L86R-Miei4qGZtbMZDH-YIIn9AwYNta8m9tA/exec";
@@ -173,6 +309,8 @@ const I = {
   note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
   ref:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+  pip:'<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><rect x="11.5" y="11.5" width="7.5" height="5.5" rx="1.4" fill="currentColor" stroke="none"/>',
   cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
@@ -210,7 +348,7 @@ async function call(action, payload, okMsg){
   catch(e){ toast(e.message, true); vib([40, 60, 40]); return null; }
   finally { S.busy = false; document.body.classList.remove("busy"); }
 }
-function take(d){ S.jobs = d.jobs || []; S.today = d.today || S.today; if (d.now) S.skew = d.now - Date.now(); render(); }
+function take(d){ S.jobs = d.jobs || []; S.today = d.today || S.today; if (d.now) S.skew = d.now - Date.now(); render(); try { newJobs(S.jobs); } catch(e){} if (FL && FL.on) FL.paint(); }
 
 /* ---------------- sign in ---------------- */
 function vLogin(){
@@ -306,6 +444,7 @@ function vHome(skeleton){
   const days = Object.keys(groups).sort();
   $("#app").innerHTML = '<main class="wrap">' +
     '<header class="top"><div class="who"><h1>Hi ' + esc(first || "there") + '</h1><small>' + esc(dayName(S.today || new Date().toISOString().slice(0, 10))) + ' · MyPod Crew</small></div>' +
+      '<button type="button" class="round' + (FL && FL.on ? ' on' : '') + '" id="floatBtn" aria-label="Float on screen" title="Float on screen">' + ic("pip") + '</button>' +
       '<button type="button" class="round" id="refresh" aria-label="Refresh">' + ic("ref") + '</button></header>' +
     (window.__inst ? '<div class="inst">' + ic("dl") + '<span>Install the app for quick access</span><button type="button" class="btn sm pri" id="instBtn">Install</button></div>' : '') +
     '<div class="stats"><div class="stat"><b>' + today.length + '</b><small>Jobs today</small></div><div class="stat"><b>' + done + '</b><small>Done</small></div><div class="stat"><b>' + RS(cash) + '</b><small>Cash collected</small></div></div>' +
@@ -453,7 +592,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && S.open) { if (histo
 addEventListener("popstate", () => { if (S.open) closeJob(); });
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.__inst = e; if (!S.open && S.sess) vHome(); });
 /* keep the list fresh: every 45 s, and every 15 s while a job is open (to see the customer's UPI payment) */
-setInterval(() => { if (!document.hidden && S.sess && !S.busy) load(true); }, 45000);
+setInterval(() => { if ((!document.hidden || (FL && FL.on)) && S.sess && !S.busy) load(true); }, 30000);   /* keeps checking while floating */
 setInterval(() => { if (!document.hidden && S.sess && S.open && !S.busy) { const j = S.jobs.find(x => x.id === S.open); if (j && j.payRequest && !j.paid) load(true); } }, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.sess) load(true); });
 if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -487,6 +626,75 @@ function demo(action, p){
   if (action === "crewPhotoDelete") { const k = p.kind, i = j.photos[k + "Ids"].indexOf(p.fileId); j.photos[k].splice(i, 1); j.photos[k + "Ids"].splice(i, 1); return out(); }
   return Promise.reject(new Error("Unknown"));
 }
+
+/* ---------------- floating window + loud new-job alert (v2) ---------------- */
+let FL = null;
+const two = n => ("0" + n).slice(-2);
+const clock = ms => { const d = new Date(ms + 5.5 * 3600e3); let h = d.getUTCHours(), m = d.getUTCMinutes(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + two(m) + " " + ap; };
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + two(s % 60); };
+function jobStart(j){ const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(j.time || ""); if (!m || !j.date) return 0; return Date.parse(j.date + "T" + two((+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0)) + ":" + m[2] + ":00+05:30"); }
+const until = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + " min"; };
+let ALERT = [];
+function drawCrew(ctx, w, h){
+  const now = Date.now() + S.skew, corner = "MyPod Crew · " + clock(now);
+  if (!S.sess) return MPFloat.card(ctx, w, h, { label:"MyPod Crew", corner:corner, big:"Sign in", sub:"Open the app to sign in" });
+  if (ALERT.length) { const j = ALERT[0]; return MPFloat.card(ctx, w, h, { alert:true, label:(ALERT.length > 1 ? ALERT.length + " NEW JOBS" : "NEW JOB") + " · " + j.time, corner:dayLabel(j.date), big:j.name, sub:j.service + " · " + (isDoor(j) ? (j.area || j.address || "") : "Studio") }); }
+  const work = S.jobs.find(j => j.status === "In Progress");
+  if (work) {
+    const t = work.workTimer;
+    if (t && t.end) { const left = t.end - now, tot = Math.max(1, t.end - t.start);
+      return MPFloat.card(ctx, w, h, { label:"WASHING · " + work.name, corner:corner, color:left >= 0 ? "#22c55e" : "#ff4d4f", big:left >= 0 ? mmss(left) : "+" + mmss(-left) + " over", sub:"Ready by " + clock(t.end) + " · " + work.service, progress:(now - t.start) / tot, dot:true }); }
+    return MPFloat.card(ctx, w, h, { label:"WORKING · " + work.name, corner:corner, big:work.service, sub:"Set the timer in the job", dot:true });
+  }
+  const open = S.jobs.filter(j => !/Completed|Cancelled|No-show/.test(j.status)).sort((a, b) => jobStart(a) - jobStart(b));
+  const j = open[0];
+  if (j) {
+    const st = jobStart(j), lab = j.step === "Arrived" ? "ARRIVED" : j.step === "On the way" ? "ON THE WAY" : (j.date === S.today ? "NEXT JOB · " + (st > now ? "in " + until(st - now) : "now") : "NEXT JOB · " + dayLabel(j.date).split(" · ")[0]);
+    return MPFloat.card(ctx, w, h, { label:lab, corner:corner, big:j.time, sub:j.name + " · " + (isDoor(j) ? (j.area || j.address || "") : "Studio") + " · " + j.service });
+  }
+  const today = S.jobs.filter(x => x.date === S.today && x.status === "Completed").length;
+  const cash = S.jobs.filter(x => x.date === S.today && x.paid && /cash/i.test(x.payMethod)).reduce((a, x) => a + Number(x.total || 0), 0);
+  return MPFloat.card(ctx, w, h, { label:"TODAY", corner:corner, big:today ? "All done ✓" : "No jobs yet", sub:today + " done · " + RS(cash) + " cash" });
+}
+function newJobs(jobs){
+  const K = "mpc_seen_" + (S.sess && S.sess.phone || ""); let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(K) || "null"); } catch(e){}
+  const first = !seen; seen = seen || {};
+  const fresh = jobs.filter(j => j.id && !seen[j.id] && !/Completed|Cancelled|No-show/.test(j.status));
+  jobs.forEach(j => { if (j.id) seen[j.id] = 1; });
+  try { localStorage.setItem(K, JSON.stringify(seen)); } catch(e){}
+  if (first || !fresh.length) return;
+  ALERT = ALERT.concat(fresh); showAlert();
+  MPFloat.startRing(45).catch(() => { const b = $("#naSound"); if (b) b.hidden = false; });
+  if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+    const j = fresh[0], o = { body:j.time + " · " + j.service + " · " + (j.area || j.address || "Studio"), tag:"mpc-new-job", renotify:true, requireInteraction:true, vibrate:[600,200,600,200,600], icon:"icon-192.png" };
+    navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification(fresh.length > 1 ? fresh.length + " new jobs" : "New job · " + j.name, o) : new Notification("New job · " + j.name, o)).catch(() => {});
+  }
+}
+function showAlert(){
+  let L = $("#newjob");
+  if (!ALERT.length) { if (L) L.remove(); return; }
+  if (!L) { L = document.createElement("div"); L.id = "newjob"; L.className = "na"; L.setAttribute("role", "alertdialog"); L.setAttribute("aria-modal", "true"); L.setAttribute("aria-label", "New job"); document.body.appendChild(L); }
+  const j = ALERT[0];
+  L.innerHTML = '<div class="na-card"><div class="na-bell">' + ic("bell") + '</div><h2>' + (ALERT.length > 1 ? ALERT.length + " new jobs" : "New job") + '</h2>' +
+    '<p class="na-t">' + esc(dayLabel(j.date)) + ' · ' + esc(j.time) + '</p><p class="na-n">' + esc(j.name) + '</p><p class="na-s">' + esc(j.service) + ' · ' + esc(isDoor(j) ? [j.address, j.area].filter(Boolean).join(", ") : "At the studio") + '</p>' +
+    '<button type="button" class="btn pri" id="naOk">Got it</button><button type="button" class="btn" id="naOpen">Open job</button><button type="button" class="btn" id="naSound" hidden>Play sound</button></div>';
+  const ok = $("#naOk"); if (ok) ok.focus();
+}
+function ackAlert(open){ const j = ALERT[0]; ALERT = []; MPFloat.stopRing(); showAlert(); if (FL && FL.on) FL.paint(); if (open && j) { S.open = j.id; try { history.pushState({ job:1 }, ""); } catch(e){} render(); } }
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.closest("#naOk")) return ackAlert(false);
+  if (t.closest("#naOpen")) return ackAlert(true);
+  if (t.closest("#naSound")) { t.closest("#naSound").hidden = true; MPFloat.startRing(45).catch(() => toast("Turn the phone's volume up and tap again", true)); return; }
+  if (t.closest("#floatBtn")) {
+    if (!FL) FL = MPFloat.create({ draw:drawCrew, onChange:() => { const b = $("#floatBtn"); if (b) b.classList.toggle("on", FL.on); }, onTap:() => { if (ALERT.length) showAlert(); } });
+    if (!FL.supported) return toast("Floating needs Chrome on Android or a computer", true);
+    try { await FL.toggle(); if (FL.on) { toast("Floating on. Your next job stays on screen"); try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch(x){} } }
+    catch(err){ toast(err.message || "Could not float", true); }
+  }
+});
+
 S.sess ? load() : vLogin();
 </script>
 </body>
