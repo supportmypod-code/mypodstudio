@@ -1147,6 +1147,27 @@ div>.pr-tg{margin-top:10px}
 .md-thumb{width:56px;height:67px}
 .md-size{margin:0;font-size:12.5px;text-align:center}
 
+/* v2.68 doorstep switch */
+.ds-now{margin:-6px 0 12px}
+.ds-now b.ds-on{color:var(--ok)}
+.ds-now b.ds-off{color:var(--bad)}
+.ds-sw{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ds-sw-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.ds-sw-t small{color:var(--muted);font-size:12.5px}
+.ds-knob{flex:0 0 auto;width:50px;height:30px;border-radius:99px;background:var(--bad);position:relative;transition:background .2s}
+.ds-knob::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ds-sw[aria-checked="true"] .ds-knob{background:var(--ok)}
+.ds-sw[aria-checked="true"] .ds-knob::after{transform:translateX(20px)}
+.ds .lbl{display:block;margin:16px 0 6px;font-size:13px;font-weight:700}
+.ds-field{width:100%}
+.ds-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ds-chip{padding:7px 11px;border-radius:99px;border:1px solid var(--line,rgba(255,255,255,.14));background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.ds-chip.on{background:var(--y);color:var(--on-y,#111);border-color:var(--y)}
+.ds-auto{font-size:12.5px;margin:8px 0 0}
+.ds-prev{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--y) 10%,transparent);border:1px solid color-mix(in srgb,var(--y) 40%,transparent);font-size:13.5px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.ds-knob,.ds-knob::after{transition:none}}
+.mt-doorstep[data-off] .mt-s{color:var(--bad);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -2917,6 +2938,7 @@ const MORE_ICON = {
 };
 MORE_ICON.photos = '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>';
 MORE_ICON.quotes = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>';
+MORE_ICON.doorstep = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
 MORE_ICON.crew = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14.8c1.7.7 2.7 2.4 3 5.2"/>';
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
 const ARROW = '<span class="mt-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -2924,6 +2946,7 @@ function moreTile(k, act, title, sub, extra){
   return '<button class="mt mt-'+k+'" data-act="'+act+'"'+(extra||"")+'><span class="mt-t">'+esc(title)+'</span><span class="mt-s">'+esc(sub)+'</span>'+ARROW+moreIco(k)+'</button>';
 }
 function vMore2(){
+  if(can("services") && !(S.ds && (S.ds.state || S.ds.loading)) && typeof dsLoad==="function") dsLoad();
   if(!S.qt && can("bookings") && typeof qtLoad==="function") qtLoad();
   const u = S.sess || { name:"Demo", email:"demo@example.com" };
   const th = { auto:"Match device", light:"Light", dark:"Dark" }[S.theme];
@@ -2932,6 +2955,7 @@ function vMore2(){
     '<div class="card acct"><span class="acct-av">'+esc(ini)+'</span><div class="acct-w"><b>'+esc(u.name||"Admin")+'</b><small>'+esc(u.email||"")+'</small></div><span class="chip s-ok">'+esc(roleLabel())+'</span></div>'+
     '<div class="mgrid">'+
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
+      (can("services") ? moreTile("doorstep","dsopen","Doorstep bookings", dsTileSub(), " style=\"grid-column:1/-1\""+(S.ds && S.ds.state && !S.ds.state.on ? " data-off=\"1\"" : "")) : "")+
       moreTile("services","svopen","Services","Prices, details, on or off")+
       (can("services") ? moreTile("colors","coopen","Website colours","Header backdrop, sale banner, offer cards and rush hour") : "")+
       (can("services") ? moreTile("photos","mdopen","Website photos","Featured this week cards and package photos") : "")+
@@ -4576,6 +4600,95 @@ document.addEventListener("change", async e => {
   }
 });
 
+/* ============ v2.68 Doorstep bookings on/off (More > Doorstep bookings) ============ */
+const DS_REASONS = ["Our doorstep crew is on leave", "Bad weather today", "Fully booked for doorstep", "Crew van under repair"];
+function dsIst(ms){ return new Date(ms + 19800000); }
+function dsWhen(iso){
+  if (!iso) return "";
+  const ms = Date.parse(iso); if (isNaN(ms)) return "";
+  try { return new Intl.DateTimeFormat("en-IN", { timeZone:"Asia/Kolkata", weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hour12:true }).format(new Date(ms)).replace(/\bam\b/,"AM").replace(/\bpm\b/,"PM"); } catch(e){ return new Date(ms).toLocaleString(); }
+}
+/* 9:00 AM IST, n days from today, as ISO */
+function dsMorning(n){ const d = dsIst(Date.now()); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10) + "T09:00:00+05:30"; }
+function dsTileSub(){
+  const d = S.ds && S.ds.state; if (!d) return "Turn doorstep on or off";
+  return d.on ? "On · customers can book doorstep" : "Paused" + (d.until ? " · back " + dsWhen(d.until) : " · until you turn it on");
+}
+async function dsLoad(){
+  if (S.ds && S.ds.loading) return;
+  S.ds = Object.assign(S.ds || {}, { loading:true });
+  try {
+    const r = DEMO ? { ok:true, doorstep:(S.dsDemo || { on:true, note:"", until:"" }) } : await api("adminDoorstepGet", {});
+    S.ds.state = r.doorstep;
+  } catch(e){} finally { S.ds.loading = false; }
+  if (S.tab === "more" && !$("#modal").innerHTML) render();
+}
+function dsOpen(){
+  const d = (S.ds && S.ds.state) || { on:true };
+  S.ds = Object.assign(S.ds || {}, { off:!d.on, note:d.note || "", pick: d.until ? "custom" : (d.on ? "d1" : "none"), custom: d.until ? new Date(Date.parse(d.until) + 19800000).toISOString().slice(0,16) : "", busy:false });
+  dsPaint();
+}
+function dsPaint(){
+  const M = S.ds, st = M.state || { on:true };
+  const picks = [["none","Until I turn it on"],["d1","Tomorrow 9 AM"],["d2","In 2 days"],["d3","In 3 days"],["custom","Pick a date"]];
+  const untilIso = dsUntil();
+  const preview = M.off ? ((M.note ? M.note.replace(/[.!]?$/, ". ") : "Doorstep service is paused right now. ") + (untilIso ? "Doorstep opens again on " + dsWhen(untilIso) + ". " : "") + "You can still book Drive-through at our studio.") : "";
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet ds" role="dialog" aria-modal="true" aria-labelledby="dsT">' +
+    '<h2 id="dsT">Doorstep bookings</h2>' +
+    '<p class="muted ds-now">Right now: <b class="'+(st.on?"ds-on":"ds-off")+'">'+(st.on ? "On" : "Paused"+(st.until ? " until "+esc(dsWhen(st.until)) : ""))+'</b>'+(st.by && st.at ? ' <small>· changed by '+esc(st.by)+'</small>' : '')+'</p>' +
+    '<button type="button" class="ds-sw" role="switch" aria-checked="'+(!M.off)+'" data-act="dssw"><span class="ds-sw-t"><b>Customers can book doorstep</b><small>'+(M.off ? "Off: the website offers Drive-through only" : "On: doorstep shows on the website as usual")+'</small></span><span class="ds-knob" aria-hidden="true"></span></button>' +
+    (M.off ? (
+      '<label class="lbl" for="dsNote">Reason shown to customers</label>' +
+      '<input class="field ds-field" id="dsNote" maxlength="160" placeholder="e.g. Our doorstep crew is on leave" value="'+esc(M.note)+'">' +
+      '<div class="ds-chips">'+DS_REASONS.map(r => '<button type="button" class="ds-chip" data-act="dsreason" data-v="'+esc(r)+'">'+esc(r)+'</button>').join("")+'</div>' +
+      '<div class="lbl">Turn back on</div>' +
+      '<div class="ds-chips">'+picks.map(p => '<button type="button" class="ds-chip'+(M.pick===p[0]?" on":"")+'" aria-pressed="'+(M.pick===p[0])+'" data-act="dspick" data-v="'+p[0]+'">'+p[1]+'</button>').join("")+'</div>' +
+      (M.pick === "custom" ? '<input class="field ds-field" id="dsWhen" type="datetime-local" value="'+esc(M.custom)+'">' : '') +
+      (untilIso ? '<p class="muted ds-auto">Doorstep switches back on by itself on <b>'+esc(dsWhen(untilIso))+'</b>. Bookings for after that time stay open.</p>' : '<p class="muted ds-auto">Stays off until you turn it back on here.</p>') +
+      '<div class="lbl">Customers will see</div><div class="ds-prev">'+esc(preview)+'</div>'
+    ) : '') +
+    '<p class="muted ds-auto" style="margin-top:10px">Bookings you add yourself in this app are not blocked.</p>' +
+    '<div class="row" style="margin-top:16px"><button type="button" class="btn sp" data-act="close">Cancel</button><button type="button" class="btn pri sp" data-act="dssave"'+(M.busy?" disabled":"")+'>'+(M.busy?"Saving…":"Save")+'</button></div>' +
+    '</div></div>';
+}
+function dsUntil(){
+  const M = S.ds; if (!M.off) return "";
+  if (M.pick === "d1") return dsMorning(1);
+  if (M.pick === "d2") return dsMorning(2);
+  if (M.pick === "d3") return dsMorning(3);
+  if (M.pick === "custom" && M.custom) return M.custom + ":00+05:30";
+  return "";
+}
+function dsGrab(){ const n = $("#dsNote"), w = $("#dsWhen"); if (n) S.ds.note = n.value; if (w) S.ds.custom = w.value; }
+async function dsSave(){
+  const M = S.ds; dsGrab();
+  const until = dsUntil();
+  if (M.off && M.pick === "custom" && !M.custom) { toast("Pick the date and time doorstep opens again.", true); return; }
+  if (until && Date.parse(until) <= Date.now()) { toast("That time is already past. Pick a later time.", true); return; }
+  M.busy = true; dsPaint();
+  try {
+    const p = { off:M.off, note:M.note.trim(), until };
+    const r = DEMO ? { ok:true, doorstep:(S.dsDemo = { on:!p.off, note:p.off ? p.note : "", until:p.off ? (until ? new Date(Date.parse(until)).toISOString() : "") : "", by:"demo", at:new Date().toISOString() }) } : await api("adminDoorstepSave", p);
+    if (!r || !r.ok) throw new Error((r && r.message) || "Could not save.");
+    M.state = r.doorstep; $("#modal").innerHTML = "";
+    toast(M.state.on ? "Doorstep bookings are on." : "Doorstep paused" + (M.state.until ? " until " + dsWhen(M.state.until) : "") + ".");
+    render();
+  } catch(e){ M.busy = false; dsPaint(); toast(e.message, true); }
+}
+function dsAct(t, a){
+  if (a === "dsopen") { dsOpen(); if (!S.ds.state) dsLoad().then(() => { if ($(".ds")) dsOpen(); }); return true; }
+  if (!S.ds) return false;
+  if (a === "dssw") { dsGrab(); S.ds.off = !S.ds.off; if (S.ds.off && S.ds.pick === "none" && !(S.ds.state && !S.ds.state.on)) S.ds.pick = "d1"; dsPaint(); return true; }
+  if (a === "dsreason") { S.ds.note = t.dataset.v; dsGrab(); S.ds.note = t.dataset.v; dsPaint(); return true; }
+  if (a === "dspick") { dsGrab(); S.ds.pick = t.dataset.v; dsPaint(); if (S.ds.pick === "custom") { const w = $("#dsWhen"); if (w) w.focus(); } return true; }
+  if (a === "dssave") { dsSave(); return true; }
+  return false;
+}
+document.addEventListener("input", e => { if (S.ds && (e.target.id === "dsNote" || e.target.id === "dsWhen")) {
+  dsGrab(); const p = $(".ds-prev"); if (p) { const u = dsUntil(); p.textContent = (S.ds.note ? S.ds.note.replace(/[.!]?$/, ". ") : "Doorstep service is paused right now. ") + (u ? "Doorstep opens again on " + dsWhen(u) + ". " : "") + "You can still book Drive-through at our studio."; }
+  const au = $(".ds-auto"); if (au && e.target.id === "dsWhen") { const u = dsUntil(); au.innerHTML = u ? 'Doorstep switches back on by itself on <b>'+esc(dsWhen(u))+'</b>. Bookings for after that time stay open.' : 'Stays off until you turn it back on here.'; }
+} });
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -4594,6 +4707,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("cr")===0 && crAct(t, a)) return;
   if(a.indexOf("qa")===0 && qaAct(t, a)) return;
   if(a.indexOf("md")===0 && mdAct(t, a)) return;
+  if(a.indexOf("ds")===0 && dsAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
