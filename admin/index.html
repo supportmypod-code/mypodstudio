@@ -1168,6 +1168,71 @@ div>.pr-tg{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.ds-knob,.ds-knob::after{transition:none}}
 .mt-doorstep[data-off] .mt-s{color:var(--bad);font-weight:700}
 
+/* v2.69 dealer partners */
+.pt-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pt-hd h2{margin:0}
+.pt-sub{margin:8px 0 12px;font-size:13px}
+.pt-rep{width:100%;margin-bottom:12px}
+.pt-err{color:var(--bad)}
+.pt-empty{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.pt-empty span{color:var(--muted);font-size:13px}
+.pt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pt-card,.pt-sec{border:1px solid var(--line);border-radius:16px;padding:14px}
+.pt-card.off{opacity:.6}
+.pt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pt-top>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt-top small{color:var(--muted);font-size:12.5px}
+.pt-ed{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;padding:4px}
+.pt-stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 8px;font-size:12.5px;color:var(--muted)}
+.pt-stats b{color:var(--text,inherit)}
+.pt-link code{display:block;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--text,#fff) 6%,transparent);font-size:12.5px;overflow-wrap:anywhere}
+.pt-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pt-acts .btn{flex:1 1 auto}
+.pt .lbl{display:block;margin:14px 0 6px;font-size:13px;font-weight:700}
+.pt .field{width:100%}
+.pt-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.pt-2{grid-template-columns:1fr}.pt-range{grid-template-columns:1fr 1fr}}
+.pt-note{font-size:12.5px;margin:6px 0 0}
+.pt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pt-chip{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.pt-chip.on{background:var(--y);color:var(--on-y,#111);border-color:var(--y)}
+.pt-sw{width:100%;margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pt-sw span{flex:1;display:flex;flex-direction:column;gap:2px}
+.pt-sw small{color:var(--muted);font-size:12.5px}
+.pt-sw i{flex:0 0 auto;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.pt-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.pt-sw[aria-checked="true"] i{background:var(--ok)}
+.pt-sw[aria-checked="true"] i::after{transform:translateX(18px)}
+.pt-qrcard{margin:6px auto 0;max-width:300px;padding:18px;border-radius:20px;background:#FFD000;color:#111;text-align:center}
+.pt-qrtop{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-bottom:12px}
+.pt-qrtop b{font-size:22px;font-weight:800}
+.pt-qrtop span{font-size:14px;font-weight:600}
+.pt-qrsvg{display:block;width:100%;border-radius:12px}
+.pt-qrcard p{margin:12px 0 2px;font-weight:800;font-size:15px}
+.pt-qrcard small{font-size:11px;overflow-wrap:anywhere}
+.pt-range{margin-top:4px}
+.pt-total{display:flex;gap:16px;margin:14px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--y) 12%,transparent);font-size:13.5px}
+.pt-total b{font-size:17px}
+.pt-sec{margin-top:10px}
+.pt-owe{font-size:18px;color:var(--text,inherit);white-space:nowrap}
+.pt-tb{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.pt-tb th{text-align:left;font-weight:600;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.pt-tb td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.pt-tb td small{display:block;color:var(--muted);font-size:11.5px}
+.pt-tb .r{text-align:right;white-space:nowrap}
+.pt-tb tr.x td{opacity:.5;text-decoration:line-through}
+.pt-tb tr.x td.r{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.pt-sw i,.pt-sw i::after{transition:none}}
+
+/* v2.70 dealer account */
+.pt-acc{width:100%;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin:0 0 10px;padding:12px;border:0;border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+.pt-acc b,.pt-two b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.pt-acc em,.pt-chk>b{font-style:normal;font-weight:700}
+.pt-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pt-two>div{padding:14px;border:1px solid var(--line);border-radius:14px}.pt-two span{font-size:13px;font-weight:600}.pt-two small{color:var(--muted);font-size:12px}
+.pt-chk{margin-top:12px;padding:14px;border-radius:14px;border:1.5px solid var(--y);display:flex;flex-direction:column;gap:2px;font-size:13px}.pt-chk>b{font-size:17px}
+.pt-tb td{overflow-wrap:anywhere}.pt-range .field{min-width:0}
+
 </style>
 </head>
 <body>
@@ -1267,7 +1332,8 @@ const SKEL = '<div class="skel" aria-busy="true" aria-label="Loading bookings"><
 const isMgr = () => !can("pay");   /* v2.24: salaries follow the pay permission */
 const live = b => b.status!=="Cancelled" && b.status!=="No-show";
 const needsVerify = b => !isPaid(b) && /says paid|verify/i.test(String(b.ps||""));
-const isPaid = b => /^(paid|success|captured|received|done|completed)/i.test(String(b.ps||"").trim());
+const onDealer = b => /^billed to dealer/i.test(String(b.ps||"").trim());
+const isPaid = b => /^(paid|success|captured|received|done|completed|billed to dealer)/i.test(String(b.ps||"").trim());
 const srcOf = b => b.src || (/^MPK/.test(b.id)?"Kiosk":/^MPA/.test(b.id)?"Admin":"Website");
 const modeOf = b => b.mode || "Not set";
 const STCLS = { "Confirmed":"s-info","Pending":"s-info","In Progress":"s-warn","Completed":"s-ok","Cancelled":"s-bad","No-show":"s-bad" };
@@ -1421,7 +1487,7 @@ function ticket(b, showDate){
     '<button class="tk-main" data-act="toggle" data-id="'+esc(b.id)+'" aria-expanded="'+open+'">'+
       '<div class="tk-time'+(showDate?" d":"")+'"><b>'+(showDate?esc(dLabel(b.date)):esc(tl[0]))+'</b><span>'+(showDate?esc(tl.join(" ")):esc(tl[1]))+'</span>'+(b.dur&&!showDate?'<span>'+fmtDur(b.dur)+'</span>':'')+'</div>'+
       '<div class="tk-body"><strong>'+esc(b.name)+'</strong><span>'+esc(b.svc)+(b.plate?" · "+esc(b.plate):"")+'</span><span>'+esc(modeOf(b))+" · "+esc(srcOf(b))+'</span>'+tkTags(b)+'</div>'+
-      '<div class="tk-side"><span class="chip '+sc+'">'+esc(b.status)+'</span><b>'+(b.price?inr(b.price):"Quote")+'</b>'+(live(b)?'<em class="'+(isPaid(b)?"paid":"due")+'">'+(isPaid(b)?"Paid":needsVerify(b)?"Verify UPI"+(b.ref?" · "+esc(String(b.ref).slice(-4)):""):/not received|not found/i.test(b.ps)?"Not received":"Due")+'</em>':"")+'</div>'+
+      '<div class="tk-side"><span class="chip '+sc+'">'+esc(b.status)+'</span><b>'+(b.price?inr(b.price):"Quote")+'</b>'+(live(b)?'<em class="'+(isPaid(b)?"paid":"due")+'">'+(onDealer(b)?"Dealer bill":isPaid(b)?"Paid":needsVerify(b)?"Verify UPI"+(b.ref?" · "+esc(String(b.ref).slice(-4)):""):/not received|not found/i.test(b.ps)?"Not received":"Due")+'</em>':"")+'</div>'+
     '</button>';
   if(open){
     const ns = nextStep(b), rows = [];
@@ -1461,7 +1527,7 @@ function ticket(b, showDate){
 const methodOf = b => { const m = String(b.pm||"").toLowerCase().trim(); if(!m) return "Unset"; if(/cash|counter|studio|venue|delivery|cod|offline|hand/.test(m)) return "Cash"; if(/upi|gpay|google ?pay|phonepe|paytm|bhim/.test(m)) return "UPI"; if(/card|credit|debit|visa|master|rupay/.test(m)) return "Card"; return "Online"; };
 function paySplit(list){
   const z = () => ({a:0,n:0}), r = { cash:z(), upi:z(), card:z(), oth:z(), unset:z(), due:z(), ver:z() };
-  list.forEach(b => { if(!live(b)) return; if(!isPaid(b)){ const t = needsVerify(b) ? r.ver : r.due; t.a += b.price; t.n++; return; }
+  list.forEach(b => { if(!live(b)) return; if(!isPaid(b) || onDealer(b)){ const t = needsVerify(b) ? r.ver : r.due; t.a += b.price; t.n++; return; }
     const k = { Cash:"cash", UPI:"upi", Card:"card", Online:"oth", Unset:"unset" }[methodOf(b)]; r[k].a += b.price; r[k].n++; });
   r.online = { a:r.upi.a+r.card.a+r.oth.a, n:r.upi.n+r.card.n+r.oth.n };
   r.got = r.cash.a + r.online.a + r.unset.a; r.gotN = r.cash.n + r.online.n + r.unset.n;
@@ -1471,7 +1537,7 @@ const chanOf = b => { const x = srcOf(b); return x==="Website" ? "Online" : x; }
 const sumP = l => l.reduce((t,b) => t+b.price, 0);
 const plural = (n,w) => n+" "+w+(n===1?"":"s");
 function summary(list){
-  const act = list.filter(live), done = act.filter(b => b.status==="Completed"), paid = act.filter(isPaid), ch = {};
+  const act = list.filter(live), done = act.filter(b => b.status==="Completed"), paid = act.filter(b => isPaid(b) && !onDealer(b)), ch = {};
   act.forEach(b => { const k = chanOf(b); ch[k] = (ch[k]||0)+1; });
   const bikes = done.filter(b => b.veh==="Bike" || /bike/i.test(b.svc)).length;
   return { act:act.length, canc:list.length-act.length, done:done.length, bikes, cars:done.length-bikes, ch, sales:sumP(act), got:sumP(paid), due:sumP(act)-sumP(paid) };
@@ -1953,7 +2019,7 @@ function renderAlert(){
   if(!L){ L = document.createElement("div"); L.id = "alertlayer"; L.className = "alertlayer"; L.setAttribute("role","alertdialog"); L.setAttribute("aria-modal","true"); L.setAttribute("aria-label","New order"); document.body.appendChild(L); }
   const n = pend.length, one = pend[0];
   const card = b => '<div class="ao"><b>'+esc(b.name)+'</b><span>'+esc(b.svc)+(b.plate?" · "+esc(b.plate):"")+(b.veh?" · "+esc(b.veh):"")+'</span>'+
-    '<span>'+(b.date?esc(dLabel(b.date)):"")+" "+esc(b.time)+(b.dur?" · "+fmtDur(b.dur):"")+'</span><span>'+esc(modeOf(b))+" · "+esc(srcOf(b))+(isPaid(b)?" · Paid":"")+'</span><span class="pr">'+(b.price?inr(b.price):"Quote")+'</span></div>';
+    '<span>'+(b.date?esc(dLabel(b.date)):"")+" "+esc(b.time)+(b.dur?" · "+fmtDur(b.dur):"")+'</span><span>'+esc(modeOf(b))+" · "+esc(srcOf(b))+(onDealer(b)?" · Dealer bill":isPaid(b)?" · Paid":"")+'</span><span class="pr">'+(b.price?inr(b.price):"Quote")+'</span></div>';
   L.innerHTML = '<div class="acard"><h2><span class="bell'+(ringing?"":" quiet")+'">'+bellSvg+'</span>'+(n===1 ? (one._test?"Test alert":"New order") : n+" new orders")+'</h2>'+
     pend.slice(0,3).map(card).join("")+(n>3 ? '<p class="muted" style="margin:0">+ '+(n-3)+' more</p>' : "")+
     (soundBlocked ? '<p class="ahint">Your phone is holding the sound back. Tap Play sound once to allow it.</p>' : "")+
@@ -2210,7 +2276,7 @@ function billDate(b){ try{ return new Date(b.date + "T00:00:00+05:30").toLocaleD
 function openBill(id){
   const b = S.bookings.find(x => x.id===id); if(!b) return;
   S.billId = id;
-  const paid = isPaid(b), bill = billOf(b), amt = bill.total, door = /door/i.test(b.mode||"");
+  const paid = isPaid(b) && !onDealer(b), bill = billOf(b), amt = bill.total, door = /door/i.test(b.mode||"");
   $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet bill" role="dialog" aria-modal="true" aria-labelledby="billT">'+
     '<div class="bill-top"><h2 id="billT">'+(paid ? "Invoice" : "Bill and collect")+'</h2><button type="button" class="btn sm" data-act="close" aria-label="Close">Close</button></div>'+
     '<div class="inv" id="invPaper">'+
@@ -2237,7 +2303,7 @@ function openBill(id){
   if(!paid) try{ qrPaint($("#billQr"), upiPay(b, amt), 360); }catch(e){}
 }
 function invoiceImage(b){
-  const bill = billOf(b), paid = isPaid(b), W = 1080, lines = bill.lines.length;
+  const bill = billOf(b), paid = isPaid(b) && !onDealer(b), W = 1080, lines = bill.lines.length;
   const H = 820 + lines * 64 + (paid ? 120 : 420);
   const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const F = (w, s) => w + " " + s + "px 'Google Sans Flex', system-ui, sans-serif";
@@ -2323,7 +2389,7 @@ function demoPayReq(action, p){
 /* ============ v2.24 team, permissions and reschedule ============ */
 const PERM_LIST = [
   ["Bookings", [["bookings","See bookings","Board, bookings list and insights"],["edit","Update job status and notes","Start, complete and reopen jobs"],["create","Add bookings","Phone and walk-in bookings"],["reschedule","Reschedule bookings","Move a booking to another date or time"],["cancel","Cancel bookings and mark no-shows",""],["override","Book into a full slot","Move a booking into a busy time anyway"]]],
-  ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["pay","Salaries and pay setup","See and change staff pay"]]],
+  ["Money", [["payments","Payments, bills and totals","Mark paid, bill and QR, change the total"],["partners","Dealer partners and commissions","Partner links and QR codes, weekly commission report"],["pay","Salaries and pay setup","See and change staff pay"]]],
   ["Staff", [["attendance","See staff attendance","Who is on duty, monthly hours"],["attfix","Fix attendance and close the day","Correct a clock-out, count the cash"]]],
   ["Website and admin", [["coupons","See coupons",""],["promos","Create banner promo codes","Promo codes like MEGA20 and the code on the sale banner"],["customers","See all customers","The customer list with mobile numbers, emails and booking history"],["wallet","MyPod Balance","Approve UPI top-ups, add or take back money, gift cards"],["announce","Website announcement","Sale banners and studio closed notices"],["services","Services on the website","Switch services on or off, set prices and details"],["push","Send app notifications","Flash deals and alerts to customers' phones"],["leads","Challan check leads","Free challan check requests and WhatsApp follow-up"],["users","Manage team and permissions","Add people and change what they can do"]]]
 ];
@@ -2331,7 +2397,7 @@ const PERM_KEYS = PERM_LIST.reduce((a, g) => a.concat(g[1].map(p => p[0])), []);
 const PERM_NAME = PERM_LIST.reduce((a, g) => { g[1].forEach(p => { a[p[0]] = p[1]; }); return a; }, {});
 const ROLE_DEF = {
   owner: PERM_KEYS.slice(),
-  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads","customers","wallet"],
+  manager: ["bookings","edit","create","reschedule","cancel","payments","override","coupons","promos","attendance","attfix","announce","services","push","leads","customers","wallet","partners"],
   frontdesk: ["bookings","edit","create","reschedule","cancel","payments","coupons"],
   crew: ["bookings","edit"]
 };
@@ -2938,6 +3004,7 @@ const MORE_ICON = {
 };
 MORE_ICON.photos = '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>';
 MORE_ICON.quotes = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>';
+MORE_ICON.partners = '<path d="M8 11l3 3 5-5"/><path d="M3 12l4-4 3 1 3-3 4 1 4 4-4 5-3 1-5-1z"/>';
 MORE_ICON.doorstep = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
 MORE_ICON.crew = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20c.7-3.6 3-5.5 6-5.5s5.3 1.9 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14.8c1.7.7 2.7 2.4 3 5.2"/>';
 const moreIco = k => '<span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MORE_ICON[k]+'</svg></span>';
@@ -2955,6 +3022,7 @@ function vMore2(){
     '<div class="card acct"><span class="acct-av">'+esc(ini)+'</span><div class="acct-w"><b>'+esc(u.name||"Admin")+'</b><small>'+esc(u.email||"")+'</small></div><span class="chip s-ok">'+esc(roleLabel())+'</span></div>'+
     '<div class="mgrid">'+
       moreTile("add","add","Add a booking","Phone calls and walk-ins"," style=\"grid-column:1/-1\"")+
+      (can("partners") ? moreTile("partners","ptopen","Dealer partners","Referral links, QR codes and weekly commission"," style=\"grid-column:1/-1\"") : "")+
       (can("services") ? moreTile("doorstep","dsopen","Doorstep bookings", dsTileSub(), " style=\"grid-column:1/-1\""+(S.ds && S.ds.state && !S.ds.state.on ? " data-off=\"1\"" : "")) : "")+
       moreTile("services","svopen","Services","Prices, details, on or off")+
       (can("services") ? moreTile("colors","coopen","Website colours","Header backdrop, sale banner, offer cards and rush hour") : "")+
@@ -4429,7 +4497,7 @@ function drawAdmin(ctx, w, h){
   const t = today(), rows = (S.bookings || []).filter(b => b.date === t && live(b));
   if(!S.loaded) return MPFloat.card(ctx, w, h, { label:"TODAY · LIVE", corner:corner, big:"Loading…", sub:"" });
   const prog = rows.filter(b => b.status === "In Progress").length, done = rows.filter(b => b.status === "Completed").length;
-  const todo = rows.length - prog - done, paid = rows.filter(isPaid).reduce((a, b) => a + (Number(b.price) || 0), 0);
+  const todo = rows.length - prog - done, paid = rows.filter(b => isPaid(b) && !onDealer(b)).reduce((a, b) => a + (Number(b.price) || 0), 0);
   return MPFloat.card(ctx, w, h, { label:"TODAY · LIVE", corner:corner, dot:prog > 0,
     big:rows.length + (rows.length === 1 ? " booking" : " bookings"),
     sub:prog + " in progress · " + todo + " to do · " + inr(paid) + " paid", progress:rows.length ? done / rows.length : 0 });
@@ -4689,6 +4757,300 @@ document.addEventListener("input", e => { if (S.ds && (e.target.id === "dsNote" 
   const au = $(".ds-auto"); if (au && e.target.id === "dsWhen") { const u = dsUntil(); au.innerHTML = u ? 'Doorstep switches back on by itself on <b>'+esc(dsWhen(u))+'</b>. Bookings for after that time stay open.' : 'Stays off until you turn it back on here.'; }
 } });
 
+var __qrmod=(()=>{var or=(L,T)=>()=>(T||L((T={exports:{}}).exports,T),T.exports);var vr=or((W,V)=>{var $=function(){var L=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u}(r),B(0,0),B(r-7,0),B(0,r-7),E(),C(),m(a,f),n>=7&&N(a),h==null&&(h=ir(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=P.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},C=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=P.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=P.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=P.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=P.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var D=!1;d<a.length&&(D=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(D=!D),t[u][p-b]=D,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,D=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,D),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=P.getErrorCorrectPolynomial(D),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},ir=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),P.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=q(a);break;case"Alphanumeric":e=z(a);break;case"Byte":e=rr(a);break;case"Kanji":e=tr(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),P.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,D,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(D=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+D+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return fr(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ur=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,D,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)D="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(D=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?D+=" ":D+="\u2588",I+=a<1&&d+1>=o?R[D]:A[D];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ur(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,D=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?D:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(u*f,o*f,f,f)},v};L.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},L.stringToBytes=L.stringToBytesFuncs.default,L.createStringToBytes=function(x,w){var g=function(){for(var n=nr(x),s=function(){var C=n.read();if(C==-1)throw"eof";return C},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r}(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var T={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},k={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},P=function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case k.PATTERN000:return function(r,h){return(r+h)%2==0};case k.PATTERN001:return function(r,h){return r%2==0};case k.PATTERN010:return function(r,h){return h%3==0};case k.PATTERN011:return function(r,h){return(r+h)%3==0};case k.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case k.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case k.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case k.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case T.MODE_NUMBER:return 10;case T.MODE_ALPHA_NUM:return 9;case T.MODE_8BIT_BYTE:return 8;case T.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case T.MODE_NUMBER:return 12;case T.MODE_ALPHA_NUM:return 11;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case T.MODE_NUMBER:return 14;case T.MODE_ALPHA_NUM:return 13;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var C=-1;C<=1;C+=1)v+C<0||r<=v+C||y==0&&C==0||B==t.isDark(i+y,v+C)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n}(),M=function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l}();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s}(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g}(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},q=function(x){var w=T.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},z=function(x){var w=T.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},rr=function(x){var w=T.MODE_8BIT_BYTE,g=x,l=L.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},tr=function(x){var w=T.MODE_KANJI,g=x,l=L.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},er=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},nr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},ar=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(C,E){if(C>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(C<<_|B)),E-=8-_,C>>>=8-_,B=0,_=0;B=C<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),C=0;C<v;C+=1)y.add(String.fromCharCode(C));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},fr=function(x,w,g){for(var l=ar(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=er(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return L}();(function(){$.stringToBytesFuncs["UTF-8"]=function(L){function T(O){for(var k=[],P=0;P<O.length;P++){var M=O.charCodeAt(P);M<128?k.push(M):M<2048?k.push(192|M>>6,128|M&63):M<55296||M>=57344?k.push(224|M>>12,128|M>>6&63,128|M&63):(P++,M=65536+((M&1023)<<10|O.charCodeAt(P)&1023),k.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return k}return T(L)}})();(function(L){typeof define=="function"&&define.amd?define([],L):typeof W=="object"&&(V.exports=L())})(function(){return $})});return vr();})();
+;var qrcode=__qrmod&&(__qrmod.default||__qrmod);
+
+/* ============ v2.69 Dealer partners: referral links, QR codes, weekly commission report ============ */
+const PT_SITE = "https://mypodstudio.in/", PT_APP = PT_SITE + "dealer/";
+const PT_TYPES = ["Car showroom", "Used-car dealer", "Service centre", "Other"];
+function ptLink(code){ return PT_SITE + "?ref=" + encodeURIComponent(code); }
+function ptDay(d){ try { return new Date(d + "T00:00:00+05:30").toLocaleDateString("en-IN", { day:"numeric", month:"short", timeZone:"Asia/Kolkata" }); } catch(e){ return d; } }
+function ptWeek(off){ const n = new Date(Date.now() + 19800000), dow = (n.getUTCDay() + 6) % 7; const m = new Date(n); m.setUTCDate(n.getUTCDate() - dow + 7 * off); const s = new Date(m); s.setUTCDate(m.getUTCDate() + 6); return { from:m.toISOString().slice(0,10), to:s.toISOString().slice(0,10) }; }
+function ptCode(s){ return String(s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30); }
+
+/* ---------- demo data (admin ?demo only) ---------- */
+function ptDemoApi(action, p){
+  S.ptDemo = S.ptDemo || [{ code:"ritu-motors", name:"Ritu Motors", type:"Car showroom", contact:"Sanjay", phone:"9830012345", pct:20, off:20, hasPin:true, active:true, notes:"" },
+                          { code:"newtown-cars", name:"Newtown Pre-owned Cars", type:"Used-car dealer", contact:"Imran", phone:"9831100000", pct:20, off:0, hasPin:false, active:true, notes:"Cleans before every sale" }];
+  S.ptPay = S.ptPay || { "ritu-motors":{ a:{ billed:2320, paid:1000, due:1320, earned:1050, received:640, owed:410, checking:500 }, l:[{ id:"PP-1", date:ptWeek(0).from, type:"Bill payment", amount:500, method:"UPI", ref:"412345678901", note:"", status:"To check" }, { id:"PP-0", date:ptWeek(-1).from, type:"Commission payout", amount:640, method:"UPI", ref:"512345678901", note:"", status:"OK" }] } };
+  const acc = c => S.ptPay[c] || (S.ptPay[c] = { a:{ billed:0, paid:0, due:0, earned:0, received:0, owed:0, checking:0 }, l:[] });
+  const accOut = c => JSON.parse(JSON.stringify({ ok:true, code:c, account:acc(c).a, payments:acc(c).l, hasPin:!!(S.ptDemo.find(x => x.code === c) || {}).hasPin }));
+  if (action === "adminPartnerAccount") return accOut(p.code);
+  if (action === "adminPartnerPin") { S.ptDemo.find(x => x.code === p.code).hasPin = !!p.pin; return { ok:true, removed:!p.pin }; }
+  if (action === "adminPartnerPay") { const z = acc(p.code), m = Number(p.amount); if (p.type !== "bill" && m > z.a.owed) throw new Error("Commission owed is " + inr(z.a.owed) + ". Enter that or less."); if (p.type !== "payout") { z.a.due -= m; z.a.paid += m; } if (p.type !== "bill") { z.a.owed -= m; z.a.received += m; } z.l.unshift({ id:"PP-" + Date.now(), date:today(), type:{ bill:"Bill payment", payout:"Commission payout", adjust:"Adjusted" }[p.type], amount:m, method:p.method || "", ref:p.ref || "", note:"", status:"OK" }); return accOut(p.code); }
+  if (action === "adminPartnerPayCheck") { const z = acc("ritu-motors"), x = z.l.find(y => y.id === p.id); x.status = p.got ? "OK" : "Rejected"; z.a.checking -= x.amount; if (p.got) { z.a.due -= x.amount; z.a.paid += x.amount; } return accOut("ritu-motors"); }
+  const wk = ptWeek(0), lw = ptWeek(-1);
+  const items = code => code === "ritu-motors" ? [
+    { id:"MP2412A", date:lw.from, time:"10:00 AM", service:"Basic Wash", vehicle:"Car", number:"WB02AB1234", customer:"Amit", status:"Completed", value:549, commission:110 },
+    { id:"MP2412B", date:lw.to, time:"4:30 PM", service:"Detail Boost", vehicle:"Car", number:"", customer:"Riya", status:"Completed", value:1499, commission:300 },
+    { id:"MP2412C", date:lw.to, time:"6:00 PM", service:"Basic Wash", vehicle:"Car", number:"", customer:"Kunal", status:"Cancelled", value:549, commission:0 }] :
+    [{ id:"MP2412D", date:lw.from, time:"11:00 AM", service:"Interior Gold", vehicle:"SUV", number:"WB06C7788", customer:"Imran", status:"Completed", value:2560, commission:512 },
+     { id:"MP2412E", date:lw.to, time:"1:00 PM", service:"Basic Wash", vehicle:"Car", number:"", customer:"Imran", status:"Confirmed", value:549, commission:0 }];
+  if (action === "adminPartners") return { ok:true, week:wk, partners:S.ptDemo.map(x => Object.assign({}, x, { bookings:x.code==="ritu-motors"?6:3, completed:x.code==="ritu-motors"?5:2, value:5200, commission:1040, weekBookings:x.code==="ritu-motors"?2:1, weekCommission:x.code==="ritu-motors"?220:0, dealerCars:x.code==="ritu-motors"?4:0, weekDealerCars:x.code==="ritu-motors"?1:0, account:accOut(x.code).account })) };
+  if (action === "adminPartnerSave") { const o = p.code ? S.ptDemo.find(x => x.code === p.code) : null; const code = o ? o.code : ptCode(p.newCode || p.name);
+    if (!o && S.ptDemo.some(x => x.code === code)) throw new Error('The link code "' + code + '" is already used. Pick another.');
+    const v = { code, name:p.name, type:p.type, contact:p.contact, phone:p.phone, pct:Number(p.pct), off:Number(p.off) || 0, active:p.active, notes:p.notes };
+    if (o) Object.assign(o, v); else S.ptDemo.push(v); return { ok:true, code }; }
+  if (action === "adminPartnerReport") return { ok:true, from:p.from || lw.from, to:p.to || lw.to, partners:S.ptDemo.filter(x => !p.code || x.code === p.code).map(x => { const it = items(x.code).map(i => Object.assign({ kind:i.id === "MP2412D" ? "dealer" : "customer", onBill:i.id === "MP2412D" }, i, i.id === "MP2412D" ? { commission:0 } : {})), al = it.filter(i => i.status === "Completed"), d = al.filter(i => i.kind === "customer"), ow = al.filter(i => i.kind === "dealer");
+    return { code:x.code, name:x.name, phone:x.phone, contact:x.contact, pct:x.pct, items:it, washed:d.length, dealerCars:ow.length, dealerBill:ow.reduce((t,i)=>t+i.value,0), open:it.filter(i => i.status !== "Completed" && i.status !== "Cancelled").length, cancelled:it.filter(i => i.status === "Cancelled").length, value:d.reduce((t,i)=>t+i.value,0), commission:d.reduce((t,i)=>t+i.commission,0) }; }) };
+  return { ok:true };
+}
+const ptApi = (a, p) => DEMO ? Promise.resolve().then(() => ptDemoApi(a, p || {})) : api(a, p || {});
+
+/* ---------- list ---------- */
+async function ptOpen(){
+  S.pt = { view:"list", list:null, err:"" }; ptPaint();
+  try { const r = await ptApi("adminPartners"); S.pt.list = r.partners; S.pt.week = r.week; }
+  catch(e){ S.pt.err = e.message; }
+  if (S.pt && S.pt.view === "list") ptPaint();
+}
+function ptSheet(inner, wide){
+  $("#modal").innerHTML = '<div class="scrim" data-act="closeScrim"><div class="sheet pt'+(wide?" pt-wide":"")+'" role="dialog" aria-modal="true" aria-labelledby="ptT">' + inner + '</div></div>';
+}
+function ptPaint(){
+  const M = S.pt; if (!M) return;
+  if (M.view === "form") return ptForm();
+  if (M.view === "qr") return ptQr();
+  if (M.view === "report") return ptReport();
+  if (M.view === "acc") return ptAccount();
+  const list = M.list;
+  ptSheet('<div class="pt-hd"><h2 id="ptT">Dealer partners</h2><button type="button" class="btn pri" data-act="ptnew">Add partner</button></div>' +
+    '<p class="muted pt-sub">Each partner gets a link and QR code. They earn commission when a customer they send is washed, and pay you for their own cars.</p>' +
+    (list && list.length ? '<button type="button" class="btn pt-rep" data-act="ptrep">Weekly report</button>' : '') +
+    (M.err ? '<p class="pt-err">'+esc(M.err)+'</p>' : !list ? '<p class="muted">Loading partners…</p>' : !list.length ?
+      '<div class="pt-empty"><b>No partners yet</b><span>Add a showroom or used-car dealer to get their booking link and QR code.</span></div>' :
+      '<ul class="pt-list">' + list.map(p => '<li class="pt-card'+(p.active?"":" off")+'">' +
+        '<div class="pt-top"><div><b>'+esc(p.name)+'</b><small>'+esc(p.type || "Partner")+(p.active?"":" · switched off")+' · '+p.pct+'%</small></div>' +
+        '<button type="button" class="pt-ed" data-act="ptedit" data-c="'+esc(p.code)+'" aria-label="Edit '+esc(p.name)+'">Edit</button></div>' +
+        '<div class="pt-stats"><span><b>'+p.weekBookings+'</b> customers this week</span><span><b>'+(p.weekDealerCars||0)+'</b> own cars this week</span></div>' +
+        (p.account ? '<button type="button" class="pt-acc" data-act="ptacc" data-c="'+esc(p.code)+'"><span>They owe you<b>'+inr(Math.max(0,p.account.due))+'</b></span><span>You owe them<b>'+inr(Math.max(0,p.account.owed))+'</b></span>'+(p.account.checking ? '<em>'+inr(p.account.checking)+' to check</em>' : '')+'</button>' : '') +
+        '<div class="pt-link"><code>'+esc(ptLink(p.code).replace(/^https:\/\//, ""))+'</code></div>' +
+        '<div class="pt-acts"><button type="button" class="btn" data-act="ptacc" data-c="'+esc(p.code)+'">Account and login</button><button type="button" class="btn" data-act="ptqr" data-c="'+esc(p.code)+'">QR code</button><button type="button" class="btn" data-act="ptcopy" data-c="'+esc(p.code)+'">Copy link</button><button type="button" class="btn" data-act="ptrep1" data-c="'+esc(p.code)+'">Report</button></div>' +
+      '</li>').join("") + '</ul>') +
+    '<div class="row" style="margin-top:14px"><button type="button" class="btn sp" data-act="close">Close</button></div>');
+}
+
+/* ---------- add / edit ---------- */
+function ptForm(){
+  const M = S.pt, f = M.f;
+  ptSheet('<h2 id="ptT">'+(f.code ? "Edit partner" : "Add partner")+'</h2>' +
+    '<label class="lbl" for="ptName">Business name</label><input class="field" id="ptName" maxlength="80" placeholder="e.g. Ritu Motors" value="'+esc(f.name)+'">' +
+    '<div class="lbl">Type</div><div class="pt-chips">'+PT_TYPES.map(t => '<button type="button" class="pt-chip'+(f.type===t?" on":"")+'" aria-pressed="'+(f.type===t)+'" data-act="pttype" data-v="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>' +
+    '<div class="pt-2"><div><label class="lbl" for="ptContact">Contact person</label><input class="field" id="ptContact" maxlength="60" value="'+esc(f.contact)+'"></div>' +
+    '<div><label class="lbl" for="ptPhone">WhatsApp number</label><input class="field" id="ptPhone" inputmode="tel" maxlength="15" placeholder="98300 12345" value="'+esc(f.phone)+'"></div></div>' +
+    '<label class="lbl" for="ptPct">Commission on completed bookings (%)</label><input class="field" id="ptPct" inputmode="decimal" value="'+esc(f.pct)+'">' +
+    '<label class="lbl" for="ptOff">Discount on the dealer\'s own cars (%)</label><input class="field" id="ptOff" inputmode="decimal" value="'+esc(f.off)+'"><p class="muted pt-note">0 means they pay the website price.</p>' +
+    (f.code ? '<div class="lbl">Booking link</div><div class="pt-link"><code>'+esc(ptLink(f.code).replace(/^https:\/\//,""))+'</code></div><p class="muted pt-note">The link stays the same, so printed QR codes keep working.</p>'
+            : '<label class="lbl" for="ptCodeIn">Link code</label><input class="field" id="ptCodeIn" maxlength="30" placeholder="made from the name" value="'+esc(f.newCode)+'"><p class="muted pt-note" id="ptLinkPrev">Link: '+esc(ptLink(ptCode(f.newCode || f.name) || "…").replace(/^https:\/\//,""))+'</p>') +
+    '<label class="lbl" for="ptNotes">Notes</label><input class="field" id="ptNotes" maxlength="300" placeholder="e.g. bulk rate for pre-delivery cleaning" value="'+esc(f.notes)+'">' +
+    (f.code ? '<button type="button" class="pt-sw" role="switch" aria-checked="'+f.active+'" data-act="ptactive"><span><b>Partner is active</b><small>'+(f.active ? "Their link tags new bookings" : "Off: their link still opens the site but new bookings are not tagged")+'</small></span><i aria-hidden="true"></i></button>' : '') +
+    '<div class="row" style="margin-top:16px"><button type="button" class="btn sp" data-act="ptback">Back</button><button type="button" class="btn pri sp" data-act="ptsave"'+(M.busy?" disabled":"")+'>'+(M.busy?"Saving…":"Save")+'</button></div>');
+}
+function ptGrab(){ const f = S.pt.f, g = id => { const e = $("#"+id); return e ? e.value : null; };
+  ["name:ptName","contact:ptContact","phone:ptPhone","pct:ptPct","off:ptOff","notes:ptNotes","newCode:ptCodeIn"].forEach(k => { const [a,b] = k.split(":"), v = g(b); if (v !== null) f[a] = v; }); }
+async function ptSave(){
+  const M = S.pt; ptGrab(); const f = M.f;
+  if (!f.name.trim()) { toast("Enter the business name.", true); return; }
+  M.busy = true; ptForm();
+  try {
+    const r = await ptApi("adminPartnerSave", { code:f.code || "", newCode:f.newCode, name:f.name.trim(), type:f.type, contact:f.contact, phone:f.phone, pct:f.pct, off:f.off, active:f.active, notes:f.notes });
+    M.busy = false; toast(f.code ? "Partner saved." : "Partner added. Here is their QR code.");
+    const isNew = !f.code;
+    await ptOpen();
+    if (isNew) { S.pt.view = "qr"; S.pt.code = r.code; ptPaint(); }
+  } catch(e){ M.busy = false; ptForm(); toast(e.message, true); }
+}
+
+/* ---------- QR code card ---------- */
+function ptMatrix(text){ const q = qrcode(0, "M"); q.addData(text); q.make(); return q; }
+function ptQrSvg(text){
+  const q = ptMatrix(text), n = q.getModuleCount(), m = 2; let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  return '<svg viewBox="0 0 '+(n + 2*m)+' '+(n + 2*m)+'" class="pt-qrsvg" role="img" aria-label="QR code for '+esc(text)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#111"/></svg>';
+}
+function ptPartner(code){ return (S.pt.list || []).find(p => p.code === code) || { code, name:code }; }
+function ptQr(){
+  const p = ptPartner(S.pt.code), link = ptLink(p.code);
+  ptSheet('<h2 id="ptT">QR code for '+esc(p.name)+'</h2>' +
+    '<div class="pt-qrcard"><div class="pt-qrtop"><b>MyPod</b><span>× '+esc(p.name)+'</span></div>'+ptQrSvg(link)+'<p>Scan to book your car wash</p><small>'+esc(link.replace(/^https:\/\//,""))+'</small></div>' +
+    '<p class="muted pt-note">Print it on a card or standee for their desk, or send it to them on WhatsApp. Customers who scan it are tagged to '+esc(p.name)+' for 30 days.</p>' +
+    '<div class="pt-acts"><button type="button" class="btn pri" data-act="ptdl" data-c="'+esc(p.code)+'">Download card</button><button type="button" class="btn" data-act="ptshare" data-c="'+esc(p.code)+'">Share</button><button type="button" class="btn" data-act="ptcopy" data-c="'+esc(p.code)+'">Copy link</button></div>' +
+    '<div class="row" style="margin-top:14px"><button type="button" class="btn sp" data-act="ptback">Back</button></div>');
+}
+/* a print-ready 1080x1350 card: yellow, MyPod × partner, big QR, the link */
+function ptCardBlob(p){
+  return new Promise(res => {
+    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+    g.fillStyle = "#FFD000"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#111"; g.textAlign = "center";
+    g.font = "800 92px system-ui, -apple-system, Segoe UI, sans-serif"; g.fillText("MyPod", W/2, 170);
+    g.font = "600 46px system-ui, -apple-system, Segoe UI, sans-serif"; g.fillText("× " + p.name.slice(0, 32), W/2, 245);
+    const q = ptMatrix(ptLink(p.code)), n = q.getModuleCount(), box = 700, x0 = (W - box)/2, y0 = 320;
+    g.fillStyle = "#fff"; if (g.roundRect) { g.beginPath(); g.roundRect(x0 - 40, y0 - 40, box + 80, box + 80, 40); g.fill(); } else g.fillRect(x0 - 40, y0 - 40, box + 80, box + 80);
+    const s = box / n; g.fillStyle = "#111";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(Math.floor(x0 + c*s), Math.floor(y0 + r*s), Math.ceil(s), Math.ceil(s));
+    g.font = "800 62px system-ui, -apple-system, Segoe UI, sans-serif"; g.fillText("Scan to book your car wash", W/2, 1160);
+    g.font = "500 38px system-ui, -apple-system, Segoe UI, sans-serif"; g.fillText("Doorstep or drive-through · Newtown, Kolkata", W/2, 1225);
+    g.font = "600 34px ui-monospace, Menlo, monospace"; g.fillText(ptLink(p.code).replace(/^https:\/\//, ""), W/2, 1290);
+    cv.toBlob(b => res(b), "image/png");
+  });
+}
+async function ptDownload(code){
+  const p = ptPartner(code), b = await ptCardBlob(p), a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "mypod-qr-" + p.code + ".png"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("QR card downloaded.");
+}
+async function ptShare(code){
+  const p = ptPartner(code), link = ptLink(p.code), text = "MyPod car wash booking link for " + p.name + ": " + link;
+  try {
+    const b = await ptCardBlob(p), file = new File([b], "mypod-qr-" + p.code + ".png", { type:"image/png" });
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text }); return; }
+    if (navigator.share) { await navigator.share({ text, url:link }); return; }
+  } catch(e){ if (e && e.name === "AbortError") return; }
+  ptCopy(code);
+}
+function ptCopy(code){
+  const link = ptLink(code);
+  (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast("Link copied."), () => { prompt("Copy this link", link); });
+}
+
+/* ---------- account, payments and app login ---------- */
+async function ptAccLoad(code){
+  const M = S.pt; M.view = "acc"; M.code = code; M.acc = null; M.pay = null; M.pinOpen = false; ptAccount();
+  try { M.acc = await ptApi("adminPartnerAccount", { code }); } catch(e){ M.accErr = e.message; }
+  if (S.pt && S.pt.view === "acc") ptAccount();
+}
+function ptAccount(){
+  const M = S.pt, p = ptPartner(M.code), r = M.acc, money = can("payments"), dis = M.busy ? " disabled" : "";
+  const ty = { bill:"Dealer paid us", payout:"We paid commission", adjust:"Use commission for their bill" };
+  let h = '<h2 id="ptT">'+esc(p.name)+'</h2>';
+  if (!r) h += M.accErr ? '<p class="pt-err">'+esc(M.accErr)+'</p>' : '<p class="muted">Loading account…</p>';
+  else {
+    const a = r.account, wait = r.payments.filter(x => x.status === "To check");
+    h += '<div class="pt-two"><div><span>They owe you</span><b>'+inr(Math.max(0,a.due))+'</b><small>'+(a.due<0 ? inr(-a.due)+' paid in advance' : 'Own cars '+inr(a.billed)+', paid '+inr(a.paid))+'</small></div><div><span>You owe them</span><b>'+inr(Math.max(0,a.owed))+'</b><small>Earned '+inr(a.earned)+', given '+inr(a.received)+'</small></div></div>' +
+      wait.map(x => '<div class="pt-chk"><b>'+inr(x.amount)+' to check</b><span>UPI, UTR '+esc(x.ref)+', '+esc(ptDay(x.date))+'. Find it in the PNB app first.</span>'+(money ? '<div class="pt-acts"><button type="button" class="btn pri" data-act="ptgot" data-id="'+esc(x.id)+'" data-v="1"'+dis+'>Received</button><button type="button" class="btn" data-act="ptgot" data-id="'+esc(x.id)+'" data-v=""'+dis+'>Not received</button></div>' : '')+'</div>').join("");
+    if (money) h += M.pay ? '<div class="lbl">Record a payment</div><div class="pt-chips">'+Object.keys(ty).map(k => '<button type="button" class="pt-chip'+(M.pay.type===k?" on":"")+'" aria-pressed="'+(M.pay.type===k)+'" data-act="ptptype" data-v="'+k+'">'+ty[k]+'</button>').join("")+'</div>' +
+        '<label class="lbl" for="ptAmt">Amount (₹)</label><input class="field" id="ptAmt" inputmode="numeric" value="'+esc(M.pay.amount)+'">' +
+        (M.pay.type === "adjust" ? '<p class="muted pt-note">Takes this amount off both balances. No money moves.</p>' : '<div class="lbl">How</div><div class="pt-chips">'+["UPI","Cash","Bank transfer"].map(k => '<button type="button" class="pt-chip'+(M.pay.method===k?" on":"")+'" aria-pressed="'+(M.pay.method===k)+'" data-act="ptpm" data-v="'+k+'">'+k+'</button>').join("")+'</div><label class="lbl" for="ptRef">Reference or UTR (optional)</label><input class="field" id="ptRef" maxlength="30" value="'+esc(M.pay.ref)+'">') +
+        '<div class="pt-acts"><button type="button" class="btn" data-act="ptpcancel">Cancel</button><button type="button" class="btn pri" data-act="ptpsave"'+dis+'>Save payment</button></div>'
+      : '<button type="button" class="btn pt-rep" style="margin-top:12px" data-act="ptpay">Record a payment</button>';
+    h += '<div class="lbl">Dealer app login</div>' + (M.newPin ? '<div class="pt-chk"><b>PIN '+esc(M.newPin)+'</b><span>Send it now. It is not shown again.</span><div class="pt-acts"><button type="button" class="btn pri" data-act="ptpinwa">Send on WhatsApp</button><button type="button" class="btn" data-act="ptpincp">Copy</button></div></div>'
+      : '<p class="muted pt-note" style="margin-top:0">'+(r.hasPin ? 'On. They sign in with '+esc(p.phone)+' and their PIN.' : p.phone ? 'Off. Make a PIN so they can sign in with '+esc(p.phone)+'.' : 'Add their mobile number first (Edit).')+'</p>' +
+        (p.phone ? '<div class="pt-acts"><button type="button" class="btn" data-act="ptpin"'+dis+'>'+(r.hasPin ? "New PIN" : "Make a PIN")+'</button>'+(r.hasPin ? '<button type="button" class="btn" data-act="ptpinoff"'+dis+'>Turn off login</button>' : '')+'</div>' : ''));
+    h += '<div class="lbl">Payments</div>' + (r.payments.length ? '<table class="pt-tb"><tbody>'+r.payments.map(x => '<tr class="'+(x.status==="Rejected"?"x":"")+'"><td>'+esc(ptDay(x.date))+'</td><td>'+({ "Bill payment":"Dealer paid us", "Commission payout":"Commission paid" }[x.type] || "Commission used for bill")+'<small>'+esc([x.type==="Adjusted"?"":x.method, x.ref, x.status==="OK"?"":x.status==="Rejected"?"Not received":x.status].filter(Boolean).join(", "))+'</small></td><td class="r">'+inr(x.amount)+'</td></tr>').join("")+'</tbody></table>' : '<p class="muted pt-note" style="margin-top:0">No payments yet.</p>');
+  }
+  ptSheet(h + '<div class="row" style="margin-top:14px"><button type="button" class="btn sp" data-act="ptback">Back</button></div>', true);
+}
+function ptPayGrab(){ const M = S.pt, a = $("#ptAmt"), r = $("#ptRef"); if (M.pay && a) M.pay.amount = a.value; if (M.pay && r) M.pay.ref = r.value; }
+async function ptAccDo(action, p, msg){
+  const M = S.pt; if (M.busy) return null; M.busy = true; ptAccount(); let r = null;
+  try { r = await ptApi(action, Object.assign({ code:M.code }, p)); if (r.account) { M.acc = r; const q = ptPartner(M.code); q.account = r.account; } if (msg) toast(msg); }
+  catch(e){ toast(e.message, true); }
+  M.busy = false; return r;
+}
+function ptNewPin(){ const a = new Uint32Array(1); let p; do { crypto.getRandomValues(a); p = String(a[0] % 1000000).padStart(6, "0"); } while (/^(\d)\1{5}$/.test(p) || "01234567890".includes(p) || "09876543210".includes(p)); return p; }
+const ptPinText = p => "Hello" + (p.contact ? " " + p.contact : "") + ", your MyPod dealer app is ready.\n\nOpen: " + PT_APP + "\nMobile number: " + p.phone + "\nPIN: " + S.pt.newPin + "\n\nYou can book washes, see your bill and your commission there. Please keep the PIN private.";
+const ptWa = (ph, text) => { ph = String(ph || "").replace(/\D/g, ""); window.open("https://wa.me/" + (ph.length === 10 ? "91" + ph : ph) + "?text=" + encodeURIComponent(text), "_blank", "noopener"); };
+
+/* ---------- weekly report ---------- */
+async function ptRepLoad(){
+  const M = S.pt, r = M.rep; r.data = null; r.err = ""; ptReport();
+  try { r.data = await ptApi("adminPartnerReport", { from:r.from, to:r.to, code:r.code || "" }); } catch(e){ r.err = e.message; }
+  if (S.pt && S.pt.view === "report") ptReport();
+}
+function ptRepText(p, d){
+  const L = ["MyPod weekly report for " + p.name, ptDay(d.from) + " to " + ptDay(d.to)];
+  const line = (i, end) => "✓ " + [ptDay(i.date), i.service, i.number].filter(Boolean).join(", ") + ": " + end;
+  const done = k => p.items.filter(i => i.status === "Completed" && i.kind === k), cus = done("customer"), own = done("dealer");
+  if (!p.items.length) L.push("", "No bookings this week.");
+  if (cus.length) { L.push("", "Customers you sent (they pay MyPod)"); cus.forEach(i => L.push(line(i, inr(i.value) + ", you earn " + inr(i.commission)))); L.push("Your commission: " + inr(p.commission)); }
+  if (own.length) { L.push("", "Your own cars (you pay MyPod)"); own.forEach(i => L.push(line(i, inr(i.value) + (i.onBill ? "" : ", already paid")))); L.push("To pay for these: " + inr(p.dealerBill)); }
+  if (p.open) L.push("", "Coming up: " + p.open + " more booking" + (p.open > 1 ? "s" : ""));
+  L.push("", "Thank you for partnering with MyPod!");
+  return L.join("\n");
+}
+function ptReport(){
+  const M = S.pt, r = M.rep, d = r.data;
+  const lw = ptWeek(-1), tw = ptWeek(0), is = w => r.from === w.from && r.to === w.to;
+  const statusTx = s => s === "Completed" ? "Washed" : s === "Cancelled" ? "Cancelled" : "Coming up";
+  const tot = d ? d.partners.reduce((t, p) => ({ w:t.w + p.washed + p.dealerCars, c:t.c + p.commission, d:t.d + p.dealerBill }), { w:0, c:0, d:0 }) : null;
+  ptSheet('<h2 id="ptT">Partner report'+(r.code ? " · " + esc(ptPartner(r.code).name) : "")+'</h2>' +
+    '<div class="pt-chips"><button type="button" class="pt-chip'+(is(lw)?" on":"")+'" data-act="ptwk" data-v="-1">Last week</button><button type="button" class="pt-chip'+(is(tw)?" on":"")+'" data-act="ptwk" data-v="0">This week</button></div>' +
+    '<div class="pt-2 pt-range"><div><label class="lbl" for="ptFrom">From</label><input class="field" id="ptFrom" type="date" value="'+esc(r.from)+'"></div><div><label class="lbl" for="ptTo">To</label><input class="field" id="ptTo" type="date" value="'+esc(r.to)+'"></div></div>' +
+    (r.err ? '<p class="pt-err">'+esc(r.err)+'</p>' : !d ? '<p class="muted">Loading report…</p>' :
+      (!r.code ? '<div class="pt-total"><span><b>'+tot.w+'</b> cars washed</span><span><b>'+inr(tot.c)+'</b> commission earned</span><span><b>'+inr(tot.d)+'</b> billed to dealers</span></div>' : '') +
+      d.partners.map(p => '<section class="pt-sec"><div class="pt-top"><div><b>'+esc(p.name)+'</b><small>'+plural(p.washed,"customer")+', '+plural(p.dealerCars,"own car")+' washed</small></div></div><div class="pt-stats"><span>Commission <b>'+inr(p.commission)+'</b></span><span>Dealer to pay <b>'+inr(p.dealerBill)+'</b></span></div>' +
+        (p.items.length ? '<table class="pt-tb"><thead><tr><th>Date</th><th>Car</th><th class="r">Amount</th></tr></thead><tbody>' + p.items.map(i =>
+          '<tr class="'+(i.status==="Cancelled"?"x":"")+'"><td>'+esc(ptDay(i.date))+'<small>'+esc(i.time)+'</small></td><td>'+esc(i.service)+'<small>'+esc([i.vehicle, i.number, i.kind==="dealer" ? "Dealer's car" : i.customer].filter(Boolean).join(" · "))+'</small></td><td class="r">'+(i.status!=="Completed" ? statusTx(i.status) : i.kind==="dealer" ? inr(i.value)+'<small>'+(i.onBill?"dealer pays":"paid")+'</small>' : inr(i.commission)+'<small>commission</small>')+'</td></tr>').join("") + '</tbody></table>'
+          : '<p class="muted pt-note">No bookings from their link in these dates.</p>') +
+        '<div class="pt-acts"><button type="button" class="btn" data-act="ptwa" data-c="'+esc(p.code)+'"'+(p.phone?"":" disabled title=\"Add their WhatsApp number first\"")+'>Send on WhatsApp</button><button type="button" class="btn" data-act="ptcp" data-c="'+esc(p.code)+'">Copy report</button></div></section>').join("") +
+      '<div class="pt-acts" style="margin-top:6px"><button type="button" class="btn" data-act="ptcsv">Download CSV</button></div>') +
+    '<div class="row" style="margin-top:14px"><button type="button" class="btn sp" data-act="ptback">Back</button></div>', true);
+}
+function ptCsv(){
+  const d = S.pt.rep.data; if (!d) return;
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const rows = [["Partner","Code","Booking ID","Date","Time","Service","Vehicle","Vehicle number","Customer","Who pays","Status","Booking value (INR)","Commission %","Commission (INR)"]];
+  d.partners.forEach(p => p.items.forEach(i => rows.push([p.name, p.code, i.id, i.date, i.time, i.service, i.vehicle, i.number, i.customer, i.kind === "dealer" ? "Dealer" : "Customer", i.status, i.value, i.kind === "dealer" ? "" : i.pct || p.pct, i.commission])));
+  const b = new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], { type:"text/csv" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "mypod-partners-" + d.from + "-to-" + d.to + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- actions ---------- */
+function ptAct(t, a){
+  if (a === "ptopen") { ptOpen(); return true; }
+  const M = S.pt; if (!M) return false;
+  const code = t.dataset.c;
+  switch (a) {
+    case "ptacc": M.newPin = ""; M.accErr = ""; ptAccLoad(code); return true;
+    case "ptpay": M.pay = { type:"bill", amount:M.acc.account.due > 0 ? String(M.acc.account.due) : "", method:"UPI", ref:"" }; ptAccount(); return true;
+    case "ptptype": { ptPayGrab(); const z = M.acc.account; M.pay.type = t.dataset.v; const n = Math.max(0, t.dataset.v === "bill" ? z.due : t.dataset.v === "payout" ? z.owed : Math.min(z.due, z.owed)); M.pay.amount = n ? String(n) : ""; ptAccount(); return true; }
+    case "ptpm": ptPayGrab(); M.pay.method = t.dataset.v; ptAccount(); return true;
+    case "ptpcancel": M.pay = null; ptAccount(); return true;
+    case "ptpsave": { ptPayGrab(); const n = Math.round(Number(String(M.pay.amount).replace(/[^\d.]/g, ""))); if (!(n > 0)) { toast("Enter an amount.", true); return true; }
+      ptAccDo("adminPartnerPay", Object.assign({}, M.pay, { amount:n }), "").then(r => { if (r) { M.pay = null; toast("Payment saved."); } if (S.pt && S.pt.view === "acc") ptAccount(); }); return true; }
+    case "ptgot": if (!t.dataset.v && !confirm("Mark this payment as not received? The dealer will see it.")) return true; ptAccDo("adminPartnerPayCheck", { id:t.dataset.id, got:!!t.dataset.v }, t.dataset.v ? "Payment confirmed." : "Marked as not received.").then(() => { if (S.pt && S.pt.view === "acc") ptAccount(); }); return true;
+    case "ptpin": { if (M.acc.hasPin && !confirm("Make a new PIN? The old one stops working.")) return true; const pin = ptNewPin(); ptAccDo("adminPartnerPin", { pin }, "").then(r => { if (r) { M.newPin = pin; M.acc.hasPin = true; } if (S.pt && S.pt.view === "acc") ptAccount(); }); return true; }
+    case "ptpinoff": if (!confirm("Turn off this dealer's login? They will be signed out.")) return true; ptAccDo("adminPartnerPin", { pin:"" }, "Login turned off.").then(r => { if (r) M.acc.hasPin = false; if (S.pt && S.pt.view === "acc") ptAccount(); }); return true;
+    case "ptpinwa": ptWa(ptPartner(M.code).phone, ptPinText(ptPartner(M.code))); return true;
+    case "ptpincp": (navigator.clipboard ? navigator.clipboard.writeText(ptPinText(ptPartner(M.code))) : Promise.reject()).then(() => toast("Copied."), () => prompt("Copy this", ptPinText(ptPartner(M.code)))); return true;
+    case "ptnew": M.f = { code:"", name:"", type:PT_TYPES[0], contact:"", phone:"", pct:"20", off:"0", notes:"", newCode:"", active:true }; M.view = "form"; ptPaint(); setTimeout(() => { const e = $("#ptName"); if (e) e.focus(); }, 50); return true;
+    case "ptedit": { const p = ptPartner(code); M.f = { code:p.code, name:p.name, type:p.type || PT_TYPES[0], contact:p.contact || "", phone:p.phone || "", pct:String(p.pct), off:String(p.off || 0), notes:p.notes || "", newCode:"", active:p.active !== false }; M.view = "form"; ptPaint(); return true; }
+    case "pttype": ptGrab(); M.f.type = t.dataset.v; ptForm(); return true;
+    case "ptactive": ptGrab(); M.f.active = !M.f.active; ptForm(); return true;
+    case "ptsave": ptSave(); return true;
+    case "ptback": if (M.view === "list") { $("#modal").innerHTML = ""; S.pt = null; } else { M.view = "list"; ptPaint(); } return true;
+    case "ptqr": M.view = "qr"; M.code = code; ptPaint(); return true;
+    case "ptcopy": ptCopy(code); return true;
+    case "ptdl": ptDownload(code); return true;
+    case "ptshare": ptShare(code); return true;
+    case "ptrep": case "ptrep1": { const w = ptWeek(-1); M.rep = { from:w.from, to:w.to, code:a === "ptrep1" ? code : "" }; M.view = "report"; ptRepLoad(); return true; }
+    case "ptwk": { const w = ptWeek(+t.dataset.v); M.rep.from = w.from; M.rep.to = w.to; ptRepLoad(); return true; }
+    case "ptcsv": ptCsv(); return true;
+    case "ptcp": case "ptwa": {
+      const d = M.rep && M.rep.data, p = d && d.partners.find(x => x.code === code); if (!p) return true;
+      const text = ptRepText(p, d);
+      if (a === "ptwa") { const ph = String(p.phone || "").replace(/\D/g, ""); window.open("https://wa.me/" + (ph.length === 10 ? "91" + ph : ph) + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+      else (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Report copied."), () => prompt("Copy the report", text));
+      return true;
+    }
+  }
+  return false;
+}
+document.addEventListener("input", e => {
+  if (!S.pt) return;
+  if (e.target.id === "ptCodeIn" || e.target.id === "ptName") { const pv = $("#ptLinkPrev"); if (pv) { const c = ptCode(($("#ptCodeIn") || {}).value || ($("#ptName") || {}).value); pv.textContent = "Link: " + ptLink(c || "…").replace(/^https:\/\//, ""); } }
+});
+document.addEventListener("change", e => {
+  if (!S.pt || !S.pt.rep || (e.target.id !== "ptFrom" && e.target.id !== "ptTo")) return;
+  const f = $("#ptFrom").value, to = $("#ptTo").value; if (!f || !to) return;
+  if (f > to) { toast("The start date is after the end date.", true); return; }
+  S.pt.rep.from = f; S.pt.rep.to = to; ptRepLoad();
+});
+
 /* ============ events ============ */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]"); if(!t) return;
@@ -4708,6 +5070,7 @@ document.addEventListener("click", e => {
   if(a.indexOf("qa")===0 && qaAct(t, a)) return;
   if(a.indexOf("md")===0 && mdAct(t, a)) return;
   if(a.indexOf("ds")===0 && dsAct(t, a)) return;
+  if(a.indexOf("pt")===0 && ptAct(t, a)) return;
   if(a.indexOf("wl")===0){ wlAct(t, a); return; }
   if(a.indexOf("cu")===0){ cuAct(t, a); return; }
   if(["prnew","predit","prtype","prveh","prsvc","prdel"].indexOf(a)>=0){ prAct(t, a); return; }
