@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MyPod Dealer</title><meta name="theme-color" content="#0b0c0f"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..900&display=swap" rel="stylesheet">
+<style>:root{--bg:#0b0c0f;--card:#15171c;--card2:#1e2128;--line:#2b2f39;--text:#f5f6f8;--muted:#a4aab5;--y:#ffd51b;--ink:#0a0a0a;--own:#7db7ff;--cus:#4fdc93;--red:#ff7a70;--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 "Google Sans Flex","Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+h1{font-size:26px;font-weight:900;margin:4px 0 14px;line-height:1.15}h2{font-size:18px;font-weight:800;margin:26px 0 10px}h3{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.wrap{max-width:600px;margin:0 auto;padding:8px 16px calc(104px + var(--b))}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)}.c{text-align:center}.err{color:var(--red);font-weight:600;min-height:22px;margin:8px 0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;max-width:600px;margin:0 auto;padding:calc(10px + var(--t)) 16px 10px;background:var(--bg)}
+.top div{flex:1;min-width:0}.top b{display:block;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top small{color:var(--muted);font-size:13px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);flex:none}
+.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card2);font-weight:700;text-decoration:none}
+.btn.pri{background:var(--y);border-color:var(--y);color:var(--ink)}.btn.big{width:100%;min-height:54px;font-size:17px;font-weight:800;margin-top:10px}.btn.dng{color:var(--red)}.btn:disabled{opacity:.5}.btn:active{transform:scale(.98)}
+.tabs{position:fixed;z-index:6;inset:auto 0 0;display:flex;justify-content:center;padding:6px 8px calc(6px + var(--b));background:#101216;border-top:1px solid var(--line)}
+.tabs button{flex:1;max-width:140px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:700}.tabs .on{color:var(--y)}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:16px;border:0;border-radius:18px;background:var(--card)}
+.bc span{font-weight:700;font-size:14px}.bc b{font-size:28px;font-weight:900;color:var(--k);font-variant-numeric:tabular-nums}.bc small{color:var(--muted);font-size:12.5px}
+.own{--k:var(--own)}.cus{--k:var(--cus)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:8px}
+.mon{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.mon th,.mon td{padding:10px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:600}.mon th:first-child{text-align:left}.mon thead th{color:var(--muted);font-size:13px;padding:4px 0}
+.bk{background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}.bk.off{opacity:.6}
+.bk-h{width:100%;display:flex;gap:12px;justify-content:space-between;padding:14px;border:0;background:none;text-align:left}
+.bk-l,.bk-r{display:flex;flex-direction:column;gap:2px;min-width:0}.bk-r{align-items:flex-end;text-align:right;flex:none}
+.bk b{font-weight:800}.bk small{color:var(--muted);font-size:13px}.bk-l small:last-child,.bk-r small{color:var(--k);font-weight:600}.bk.off small{color:var(--muted)!important}
+.st{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}.st.live{color:var(--y)}.st.ok{color:var(--text)}
+.bk-d{padding:0 14px 14px}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.bk-d .btn{width:100%;margin-top:10px}.ph{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.ph a{flex:none;width:110px;font-size:12.5px;text-decoration:none;color:var(--muted)}.ph img{width:110px;height:82px;object-fit:cover;border-radius:10px;background:var(--card2);display:block}
+.qrbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;padding:16px;border-radius:18px;background:var(--card)}.qrbox div{flex:1 1 200px;display:flex;flex-direction:column;gap:4px}.qrbox span{color:var(--muted);font-size:14px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 16px;text-align:center;border-radius:16px;background:var(--card);color:var(--muted)}.empty b{color:var(--text)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px}.seg button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;font-weight:700;color:var(--muted)}.seg [aria-pressed=true]{background:var(--card2);color:var(--text)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--card)}.wc svg{color:var(--k)}.wc small{color:var(--muted);font-size:13px}.wc[aria-pressed=true]{border-color:var(--k)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.op{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}.op[aria-pressed=true],.dy[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}.op:disabled{opacity:.4}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.tm .op{padding:0 6px}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}.dy{flex:none;width:60px;min-height:58px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}.dy small{font-size:12px}.dy b{font-size:18px}
+.lbl{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:12px 0 6px}.in{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600}.in:focus{border-color:var(--y);outline:none}select.in option{background:#15171c}
+.note{padding:12px 14px;border-radius:12px;background:var(--card2);font-size:14.5px;margin:10px 0}
+.sum{margin-top:26px;padding:16px;border-radius:18px;background:var(--card)}.sum div{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.sum b{font-size:24px;font-weight:900}.sum s{font-size:15px;color:var(--muted);font-weight:500}.sum p{margin:4px 0 6px;color:var(--muted);font-size:14.5px}
+.ac{padding:16px;border-radius:18px;background:var(--card);margin-bottom:12px}.ac h2{margin:0;color:var(--k)}.ac p{margin:4px 0 10px;color:var(--muted);font-size:14.5px}.ac .t dt,.ac .t dd{color:var(--text);font-weight:900;font-size:19px}
+.pays{list-style:none;margin:0;padding:0}.pays li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.pays small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.pays .r{text-align:right;flex:none}.pays .bad{color:var(--red)}
+.login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-bottom:32px}.login img{margin:0 auto;height:auto}.login h1{text-align:center;margin:18px 0 4px}.sub{text-align:center;color:var(--muted);margin:0 0 20px}.small{margin-top:20px;font-size:14px}
+.phone{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}.phone:focus-within{border-color:var(--y)}.phone span{color:var(--muted);font-weight:700}.phone input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:19px;font-weight:700;letter-spacing:.05em}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6)}.sh{position:fixed;z-index:21;inset:auto 0 0;max-width:600px;max-height:92dvh;overflow:auto;margin:0 auto;padding:16px 16px calc(20px + var(--b));border-radius:22px 22px 0 0;background:#14161b;animation:up .24s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sh-h h2{margin:0}.big{font-size:18px}p.big{font-weight:800;margin:4px 0}.qr{display:block;width:min(240px,70vw);margin:8px auto;border-radius:14px}
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(84px + var(--b));transform:translate(-50%,20px);opacity:0;pointer-events:none;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:#f5f6f8;color:#111;font-weight:700;transition:.2s}.toast.in{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#c9332a;color:#fff}
+.sk{height:96px;border-radius:18px;background:var(--card);margin-bottom:10px;animation:pu 1.2s infinite alternate}@keyframes pu{to{opacity:.5}}.busy .btn{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div><div id="sheet"></div><div class="toast" id="toast" role="status"></div>
+<script>
+var __qrmod=(()=>{var or=(L,T)=>()=>(T||L((T={exports:{}}).exports,T),T.exports);var vr=or((W,V)=>{var $=function(){var L=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u}(r),B(0,0),B(r-7,0),B(0,r-7),E(),C(),m(a,f),n>=7&&N(a),h==null&&(h=ir(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=P.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},C=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=P.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=P.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=P.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=P.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var D=!1;d<a.length&&(D=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(D=!D),t[u][p-b]=D,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,D=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,D),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=P.getErrorCorrectPolynomial(D),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},ir=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),P.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=q(a);break;case"Alphanumeric":e=z(a);break;case"Byte":e=rr(a);break;case"Kanji":e=tr(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),P.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,D,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(D=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+D+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return fr(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ur=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,D,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)D="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(D=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?D+=" ":D+="\u2588",I+=a<1&&d+1>=o?R[D]:A[D];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ur(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,D=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?D:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(u*f,o*f,f,f)},v};L.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},L.stringToBytes=L.stringToBytesFuncs.default,L.createStringToBytes=function(x,w){var g=function(){for(var n=nr(x),s=function(){var C=n.read();if(C==-1)throw"eof";return C},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r}(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var T={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},k={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},P=function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case k.PATTERN000:return function(r,h){return(r+h)%2==0};case k.PATTERN001:return function(r,h){return r%2==0};case k.PATTERN010:return function(r,h){return h%3==0};case k.PATTERN011:return function(r,h){return(r+h)%3==0};case k.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case k.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case k.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case k.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case T.MODE_NUMBER:return 10;case T.MODE_ALPHA_NUM:return 9;case T.MODE_8BIT_BYTE:return 8;case T.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case T.MODE_NUMBER:return 12;case T.MODE_ALPHA_NUM:return 11;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case T.MODE_NUMBER:return 14;case T.MODE_ALPHA_NUM:return 13;case T.MODE_8BIT_BYTE:return 16;case T.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var C=-1;C<=1;C+=1)v+C<0||r<=v+C||y==0&&C==0||B==t.isDark(i+y,v+C)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n}(),M=function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l}();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s}(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g}(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},q=function(x){var w=T.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},z=function(x){var w=T.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},rr=function(x){var w=T.MODE_8BIT_BYTE,g=x,l=L.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},tr=function(x){var w=T.MODE_KANJI,g=x,l=L.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},er=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},nr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},ar=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(C,E){if(C>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(C<<_|B)),E-=8-_,C>>>=8-_,B=0,_=0;B=C<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),C=0;C<v;C+=1)y.add(String.fromCharCode(C));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},fr=function(x,w,g){for(var l=ar(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=er(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return L}();(function(){$.stringToBytesFuncs["UTF-8"]=function(L){function T(O){for(var k=[],P=0;P<O.length;P++){var M=O.charCodeAt(P);M<128?k.push(M):M<2048?k.push(192|M>>6,128|M&63):M<55296||M>=57344?k.push(224|M>>12,128|M>>6&63,128|M&63):(P++,M=65536+((M&1023)<<10|O.charCodeAt(P)&1023),k.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return k}return T(L)}})();(function(L){typeof define=="function"&&define.amd?define([],L):typeof W=="object"&&(V.exports=L())})(function(){return $})});return vr();})();
+;var qrcode=__qrmod&&(__qrmod.default||__qrmod);
+
+const API_URL = "https://script.google.com/macros/s/AKfycbx74xNj_y54Q5fY8HT2veK_EkzL0Q_fm3L86R-Miei4qGZtbMZDH-YIIn9AwYNta8m9tA/exec";
+const KEY = "mypod_dealer", SITE = "https://mypodstudio.in/";
+const UPI_ID = "9886950617m@pnb", UPI_NAME = "MPOD DETAILING STUDIO LLP";
+const DEMO = /[?&]demo\b/.test(location.search);
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const RS = n => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+const I = {
+  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2"/>',
+  car:'<path d="M5 16.5h14M6.5 16.5V18M17.5 16.5V18M4.5 16.5v-3.6l1.8-4.4A2 2 0 0 1 8.2 7.2h7.6a2 2 0 0 1 1.9 1.3l1.8 4.4v3.6"/><circle cx="8" cy="13.6" r="1"/><circle cx="16" cy="13.6" r="1"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6 8-6s7 1.8 8 6"/>',
+  ref:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>', out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>', go:'<path d="M9 5l7 7-7 7"/>'
+};
+const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
+let S = { sess:null, d:null, tab:"home", kind:"all", open:null, f:null, busy:false, loading:false, slots:null };
+try { S.sess = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+const store = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
+const load1 = k => { try { return localStorage.getItem(k) || ""; } catch(e){ return ""; } };
+
+function toast(msg, bad){ const t = $("#toast"); t.textContent = msg; t.className = "toast in" + (bad ? " bad" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", bad ? 5000 : 3200); }
+function vib(ms){ try { navigator.vibrate && navigator.vibrate(ms || 12); } catch(e){} }
+const at = d => new Date(d + "T12:00:00+05:30");
+const addDay = (d, n) => new Date(at(d).getTime() + n * 864e5 + 19800000).toISOString().slice(0, 10);
+const fmt = (d, o) => at(d).toLocaleDateString("en-IN", Object.assign({ timeZone:"Asia/Kolkata" }, o));
+const dayName = d => { const t = S.d.today; return d === t ? "Today" : d === addDay(t, 1) ? "Tomorrow" : d === addDay(t, -1) ? "Yesterday" : fmt(d, { weekday:"short", day:"numeric", month:"short" }); };
+const mins = t => { const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t || ""); return m ? (m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : 0; };
+
+/* ---------- API ---------- */
+async function api(action, p){
+  if (DEMO) return demo(action, p || {});
+  let res;
+  try { res = await fetch(API_URL, { method:"POST", body:JSON.stringify(Object.assign({ action, website:"" }, p)), redirect:"follow" }); }
+  catch(e){ throw new Error(navigator.onLine === false ? "You are offline. Check your internet." : "Could not reach MyPod. Try again."); }
+  let d = null; try { d = await res.json(); } catch(e){}
+  if (!d) throw new Error("Could not reach MyPod. Try again.");
+  if (d.ok === false) { const m = d.message || "Something went wrong."; if (/sign in again/i.test(m) && action !== "dealerLogin") signOut(m); throw new Error(m); }
+  return d;
+}
+async function call(action, p){
+  if (S.busy) return null; S.busy = true; document.body.classList.add("busy");
+  try { const d = await api(action, Object.assign({ token:S.sess.token }, p)); S.d = d; vib(25); return d; }
+  catch(e){ toast(e.message, true); vib([40, 60, 40]); return null; }
+  finally { S.busy = false; document.body.classList.remove("busy"); }
+}
+async function load(quiet){
+  if (!S.sess || S.loading) return; S.loading = true;
+  const r = $("#refresh"); if (r) r.classList.add("spin");
+  try { const d = await api("dealerHome", { token:S.sess.token }); S.err = ""; if (S.sess) { S.d = d; if (!quiet || S.tab !== "book") render(); } }
+  catch(e){ if (S.sess) { if (S.d) { if (!quiet) toast(e.message, true); } else { S.err = e.message; render(); } } }
+  finally { S.loading = false; const r2 = $("#refresh"); if (r2) r2.classList.remove("spin"); }
+}
+
+/* ---------- sign in ---------- */
+function vLogin(why){
+  $("#app").innerHTML = '<main class="wrap login"><img src="logo.webp" alt="MyPod Detailing Studio" width="210" height="62"><h1>Dealer app</h1>' +
+    '<p class="sub">Sign in with the mobile number and PIN from MyPod.</p><form id="lf">' +
+    '<label class="lbl" for="ph">Mobile number</label><div class="phone"><span>+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" value="' + esc(load1(KEY + "_phone")) + '"></div>' +
+    '<label class="lbl" for="pin">6-digit PIN</label><div class="phone"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"></div>' +
+    '<p class="err" id="lerr" role="alert">' + esc(why || "") + '</p><button class="btn pri big" id="go">Sign in</button></form>' +
+    '<p class="sub small">Not a partner yet? <a href="tel:+919886950617">Call MyPod on 98869 50617</a></p></main>';
+  $("#lf").addEventListener("submit", async e => {
+    e.preventDefault(); const ph = $("#ph").value.replace(/\D/g, "").slice(-10), pin = $("#pin").value, go = $("#go");
+    if (ph.length !== 10 || !/^\d{6}$/.test(pin)) { $("#lerr").textContent = "Enter your 10-digit mobile number and 6-digit PIN."; return; }
+    go.disabled = true; go.textContent = "Signing in…"; $("#lerr").textContent = "";
+    try { const d = await api("dealerLogin", { phone:ph, pin }); S.sess = { token:d.token, name:d.name }; store(KEY, JSON.stringify(S.sess)); store(KEY + "_phone", ph); S.tab = "home"; render(); load(); }
+    catch(x){ $("#lerr").textContent = x.message; $("#pin").value = ""; go.disabled = false; go.textContent = "Sign in"; }
+  });
+}
+function signOut(why){ S = Object.assign(S, { sess:null, d:null, f:null, open:null, tab:"home" }); store(KEY, null); closeSheet(); vLogin(why); }
+
+/* ---------- shell ---------- */
+function render(){
+  if (!S.sess) return vLogin();
+  const tab = (k, i, t) => '<button type="button" data-tab="' + k + '"' + (S.tab === k ? ' class="on" aria-current="page"' : '') + '>' + ic(i) + '<span>' + t + '</span></button>';
+  const body = !S.d ? (S.err ? '<div class="empty"><b>Could not load</b><span>' + esc(S.err) + '</span><button class="btn" data-act="reload">Try again</button></div>' : '<div class="sk"></div><div class="sk"></div><div class="sk"></div>')
+    : S.tab === "bookings" ? vBookings() : S.tab === "book" ? vBook() : S.tab === "money" ? vMoney() : vHome();
+  $("#app").innerHTML = '<header class="top"><div><b>' + esc(S.d ? S.d.dealer.name : S.sess.name) + '</b><small>MyPod dealer partner</small></div>' +
+    '<button type="button" class="ib" id="refresh" data-act="reload" aria-label="Refresh">' + ic("ref") + '</button><button type="button" class="ib" data-act="out" aria-label="Sign out">' + ic("out") + '</button></header>' +
+    '<main class="wrap">' + body + '</main><nav class="tabs" aria-label="Main">' + tab("home", "home", "Home") + tab("bookings", "list", "Bookings") + tab("book", "plus", "Book") + tab("money", "cash", "Money") + '</nav>';
+}
+function go(t){ S.tab = t; S.open = null; if (t === "book" && !S.f) newForm(); render(); scrollTo(0, 0); if (t === "book") slots(); }
+
+/* ---------- home ---------- */
+const closed = b => /Cancelled|No-show/.test(b.status);
+function balances(){
+  const a = S.d.account;
+  return '<div class="bal"><button type="button" class="bc own" data-tab="money"><span>You pay MyPod</span><b>' + RS(Math.max(0, a.due)) + '</b><small>' + (a.due < 0 ? RS(-a.due) + " paid in advance" : a.checking ? RS(a.checking) + " being checked" : "For your own cars") + '</small></button>' +
+    '<button type="button" class="bc cus" data-tab="money"><span>MyPod pays you</span><b>' + RS(Math.max(0, a.owed)) + '</b><small>Commission from customers</small></button></div>';
+}
+function vHome(){
+  const d = S.d, m = d.today.slice(0, 7), mon = d.bookings.filter(b => b.date.slice(0, 7) === m && b.status === "Completed");
+  const own = mon.filter(b => b.kind === "dealer"), cus = mon.filter(b => b.kind === "customer"), sum = (l, k) => l.reduce((t, b) => t + b[k], 0);
+  const next = d.bookings.filter(b => b.date >= d.today && !closed(b) && b.status !== "Completed").sort(byTime).slice(0, 4);
+  return balances() +
+    '<button type="button" class="btn pri big" data-act="new">' + ic("plus") + 'Book a wash</button>' +
+    '<h2>' + fmt(d.today, { month:"long" }) + '</h2><table class="mon"><thead><tr><th></th><th>Washed</th><th>Value</th><th>You earn</th></tr></thead><tbody>' +
+      '<tr><th><i class="dot own"></i>Your cars</th><td>' + own.length + '</td><td>' + RS(sum(own, "value")) + '</td><td>–</td></tr>' +
+      '<tr><th><i class="dot cus"></i>Customers</th><td>' + cus.length + '</td><td>' + RS(sum(cus, "value")) + '</td><td>' + RS(sum(cus, "commission")) + '</td></tr></tbody></table>' +
+    '<h2>Coming up</h2>' + (next.length ? next.map(card).join("") : '<div class="empty"><span>No washes booked yet.</span></div>') +
+    '<section class="qrbox"><div><b>Your customer QR code</b><span>Customers who scan it and book are linked to you. You earn ' + d.dealer.pct + '% when the job is done.</span></div><button type="button" class="btn" data-act="qr">' + ic("qr") + 'Show QR</button></section>';
+}
+
+/* ---------- bookings ---------- */
+const byTime = (a, b) => a.date === b.date ? mins(a.time) - mins(b.time) : a.date < b.date ? -1 : 1;
+function stateOf(b){
+  if (closed(b)) return [b.status, "off"]; if (b.status === "Completed") return ["Washed", "ok"]; if (b.status === "In Progress") return ["Washing now", "live"];
+  if (b.step === "Arrived") return ["Crew arrived", "live"]; if (b.step === "On the way") return ["Crew on the way", "live"]; return [b.status === "Confirmed" ? "Booked" : b.status, ""];
+}
+function card(b){
+  const st = stateOf(b), own = b.kind === "dealer", op = S.open === b.id, line = (k, v) => v ? '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>' : "";
+  const pay = closed(b) ? "No charge" : own ? (b.settled ? "Paid" : b.status === "Completed" ? "On your bill" : "You pay") : (b.status === "Completed" ? "You earned " + RS(b.commission) : "You earn " + b.pct + "%");
+  const ph = b.photos ? (b.photos.before || []).map(u => [u, "Before"]).concat((b.photos.after || []).map(u => [u, "After"])) : [];
+  return '<article class="bk ' + (own ? "own" : "cus") + (closed(b) ? " off" : "") + '"><button type="button" class="bk-h" data-open="' + esc(b.id) + '" aria-expanded="' + op + '">' +
+    '<span class="bk-l"><b>' + esc(own ? (b.number || "Your car") : (b.name || "Customer")) + '</b><small>' + esc(b.service) + '</small><small>' + esc((S.tab === "home" ? dayName(b.date) + ", " : "") + b.time) + ' · ' + (own ? "Your car" : "Customer") + '</small></span>' +
+    '<span class="bk-r"><i class="st ' + st[1] + '">' + esc(st[0]) + '</i><b>' + RS(b.value) + '</b><small>' + esc(pay) + '</small></span></button>' +
+    (op ? '<div class="bk-d"><dl>' + line("Who pays", own ? "You pay MyPod" : "The customer pays MyPod") + line("Date", esc(fmt(b.date, { weekday:"long", day:"numeric", month:"long" }) + ", " + b.time)) + line("Vehicle", esc([b.vehicle, b.size, b.number].filter(Boolean).join(", "))) +
+      line("Where", b.mode === "Doorstep" ? "Doorstep" : "MyPod studio") + line("Extras", esc(b.addOns)) + line("Booking ID", esc(b.id)) + '</dl>' +
+      (ph.length ? '<div class="ph">' + ph.map(x => '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener"><img src="' + esc(x[0]) + '" alt="' + x[1] + ' the wash" loading="lazy" referrerpolicy="no-referrer"><span>' + x[1] + '</span></a>').join("") + '</div>' : "") +
+      (b.canCancel ? '<button type="button" class="btn dng" data-cancel="' + esc(b.id) + '">Cancel booking</button>' : "") + '</div>' : "") + '</article>';
+}
+function vBookings(){
+  const all = S.d.bookings, l = all.filter(b => S.kind === "all" || b.kind === S.kind), t = S.d.today, seg = (k, n) => '<button type="button" data-kind="' + k + '" aria-pressed="' + (S.kind === k) + '">' + n + '</button>';
+  const up = l.filter(b => b.date >= t && b.status !== "Completed" && !closed(b)).sort(byTime), past = l.filter(b => up.indexOf(b) < 0).sort((a, b) => byTime(b, a));
+  const groups = x => { let day = "", h = ""; x.forEach(b => { if (b.date !== day) { day = b.date; h += '<h3>' + esc(dayName(day)) + '</h3>'; } h += card(b); }); return h; };
+  const lim = S.more ? 1e9 : 40;
+  return '<h1>Bookings</h1><div class="seg" role="group" aria-label="Show">' + seg("all", "All") + seg("dealer", "Your cars") + seg("customer", "Customers") + '</div>' +
+    (!l.length ? '<div class="empty"><b>No bookings here yet</b><span>' + (S.kind === "customer" ? "Share your QR code, or book for a customer." : "Book a wash and it shows here.") + '</span><button class="btn pri" data-act="new">Book a wash</button></div>'
+      : (up.length ? '<h2>Coming up</h2>' + groups(up) : "") + (past.length ? '<h2>Past</h2>' + groups(past.slice(0, lim)) + (past.length > lim ? '<button class="btn" data-act="more">Show all ' + past.length + '</button>' : "") : ""));
+}
+
+/* ---------- book ---------- */
+function newForm(keep){
+  const o = keep || {};
+  S.f = { kind:o.kind || "dealer", vehicleType:o.vehicleType || "Car", vehicleSize:o.vehicleSize || "", serviceName:o.serviceName || "", serviceMode:o.serviceMode || "Drive-through", date:o.date || S.d.today, time:"", vehicleNumber:"", customerName:"", customerPhone:"", address:load1(KEY + "_addr"), pin:load1(KEY + "_pin"), landmark:"" };
+  S.slots = null; fixForm();
+}
+const svcOf = f => (S.d.catalog[f.vehicleType] || []).find(x => x.name === f.serviceName);
+function fixForm(){
+  const f = S.f, l = S.d.catalog[f.vehicleType] || [];
+  if (!svcOf(f)) f.serviceName = l[0] ? l[0].name : "";
+  const s = svcOf(f); if (!s) return;
+  const z = Object.keys(s.prices); if (z.indexOf(f.vehicleSize) < 0) f.vehicleSize = z[0];
+  if (s.modes.indexOf(f.serviceMode) < 0) f.serviceMode = s.modes[0];
+}
+function priceOf(f){ const s = svcOf(f), p = s && s.prices[f.vehicleSize]; if (!p) return null; const fee = f.kind === "customer" && f.serviceMode === "Doorstep" ? S.d.cashFee : 0; return { list:p.list, base:f.kind === "dealer" ? p.dealer : p.list, fee, total:(f.kind === "dealer" ? p.dealer : p.list) + fee }; }
+function vBook(){
+  const f = S.f, d = S.d, s = svcOf(f), own = f.kind === "dealer", opt = (k, v, t, dis) => '<button type="button" class="op" data-set="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (f[k] === v) + '"' + (dis ? " disabled" : "") + '>' + t + '</button>';
+  if (!s) return '<h1>Book a wash</h1><div class="empty"><span>No services are open for booking right now. Please call MyPod.</span></div>';
+  const p = priceOf(f), door = d.doorstep && d.doorstep.on === false, days = Array.from({ length:14 }, (_, i) => addDay(d.today, i));
+  const inp = (id, l, x) => '<label class="lbl" for="' + id + '">' + l + '</label><input class="in" id="' + id + '" data-f="' + id + '" value="' + esc(f[id]) + '" ' + (x || "") + '>';
+  return '<h1>Book a wash</h1><h2 class="q">Who pays?</h2><div class="who">' +
+    '<button type="button" class="wc own" data-set="kind" data-v="dealer" aria-pressed="' + own + '">' + ic("car") + '<b>We pay</b><small>Your own or showroom car' + (d.dealer.off ? ", at " + d.dealer.off + "% off" : "") + '</small></button>' +
+    '<button type="button" class="wc cus" data-set="kind" data-v="customer" aria-pressed="' + !own + '">' + ic("user") + '<b>Customer pays</b><small>You earn ' + d.dealer.pct + '% commission</small></button></div>' +
+    '<h2 class="q">Vehicle</h2><div class="ops">' + Object.keys(d.catalog).filter(v => d.catalog[v].length).map(v => opt("vehicleType", v, v)).join("") + '</div><div class="ops">' + Object.keys(s.prices).map(z => opt("vehicleSize", z, esc(z))).join("") + '</div>' +
+    '<label class="lbl" for="svc">Service</label><select class="in" id="svc">' + d.catalog[f.vehicleType].map(x => { const q = priceOf(Object.assign({}, f, { serviceName:x.name })); return '<option' + (x.name === f.serviceName ? " selected" : "") + ' value="' + esc(x.name) + '">' + esc(x.name) + (q ? " – " + RS(q.base) : "") + '</option>'; }).join("") + '</select>' +
+    '<h2 class="q">Where</h2><div class="ops">' + opt("serviceMode", "Drive-through", "At the studio", s.modes.indexOf("Drive-through") < 0) + opt("serviceMode", "Doorstep", "At an address", s.modes.indexOf("Doorstep") < 0) + '</div>' +
+    (f.serviceMode === "Doorstep" ? (door ? '<p class="note">' + esc(d.doorstep.message) + '</p>' : "") + inp("address", own ? "Showroom or yard address" : "Customer's address", 'maxlength="300" autocomplete="street-address"') +
+      '<label class="lbl" for="pin">PIN code</label><select class="in" id="pin" data-f="pin"><option value="">Choose</option>' + d.pins.map(x => '<option' + (x === f.pin ? " selected" : "") + '>' + x + '</option>').join("") + '</select>' + inp("landmark", "Landmark (optional)", 'maxlength="120"') : "") +
+    '<h2 class="q">When</h2><div class="days">' + days.map(x => '<button type="button" class="dy" data-set="date" data-v="' + x + '" aria-pressed="' + (f.date === x) + '"><small>' + (x === d.today ? "Today" : fmt(x, { weekday:"short" })) + '</small><b>' + fmt(x, { day:"numeric" }) + '</b></button>').join("") + '</div><div id="slots">' + slotHtml() + '</div>' +
+    '<h2 class="q">' + (own ? "Car" : "Customer") + '</h2>' + (own ? inp("vehicleNumber", "Car number, or last digits of the chassis number", 'maxlength="15" autocapitalize="characters" autocomplete="off"') :
+      inp("customerName", "Name", 'maxlength="80" autocomplete="off"') + inp("customerPhone", "Mobile number", 'type="tel" inputmode="numeric" maxlength="14" autocomplete="off"') + inp("vehicleNumber", "Car number (optional)", 'maxlength="15" autocapitalize="characters" autocomplete="off"')) +
+    '<section class="sum"><div><span>' + (own ? "You pay MyPod" : "Customer pays MyPod") + '</span><b>' + RS(p.total) + (own && p.list > p.base ? ' <s>' + RS(p.list) + '</s>' : "") + '</b></div><p>' +
+      (own ? "Added to your bill when the car is washed." : (p.fee ? "Includes " + RS(p.fee) + " doorstep cash fee. " : "") + "You earn " + RS(p.base * d.dealer.pct / 100) + " when the job is done.") + '</p>' +
+    '<button type="button" class="btn pri big" data-act="book">Confirm booking</button></section>';
+}
+function slotHtml(){
+  const x = S.slots;
+  if (!x || x.wait) return '<p class="muted">Checking free times…</p>';
+  if (x.err) return '<p class="err">' + esc(x.err) + '</p><button type="button" class="btn" data-act="slots">Try again</button>';
+  const free = x.list.filter(s => s.available);
+  return free.length ? '<div class="ops tm">' + free.map(s => '<button type="button" class="op" data-time="' + esc(s.time) + '" aria-pressed="' + (S.f.time === s.time) + '">' + esc(s.time) + '</button>').join("") + '</div>' : '<p class="note">No free times on this day. Please pick another day.</p>';
+}
+async function slots(){
+  const f = S.f; if (!f || !svcOf(f)) return; const k = [f.serviceMode, f.date, f.serviceName, f.vehicleType].join("|");
+  if (S.slots && S.slots.k === k && S.slots.list) return;
+  const paint = () => { const e = $("#slots"); if (e) e.innerHTML = slotHtml(); };
+  f.time = ""; S.slots = { k, wait:true }; paint();
+  let r; try { r = { k, list:(await api("getSlots", { serviceMode:f.serviceMode, date:f.date, serviceName:f.serviceName, vehicleType:f.vehicleType })).slots || [] }; } catch(e){ r = { k, err:e.message }; }
+  if (S.slots && S.slots.k === k) { S.slots = r; paint(); }
+}
+async function book(){
+  const f = S.f, own = f.kind === "dealer", ph = f.customerPhone.replace(/\D/g, "").slice(-10);
+  const miss = (id, m) => { toast(m, true); const e = $("#" + id); if (e) { e.focus(); e.scrollIntoView({ block:"center", behavior:"smooth" }); } };
+  if (f.serviceMode === "Doorstep" && !f.address.trim()) return miss("address", "Enter the address.");
+  if (f.serviceMode === "Doorstep" && !f.pin) return miss("pin", "Choose the PIN code.");
+  if (!f.time) return miss("slots", "Pick a time.");
+  if (own && f.vehicleNumber.replace(/[^a-z0-9]/gi, "").length < 4) return miss("vehicleNumber", "Enter the car number.");
+  if (!own && !f.customerName.trim()) return miss("customerName", "Enter the customer's name.");
+  if (!own && !/^[6-9]\d{9}$/.test(ph)) return miss("customerPhone", "Enter the customer's 10-digit mobile number.");
+  const b = $('[data-act="book"]'); if (b) { b.disabled = true; b.textContent = "Booking…"; }
+  const d = await call("dealerBook", Object.assign({}, f, { customerPhone:ph }));
+  if (!d) { const b2 = $('[data-act="book"]'); if (b2) { b2.disabled = false; b2.textContent = "Confirm booking"; } S.slots = null; slots(); return; }
+  if (own && f.serviceMode === "Doorstep") { store(KEY + "_addr", f.address); store(KEY + "_pin", f.pin); }
+  const when = dayName(f.date) + ", " + f.time;
+  sheet("Booked", '<p class="big">' + esc(f.serviceName) + '<br>' + esc(when) + '</p><p class="muted">' + (own ? RS(d.bookedTotal) + " goes on your bill when " + esc(f.vehicleNumber.toUpperCase()) + " is washed." : esc(f.customerName) + " pays MyPod " + RS(d.bookedTotal) + ". Your commission shows here when the job is done.") + '</p>' +
+    '<button type="button" class="btn pri big" data-act="again">Book another</button><button type="button" class="btn big" data-act="see">See bookings</button>');
+  newForm(f);
+}
+
+/* ---------- money ---------- */
+function vMoney(){
+  const a = S.d.account, row = (k, v, c) => '<div' + (c ? ' class="t"' : "") + '><dt>' + k + '</dt><dd>' + v + '</dd></div>';
+  return '<h1>Money</h1><section class="ac own"><h2>You pay MyPod</h2><p>For your own cars, once they are washed.</p><dl>' + row("Cars washed", RS(a.billed)) + row("Paid", RS(a.paid)) + row(a.due < 0 ? "Paid in advance" : "To pay", RS(Math.abs(a.due)), 1) + '</dl>' +
+    (a.checking ? '<p class="note">' + RS(a.checking) + ' sent by you. MyPod is checking it.</p>' : "") + (a.due - a.checking > 0 ? '<button type="button" class="btn pri big" data-act="pay">Pay ' + RS(a.due - a.checking) + '</button>' : "") + '</section>' +
+    '<section class="ac cus"><h2>MyPod pays you</h2><p>Your ' + S.d.dealer.pct + '% commission on completed customer bookings.</p><dl>' + row("Earned", RS(a.earned)) + row("Received", RS(a.received)) + row("To receive", RS(Math.max(0, a.owed)), 1) + '</dl></section>' +
+    '<h2>Payments</h2>' + (S.d.payments.length ? '<ul class="pays">' + S.d.payments.map(x => { const inn = x.type === "Commission payout"; return '<li><div><b>' + (x.type === "Bill payment" ? "You paid MyPod" : inn ? "MyPod paid you" : "Commission used for your bill") + '</b><small>' + esc([fmt(x.date, { day:"numeric", month:"short", year:"numeric" }), x.method === "Commission against bill" ? "" : x.method, x.ref].filter(Boolean).join(", ")) + '</small></div><div class="r"><b>' + RS(x.amount) + '</b>' + (x.status !== "OK" ? '<small class="' + (x.status === "Rejected" ? "bad" : "") + '">' + (x.status === "Rejected" ? "Not received" : "Being checked") + '</small>' : "") + '</div></li>'; }).join("") + '</ul>' : '<div class="empty"><span>No payments yet.</span></div>');
+}
+const upi = amt => "upi://pay?pa=" + UPI_ID + "&pn=" + encodeURIComponent(UPI_NAME) + "&am=" + Number(amt).toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Dealer " + S.d.dealer.code);
+function qrSvg(text){ const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(); let p = ""; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += "M" + (c + 3) + " " + (r + 3) + "h1v1h-1z"; return '<svg class="qr" viewBox="0 0 ' + (n + 6) + " " + (n + 6) + '" role="img" aria-label="QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + p + '" fill="#111"/></svg>'; }
+function payStep(amt){
+  sheet("Pay " + RS(amt), qrSvg(upi(amt)) + '<a class="btn pri big" href="' + esc(upi(amt)) + '">Open UPI app</a><p class="muted c">Paying ' + esc(UPI_NAME) + '<br>' + esc(UPI_ID) + '</p>' +
+    '<h3>After paying</h3><label class="lbl" for="pamt">Amount you paid (₹)</label><input class="in" id="pamt" inputmode="numeric" value="' + Math.round(amt) + '"><label class="lbl" for="utr">UPI transaction ID (UTR, 12 digits)</label><input class="in" id="utr" inputmode="numeric" maxlength="16"><p class="err" id="perr" role="alert"></p><button type="button" class="btn big" data-act="paid">I have paid</button>');
+}
+async function paid(){
+  const u = $("#utr").value.replace(/\D/g, ""), m = Math.round(Number($("#pamt").value.replace(/[^\d.]/g, "")));
+  if (!(m > 0)) { $("#perr").textContent = "Enter the amount you paid."; return; }
+  if (u.length !== 12) { $("#perr").textContent = "The UTR has 12 digits. Copy it from your payment receipt."; return; }
+  if (await call("dealerPayClaim", { amount:m, utr:u })) { closeSheet(); render(); toast("Sent. MyPod will check it and update your bill."); }
+}
+
+/* ---------- referral QR ---------- */
+const refLink = () => SITE + "?ref=" + encodeURIComponent(S.d.dealer.code);
+function showQr(){ sheet("Your customer QR code", qrSvg(refLink()) + '<p class="muted c">' + esc(refLink().replace("https://", "")) + '</p><button type="button" class="btn pri big" data-act="share">Share link</button><p class="muted c">A customer who scans this and books within 30 days is linked to you.</p>'); }
+async function share(){
+  const text = "Book your car wash with MyPod: " + refLink();
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch(e){ if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(refLink()); toast("Link copied."); } catch(e){ toast("Copy this link: " + refLink()); }
+}
+
+/* ---------- sheet ---------- */
+let back = null;
+function sheet(title, html){ if (!$("#sheet").innerHTML) back = document.activeElement; $("#sheet").innerHTML = '<div class="scrim" data-act="close"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-h"><h2 id="shT">' + esc(title) + '</h2><button type="button" class="ib" data-act="close" aria-label="Close">' + ic("x") + '</button></div>' + html + '</div>'; document.documentElement.classList.add("lock"); $(".sh .ib").focus(); }
+function closeSheet(){ if (!$("#sheet").innerHTML) return; $("#sheet").innerHTML = ""; document.documentElement.classList.remove("lock"); if (back && back.isConnected) back.focus(); }
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-act]"); if (!t || S.busy) return; const x = t.dataset;
+  if (x.tab) return go(x.tab);
+  if (x.kind) { S.kind = x.kind; S.open = null; return render(); }
+  if (x.open) { S.open = S.open === x.open ? null : x.open; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (x.time) { S.f.time = x.time; vib(); $("#slots").innerHTML = slotHtml(); return; }
+  if (x.set) { S.f[x.set] = x.v; vib(); fixForm(); const y = scrollY, dl = $(".days"), sx = dl ? dl.scrollLeft : 0; render(); scrollTo(0, y); if ($(".days")) $(".days").scrollLeft = sx; return slots(); }
+  if (x.cancel) return sheet("Cancel this booking?", '<p class="muted">The time slot opens up for others. There is no charge.</p><button type="button" class="btn dng big" data-docancel="' + esc(x.cancel) + '">Cancel booking</button><button type="button" class="btn big" data-act="close">Keep it</button>');
+  if (x.docancel) { if (await call("dealerCancel", { bookingId:x.docancel })) { closeSheet(); render(); toast("Booking cancelled."); } return; }
+  switch (x.act) {
+    case "reload": if (!S.d) { S.err = ""; render(); } return load();
+    case "out": return sheet("Sign out?", '<button type="button" class="btn pri big" data-act="outok">Sign out</button>');
+    case "outok": return signOut();
+    case "new": newForm(); return go("book");
+    case "again": closeSheet(); return go("book");
+    case "see": closeSheet(); S.f = null; S.kind = "all"; return go("bookings");
+    case "more": S.more = true; return render();
+    case "slots": S.slots = null; return slots();
+    case "book": return book();
+    case "pay": return payStep(S.d.account.due - S.d.account.checking);
+    case "paid": return paid();
+    case "qr": return showQr();
+    case "share": return share();
+    case "close": return closeSheet();
+  }
+});
+document.addEventListener("input", e => { if (S.f && e.target.dataset.f) S.f[e.target.dataset.f] = e.target.value; });
+document.addEventListener("change", e => { if (e.target.id === "svc") { S.f.serviceName = e.target.value; fixForm(); const y = scrollY; render(); scrollTo(0, y); slots(); } });
+document.addEventListener("keydown", e => { if (!$("#sheet").innerHTML) return; if (e.key === "Escape") return closeSheet(); if (e.key === "Tab") { const l = [...document.querySelectorAll(".sh button,.sh a,.sh input")], a = l[0], z = l[l.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.sess && !$("#sheet").innerHTML) load(true); });
+setInterval(() => { if (!document.hidden && S.sess && S.tab !== "book" && !S.busy && !$("#sheet").innerHTML) load(true); }, 90000);
+
+/* ---------- ?demo: sample data, nothing is sent ---------- */
+let DM = null;
+function demo(action, p){
+  const wait = v => new Promise(r => setTimeout(() => r(JSON.parse(JSON.stringify(v))), 250)), no = m => Promise.reject(new Error(m));
+  if (!DM) {
+    const t = new Date(Date.now() + 19800000).toISOString().slice(0, 10), b = (i, kind, n, time, status, service, value, o) => Object.assign({ id:"MP-DEMO-00" + i, kind, date:addDay(t, n), time, status, step:"", service, addOns:"", vehicle:"Car", size:"SUV", number:"", mode:"Drive-through", name:"", value, settled:false, pct:kind === "customer" ? 20 : 0, commission:kind === "customer" && status === "Completed" ? value * .2 : 0, canCancel:status === "Confirmed", photos:null }, o);
+    const pr = a => Object.fromEntries(["Hatchback", "Sedan", "SUV"].map((z, i) => [z, { list:a[i], dealer:Math.round(a[i] * .8) }]));
+    DM = { ok:true, today:t, dealer:{ code:"ritu-motors", name:"Ritu Motors", type:"Car showroom", contact:"Sanjay", pct:20, off:20 }, account:{ billed:2320, paid:1000, due:1320, earned:1050, received:640, owed:410, checking:0 },
+      bookings:[b(1, "dealer", 0, "4:30 PM", "Confirmed", "Basic Wash", 520, { number:"WB02AB1234", step:"On the way", mode:"Doorstep" }), b(2, "customer", 1, "11:00 AM", "Confirmed", "Express Plus", 850, { name:"Amit", canCancel:false }), b(3, "dealer", -1, "10:40 AM", "Completed", "Detail Boost", 1280, { number:"WB06C7788" }), b(4, "customer", -1, "2:00 PM", "Completed", "Detail Boost", 1600, { name:"Riya" }), b(5, "dealer", -4, "3:40 PM", "Completed", "Basic Wash", 520, { number:"WB02X4411" }), b(6, "customer", -5, "12:20 PM", "Cancelled", "Basic Wash", 650, { name:"Kunal" }), b(7, "dealer", -6, "9:00 AM", "Completed", "Basic Wash", 520, { number:"WB24T9012" }), b(8, "customer", -7, "5:20 PM", "Completed", "Interior Gold (Deep Cleaning)", 3650, { name:"Sourav", commission:730 })],
+      payments:[{ id:"a", date:addDay(t, -3), type:"Commission payout", amount:640, method:"UPI", ref:"512345678901", note:"", status:"OK" }, { id:"b", date:addDay(t, -5), type:"Bill payment", amount:1000, method:"Cash", ref:"", note:"", status:"OK" }],
+      catalog:{ Car:[{ name:"Basic Wash", modes:["Doorstep", "Drive-through"], prices:pr([550, 600, 650]) }, { name:"Express Plus", modes:["Doorstep", "Drive-through"], prices:pr([750, 750, 850]) }, { name:"Detail Boost", modes:["Drive-through"], prices:pr([1400, 1500, 1600]) }], Bike:[{ name:"Go Premium", modes:["Doorstep", "Drive-through"], prices:{ "Standard":{ list:300, dealer:240 } } }] }, cashFee:20, pins:["700156", "700157", "700160"], doorstep:{ ok:true, on:true } };
+  }
+  if (action === "dealerLogin") return p.pin === "246810" ? wait({ ok:true, token:"demo", name:"Ritu Motors" }) : no("Wrong mobile number or PIN. In the demo the PIN is 246810.");
+  if (action === "getSlots") return wait({ ok:true, slots:["9:00 AM", "10:40 AM", "12:20 PM", "2:00 PM", "3:40 PM", "5:20 PM", "7:00 PM"].map((x, i) => ({ time:x, available:i !== 1 })) });
+  if (action === "dealerBook") { const pz = DM.catalog[p.vehicleType].find(x => x.name === p.serviceName).prices[p.vehicleSize], own = p.kind === "dealer", v = own ? pz.dealer : pz.list; DM.bookings.push({ id:"MP-DEMO-" + Date.now() % 1e5, kind:p.kind, date:p.date, time:p.time, status:"Confirmed", step:"", service:p.serviceName, addOns:"", vehicle:p.vehicleType, size:p.vehicleSize, number:p.vehicleNumber.toUpperCase(), mode:p.serviceMode, name:own ? "" : p.customerName.split(" ")[0], value:v, pct:own ? 0 : 20, commission:0, canCancel:true, photos:null }); return wait(Object.assign({}, DM, { bookedTotal:v + (!own && p.serviceMode === "Doorstep" ? 20 : 0) })); }
+  if (action === "dealerCancel") { const b = DM.bookings.find(x => x.id === p.bookingId); b.status = "Cancelled"; b.canCancel = false; }
+  if (action === "dealerPayClaim") { DM.account.checking += p.amount; DM.payments.unshift({ id:"c", date:DM.today, type:"Bill payment", amount:p.amount, method:"UPI", ref:p.utr, note:"", status:"To check" }); }
+  return wait(DM);
+}
+render(); if (S.sess) load();
+if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script></body></html>
