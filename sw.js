@@ -1,6 +1,6 @@
 /* MyPod service worker. Bump VERSION on every release so customers get the new files. */
 const VERSION = "mypod-v20";
-const CORE = ["./", "index.html", "manifest.webmanifest", "logo.png", "newyear/newyear.js", "icons/icon-192.png", "icons/icon-512.png"];
+const CORE = ["./", "index.html", "manifest.webmanifest", "logo.png", "ads/openai-booking.js", "newyear/newyear.js", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
